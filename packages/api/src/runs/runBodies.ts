@@ -2,6 +2,7 @@ import type { z } from "@hono/zod-openapi";
 import type { RunDetail } from "@work-os/core/runs/getRunDetail";
 import type { RunDetailSchema, RunSummarySchema } from "@work-os/protocol/api/runs.schema";
 import type { Run } from "@work-os/domain/runs/Run";
+import { MANUAL_TRIGGER } from "@work-os/domain/runs/RunTrigger.constants";
 
 import { toOpaqueJson } from "../http/toOpaqueJson.ts";
 
@@ -13,6 +14,7 @@ export const toRunSummaryBody = (run: Run): RunSummaryBody => ({
   projectId: run.projectId,
   standardId: run.standardId,
   prompt: run.spec.prompt,
+  trigger: run.spec.trigger ?? MANUAL_TRIGGER,
   state: run.state,
   summary: run.summary,
   createdAt: run.createdAt,

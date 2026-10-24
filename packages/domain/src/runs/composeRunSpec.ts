@@ -5,6 +5,7 @@ import type { RunId } from "../identifiers/Identifiers.ts";
 import type { Project } from "../projects/Project.ts";
 import type { Standard } from "../standards/Standard.ts";
 import type { RunSpec } from "./RunSpec.ts";
+import type { RunTrigger } from "./RunTrigger.ts";
 
 export type RunSpecIngredients = {
   readonly runId: RunId;
@@ -15,6 +16,7 @@ export type RunSpecIngredients = {
   readonly agent: AgentPreset;
   readonly model: ModelReference;
   readonly environment: EnvironmentDefinition;
+  readonly trigger: RunTrigger;
 };
 
 export const composeRunSpec = (ingredients: RunSpecIngredients): RunSpec => {
@@ -40,6 +42,7 @@ export const composeRunSpec = (ingredients: RunSpecIngredients): RunSpec => {
       devcontainer: environment.devcontainer,
       egress: sortedUnique([...environment.egress, ...standard.egress]),
     },
+    trigger: ingredients.trigger,
   };
 };
 

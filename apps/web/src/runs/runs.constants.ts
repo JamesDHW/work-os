@@ -59,3 +59,5 @@ export const MESSAGE_MODE_LABELS = {
 
 export const TOOL_PREVIEW_LENGTH = 120;
 export const FOLLOW_BOTTOM_THRESHOLD_PIXELS = 24;
+
+export const TRIGGER_SOURCE_LABELS: Readonly<Record<string, string>> = { github: "GitHub PR" };

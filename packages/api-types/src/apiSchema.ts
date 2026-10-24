@@ -4623,10 +4623,31 @@ export interface components {
             projectId: string;
             standardId: string;
             prompt: string;
+            trigger: components["schemas"]["RunTrigger"];
             state: components["schemas"]["RunState"];
             summary: string | null;
             createdAt: string;
             updatedAt: string;
+        };
+        RunTrigger: {
+            /** @enum {string} */
+            kind: "manual";
+        } | {
+            /** @enum {string} */
+            kind: "schedule";
+            triggerId: string;
+            name: string;
+        } | {
+            /** @enum {string} */
+            kind: "event";
+            triggerId: string;
+            name: string;
+            source: string;
+            signalId: string | null;
+        } | {
+            /** @enum {string} */
+            kind: "homeAgent";
+            conversationId: string;
         };
         RunState: {
             /** @enum {string} */

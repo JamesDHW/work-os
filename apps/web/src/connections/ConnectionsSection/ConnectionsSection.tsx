@@ -10,6 +10,7 @@ import { SelectInput } from "../../ui/Field/SelectInput.tsx";
 import { TextInput } from "../../ui/Field/TextInput.tsx";
 import { Heading, MutedText } from "../../ui/Heading/Heading.tsx";
 import { Stack } from "../../ui/Stack/Stack.tsx";
+import { CONNECTION_KIND_HELP, CONNECTION_LABEL_PLACEHOLDERS, DEFAULT_CONNECTION_HELP } from "../connections.constants.ts";
 import { connectionList, connectionMeta, connectionRow } from "./ConnectionsSection.css.ts";
 import { useConnectionsSection } from "./ConnectionsSection.hook.ts";
 
@@ -41,6 +42,8 @@ export const ConnectionsSection: FC<ConnectionsSectionProps> = ({ capabilities, 
           </li>
         ))}
       </ul>
+      <Heading level="section">Add a connection</Heading>
+      <MutedText>{CONNECTION_KIND_HELP[model.kind] ?? DEFAULT_CONNECTION_HELP}</MutedText>
       <Stack direction="row" gap="sm">
         <Field label="Kind">
           <SelectInput value={model.kind} onChange={model.handleKindChange}>
@@ -52,7 +55,7 @@ export const ConnectionsSection: FC<ConnectionsSectionProps> = ({ capabilities, 
           </SelectInput>
         </Field>
         <Field label="Label">
-          <TextInput value={model.label} onChange={model.handleLabelChange} placeholder="Personal GitHub" />
+          <TextInput value={model.label} onChange={model.handleLabelChange} placeholder={CONNECTION_LABEL_PLACEHOLDERS[model.kind] ?? "A name you will recognise"} />
         </Field>
         <Field label="Token">
           <TextInput type="password" autoComplete="off" value={model.secret} onChange={model.handleSecretChange} />
@@ -60,7 +63,7 @@ export const ConnectionsSection: FC<ConnectionsSectionProps> = ({ capabilities, 
       </Stack>
       <ErrorNotice message={model.errorMessage} />
       <div>
-        <Button disabled={!canAdd} onClick={model.handleAddClick}>
+        <Button tone="primary" disabled={!canAdd} onClick={model.handleAddClick}>
           Add connection
         </Button>
       </div>

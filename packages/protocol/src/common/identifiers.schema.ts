@@ -11,7 +11,9 @@ import {
   toProjectId,
   toRunId,
   toRunnerId,
+  toSignalId,
   toStandardId,
+  toTriggerId,
   toUserId,
   toWorkspaceId,
 } from "@work-os/domain/identifiers/Identifiers";
@@ -33,3 +35,5 @@ export const StandardIdSchema = slug.transform(toStandardId);
 export const AgentIdSchema = slug.transform(toAgentId);
 export const EnvironmentIdSchema = slug.transform(toEnvironmentId);
 export const CapabilityIdSchema = capabilityName.transform(toCapabilityId);
+export const TriggerIdSchema = identifier.transform(toTriggerId);
+export const SignalIdSchema = identifier.transform(toSignalId);

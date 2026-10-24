@@ -1,6 +1,6 @@
 import type { FC } from "react";
 
-import type { InboxItem, RunSummary } from "../../api/apiTypes.ts";
+import type { InboxItem, Project, RunSummary } from "../../api/apiTypes.ts";
 import { InboxItemCard } from "../../inbox/InboxItemCard/InboxItemCard.tsx";
 import { isActiveRun } from "../../runs/isActiveRun.ts";
 import { RunList } from "../../runs/RunList/RunList.tsx";
@@ -13,9 +13,10 @@ export type HomeScreenProps = {
   readonly workspaceId: string;
   readonly inboxItems: readonly InboxItem[];
   readonly runs: readonly RunSummary[];
+  readonly projects: readonly Project[];
 };
 
-export const HomeScreen: FC<HomeScreenProps> = ({ inboxItems, runs, workspaceId }) => {
+export const HomeScreen: FC<HomeScreenProps> = ({ inboxItems, runs, projects, workspaceId }) => {
   const blockingItems = inboxItems.filter((inboxItem) => inboxItem.status === "open" && inboxItem.isBlocking);
   const activeRuns = runs.filter(isActiveRun);
 
@@ -28,7 +29,7 @@ export const HomeScreen: FC<HomeScreenProps> = ({ inboxItems, runs, workspaceId 
         <InboxItemCard key={inboxItem.id} workspaceId={workspaceId} inboxItem={inboxItem} />
       ))}
       <Heading level="section">Active runs</Heading>
-      <RunList workspaceId={workspaceId} runs={activeRuns} emptyText="No runs are active." />
+      <RunList workspaceId={workspaceId} runs={activeRuns} projects={projects} emptyText="No runs are active." />
     </Stack>
   );
 };

@@ -25,7 +25,7 @@ export const ProjectScreen: FC<ProjectScreenProps> = ({ runners, project, worksp
       <PageHeader title={project.name} actions={actions} />
       <ProjectCard workspaceId={workspaceId} project={project} runner={runner} />
       <Heading level="section">Runs</Heading>
-      <RunList workspaceId={workspaceId} runs={runs} emptyText="No runs on this project yet." />
+      <RunList workspaceId={workspaceId} runs={runs} projects={[project]} emptyText="No runs on this project yet." />
     </Stack>
   );
 };

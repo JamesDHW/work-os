@@ -2,6 +2,7 @@ import type { ProjectId, RunId, StandardId, WorkspaceId } from "@work-os/domain/
 import { resolveModelReference } from "@work-os/domain/agents/resolveModelReference";
 import { composeRunSpec } from "@work-os/domain/runs/composeRunSpec";
 import type { RunSpec } from "@work-os/domain/runs/RunSpec";
+import type { RunTrigger } from "@work-os/domain/runs/RunTrigger";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
 import type { WorkspacePackages } from "../catalogue/WorkspacePackages.ts";
@@ -13,6 +14,7 @@ export type ComposeRunSpecInput = {
   readonly projectId: ProjectId;
   readonly standardId: StandardId;
   readonly prompt: string;
+  readonly trigger: RunTrigger;
 };
 
 type ComposeRunSpecForProjectDependencies = {

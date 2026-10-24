@@ -1,6 +1,8 @@
 import type { ProjectId, StandardId, UserId, WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import { toRunId } from "@work-os/domain/identifiers/Identifiers";
 import type { Run } from "@work-os/domain/runs/Run";
+import type { RunTrigger } from "@work-os/domain/runs/RunTrigger";
+import { MANUAL_TRIGGER } from "@work-os/domain/runs/RunTrigger.constants";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
 import type { RandomSource } from "../system/RandomSource.ts";
@@ -16,6 +18,8 @@ export type StartRunInput = {
   readonly projectId: ProjectId;
   readonly standardId: StandardId;
   readonly prompt: string;
+  /** Omitted when a person pressed Play. */
+  readonly trigger?: RunTrigger;
 };
 
 type StartRunDependencies = {
@@ -32,7 +36,7 @@ export type StartRun = (input: StartRunInput) => Promise<Run | WorkOsError>;
 export const createStartRun = (dependencies: StartRunDependencies): StartRun => {
   return async (input) => {
     const runId = toRunId(dependencies.randomSource.createId());
-    const spec = await dependencies.composeRunSpecForProject({ ...input, runId });
+    const spec = await dependencies.composeRunSpecForProject({ ...input, runId, trigger: input.trigger ?? MANUAL_TRIGGER });
     if (spec instanceof WorkOsError) return spec;
 
     const createdAt = dependencies.clock.now();

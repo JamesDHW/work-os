@@ -24,9 +24,9 @@ export const RunsScreen: FC<RunsScreenProps> = ({ runs, workspaceId, projects, s
     <Stack gap="lg">
       <PageHeader title="Runs" description="Every run follows a standard against one project." actions={actions} />
       <Heading level="section">Active</Heading>
-      <RunList workspaceId={workspaceId} runs={activeRuns} emptyText="No runs are active." />
+      <RunList workspaceId={workspaceId} runs={activeRuns} projects={projects} emptyText="No runs are active." />
       <Heading level="section">Finished</Heading>
-      <RunList workspaceId={workspaceId} runs={finishedRuns} emptyText="No finished runs yet." />
+      <RunList workspaceId={workspaceId} runs={finishedRuns} projects={projects} emptyText="No finished runs yet." />
     </Stack>
   );
 };

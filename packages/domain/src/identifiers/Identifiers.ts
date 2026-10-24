@@ -13,6 +13,8 @@ export type StandardId = Branded<string, "StandardId">;
 export type AgentId = Branded<string, "AgentId">;
 export type EnvironmentId = Branded<string, "EnvironmentId">;
 export type CapabilityId = Branded<string, "CapabilityId">;
+export type TriggerId = Branded<string, "TriggerId">;
+export type SignalId = Branded<string, "SignalId">;
 
 export const toUserId = (value: string): UserId => brandString<"UserId">(value);
 export const toWorkspaceId = (value: string): WorkspaceId => brandString<"WorkspaceId">(value);
@@ -27,3 +29,5 @@ export const toStandardId = (value: string): StandardId => brandString<"Standard
 export const toAgentId = (value: string): AgentId => brandString<"AgentId">(value);
 export const toEnvironmentId = (value: string): EnvironmentId => brandString<"EnvironmentId">(value);
 export const toCapabilityId = (value: string): CapabilityId => brandString<"CapabilityId">(value);
+export const toTriggerId = (value: string): TriggerId => brandString<"TriggerId">(value);
+export const toSignalId = (value: string): SignalId => brandString<"SignalId">(value);

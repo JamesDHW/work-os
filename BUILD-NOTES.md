@@ -199,3 +199,9 @@ Built autonomously from `docs/plans/2026-10-25-overnight-build.md`. Decisions D5
 - `ask_user` tells the model the user can always type a free answer, that options are short labels, and that it must not add an "other" option. It gained `allowFreeText` (default true). When false, the reply box is hidden and the server accepts only an offered option (`validateInboxAnswer`).
 - Belt and braces: with free text allowed, `removeCatchAllOptions` (domain) drops options such as "Other", "Something else — …" or "None of the above" before the question reaches the inbox. Models add them anyway.
 - Question items created before this change have no `allowFreeText`. The API reports them as `true`.
+
+### §2.3 Small things
+
+- Every run records what started it in `spec.trigger` (`manual`, `schedule`, `event`, `homeAgent`). Runs recorded earlier have none and are reported as `manual`. The runs list shows the project, the standard, the trigger ("Manual", "Schedule", "GitHub PR", "Home agent") and a relative time with the absolute time on hover.
+- Settings → Connections has a heading, help text for each connection kind, and a primary button.
+- The Home sections are part of the §3 overhaul.

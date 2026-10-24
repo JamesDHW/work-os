@@ -917,6 +917,9 @@
           "prompt": {
             "type": "string"
           },
+          "trigger": {
+            "$ref": "#/components/schemas/RunTrigger"
+          },
           "state": {
             "$ref": "#/components/schemas/RunState"
           },
@@ -938,10 +941,108 @@
           "projectId",
           "standardId",
           "prompt",
+          "trigger",
           "state",
           "summary",
           "createdAt",
           "updatedAt"
+        ]
+      },
+      "RunTrigger": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "manual"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "schedule"
+                ]
+              },
+              "triggerId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "triggerId",
+              "name"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "event"
+                ]
+              },
+              "triggerId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "name": {
+                "type": "string"
+              },
+              "source": {
+                "type": "string"
+              },
+              "signalId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "required": [
+              "kind",
+              "triggerId",
+              "name",
+              "source",
+              "signalId"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "homeAgent"
+                ]
+              },
+              "conversationId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "conversationId"
+            ]
+          }
         ]
       },
       "RunState": {

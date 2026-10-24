@@ -3,6 +3,7 @@ import type { ModelReference } from "../agents/ModelReference.ts";
 import type { ThinkingLevel } from "../agents/AgentPreset.ts";
 import type { JsonObject } from "../json/Json.ts";
 import type { Check, ReviewPolicy } from "../standards/Standard.ts";
+import type { RunTrigger } from "./RunTrigger.ts";
 
 export type RunSpec = {
   readonly runId: RunId;
@@ -33,4 +34,6 @@ export type RunSpec = {
     readonly devcontainer: JsonObject;
     readonly egress: readonly string[];
   };
+  /** Absent in runs recorded before 2026-10-25, which were all started by hand. */
+  readonly trigger?: RunTrigger;
 };

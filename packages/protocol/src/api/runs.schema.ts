@@ -1,8 +1,9 @@
 import { z } from "zod";
 
 import type { RunState } from "@work-os/domain/runs/RunState";
+import type { RunTrigger } from "@work-os/domain/runs/RunTrigger";
 
-import { CapabilityIdSchema, ProjectIdSchema, RunIdSchema, StandardIdSchema } from "../common/identifiers.schema.ts";
+import { CapabilityIdSchema, ProjectIdSchema, RunIdSchema, SignalIdSchema, StandardIdSchema, TriggerIdSchema } from "../common/identifiers.schema.ts";
 import { OpaqueJsonObjectSchema } from "../common/json.schema.ts";
 
 export const RunStateSchema = z
@@ -18,12 +19,22 @@ export const RunStateSchema = z
   ])
   .meta({ id: "RunState" }) satisfies z.ZodType<RunState>;
 
+export const RunTriggerSchema = z
+  .discriminatedUnion("kind", [
+    z.object({ kind: z.literal("manual") }),
+    z.object({ kind: z.literal("schedule"), triggerId: TriggerIdSchema, name: z.string() }),
+    z.object({ kind: z.literal("event"), triggerId: TriggerIdSchema, name: z.string(), source: z.string(), signalId: SignalIdSchema.nullable() }),
+    z.object({ kind: z.literal("homeAgent"), conversationId: z.string() }),
+  ])
+  .meta({ id: "RunTrigger" }) satisfies z.ZodType<RunTrigger>;
+
 export const RunSummarySchema = z
   .object({
     id: RunIdSchema,
     projectId: ProjectIdSchema,
     standardId: StandardIdSchema,
     prompt: z.string(),
+    trigger: RunTriggerSchema,
     state: RunStateSchema,
     summary: z.string().nullable(),
     createdAt: z.string(),
