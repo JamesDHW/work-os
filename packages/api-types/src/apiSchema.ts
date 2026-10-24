@@ -4723,6 +4723,7 @@ export interface components {
             kind: "question";
             question: string;
             options: string[];
+            allowFreeText: boolean;
         } | {
             /** @enum {string} */
             kind: "approval";

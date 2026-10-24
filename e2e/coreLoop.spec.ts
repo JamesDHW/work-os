@@ -130,3 +130,24 @@ test("the transcript keeps its scroll position while a run streams", async () =>
     expect(await readTranscript(page, "transcript.scrollTop")).toBe(scrolledTo);
     expect(await page.evaluate("window.scrollY")).toBe(0);
   }));
+
+test("choosing an option fills the reply and only Send answers", async () =>
+  withSignedInPage(async (page) => {
+    await startRun(page, "Ask me which file to write");
+    await openSection(page, "Inbox");
+    const question = page.locator("section", { hasText: "Which file should I write?" });
+    await expect(question.getByRole("button", { name: "todo.md" })).toBeVisible({ timeout: RUN_TIMEOUT_MS });
+    await expect(question.getByRole("button", { name: /Something else/u })).toHaveCount(0);
+
+    await question.getByRole("button", { name: "todo.md" }).click();
+    const reply = question.getByLabel("Reply");
+    await expect(reply).toHaveValue("todo.md");
+    await expect(question.getByRole("button", { name: "Send" })).toBeEnabled();
+
+    await reply.press("End");
+    await reply.pressSequentially(" please");
+    await reply.press("Enter");
+    await expect(page.locator("section", { hasText: "Which file should I write?" }).getByLabel("Reply")).toHaveCount(0);
+    await question.getByRole("link", { name: "Open the run" }).click();
+    await expect(page.getByText("todo.md please").first()).toBeVisible();
+  }));

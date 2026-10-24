@@ -44,6 +44,19 @@ describe("validateInboxAnswer", () => {
     );
   });
 
+  it("accepts only an offered option when the question allows no free text", () => {
+    const closedQuestion = createItem("q", { kind: "question", question: "Which branch?", options: ["main", "next"], allowFreeText: false });
+
+    expect(validateInboxAnswer(closedQuestion, { kind: "reply", text: "next" })).toEqual({ kind: "reply", text: "next" });
+    expect(validateInboxAnswer(closedQuestion, { kind: "reply", text: "develop" })).toBeInstanceOf(InboxAnswerMismatchError);
+  });
+
+  it("accepts a free reply to a question with options", () => {
+    const openQuestion = createItem("q", { kind: "question", question: "Which branch?", options: ["main"] });
+
+    expect(validateInboxAnswer(openQuestion, { kind: "reply", text: "a new one" })).toEqual({ kind: "reply", text: "a new one" });
+  });
+
   it("rejects an answer to an item that is already answered", () => {
     const answered = createItem("a", approvalPayload, {
       state: {

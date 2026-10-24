@@ -1,7 +1,9 @@
 import type { FC } from "react";
 
 import { Button } from "../../ui/Button/Button.tsx";
+import { ChoiceChip } from "../../ui/ChoiceChip/ChoiceChip.tsx";
 import { TextArea } from "../../ui/Field/TextArea.tsx";
+import { MutedText } from "../../ui/Heading/Heading.tsx";
 import { Markdown } from "../../ui/Markdown/Markdown.tsx";
 import { Stack } from "../../ui/Stack/Stack.tsx";
 import type { AnswerFormModel } from "./AnswerForm.hook.ts";
@@ -10,25 +12,35 @@ export type QuestionAnswerProps = {
   readonly model: AnswerFormModel;
   readonly question: string;
   readonly options: readonly string[];
+  readonly allowFreeText: boolean;
 };
 
-export const QuestionAnswer: FC<QuestionAnswerProps> = ({ model, question, options }) => (
-  <Stack>
-    <Markdown text={question} />
-    {options.length > 0 ? (
-      <Stack direction="row" gap="sm">
-        {options.map((option) => (
-          <Button key={option} disabled={model.isBusy} onClick={model.handleOptionClick(option)}>
-            {option}
-          </Button>
-        ))}
+export const QuestionAnswer: FC<QuestionAnswerProps> = ({ model, question, options, allowFreeText }) => {
+  const placeholder = options.length > 0 ? "Pick an option or write your own answer" : "Your reply";
+
+  return (
+    <Stack>
+      <Markdown text={question} />
+      {options.length > 0 ? (
+        <Stack direction="row" gap="sm">
+          {options.map((option) => (
+            <ChoiceChip key={option} isSelected={model.selectedOption === option} disabled={model.isBusy} onClick={model.handleOptionClick(option)}>
+              {option}
+            </ChoiceChip>
+          ))}
+        </Stack>
+      ) : null}
+      {allowFreeText ? (
+        <TextArea value={model.replyText} onChange={model.handleReplyChange} onKeyDown={model.handleReplyKeyDown} placeholder={placeholder} aria-label="Reply" />
+      ) : (
+        <MutedText>Choose one of the options.</MutedText>
+      )}
+      <Stack direction="row" justify="between">
+        <MutedText>{allowFreeText ? "Enter sends, Shift+Enter adds a line." : ""}</MutedText>
+        <Button tone="primary" disabled={!model.canSendReply} onClick={model.handleReplyClick}>
+          Send
+        </Button>
       </Stack>
-    ) : null}
-    <TextArea value={model.replyText} onChange={model.handleReplyChange} placeholder="Your reply" aria-label="Reply" />
-    <Stack direction="row" justify="end">
-      <Button tone="primary" disabled={model.isBusy || model.replyText.trim().length === 0} onClick={model.handleReplyClick}>
-        Send reply
-      </Button>
     </Stack>
-  </Stack>
-);
+  );
+};

@@ -1372,12 +1372,16 @@
                 "items": {
                   "type": "string"
                 }
+              },
+              "allowFreeText": {
+                "type": "boolean"
               }
             },
             "required": [
               "kind",
               "question",
-              "options"
+              "options",
+              "allowFreeText"
             ]
           },
           {

@@ -192,3 +192,10 @@ Built autonomously from `docs/plans/2026-10-25-overnight-build.md`. Decisions D5
 - **Test:** `e2e/coreLoop.spec.ts` scrolls the transcript up during a streaming run, waits for two `runUpdated` events and checks the position did not move.
 - **Found on the way: the runner could crash with `EPIPE`.** `runProcess` wrote stdin to a command that exited without reading it. With no error listener, the stream error was unhandled and the whole runner process exited. The e2e runner died this way right after the first run, which is also a likely explanation for the known issue "Changed files were empty once": a runner that dies before `collectChanges` answers. Fixed with an error listener on stdin, plus a unit test that pipes 4 MB to `exit 0`.
 - **Scripted model:** `WORK_OS_SCRIPTED_RESPONSES` also accepts `{ tokensPerSecond, scripts: [{ match, responses }] }`. The latest user message picks a script, and each model call plays the next step of it, so several conversations (runs, the Home agent) can share one server in e2e. The array form still plays one global queue (the smoke test).
+
+### §2.2 Options in questions
+
+- Options are now selectable chips. Choosing one fills the reply box. Nothing is sent until Send or Enter (Shift+Enter adds a line).
+- `ask_user` tells the model the user can always type a free answer, that options are short labels, and that it must not add an "other" option. It gained `allowFreeText` (default true). When false, the reply box is hidden and the server accepts only an offered option (`validateInboxAnswer`).
+- Belt and braces: with free text allowed, `removeCatchAllOptions` (domain) drops options such as "Other", "Something else — …" or "None of the above" before the question reaches the inbox. Models add them anyway.
+- Question items created before this change have no `allowFreeText`. The API reports them as `true`.

@@ -9,7 +9,7 @@ const GrantDurationSchema = z.enum(["once", "run", "standard"]);
 
 export const InboxPayloadSchema = z
   .discriminatedUnion("kind", [
-    z.object({ kind: z.literal("question"), question: z.string(), options: z.array(z.string()) }),
+    z.object({ kind: z.literal("question"), question: z.string(), options: z.array(z.string()), allowFreeText: z.boolean() }),
     z.object({
       kind: z.literal("approval"),
       capabilityId: CapabilityIdSchema,

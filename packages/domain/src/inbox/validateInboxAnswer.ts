@@ -18,9 +18,26 @@ export const validateInboxAnswer = (
   if (!allowedAnswers.includes(answer.kind)) {
     return new InboxAnswerMismatchError(`A ${inboxItem.payload.kind} inboxItem cannot be answered with "${answer.kind}".`);
   }
-  if (answer.kind === "approve") return validateApproval(inboxItem.payload, answer);
+  switch (answer.kind) {
+    case "approve":
+      return validateApproval(inboxItem.payload, answer);
+    case "reply":
+      return validateReply(inboxItem.payload, answer);
+    case "reject":
+    case "accept":
+    case "requestRevision":
+    case "acknowledge":
+      return answer;
+    default:
+      return answer satisfies never;
+  }
+};
 
-  return answer;
+const validateReply = (payload: InboxPayload, answer: Extract<InboxAnswer, { readonly kind: "reply" }>): InboxAnswer | InboxAnswerMismatchError => {
+  const isAccepted = payload.kind !== "question" || payload.allowFreeText !== false || payload.options.includes(answer.text.trim());
+  if (isAccepted) return answer;
+
+  return new InboxAnswerMismatchError(`This question only accepts one of: ${payload.options.join(", ")}.`);
 };
 
 const validateApproval = (

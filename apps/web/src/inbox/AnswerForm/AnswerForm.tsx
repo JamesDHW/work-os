@@ -35,7 +35,7 @@ type AnswerControlsProps = {
 const AnswerControls: FC<AnswerControlsProps> = ({ model, payload }) => {
   switch (payload.kind) {
     case "question":
-      return <QuestionAnswer model={model} question={payload.question} options={payload.options} />;
+      return <QuestionAnswer model={model} question={payload.question} options={payload.options} allowFreeText={payload.allowFreeText} />;
     case "approval":
       return <ApprovalAnswer model={model} payload={payload} />;
     case "review":

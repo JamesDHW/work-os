@@ -20,7 +20,7 @@ export const toInboxItemBody = (inboxItem: InboxItem): InboxItemBody => ({
 const toPayloadBody = (payload: InboxPayload): InboxItemBody["payload"] => {
   switch (payload.kind) {
     case "question":
-      return { ...payload, options: [...payload.options] };
+      return { ...payload, options: [...payload.options], allowFreeText: payload.allowFreeText ?? true };
     case "approval":
       return {
         ...payload,

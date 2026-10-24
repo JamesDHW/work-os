@@ -1,4 +1,5 @@
 import type { InboxItemState } from "@work-os/domain/inbox/InboxItem";
+import { removeCatchAllOptions } from "@work-os/domain/inbox/removeCatchAllOptions";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
 import type { RecordObservation } from "../observations/recordObservation.ts";
@@ -25,7 +26,7 @@ export const createAskUser = (dependencies: AskUserDependencies): AskUser => {
       taskId: input.taskId,
       origin: { kind: "agentQuestion", taskId: input.taskId },
       title: input.question,
-      payload: { kind: "question", question: input.question, options: input.options },
+      payload: { kind: "question", question: input.question, options: offeredOptions(input), allowFreeText: input.allowFreeText },
       waitingReason: "question",
     });
     if (closedState instanceof WorkOsError) return closedState;
@@ -33,6 +34,9 @@ export const createAskUser = (dependencies: AskUserDependencies): AskUser => {
     return describeReply(closedState);
   };
 };
+
+// With free text allowed the reply box is the "something else" answer, so a catch-all option only repeats it.
+const offeredOptions = (input: AskUserInput): readonly string[] => (input.allowFreeText ? removeCatchAllOptions(input.options) : input.options);
 
 const describeReply = (state: InboxItemState): string => {
   if (state.status !== "answered") return "The question was withdrawn without an answer. Continue with your best judgement.";

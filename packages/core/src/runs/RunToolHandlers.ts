@@ -9,6 +9,7 @@ export type AskUserInput = {
   readonly taskId: string;
   readonly question: string;
   readonly options: readonly string[];
+  readonly allowFreeText: boolean;
 };
 
 export type CallCapabilityInput = {

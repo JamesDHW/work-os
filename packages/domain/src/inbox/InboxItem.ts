@@ -4,7 +4,14 @@ import type { JsonObject } from "../json/Json.ts";
 import type { InboxAnswer } from "./InboxAnswer.ts";
 
 export type InboxPayload =
-  | { readonly kind: "question"; readonly question: string; readonly options: readonly string[] }
+  | {
+      readonly kind: "question";
+      readonly question: string;
+      /** Short labels the user can pick; picking one fills the reply, which the user may still edit. */
+      readonly options: readonly string[];
+      /** false when only one of the options is an acceptable answer. Absent on items from before 2026-10-25, which allowed free text. */
+      readonly allowFreeText?: boolean;
+    }
   | {
       readonly kind: "approval";
       readonly capabilityId: CapabilityId;
