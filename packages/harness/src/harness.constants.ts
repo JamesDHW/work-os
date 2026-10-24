@@ -10,3 +10,5 @@ export const LOCAL_MODEL_CONTEXT_WINDOW = 32_768;
 export const LOCAL_MODEL_MAX_TOKENS = 8192;
 export const SCRIPTED_PROVIDER_ID = "scripted";
 export const SCRIPTED_MODEL_ID = "scripted";
+export const SCRIPT_MISSING_TEXT = "The scripted model has no script for this message.";
+export const SCRIPT_FINISHED_TEXT = "The scripted model has nothing more to say.";

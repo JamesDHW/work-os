@@ -41,6 +41,11 @@ export const runProcess = async (request: ProcessRequest): Promise<CommandOutcom
     completion.resolve(new ProcessStartError(`${request.command} failed: ${error.message}`, { cause: error }));
   });
   child.on("close", (exitCode) => completion.resolve({ exitCode: exitCode ?? -1, output: output.text(), isTimedOut: timeout.aborted }));
+  // A command that exits without reading its input closes the pipe (EPIPE). That is the command's business, not a
+  // failure; without a listener Node treats the stream error as unhandled and the whole runner exits.
+  child.stdin.on("error", ignoreClosedInput);
   child.stdin.end(request.stdin ?? "");
   return completion.promise;
 };
+
+const ignoreClosedInput = (): undefined => undefined;

@@ -4,9 +4,9 @@ import { vars } from "../../ui/theme.css.ts";
 
 export const shell = style({
   display: "grid",
-  gridTemplateColumns: `${vars.size.sidebar} 1fr`,
-  minHeight: "100vh",
-  "@media": { "screen and (max-width: 720px)": { gridTemplateColumns: "1fr" } },
+  gridTemplateColumns: `${vars.size.sidebar} minmax(0, 1fr)`,
+  height: "100%",
+  "@media": { "screen and (max-width: 720px)": { gridTemplateColumns: "minmax(0, 1fr)", gridTemplateRows: "auto minmax(0, 1fr)" } },
 });
 
 export const sidebar = style({
@@ -25,4 +25,10 @@ export const workspaceLabel = style({ color: vars.color.ink3, fontSize: vars.siz
 
 export const footer = style({ marginTop: "auto", display: "flex", gap: vars.space.xs });
 
-export const main = style({ padding: vars.space.xl, maxWidth: "1100px", width: "100%", "@media": { "screen and (max-width: 720px)": { padding: vars.space.md } } });
+export const main = style({
+  padding: vars.space.xl,
+  height: "100%",
+  minWidth: 0,
+  overflowY: "auto",
+  "@media": { "screen and (max-width: 720px)": { padding: vars.space.md } },
+});

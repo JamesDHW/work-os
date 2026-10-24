@@ -22,3 +22,11 @@ export const toolSummary = style({ cursor: "pointer", color: vars.color.ink2, fo
 export const toolPreview = style({ color: vars.color.ink3 });
 
 export const toolOutput = style({ margin: `${vars.space.sm} 0 0`, whiteSpace: "pre-wrap", overflowWrap: "anywhere", fontFamily: vars.font.mono, maxHeight: "320px", overflow: "auto" });
+
+export const scrollContainer = style({
+  flex: 1,
+  minHeight: 0,
+  overflowY: "auto",
+  overscrollBehavior: "contain",
+  "@media": { "screen and (max-width: 960px)": { flex: "none", maxHeight: "60vh" } },
+});

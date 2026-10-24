@@ -1,12 +1,14 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState, type RefObject } from "react";
 
 import { apiClient } from "../../api/client.ts";
 import { readThemeMode, setThemeMode, type ThemeMode } from "../../ui/theme.ts";
+import { useScrollToTopOnNavigation } from "../useScrollToTopOnNavigation.ts";
 import { useServerEvents } from "../useServerEvents.ts";
 
 export type AppShellModel = {
   readonly themeMode: ThemeMode;
+  readonly mainRef: RefObject<HTMLElement | null>;
   readonly handleThemeClick: () => void;
   readonly handleSignOutClick: () => Promise<void>;
 };
@@ -14,7 +16,9 @@ export type AppShellModel = {
 export const useAppShell = (workspaceId: string): AppShellModel => {
   const navigate = useNavigate();
   const [themeMode, setThemeModeState] = useState<ThemeMode>(readThemeMode);
+  const mainRef = useRef<HTMLElement>(null);
   useServerEvents(workspaceId);
+  useScrollToTopOnNavigation(mainRef);
 
   const handleThemeClick = (): void => {
     const nextMode = themeMode === "dark" ? "light" : "dark";
@@ -27,5 +31,5 @@ export const useAppShell = (workspaceId: string): AppShellModel => {
     await navigate({ to: "/signIn" });
   };
 
-  return { themeMode, handleThemeClick, handleSignOutClick: signOut };
+  return { themeMode, mainRef, handleThemeClick, handleSignOutClick: signOut };
 };

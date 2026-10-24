@@ -58,3 +58,4 @@ export const MESSAGE_MODE_LABELS = {
 } as const;
 
 export const TOOL_PREVIEW_LENGTH = 120;
+export const FOLLOW_BOTTOM_THRESHOLD_PIXELS = 24;

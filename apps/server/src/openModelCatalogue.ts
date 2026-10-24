@@ -6,7 +6,8 @@ import type { SystemClock } from "@work-os/core/system/SystemClock";
 import { FIXED_PROVIDER_IDS } from "@work-os/domain/models/modelProviders.constants";
 import { createModelCatalogue, type OpenedModelCatalogue } from "@work-os/harness/models/createModelCatalogue";
 import { createScriptedProvider } from "@work-os/harness/models/createScriptedProvider";
-import { ScriptedResponsesSchema } from "@work-os/protocol/common/scriptedResponses.schema";
+import type { ScriptedModel } from "@work-os/harness/models/ScriptedResponse";
+import { ScriptedModelSchema, type ScriptedModelDefinition } from "@work-os/protocol/common/scriptedResponses.schema";
 import { parseWithSchema } from "@work-os/protocol/common/parseWithSchema";
 import { NotFoundError } from "@work-os/shared/NotFoundError";
 import { tryCatch } from "@work-os/shared/tryCatch";
@@ -66,8 +67,14 @@ const readScriptedProviders = (scriptedResponses: string | null) => {
   if (scriptedResponses === null) return [];
 
   const json = tryCatch((): unknown => JSON.parse(scriptedResponses));
-  const responses = parseWithSchema(ScriptedResponsesSchema, json, "WORK_OS_SCRIPTED_RESPONSES");
-  if (responses instanceof WorkOsError) return responses;
+  const script = parseWithSchema(ScriptedModelSchema, json, "WORK_OS_SCRIPTED_RESPONSES");
+  if (script instanceof WorkOsError) return script;
 
-  return [createScriptedProvider(responses)];
+  return [createScriptedProvider(toScriptedModel(script))];
+};
+
+const toScriptedModel = (script: ScriptedModelDefinition): ScriptedModel => {
+  if (Array.isArray(script)) return { kind: "queue", responses: script };
+
+  return { kind: "turns", turns: script.scripts, tokensPerSecond: script.tokensPerSecond };
 };

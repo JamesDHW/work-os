@@ -33,7 +33,9 @@ export const AppShell: FC<AppShellProps> = ({ workspaceId, workspaceName, childr
           </Button>
         </div>
       </nav>
-      <main className={main}>{children}</main>
+      <main ref={model.mainRef} className={main}>
+        {children}
+      </main>
     </div>
   );
 };

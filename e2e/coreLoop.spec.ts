@@ -8,8 +8,12 @@ import { E2E_SERVER_URL, E2E_SETUP_CODE, RUN_TIMEOUT_MS } from "./e2e.constants.
 
 // The core loop through the browser: first-run setup, pairing a machine, adding a project, a run that changes a file,
 // and accepting its review from the inbox. The server runs a scripted model; the runner uses the host driver.
+// Later tests in this file reuse the signed-in page, the paired machine and the project.
+
+test.describe.configure({ mode: "serial" });
 
 const startedProcesses = new Set<ChildProcess>();
+const sharedPages = new Map<"signedIn", Page>();
 
 const startRunner = (runnerArguments: readonly string[], dataDirectory: string): ChildProcess => {
   const environment = { ...process.env, WORK_OS_RUNNER_DATA_DIR: dataDirectory, WORK_OS_RUNNER_DRIVER: "unsafeHost", WORK_OS_RUNNER_NAME: "e2e-machine" };
@@ -22,6 +26,17 @@ const waitForExit = async (child: ChildProcess): Promise<number | null> =>
   new Promise((resolve) => {
     child.once("exit", resolve);
   });
+
+const withSignedInPage = async (body: (page: Page) => Promise<void>): Promise<void> => {
+  const page = sharedPages.get("signedIn");
+  expect(page, "the first test signs in and keeps its page").toBeDefined();
+  if (page === undefined) return;
+  await body(page);
+};
+
+// The e2e program has no DOM types, so page code is passed as text and evaluated in the browser.
+const readTranscript = async (page: Page, expression: string): Promise<number> =>
+  Number(await page.evaluate(`(() => { const transcript = document.querySelector('[data-testid="transcript"]'); return transcript === null ? Number.NaN : ${expression}; })()`));
 
 const openSection = async (page: Page, name: string): Promise<void> => {
   await page.getByRole("navigation").getByRole("link", { name, exact: true }).click();
@@ -57,15 +72,13 @@ const addProject = async (page: Page, projectPath: string): Promise<void> => {
   await expect(page.getByRole("link", { name: "Demo" })).toBeVisible();
 };
 
-const runToReview = async (page: Page): Promise<void> => {
+const startRun = async (page: Page, prompt: string): Promise<void> => {
   await openSection(page, "Runs");
   await page.getByRole("button", { name: "Start a run" }).click();
   await page.getByLabel("Standard").selectOption("task");
-  await page.getByLabel("What should it do?").fill("Write hello.txt");
+  await page.getByLabel("What should it do?").fill(prompt);
   await page.getByRole("button", { name: "Start", exact: true }).click();
   await expect(page).toHaveURL(/\/runs\/[^/]+$/u);
-  await expect(page.getByText("In review", { exact: true })).toBeVisible({ timeout: RUN_TIMEOUT_MS });
-  await expect(page.getByText("hello.txt").first()).toBeVisible();
 };
 
 const acceptReview = async (page: Page): Promise<void> => {
@@ -81,7 +94,9 @@ test.afterAll(() => {
   }
 });
 
-test("a run goes from start to accepted review through the web app", async ({ page }) => {
+test("a run goes from start to accepted review through the web app", async ({ browser }) => {
+  const page = await browser.newPage();
+  sharedPages.set("signedIn", page);
   const scratch = await mkdtemp(path.join(tmpdir(), "work-os-e2e-"));
   const projectPath = path.join(scratch, "project");
   await mkdir(projectPath);
@@ -90,8 +105,28 @@ test("a run goes from start to accepted review through the web app", async ({ pa
   await createAccount(page);
   await pairMachine(page, path.join(scratch, "runner"));
   await addProject(page, projectPath);
-  await runToReview(page);
+  await startRun(page, "Write hello.txt");
+  await expect(page.getByText("In review", { exact: true })).toBeVisible({ timeout: RUN_TIMEOUT_MS });
+  await expect(page.getByText("hello.txt").first()).toBeVisible();
   await acceptReview(page);
 
   expect(await readFile(path.join(projectPath, "hello.txt"), "utf8")).toBe("hello\n");
 });
+
+test("the transcript keeps its scroll position while a run streams", async () =>
+  withSignedInPage(async (page) => {
+    await startRun(page, "Stream a long answer");
+    await expect.poll(async () => readTranscript(page, "transcript.scrollHeight - transcript.clientHeight"), { timeout: RUN_TIMEOUT_MS }).toBeGreaterThan(200);
+
+    const workspaceId = /\/w\/([^/]+)\//u.exec(page.url())?.[1] ?? "";
+    await page.evaluate(`(() => {
+      window.workOsRunUpdates = 0;
+      new EventSource("/api/w/${workspaceId}/events").addEventListener("runUpdated", () => { window.workOsRunUpdates += 1; });
+    })()`);
+    const scrolledTo = await readTranscript(page, "(transcript.scrollTo({ top: 80 }), transcript.scrollTop)");
+    await expect.poll(async () => Number(await page.evaluate("window.workOsRunUpdates")), { timeout: RUN_TIMEOUT_MS }).toBeGreaterThanOrEqual(2);
+    await page.waitForTimeout(400);
+
+    expect(await readTranscript(page, "transcript.scrollTop")).toBe(scrolledTo);
+    expect(await page.evaluate("window.scrollY")).toBe(0);
+  }));

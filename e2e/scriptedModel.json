@@ -1,0 +1,158 @@
+{
+  "tokensPerSecond": 120,
+  "scripts": [
+    {
+      "match": "Write hello.txt",
+      "responses": [
+        {
+          "toolCalls": [
+            {
+              "name": "bash",
+              "arguments": {
+                "command": "echo hello > hello.txt && cat hello.txt"
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "complete",
+              "arguments": {
+                "summary": "Wrote hello.txt"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match": "Stream a long answer",
+      "responses": [
+        {
+          "toolCalls": [
+            {
+              "name": "bash",
+              "arguments": {
+                "command": "echo step 1 && sleep 0.3"
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "bash",
+              "arguments": {
+                "command": "echo step 2 && sleep 0.3"
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "bash",
+              "arguments": {
+                "command": "echo step 3 && sleep 0.3"
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "bash",
+              "arguments": {
+                "command": "echo step 4 && sleep 0.3"
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "bash",
+              "arguments": {
+                "command": "echo step 5 && sleep 0.3"
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "bash",
+              "arguments": {
+                "command": "echo step 6 && sleep 0.3"
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "bash",
+              "arguments": {
+                "command": "echo step 7 && sleep 0.3"
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "bash",
+              "arguments": {
+                "command": "echo step 8 && sleep 0.3"
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "bash",
+              "arguments": {
+                "command": "echo step 9 && sleep 0.3"
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "bash",
+              "arguments": {
+                "command": "echo step 10 && sleep 0.3"
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "bash",
+              "arguments": {
+                "command": "echo step 11 && sleep 0.3"
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "bash",
+              "arguments": {
+                "command": "echo step 12 && sleep 0.3"
+              }
+            }
+          ]
+        },
+        {
+          "text": "Paragraph 1: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 2: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 3: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 4: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 5: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 6: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 7: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 8: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 9: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 10: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 11: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 12: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 13: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 14: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 15: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 16: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 17: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 18: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 19: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 20: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 21: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 22: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 23: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. \n\nParagraph 24: The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. The agent is thinking out loud about the work so the transcript keeps growing while the run is active. "
+        }
+      ]
+    }
+  ]
+}

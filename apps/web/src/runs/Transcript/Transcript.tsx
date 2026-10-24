@@ -3,7 +3,8 @@ import type { FC } from "react";
 import type { TranscriptEntry } from "../../api/apiTypes.ts";
 import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
 import { Markdown } from "../../ui/Markdown/Markdown.tsx";
-import { entryRecipe, toolOutput, toolPreview, toolSummary, transcript } from "./Transcript.css.ts";
+import { entryRecipe, scrollContainer, toolOutput, toolPreview, toolSummary, transcript } from "./Transcript.css.ts";
+import { useTranscript } from "./Transcript.hook.ts";
 import { toToolPreview } from "./toToolPreview.ts";
 
 export type TranscriptProps = {
@@ -12,22 +13,25 @@ export type TranscriptProps = {
 };
 
 export const Transcript: FC<TranscriptProps> = ({ entries, streamingText }) => {
+  const model = useTranscript(entries.length + (streamingText?.length ?? 0));
   const isEmpty = entries.length === 0 && streamingText === null;
   if (isEmpty) return <EmptyState>The agent has not said anything yet.</EmptyState>;
 
   return (
-    <ol className={transcript}>
-      {entries.map((entry) => (
-        <li key={entry.id} className={entryRecipe({ role: entry.role, isError: entry.isError })}>
-          <TranscriptText entry={entry} />
-        </li>
-      ))}
-      {streamingText === null ? null : (
-        <li className={entryRecipe({ role: "assistant", isError: false })}>
-          <Markdown text={streamingText} />
-        </li>
-      )}
-    </ol>
+    <div ref={model.scrollRef} className={scrollContainer} onScroll={model.handleScroll} data-testid="transcript">
+      <ol className={transcript}>
+        {entries.map((entry) => (
+          <li key={entry.id} className={entryRecipe({ role: entry.role, isError: entry.isError })}>
+            <TranscriptText entry={entry} />
+          </li>
+        ))}
+        {streamingText === null ? null : (
+          <li className={entryRecipe({ role: "assistant", isError: false })}>
+            <Markdown text={streamingText} />
+          </li>
+        )}
+      </ol>
+    </div>
   );
 };
 

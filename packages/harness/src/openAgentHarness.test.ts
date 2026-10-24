@@ -40,7 +40,7 @@ const startScriptedRun = async (responses: readonly ScriptedResponse[], override
     reportRunActivity: async () => undefined,
     ...overrides,
   };
-  const { models } = createModelCatalogue({ extraProviders: [createScriptedProvider(responses)], environment: {} });
+  const { models } = createModelCatalogue({ extraProviders: [createScriptedProvider({ kind: "queue", responses })], environment: {} });
   const harness = await openAgentHarness({ storage: { kind: "memory" }, models, handlers, logger: silentLogger });
   if (harness instanceof WorkOsError) return expect.unreachable(harness.message);
 

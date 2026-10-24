@@ -17,7 +17,7 @@ import { MessageBox } from "../MessageBox/MessageBox.tsx";
 import { RunStateNote } from "../RunStateNote/RunStateNote.tsx";
 import { RunStatusBadge } from "../RunStatusBadge/RunStatusBadge.tsx";
 import { Transcript } from "../Transcript/Transcript.tsx";
-import { capabilityChip, layout } from "./RunScreen.css.ts";
+import { capabilityChip, conversationColumn, runBody, runPage, sideColumn } from "./RunScreen.css.ts";
 import { useRunScreen } from "./RunScreen.hook.ts";
 
 export type RunScreenProps = {
@@ -39,20 +39,20 @@ export const RunScreen: FC<RunScreenProps> = ({ workspaceId, detail, capabilitie
   );
 
   return (
-    <Stack gap="lg">
+    <div className={runPage}>
       <PageHeader title={describeRun(run)} description={`${run.standardId} · started ${new Date(run.createdAt).toLocaleString()}`} actions={isActive ? stopButton : null} />
       <Stack direction="row" gap="sm">
         <RunStatusBadge status={run.state.status} />
         <RunStateNote state={run.state} />
       </Stack>
       <ErrorNotice message={model.errorMessage} />
-      <div className={layout}>
-        <Stack>
+      <div className={runBody}>
+        <div className={conversationColumn}>
           <Heading level="section">Conversation</Heading>
           <Transcript entries={detail.transcript} streamingText={detail.streamingText} />
           <MessageBox workspaceId={workspaceId} runId={run.id} isAgentWorking={run.state.status === "running"} isFinished={!isActive} />
-        </Stack>
-        <Stack>
+        </div>
+        <div className={sideColumn}>
           <Card>
             <Heading level="section">Changes</Heading>
             <ChangedFiles changedFiles={detail.changedFiles} diff={detail.diff} />
@@ -69,8 +69,8 @@ export const RunScreen: FC<RunScreenProps> = ({ workspaceId, detail, capabilitie
             {isActive ? <AddCapability workspaceId={workspaceId} runId={run.id} availableCapabilities={availableCapabilities} /> : null}
             <CapabilityCalls calls={detail.capabilityCalls} />
           </Card>
-        </Stack>
+        </div>
       </div>
-    </Stack>
+    </div>
   );
 };
