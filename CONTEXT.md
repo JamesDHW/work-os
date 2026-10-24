@@ -20,6 +20,40 @@ work-os merges two earlier projects and one new runtime:
 | **Work** (`work`, `work-theodo`) | Aug–Sep 2026 | Safety model and package model. A TypeScript engine that injected standards into sandboxed Pi sessions, with a capability broker, grants and an attention queue. Terminal UI. |
 | **Pi Durable** | Oct 2026 | Durable agent runtime: crash-safe conversations and tasks, hooks, documents, subagents, multi-client steering. Replaces the parts of Work that were hardest to build. |
 
+## Mental model
+
+> Added 2026-10-25 (D54–D61). Read this before anything else; the rest of the document is the detail.
+
+**What it is.** work-os is a harness for teaching a system James's judgement, one kind of work at a time, while spending his attention only where that teaching happens.
+
+**Two halves, kept in sync.**
+
+- The **twin** is the model of his judgement: standards, memory, preferences, and the record of what he corrected and why.
+- The **production system** is the machinery that runs work through that model: runs, the inbox, triggers, checks.
+- The harness keeps the two in step. Every run is a chance for the twin to be wrong *visibly*, and every correction updates it. A run that nobody could have corrected teaches nothing.
+
+**The theory it encodes is a theory of delegation.** Trust is earned per kind of work, through observed and corrected practice, and it is raised by a human, never claimed by the system (D55). The harness is agnostic to the work, in the way a learning harness is agnostic to the subject, and opinionated about how trust grows.
+
+**What it optimises.** James's attention stays at the edge of what the system can do alone:
+
+- not on routine review of work it already does well (that moves up the autonomy ladder);
+- not on work far beyond it (he does that himself);
+- but on the judgement calls that move a standard up one rung.
+
+**Lean, as a mapping rather than a vocabulary** (F11 still keeps these words off the product surface):
+
+| Lean idea | In work-os |
+| --- | --- |
+| Standardised work | A standard (`STANDARD.md` + `METHOD.md`) |
+| Jidoka (stop on abnormality and call a person) | The inbox and the approval policy |
+| Poka-yoke (make the mistake impossible) | Checks, and code instead of prose |
+| Value-stream map (what arrives, what is produced) | What the Home agent holds, and what triggers are drawn from |
+| Kaizen | `improve-standard`: small, evidence-linked changes |
+
+**The loop for each standard.** Grill me (extract what good looks like) → codify (a short standard) → run with oversight → observe divergences → improve with evidence → raise autonomy.
+
+**The test for "more than a hub".** Delete every connection. What remains must still be valuable: the standards, memory with its provenance (D57), the correction history, and the trust level each kind of work has earned. That residue is why it is local and James's.
+
 ---
 
 # 1. What work-os is
@@ -298,6 +332,8 @@ Each item has a requester (human or agent), an ask (question, approval, review, 
 
 A **trigger** starts a run or wakes a module without a human pressing Play: a schedule, a webhook, or an event from a connection. Triggered runs act on behalf of a service account or the user who created the trigger. v1 has **manual Play and schedules** on standards (for example, LinkedIn drafts every Monday and Thursday). Scheduled runs still stop at approvals. Event-triggered runs come with webhooks (D37). **Accepted (D23).**
 
+**Triggers are first-class (D61).** A trigger has a kind (`schedule` with a cron expression, or `event` matching signals a connection's poller emits), names a standard, a project, an autonomy level (D55) and a prompt template, and acts for the user who created it. GitHub is the first event source.
+
 ## 5.14 Package
 
 A **package** is a Git repository of work-os definitions: standards, agents, skills, environment definitions and, optionally, code that extends what work-os can do.
@@ -328,6 +364,8 @@ Connections, credentials, schedules and grants are workspace state held by the s
 An **observation** is a cheap, factual record that something happened which the system might have prevented: a correction by the human, a refused capability call, a failed check, a question the standard should have answered, a deviation from the method, a rejected review. Observations carry no judgement and propose nothing.
 
 ## 5.16 Assistant and chief of staff
+
+> **Superseded by D54 (2026-10-25):** the ⌘K assistant and the chief of staff are now **one Home agent** with memory across projects. It may act only through `workos.*` capabilities, which go through the same declare/grant/approve machinery as external ones; creating or changing a trigger, a standard or a standing grant is always an approval. It reads workspace memory and each project's `summary.md`, never project folders (D56). The text below is kept as the history of the decision.
 
 There are **two separate conversational agents** outside projects. **Accepted (D15).**
 

@@ -45,7 +45,7 @@
 | D12 | Completion: checks and review | A — checks, then the standard's review policy |
 | D13 | Subagents | C — no subagents in v1 |
 | D14 | Run chat and steering | A — steer any run from any client; reopen finished runs |
-| D15 | Assistant and chief of staff | Two separate agents: the ⌘K assistant and the chief of staff |
+| D15 | Assistant and chief of staff | Two separate agents: the ⌘K assistant and the chief of staff (superseded by D54) |
 | D16 | Where standards and configuration live | A — a workspace's configuration is a Git-backed package |
 | D17 | Moving work between personal and organisation workspaces | not built |
 | D18 | What a project is | A local folder (runner + path); connections set up per workspace, chosen per project |
@@ -53,7 +53,7 @@
 | D20 | Chief-of-staff memory default | A — markdown notes folder, overridable |
 | D21 | Generated dashboard | A — JSON spec rendered from an approved component catalogue |
 | D22 | Chief-of-staff scope across workspaces | one chief of staff per workspace |
-| D23 | Triggers in v1 | A — manual Play plus schedules on standards |
+| D23 | Triggers in v1 | A — manual Play plus schedules on standards (extended by D61) |
 | D24 | Model setup for v1 | A — pi-ai direct to providers plus LM Studio, attribution headers from day one |
 | D25 | Notifications in v1 | push only when a run is blocked on the user; badges for everything else |
 | D26 | When LLM analysis of runs happens | only when the user asks |
@@ -66,7 +66,7 @@
 | D33 | Rollback for directly mounted folders | no rollback in v1 |
 | D34 | Secrets already in the project folder | the user's responsibility |
 | D35 | Where a project's environment definition comes from | B — always configured in the app |
-| D36 | Boundary between the assistant and the chief of staff | A — the assistant acts; the chief of staff proposes |
+| D36 | Boundary between the assistant and the chief of staff | A — the assistant acts; the chief of staff proposes (superseded by D54) |
 | D37 | How the chief of staff learns about events | Poll read-only APIs in v1; webhooks later behind the same interface |
 | D38 | Skills | SKILL.md in the workspace package, loaded on demand |
 | D41 | Home screen | Chief-of-staff dashboard; Inbox one click away |
@@ -81,6 +81,15 @@
 | D50 | HTTP framework | Hono + @hono/zod-openapi |
 | D51 | Checking during the one-shot build | Check per slice and per milestone; reasoned line suppressions; no interruptions |
 | D52 | Release-age exception | Pin @earendil-works/* 1.0.2 despite the 14-day rule |
+| D53 | Profiles, one CLI and a signed-in dev loop | `~/.work-os/<profile>/`, one `work-os` command, `pnpm dev` signs itself in |
+| D54 | One Home agent | The ⌘K assistant and the chief of staff merge into one Home agent that acts only through approved `workos.*` capabilities |
+| D55 | Autonomy ladder | Standards and triggers carry `observe \| draft \| supervised \| trusted`, raised only by a human |
+| D56 | Two-tier knowledge | Home reads workspace memory and project summaries; project knowledge lives in the workspace package under `projects/<id>/` |
+| D57 | Provenance | Every memory note and observation records its source and the quoted line; proposals cite observations |
+| D58 | Standards stay short | A line budget for criteria; improvements say what they replace and the hypothesis they test |
+| D59 | Model tiers | Agents request `fast \| default \| capable`; the workspace maps tiers to models |
+| D60 | Usage recording | Tokens per model call recorded on the Model port; shown per run and per standard |
+| D61 | Triggers are first-class | `schedule` and `event` triggers naming a standard, project, autonomy and prompt template; GitHub first |
 
 ---
 
@@ -233,6 +242,8 @@ Standing grants are set by humans per standard; agents never create grants.
 
 ### D15 — Assistant and chief of staff
 
+> **Superseded by D54 (2026-10-25).**
+
 - **Work:** Composer (LLM that turns a description into a session spec; cannot widen permissions).
 - **Atelier:** ⌘K palette and a bounded intake REPL.
 - **Conversation:** ⌘K natural language ("let's create a standard together"); chief of staff as a chat outside projects.
@@ -306,6 +317,8 @@ Standing grants are set by humans per standard; agents never create grants.
 **Status:** Accepted, 2026-10-04. **Decision: one chief of staff per workspace**, no cross-view between personal and organisation workspaces.
 
 ### D23 — Triggers in v1
+
+> **Extended by D61 (2026-10-25):** event triggers arrive with polling sources rather than waiting for webhooks.
 
 **Recommendation:** Manual Play for standards; schedules and webhooks only for the chief of staff. General triggers after.
 **Status:** Accepted, 2026-10-04. **Decision: A — manual Play plus schedules on standards.**
@@ -421,6 +434,8 @@ Follows from D06 and D05. Mounting the folder means `.env` files and similar ent
 **Status:** Accepted, 2026-10-04. **Decision: B — always configured in the app.** Folder `.devcontainer/` is not read automatically.
 
 ### D36 — Boundary between the assistant and the chief of staff
+
+> **Superseded by D54 (2026-10-25).**
 
 Follows from D15.
 
@@ -567,3 +582,126 @@ Running work-os needed environment variables, a `workos.yaml` edit by hand, `lau
 
 **Alternatives considered:** keeping two script sets (`dev:*` and `install`), rejected because every difference between them became a support problem; a `config.yaml` holding model providers, rejected because providers are user settings that change at runtime; compiling the whole server with Bun, deferred until `node:sqlite` and the native dependencies are known to work under it.
 **Status:** Accepted, 2026-10-24.
+
+## Decisions of 2026-10-25 (overnight build)
+
+These eight decisions were taken together with the mental model in `CONTEXT.md` ("Mental model"). Each records the context, the options, the decision and its consequences.
+
+### D54 — One Home agent
+
+**Context.** D15 and D36 split the conversational surface in two: a ⌘K assistant that acts and a chief of staff that only proposes. In use the split cost more than it protected. Both needed the same picture of the workspace, the user had to choose which one to talk to, and "proposes, never acts" was already being enforced by the approval machinery rather than by having two agents.
+
+| Option | Summary |
+| --- | --- |
+| A | Keep two agents (D15, D36). |
+| **B** | One agent on Home with memory across projects. It acts only through `workos.*` capabilities that go through declare, grant and approve, like any external capability. |
+| C | One agent with direct internal access to core operations. |
+
+**Decision: B.** The Home agent may start runs, create triggers, save standards and write memory, but only through `workos.*` capabilities. Creating or changing a trigger, a standard or a standing grant is always an approval (irreversible class, "once" only). ⌘K stays a command palette that can also send a line to the Home agent. Supersedes D15 and D36.
+
+**Consequences.** There is one conversation per workspace (`home` kind). Safety comes from one mechanism, the approval policy, instead of two. First-party Home code lives in `bundled/home/` and uses only the SDK (principle 9). The planned `chief-of-staff` package is renamed `home`.
+
+**Status:** Accepted, 2026-10-25.
+
+### D55 — Autonomy ladder
+
+**Context.** Trust in a kind of work grows with observed, corrected practice (Mental model). The approval policy (D09) had one setting for every standard, so a standard that had run cleanly fifty times asked as often as a new one.
+
+| Option | Summary |
+| --- | --- |
+| A | Keep one policy and rely on standing grants. |
+| **B** | A four-rung ladder per standard and per trigger: `observe`, `draft`, `supervised`, `trusted`. |
+| C | An automatic score that raises autonomy when the acceptance rate is high. |
+
+**Decision: B.**
+
+- `observe`: a trigger only raises an FYI inbox item. No run.
+- `draft`: a run happens; every external write asks, and only "once" is offered.
+- `supervised`: today's default policy (D09).
+- `trusted`: standing grants may be used. Irreversible actions still ask.
+
+The ladder is raised only by a human, in the UI, and each change is recorded as an observation. C was rejected because it would let the system claim trust (principle 4).
+
+**Consequences.** `autonomy` is a field in `STANDARD.md` frontmatter (default `supervised`) and on every trigger. `decideApproval` takes the autonomy into account. A run's spec records the autonomy it ran under.
+
+**Status:** Accepted, 2026-10-25.
+
+### D56 — Two-tier knowledge
+
+**Context.** The Home agent needs to know what each project is about without reading every project folder. Folders can be large, private and on laptops that sleep.
+
+| Option | Summary |
+| --- | --- |
+| A | The Home agent reads project folders through a runner. |
+| **B** | Two tiers. Home reads workspace memory and each project's `summary.md`. Project knowledge lives server-side in the workspace package under `projects/<projectId>/`. |
+| C | A `.work-os/` folder inside each project repository. |
+
+**Decision: B.** `projects/<projectId>/summary.md` is maintained at the end of every run, and `projects/<projectId>/notes/*.md` holds facts the project agent writes. Events (runs, reviews, observations, signals) stay in the database and are queried, not copied into files. C was rejected: it would mix James's notes into repositories other people share.
+
+**Consequences.** Home never opens a project folder. The summary update is a short, cheap model step (`fast` tier). Notes are diffable Git history in the workspace package.
+
+**Status:** Accepted, 2026-10-25.
+
+### D57 — Provenance
+
+**Context.** Memory and observations are only useful for improvement if you can trace them back. A note that says "James prefers short PR descriptions" is worth little if nobody can see which correction it came from.
+
+**Options.** A: free-text notes. **B: every memory note and every observation records its source** (run id, inbox item id or Home-agent conversation id) plus the quoted line it rests on.
+
+**Decision: B.** Improvement proposals must cite the observations that motivate them, and the review shows them beside the diff. Existing observations are migrated with `source: unknown`.
+
+**Consequences.** Memory notes carry a `sources:` list in their frontmatter. `observations` gains a `source` column. `improve-standard` gains `workos.observation.list` and cites observation ids.
+
+**Status:** Accepted, 2026-10-25.
+
+### D58 — Standards stay short
+
+**Context.** Improvement loops tend to grow prose until no one reads it, which also makes it ineffective as a prompt.
+
+**Options.** A: no limit. **B: a size budget on criteria**, enforced in the editor and in `improve-standard`. C: a hard validation error on save.
+
+**Decision: B.** `STANDARD.md` criteria have a budget of 25 lines by default, configurable in `workos.yaml` (`standards.criteriaLineBudget`). An `improve-standard` proposal that adds text must say what it replaces and state the hypothesis it tests ("fewer corrections of kind X"); later runs report whether it held. Prefer a check or code over prose. C was rejected because a hard error would block an urgent fix.
+
+**Consequences.** The standard editor shows a live line count against the budget. The `writing-standards` skill teaches the budget.
+
+**Status:** Accepted, 2026-10-25.
+
+### D59 — Model tiers
+
+**Context.** Agents named a single `models.default`. A summary update and a hard planning run then used the same model, which was either too expensive or too weak.
+
+**Options.** A: agents name concrete models. **B: agents request a tier** (`fast | default | capable`), and the workspace maps each tier to a concrete `provider/model` in Settings.
+
+**Decision: B.** `workos.yaml` gains `models.tiers: { fast, default, capable }`, replacing `models.default`. On migration, an existing default fills all three. `AGENT.md` gains `tier:`, and `STANDARD.md` may override it. `readDefaultModel` becomes `resolveModelForRun(spec)`. D24 still holds: the gateway owns model policy.
+
+**Consequences.** Settings → Models shows a tier table. A tier that points at a missing model shows a warning. Aliases other than the tiers keep working for explicit `provider/model` references.
+
+**Status:** Accepted, 2026-10-25.
+
+### D60 — Usage is recorded on every model call
+
+**Context.** F04 and D24 keep spend policy in the gateway. But a person improving a standard needs to see what a run cost, and without a gateway nothing reports it.
+
+**Options.** A: rely on the gateway only. **B: record usage on every completed model call** on the Model port (input, output and cache tokens, model, provider, run id, trace id) and show it per run and per standard. Spend policy stays in the gateway.
+
+**Decision: B.**
+
+**Consequences.** A `model_usage` table. The run page gets a Usage tab. The runs and standards tables get token columns, and Settings → Models shows a 30-day total per provider. An estimated cost appears only where a price table exists.
+
+**Status:** Accepted, 2026-10-25.
+
+### D61 — Triggers are first-class
+
+**Context.** D23 allowed manual Play and schedules on standards, and deferred event triggers until webhooks. The Home agent and the autonomy ladder need triggers as objects that can be created, approved, inspected and tuned.
+
+| Option | Summary |
+| --- | --- |
+| A | Schedules as a field on standards (D23). |
+| **B** | A `triggers` table. Kinds: `schedule` (cron) and `event` (a connection's poller emits signals; a trigger matches them). |
+| C | Wait for webhooks. |
+
+**Decision: B.** A trigger names a standard, a project, an autonomy level and a prompt template. Triggered runs act for the user who created the trigger (D23). GitHub is the first event source, polling review requests, mentions and PR comments. Pollers write `signals` idempotently by `(source, external id)`.
+
+**Consequences.** Adds a `triggers/` feature folder in core, `defineTriggerSource` in the SDK, a Triggers screen, and an approval for every trigger the Home agent creates or changes (D54).
+
+**Status:** Accepted, 2026-10-25.

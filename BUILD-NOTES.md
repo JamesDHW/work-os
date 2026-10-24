@@ -167,3 +167,15 @@ Running log of the uninterrupted v1 build described in `BUILD.md`. Newest entrie
 - **Checked here:** `pnpm dev` from an empty home creates the account, signs in, pairs the runner, picks a default model (an Anthropic key in the environment, or LM Studio when it answers) and stops cleanly; a second run signs in without pairing again. `work-os pair` with no arguments pairs the local runner through a sign-in code. The Settings page renders the Models section. `setup --role server --no-start` writes the settings and service file on Linux, where `systemctl --user` then fails for lack of a session bus, as expected in a container. The compiled CLI (`pnpm cli:build`, Bun 1.4) runs `status`.
 - **Not checked here:** launchd on a Mac (`setup`, `start`, `stop`), `--expose tailscale`, a Docker-driver `dev`, and the legacy move from `~/.work-os/server` into the `default` profile.
 - **Decisions on the way:** ambient credentials (an AWS profile the sandbox happened to have) made pi-ai offer every Bedrock model and the default-model chooser picked one, so only providers saved in Settings or given an API-key variable count; the dev profile keeps a generated master key in `server.env` on Linux (no keychain), never on macOS; the dev loop writes its ports into `dev/server.env` so `status` and `pair` agree with it; `pnpm install` was needed after adding `@work-os/domain` to the CLI, which updated the lockfile.
+
+## Overnight build — 2026-10-25
+
+Built autonomously from `docs/plans/2026-10-25-overnight-build.md`. Decisions D54–D61 and the "Mental model" in `CONTEXT.md` came first; everything else builds on them.
+
+### Environment
+
+- Built in a Linux cloud workspace (2 CPUs, 7 GB), from a copy of the Mac checkout. Commits were made there and brought back to `~/Repos/Personal/work-os` as a Git bundle, so the Mac's `node_modules` (macOS binaries) were never touched.
+- Node 24.22.1 (from the `node-linux-x64` npm package; nodejs.org is blocked here), pnpm 11.27.1.
+- `architecture-rules` could not be fetched from `codeload.github.com` (blocked). The install used a local clone of the pinned commit `6d19d2e` through a pnpm hook kept outside the repository. The committed lockfile still names the GitHub tarball, and every lockfile change tonight was made with `pnpm install --lockfile-only` against the unchanged pinned entry.
+- Playwright 1.63 with a preinstalled Chromium. `pnpm e2e` and `pnpm smoke` run here with the host driver.
+- No `ANTHROPIC_API_KEY` and no LM Studio here. Every agent behaviour was exercised with the scripted provider.
