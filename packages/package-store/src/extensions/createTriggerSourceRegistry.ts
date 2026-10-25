@@ -13,6 +13,7 @@ import { loadExtension } from "./loadExtension.ts";
 export type TriggerSourceRegistryOptions = {
   readonly workspacesDirectory: string;
   readonly bundledDirectory: string;
+  readonly installedDirectory: string;
   readonly httpRewrites: readonly HttpRewrite[];
 };
 
@@ -21,7 +22,7 @@ export const createTriggerSourceRegistry = (options: TriggerSourceRegistryOption
 
   return {
     listTriggerSources: async (workspaceId) => {
-      const chain = await resolvePackageChain({ workspaceDirectory: join(options.workspacesDirectory, workspaceId), bundledDirectory: options.bundledDirectory });
+      const chain = await resolvePackageChain({ workspaceDirectory: join(options.workspacesDirectory, workspaceId), bundledDirectory: options.bundledDirectory, installedDirectory: options.installedDirectory });
       if (chain instanceof WorkOsError) return chain;
 
       const extensions = await Promise.all(chain.sources.map(loadExtension));

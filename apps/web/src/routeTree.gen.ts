@@ -29,10 +29,12 @@ import { Route as WWorkspaceIdPProjectIdIndexRouteImport } from './routes/w/$wor
 import { Route as WWorkspaceIdRunsRunIdIndexRouteImport } from './routes/w/$workspaceId/runs/$runId/index'
 import { Route as WWorkspaceIdSettingsApprovalsIndexRouteImport } from './routes/w/$workspaceId/settings/approvals/index'
 import { Route as WWorkspaceIdSettingsConnectionsIndexRouteImport } from './routes/w/$workspaceId/settings/connections/index'
+import { Route as WWorkspaceIdSettingsEnvironmentsIndexRouteImport } from './routes/w/$workspaceId/settings/environments/index'
 import { Route as WWorkspaceIdSettingsGeneralIndexRouteImport } from './routes/w/$workspaceId/settings/general/index'
 import { Route as WWorkspaceIdSettingsMachinesIndexRouteImport } from './routes/w/$workspaceId/settings/machines/index'
 import { Route as WWorkspaceIdSettingsModelsIndexRouteImport } from './routes/w/$workspaceId/settings/models/index'
 import { Route as WWorkspaceIdSettingsNotificationsIndexRouteImport } from './routes/w/$workspaceId/settings/notifications/index'
+import { Route as WWorkspaceIdSettingsPackagesIndexRouteImport } from './routes/w/$workspaceId/settings/packages/index'
 import { Route as WWorkspaceIdSettingsPasskeysIndexRouteImport } from './routes/w/$workspaceId/settings/passkeys/index'
 import { Route as WWorkspaceIdStandardsStandardIdIndexRouteImport } from './routes/w/$workspaceId/standards/$standardId/index'
 
@@ -146,6 +148,12 @@ const WWorkspaceIdSettingsConnectionsIndexRoute =
     path: '/connections/',
     getParentRoute: () => WWorkspaceIdSettingsRouteRoute,
   } as any)
+const WWorkspaceIdSettingsEnvironmentsIndexRoute =
+  WWorkspaceIdSettingsEnvironmentsIndexRouteImport.update({
+    id: '/environments/',
+    path: '/environments/',
+    getParentRoute: () => WWorkspaceIdSettingsRouteRoute,
+  } as any)
 const WWorkspaceIdSettingsGeneralIndexRoute =
   WWorkspaceIdSettingsGeneralIndexRouteImport.update({
     id: '/general/',
@@ -168,6 +176,12 @@ const WWorkspaceIdSettingsNotificationsIndexRoute =
   WWorkspaceIdSettingsNotificationsIndexRouteImport.update({
     id: '/notifications/',
     path: '/notifications/',
+    getParentRoute: () => WWorkspaceIdSettingsRouteRoute,
+  } as any)
+const WWorkspaceIdSettingsPackagesIndexRoute =
+  WWorkspaceIdSettingsPackagesIndexRouteImport.update({
+    id: '/packages/',
+    path: '/packages/',
     getParentRoute: () => WWorkspaceIdSettingsRouteRoute,
   } as any)
 const WWorkspaceIdSettingsPasskeysIndexRoute =
@@ -204,10 +218,12 @@ export interface FileRoutesByFullPath {
   '/w/$workspaceId/runs/$runId/': typeof WWorkspaceIdRunsRunIdIndexRoute
   '/w/$workspaceId/settings/approvals/': typeof WWorkspaceIdSettingsApprovalsIndexRoute
   '/w/$workspaceId/settings/connections/': typeof WWorkspaceIdSettingsConnectionsIndexRoute
+  '/w/$workspaceId/settings/environments/': typeof WWorkspaceIdSettingsEnvironmentsIndexRoute
   '/w/$workspaceId/settings/general/': typeof WWorkspaceIdSettingsGeneralIndexRoute
   '/w/$workspaceId/settings/machines/': typeof WWorkspaceIdSettingsMachinesIndexRoute
   '/w/$workspaceId/settings/models/': typeof WWorkspaceIdSettingsModelsIndexRoute
   '/w/$workspaceId/settings/notifications/': typeof WWorkspaceIdSettingsNotificationsIndexRoute
+  '/w/$workspaceId/settings/packages/': typeof WWorkspaceIdSettingsPackagesIndexRoute
   '/w/$workspaceId/settings/passkeys/': typeof WWorkspaceIdSettingsPasskeysIndexRoute
   '/w/$workspaceId/standards/$standardId/': typeof WWorkspaceIdStandardsStandardIdIndexRoute
 }
@@ -230,10 +246,12 @@ export interface FileRoutesByTo {
   '/w/$workspaceId/runs/$runId': typeof WWorkspaceIdRunsRunIdIndexRoute
   '/w/$workspaceId/settings/approvals': typeof WWorkspaceIdSettingsApprovalsIndexRoute
   '/w/$workspaceId/settings/connections': typeof WWorkspaceIdSettingsConnectionsIndexRoute
+  '/w/$workspaceId/settings/environments': typeof WWorkspaceIdSettingsEnvironmentsIndexRoute
   '/w/$workspaceId/settings/general': typeof WWorkspaceIdSettingsGeneralIndexRoute
   '/w/$workspaceId/settings/machines': typeof WWorkspaceIdSettingsMachinesIndexRoute
   '/w/$workspaceId/settings/models': typeof WWorkspaceIdSettingsModelsIndexRoute
   '/w/$workspaceId/settings/notifications': typeof WWorkspaceIdSettingsNotificationsIndexRoute
+  '/w/$workspaceId/settings/packages': typeof WWorkspaceIdSettingsPackagesIndexRoute
   '/w/$workspaceId/settings/passkeys': typeof WWorkspaceIdSettingsPasskeysIndexRoute
   '/w/$workspaceId/standards/$standardId': typeof WWorkspaceIdStandardsStandardIdIndexRoute
 }
@@ -259,10 +277,12 @@ export interface FileRoutesById {
   '/w/$workspaceId/runs/$runId/': typeof WWorkspaceIdRunsRunIdIndexRoute
   '/w/$workspaceId/settings/approvals/': typeof WWorkspaceIdSettingsApprovalsIndexRoute
   '/w/$workspaceId/settings/connections/': typeof WWorkspaceIdSettingsConnectionsIndexRoute
+  '/w/$workspaceId/settings/environments/': typeof WWorkspaceIdSettingsEnvironmentsIndexRoute
   '/w/$workspaceId/settings/general/': typeof WWorkspaceIdSettingsGeneralIndexRoute
   '/w/$workspaceId/settings/machines/': typeof WWorkspaceIdSettingsMachinesIndexRoute
   '/w/$workspaceId/settings/models/': typeof WWorkspaceIdSettingsModelsIndexRoute
   '/w/$workspaceId/settings/notifications/': typeof WWorkspaceIdSettingsNotificationsIndexRoute
+  '/w/$workspaceId/settings/packages/': typeof WWorkspaceIdSettingsPackagesIndexRoute
   '/w/$workspaceId/settings/passkeys/': typeof WWorkspaceIdSettingsPasskeysIndexRoute
   '/w/$workspaceId/standards/$standardId/': typeof WWorkspaceIdStandardsStandardIdIndexRoute
 }
@@ -289,10 +309,12 @@ export interface FileRouteTypes {
     | '/w/$workspaceId/runs/$runId/'
     | '/w/$workspaceId/settings/approvals/'
     | '/w/$workspaceId/settings/connections/'
+    | '/w/$workspaceId/settings/environments/'
     | '/w/$workspaceId/settings/general/'
     | '/w/$workspaceId/settings/machines/'
     | '/w/$workspaceId/settings/models/'
     | '/w/$workspaceId/settings/notifications/'
+    | '/w/$workspaceId/settings/packages/'
     | '/w/$workspaceId/settings/passkeys/'
     | '/w/$workspaceId/standards/$standardId/'
   fileRoutesByTo: FileRoutesByTo
@@ -315,10 +337,12 @@ export interface FileRouteTypes {
     | '/w/$workspaceId/runs/$runId'
     | '/w/$workspaceId/settings/approvals'
     | '/w/$workspaceId/settings/connections'
+    | '/w/$workspaceId/settings/environments'
     | '/w/$workspaceId/settings/general'
     | '/w/$workspaceId/settings/machines'
     | '/w/$workspaceId/settings/models'
     | '/w/$workspaceId/settings/notifications'
+    | '/w/$workspaceId/settings/packages'
     | '/w/$workspaceId/settings/passkeys'
     | '/w/$workspaceId/standards/$standardId'
   id:
@@ -343,10 +367,12 @@ export interface FileRouteTypes {
     | '/w/$workspaceId/runs/$runId/'
     | '/w/$workspaceId/settings/approvals/'
     | '/w/$workspaceId/settings/connections/'
+    | '/w/$workspaceId/settings/environments/'
     | '/w/$workspaceId/settings/general/'
     | '/w/$workspaceId/settings/machines/'
     | '/w/$workspaceId/settings/models/'
     | '/w/$workspaceId/settings/notifications/'
+    | '/w/$workspaceId/settings/packages/'
     | '/w/$workspaceId/settings/passkeys/'
     | '/w/$workspaceId/standards/$standardId/'
   fileRoutesById: FileRoutesById
@@ -500,6 +526,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WWorkspaceIdSettingsConnectionsIndexRouteImport
       parentRoute: typeof WWorkspaceIdSettingsRouteRoute
     }
+    '/w/$workspaceId/settings/environments/': {
+      id: '/w/$workspaceId/settings/environments/'
+      path: '/environments'
+      fullPath: '/w/$workspaceId/settings/environments/'
+      preLoaderRoute: typeof WWorkspaceIdSettingsEnvironmentsIndexRouteImport
+      parentRoute: typeof WWorkspaceIdSettingsRouteRoute
+    }
     '/w/$workspaceId/settings/general/': {
       id: '/w/$workspaceId/settings/general/'
       path: '/general'
@@ -528,6 +561,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WWorkspaceIdSettingsNotificationsIndexRouteImport
       parentRoute: typeof WWorkspaceIdSettingsRouteRoute
     }
+    '/w/$workspaceId/settings/packages/': {
+      id: '/w/$workspaceId/settings/packages/'
+      path: '/packages'
+      fullPath: '/w/$workspaceId/settings/packages/'
+      preLoaderRoute: typeof WWorkspaceIdSettingsPackagesIndexRouteImport
+      parentRoute: typeof WWorkspaceIdSettingsRouteRoute
+    }
     '/w/$workspaceId/settings/passkeys/': {
       id: '/w/$workspaceId/settings/passkeys/'
       path: '/passkeys'
@@ -549,10 +589,12 @@ interface WWorkspaceIdSettingsRouteRouteChildren {
   WWorkspaceIdSettingsIndexRoute: typeof WWorkspaceIdSettingsIndexRoute
   WWorkspaceIdSettingsApprovalsIndexRoute: typeof WWorkspaceIdSettingsApprovalsIndexRoute
   WWorkspaceIdSettingsConnectionsIndexRoute: typeof WWorkspaceIdSettingsConnectionsIndexRoute
+  WWorkspaceIdSettingsEnvironmentsIndexRoute: typeof WWorkspaceIdSettingsEnvironmentsIndexRoute
   WWorkspaceIdSettingsGeneralIndexRoute: typeof WWorkspaceIdSettingsGeneralIndexRoute
   WWorkspaceIdSettingsMachinesIndexRoute: typeof WWorkspaceIdSettingsMachinesIndexRoute
   WWorkspaceIdSettingsModelsIndexRoute: typeof WWorkspaceIdSettingsModelsIndexRoute
   WWorkspaceIdSettingsNotificationsIndexRoute: typeof WWorkspaceIdSettingsNotificationsIndexRoute
+  WWorkspaceIdSettingsPackagesIndexRoute: typeof WWorkspaceIdSettingsPackagesIndexRoute
   WWorkspaceIdSettingsPasskeysIndexRoute: typeof WWorkspaceIdSettingsPasskeysIndexRoute
 }
 
@@ -563,6 +605,8 @@ const WWorkspaceIdSettingsRouteRouteChildren: WWorkspaceIdSettingsRouteRouteChil
       WWorkspaceIdSettingsApprovalsIndexRoute,
     WWorkspaceIdSettingsConnectionsIndexRoute:
       WWorkspaceIdSettingsConnectionsIndexRoute,
+    WWorkspaceIdSettingsEnvironmentsIndexRoute:
+      WWorkspaceIdSettingsEnvironmentsIndexRoute,
     WWorkspaceIdSettingsGeneralIndexRoute:
       WWorkspaceIdSettingsGeneralIndexRoute,
     WWorkspaceIdSettingsMachinesIndexRoute:
@@ -570,6 +614,8 @@ const WWorkspaceIdSettingsRouteRouteChildren: WWorkspaceIdSettingsRouteRouteChil
     WWorkspaceIdSettingsModelsIndexRoute: WWorkspaceIdSettingsModelsIndexRoute,
     WWorkspaceIdSettingsNotificationsIndexRoute:
       WWorkspaceIdSettingsNotificationsIndexRoute,
+    WWorkspaceIdSettingsPackagesIndexRoute:
+      WWorkspaceIdSettingsPackagesIndexRoute,
     WWorkspaceIdSettingsPasskeysIndexRoute:
       WWorkspaceIdSettingsPasskeysIndexRoute,
   }

@@ -16,6 +16,7 @@ import { loadExtension } from "./loadExtension.ts";
 export type CapabilityRegistryOptions = {
   readonly workspacesDirectory: string;
   readonly bundledDirectory: string;
+  readonly installedDirectory: string;
   readonly onPackageChanged: (workspaceId: WorkspaceId) => void;
   readonly workosOperations: WorkOsOperationsSource;
   readonly httpRewrites: readonly HttpRewrite[];
@@ -26,7 +27,7 @@ export const createCapabilityRegistry = (options: CapabilityRegistryOptions): Ca
 
   const listExtensionCapabilities = async (workspaceId: WorkspaceId): Promise<readonly ExtensionCapability[] | WorkOsError> => {
     const workspaceDirectory = join(options.workspacesDirectory, workspaceId);
-    const chain = await resolvePackageChain({ workspaceDirectory, bundledDirectory: options.bundledDirectory });
+    const chain = await resolvePackageChain({ workspaceDirectory, bundledDirectory: options.bundledDirectory, installedDirectory: options.installedDirectory });
     if (chain instanceof WorkOsError) return chain;
 
     const extensions = await Promise.all(chain.sources.map(loadExtension));

@@ -121,7 +121,7 @@ export type ApiServices = {
   readonly catalogue: {
     readonly workspacePackages: Pick<
       WorkspacePackages,
-      "listStandards" | "readStandard" | "listAgents" | "listEnvironments" | "readStandardSettings" | "listSkills" | "saveAgent" | "saveEnvironment"
+      "listStandards" | "readStandard" | "listAgents" | "listEnvironments" | "readStandardSettings" | "listSkills" | "saveAgent" | "saveEnvironment" | "listPackages" | "addPackage"
     >;
     readonly capabilityRegistry: Pick<CapabilityRegistry, "listCapabilities">;
     readonly saveStandard: SaveStandard;

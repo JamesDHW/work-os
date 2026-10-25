@@ -4,6 +4,7 @@ import type { AgentPreset } from "@work-os/domain/agents/AgentPreset";
 import type { EnvironmentDefinition } from "@work-os/domain/environments/EnvironmentDefinition";
 import type { AgentId, EnvironmentId, StandardId, WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import type { ModelTier } from "@work-os/domain/models/ModelTier";
+import type { PackageInstallSource, PackageSummary } from "@work-os/domain/packages/PackageSummary";
 import type { Skill } from "@work-os/domain/skills/Skill";
 import type { Standard } from "@work-os/domain/standards/Standard";
 import type { Workspace } from "@work-os/domain/workspaces/Workspace";
@@ -37,6 +38,10 @@ export type WorkspacePackages = {
   readonly saveDefaultModel: (workspaceId: WorkspaceId, model: string) => Promise<WorkOsError | undefined>;
   readonly saveModelTier: (workspaceId: WorkspaceId, tier: ModelTier, model: string) => Promise<WorkOsError | undefined>;
   readonly readStandardSettings: (workspaceId: WorkspaceId) => Promise<StandardSettings | WorkOsError>;
+  /** Every package in the workspace's chain, lowest precedence first, with validation problems. */
+  readonly listPackages: (workspaceId: WorkspaceId) => Promise<readonly PackageSummary[] | WorkOsError>;
+  /** Installs a package for the server and adds it to the workspace's extends. */
+  readonly addPackage: (workspaceId: WorkspaceId, source: PackageInstallSource) => Promise<PackageSummary | WorkOsError>;
   /** Saved versions of a standard in the workspace package, newest first. */
   readonly readStandardHistory: (workspaceId: WorkspaceId, standardId: StandardId, limit: number) => Promise<readonly StandardChange[] | WorkOsError>;
 };

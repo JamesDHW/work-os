@@ -48,3 +48,4 @@ export type AgendaEntry = Schemas["AgendaEntry"];
 export type StandardInsight = Schemas["StandardInsight"];
 export type StandardSignals = Schemas["StandardSignals"];
 export type Skill = Schemas["Skill"];
+export type PackageSummary = Schemas["PackageSummary"];

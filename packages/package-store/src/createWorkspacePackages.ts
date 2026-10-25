@@ -18,10 +18,13 @@ import { createSaveModelAlias } from "./workspace/saveDefaultModel.ts";
 import { createSaveAgentFile } from "./workspace/saveAgentFile.ts";
 import { createSaveEnvironmentFile } from "./workspace/saveEnvironmentFile.ts";
 import { createSaveStandardFiles } from "./workspace/saveStandardFiles.ts";
+import { createAddPackage } from "./packages/addPackage.ts";
+import { describePackage } from "./packages/describePackage.ts";
 
 export type WorkspacePackagesOptions = {
   readonly workspacesDirectory: string;
   readonly bundledDirectory: string;
+  readonly installedDirectory: string;
   /** The model a new workspace starts with, decided when the workspace is created from what is configured then. */
   readonly chooseDefaultModel: () => Promise<string>;
   readonly defaultExtends: readonly string[];
@@ -31,7 +34,7 @@ export const createWorkspacePackages = (options: WorkspacePackagesOptions): Work
   const workspaceDirectory = (workspaceId: WorkspaceId): string => join(options.workspacesDirectory, workspaceId);
   const saveModelAlias = createSaveModelAlias({ workspaceDirectory });
   const chainFor = (workspaceId: WorkspaceId) =>
-    resolvePackageChain({ workspaceDirectory: workspaceDirectory(workspaceId), bundledDirectory: options.bundledDirectory });
+    resolvePackageChain({ workspaceDirectory: workspaceDirectory(workspaceId), bundledDirectory: options.bundledDirectory, installedDirectory: options.installedDirectory });
 
   const listEntries = async <Entry>(workspaceId: WorkspaceId, folder: string, reader: EntryReader<Entry>) => {
     const chain = await chainFor(workspaceId);
@@ -66,6 +69,12 @@ export const createWorkspacePackages = (options: WorkspacePackagesOptions): Work
     },
     saveDefaultModel: async (workspaceId, model) => saveModelAlias(workspaceId, "default", model),
     saveModelTier: async (workspaceId, tier, model) => saveModelAlias(workspaceId, tier, model),
+    listPackages: async (workspaceId) => {
+      const chain = await chainFor(workspaceId);
+      if (chain instanceof WorkOsError) return chain;
+      return Promise.all(chain.sources.map(describePackage));
+    },
+    addPackage: createAddPackage({ workspaceDirectory, ...options }),
     readStandardHistory: async (workspaceId, standardId, limit) => readStandardHistory(workspaceDirectory(workspaceId), standardId, limit),
     readStandardSettings: async (workspaceId) => {
       const chain = await chainFor(workspaceId);

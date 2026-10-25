@@ -7,6 +7,7 @@ import { GITHUB_STUB_PORT, RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS, SETTINGS_SCREENS
 import { showCalendarToday } from "./flows/calendarToday.ts";
 import { addStandardSkillAndSchedule, editAgentAndSkills } from "./flows/definitions.ts";
 import { replyToEmail } from "./flows/emailReply.ts";
+import { addFolderPackage, editEnvironment } from "./flows/settingsLibrary.ts";
 import { improveStandard, raiseAutonomy } from "./flows/improveStandard.ts";
 import { replyToSlackMention } from "./flows/slackReply.ts";
 import { previewTriggerFilters } from "./flows/triggerFilters.ts";
@@ -163,6 +164,10 @@ test("improve-standard cites an observation, and the change shows on the standar
 test("skills and agents are listed and an agent preset saves", async () => withSignedInPage(editAgentAndSkills));
 
 test("the standards editor adds a skill chip and a schedule", async () => withSignedInPage(addStandardSkillAndSchedule));
+
+test("an environment's allowlist saves to its devcontainer.json", async () => withSignedInPage(editEnvironment));
+
+test("a folder added as a package joins the chain with its problems listed", async () => withSignedInPage(addFolderPackage));
 
 test("screenshots of every screen", async () =>
   withSignedInPage(async (page) => {

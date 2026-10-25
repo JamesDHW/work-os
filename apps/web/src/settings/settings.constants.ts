@@ -5,6 +5,8 @@ export type SettingsSectionPath =
   | "/w/$workspaceId/settings/models"
   | "/w/$workspaceId/settings/machines"
   | "/w/$workspaceId/settings/connections"
+  | "/w/$workspaceId/settings/environments"
+  | "/w/$workspaceId/settings/packages"
   | "/w/$workspaceId/settings/approvals"
   | "/w/$workspaceId/settings/notifications"
   | "/w/$workspaceId/settings/passkeys";
@@ -20,6 +22,8 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
   { label: "Models", to: "/w/$workspaceId/settings/models", icon: "model" },
   { label: "Machines", to: "/w/$workspaceId/settings/machines", icon: "machine" },
   { label: "Connections", to: "/w/$workspaceId/settings/connections", icon: "plug" },
+  { label: "Environments", to: "/w/$workspaceId/settings/environments", icon: "environment" },
+  { label: "Packages", to: "/w/$workspaceId/settings/packages", icon: "package" },
   { label: "Approvals", to: "/w/$workspaceId/settings/approvals", icon: "approvals" },
   { label: "Notifications", to: "/w/$workspaceId/settings/notifications", icon: "bell" },
   { label: "Passkeys", to: "/w/$workspaceId/settings/passkeys", icon: "key" },

@@ -67,6 +67,8 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
   };
   const eventBus = createEventBus();
   const bundledDirectory = config.bundledPackagesDirectory;
+  // Packages the person added (§5.14), shared by the workspaces on this server.
+  const installedDirectory = `${config.dataDirectory}/packages`;
   const workosOperations = createWorkOsOperationsSlot();
   const context: ServerContext = {
     stores,
@@ -77,10 +79,11 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
     inboxWaiters: createInboxWaiters(),
     runnerHub: createRunnerHub({ randomSource }),
     pairingCodes: createPairingCodes({ randomSource, clock }),
-    workspacePackages: createWorkspacePackages({ workspacesDirectory, bundledDirectory, chooseDefaultModel: chooseWorkspaceDefaultModel, defaultExtends: DEFAULT_EXTENDS }),
+    workspacePackages: createWorkspacePackages({ workspacesDirectory, bundledDirectory, installedDirectory, chooseDefaultModel: chooseWorkspaceDefaultModel, defaultExtends: DEFAULT_EXTENDS }),
     capabilityRegistry: createCapabilityRegistry({
       workspacesDirectory,
       bundledDirectory,
+      installedDirectory,
       onPackageChanged: (workspaceId) => eventBus.publish({ kind: "catalogueUpdated", workspaceId }),
       workosOperations: workosOperations.read,
       httpRewrites: config.httpRewrites,
@@ -89,12 +92,12 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
     pushSender: createPushSender({ keys: pushKeys, subject: pushSubject(config.publicOrigin) }),
     ...modelLayer,
     workosOperations,
-    triggerSourceRegistry: createTriggerSourceRegistry({ workspacesDirectory, bundledDirectory, httpRewrites: config.httpRewrites }),
+    triggerSourceRegistry: createTriggerSourceRegistry({ workspacesDirectory, bundledDirectory, installedDirectory, httpRewrites: config.httpRewrites }),
     projectKnowledgeStore: createProjectKnowledge({ workspacesDirectory, onPackageChanged: (workspaceId) => eventBus.publish({ kind: "projectsUpdated", workspaceId: toWorkspaceId(workspaceId) }) }),
     textModel: createTextModel(modelLayer.modelCatalogue.models),
     routingRuleStore: createRoutingRules({ workspacesDirectory }),
     agendaStore: createSettingsAgendaStore(stores.settingsStore),
-    connectionKindRegistry: createConnectionKindRegistry({ workspacesDirectory, bundledDirectory, httpRewrites: config.httpRewrites }),
+    connectionKindRegistry: createConnectionKindRegistry({ workspacesDirectory, bundledDirectory, installedDirectory, httpRewrites: config.httpRewrites }),
   };
   return { context, close: opened.close };
 };
