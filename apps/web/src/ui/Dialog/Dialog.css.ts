@@ -2,10 +2,12 @@ import { style } from "@vanilla-extract/css";
 
 import { vars } from "../theme.css.ts";
 
-export const overlay = style({ position: "fixed", inset: 0, background: vars.color.overlay });
+// Above sticky table headers (1), below menus (30) so a menu inside a dialog shows, and below toasts (50).
+export const overlay = style({ position: "fixed", inset: 0, background: vars.color.overlay, zIndex: 20 });
 
 export const content = style({
   position: "fixed",
+  zIndex: 21,
   top: "12vh",
   left: "50%",
   transform: "translateX(-50%)",

@@ -164,4 +164,34 @@ test("screenshots of every screen", async () =>
     await page.getByRole("link", { name: "Stream a long answer" }).click();
     await page.waitForTimeout(800);
     await page.screenshot({ path: path.join(folder, "run.png") });
+    await openSection(page, "Runs");
+    await page.getByRole("link", { name: /Replied on ada/u }).click();
+    await page.getByRole("tab", { name: /Usage/u }).click();
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: path.join(folder, "run-usage.png") });
+
+    await openSection(page, "Projects");
+    await page.getByRole("link", { name: "Demo" }).click();
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: path.join(folder, "project.png") });
+
+    await openSection(page, "Standards");
+    await page.getByRole("link", { name: "task" }).first().click();
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: path.join(folder, "standard.png") });
+
+    await openSection(page, "Triggers");
+    await page.getByRole("button", { name: "New trigger" }).click();
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: path.join(folder, "trigger-dialog.png") });
+    await page.keyboard.press("Escape");
+
+    await openSection(page, "Inbox");
+    await page.waitForTimeout(400);
+    await page.screenshot({ path: path.join(folder, "inbox.png") });
+
+    const workspaceId = /\/w\/([^/]+)/u.exec(page.url())?.[1] ?? "";
+    await page.goto(`/w/${workspaceId}/setup`);
+    await page.waitForTimeout(600);
+    await page.screenshot({ path: path.join(folder, "setup.png") });
   }));

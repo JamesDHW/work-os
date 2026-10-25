@@ -275,3 +275,12 @@ Built autonomously from `docs/plans/2026-10-25-overnight-build.md`. Decisions D5
 - **Pair this machine** is the Machines section (the command with its pairing code, and the machine turning Online as the runner connects). **Add a project** is the existing dialog with the folder picker. **Start with a standard** offers Run for `task` and `author-standard`, and, when a GitHub connection exists, creates the "Reply to PR review requests" trigger in one click.
 - The e2e core loop now goes through the wizard instead of Settings and Projects.
 - **Not built from §3.4:** skeleton rows (route loaders finish before a screen renders, so there is no partial table to hold space for), and Enter-to-submit in every dialog (the composer, replies and sign-in forms do; the trigger and provider dialogs need their button).
+
+### To verify on your machine (overnight build)
+
+- **Migrations 0002–0006 on your real database.** They add tables and columns and rebuild `capability_calls` and `observations` (nullable `run_id`; observations get `source: unknown` and their standard from their run). Back up `~/.work-os/<profile>/server/work-os.sqlite` first, start the server once, and check that old runs, inbox items and approvals still show.
+- **The Home agent with a real model** (`tier: capable`, so set the `capable` tier in Settings → Models, or it uses your default). Ask it what is running, to remember a preference, and to start a run; each write should arrive as an approval in "Needs you".
+- **GitHub polling with your token.** Add a GitHub connection, set `github.repository` on a project, create the "Reply to PR review requests" trigger (Triggers, or the last step of setup), and ask someone to request your review. Polling is every 2 minutes; `WORK_OS_TRIGGER_POLL_SECONDS` shortens it. Mentions and comments are read from the first poll onwards, not from history.
+- **Schedules in your time zone.** Crons are read in the server's local time; check that a "0 9 * * 1" trigger fires at 09:00 on the Mac.
+- **The project summary step** costs one `fast`-tier call per completed run. Set `fast` to a small local model if you do not want it on your default model.
+- **Light theme** on the new screens (Triggers, setup, Settings sections); screenshots here are dark only.
