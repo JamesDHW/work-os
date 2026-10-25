@@ -2,6 +2,7 @@ import type { FC } from "react";
 
 import type { Project, Standard, Trigger, TriggerSource } from "#web/api/apiTypes.ts";
 import { AUTONOMY_SEGMENTS } from "#web/autonomy/autonomy.constants.ts";
+import { SubmitForm } from "#web/ui/SubmitForm/SubmitForm.tsx";
 import { Button } from "#web/ui/Button/Button.tsx";
 import { ChoiceChip } from "#web/ui/ChoiceChip/ChoiceChip.tsx";
 import { Dialog } from "#web/ui/Dialog/Dialog.tsx";
@@ -47,46 +48,48 @@ const TriggerFormBody: FC<TriggerFormBodyProps> = ({ workspaceId, trigger, onClo
   const { form } = model;
 
   return (
-    <Stack>
-      <Field label="Name">
-        <TextInput value={form.name} onChange={model.handleTextChange("name")} placeholder="Weekly report" />
-      </Field>
-      <SegmentedControl label="Kind" segments={TRIGGER_KIND_SEGMENTS} value={form.kind} onSelect={model.handleKindSelect} />
-      {form.kind === "schedule" ? <ScheduleFields model={model} /> : <EventFields model={model} sources={sources} />}
-      <Stack direction="row" gap="md">
-        <Field label="Standard">
-          <SelectInput value={form.standardId} onChange={model.handleTextChange("standardId")}>
-            {standards.map((standard) => (
-              <option key={standard.id} value={standard.id}>
-                {standard.id}
-              </option>
-            ))}
-          </SelectInput>
+    <SubmitForm onSubmit={model.handleSave}>
+      <Stack>
+        <Field label="Name">
+          <TextInput value={form.name} onChange={model.handleTextChange("name")} placeholder="Weekly report" />
         </Field>
-        <Field label="Project">
-          <SelectInput value={form.projectId} onChange={model.handleTextChange("projectId")}>
-            {projects.map((project) => (
-              <option key={project.id} value={project.id}>
-                {project.name}
-              </option>
-            ))}
-          </SelectInput>
+        <SegmentedControl label="Kind" segments={TRIGGER_KIND_SEGMENTS} value={form.kind} onSelect={model.handleKindSelect} />
+        {form.kind === "schedule" ? <ScheduleFields model={model} /> : <EventFields model={model} sources={sources} />}
+        <Stack direction="row" gap="md">
+          <Field label="Standard">
+            <SelectInput value={form.standardId} onChange={model.handleTextChange("standardId")}>
+              {standards.map((standard) => (
+                <option key={standard.id} value={standard.id}>
+                  {standard.id}
+                </option>
+              ))}
+            </SelectInput>
+          </Field>
+          <Field label="Project">
+            <SelectInput value={form.projectId} onChange={model.handleTextChange("projectId")}>
+              {projects.map((project) => (
+                <option key={project.id} value={project.id}>
+                  {project.name}
+                </option>
+              ))}
+            </SelectInput>
+          </Field>
+        </Stack>
+        <FieldGroup label="Autonomy" hint={AUTONOMY_SEGMENTS.find((segment) => segment.value === form.autonomy)?.explanation}>
+          <SegmentedControl label="Autonomy" segments={AUTONOMY_SEGMENTS} value={form.autonomy} onSelect={model.handleAutonomySelect} />
+        </FieldGroup>
+        <Field label="Prompt" hint={PLACEHOLDER_HINT}>
+          <TextArea value={form.promptTemplate} onChange={model.handleTextChange("promptTemplate")} placeholder="Reply to {{signal.title}} ({{signal.url}})" />
         </Field>
+        <TriggerPreviewBox preview={model.preview} isEvent={form.kind === "event"} />
+        <Stack direction="row" gap="sm" justify="end">
+          <Button onClick={model.handleCancel}>Cancel</Button>
+          <Button tone="primary" type="submit" isBusy={model.isBusy} disabled={!model.canSave}>
+            {trigger === null ? "Create trigger" : "Save trigger"}
+          </Button>
+        </Stack>
       </Stack>
-      <FieldGroup label="Autonomy" hint={AUTONOMY_SEGMENTS.find((segment) => segment.value === form.autonomy)?.explanation}>
-        <SegmentedControl label="Autonomy" segments={AUTONOMY_SEGMENTS} value={form.autonomy} onSelect={model.handleAutonomySelect} />
-      </FieldGroup>
-      <Field label="Prompt" hint={PLACEHOLDER_HINT}>
-        <TextArea value={form.promptTemplate} onChange={model.handleTextChange("promptTemplate")} placeholder="Reply to {{signal.title}} ({{signal.url}})" />
-      </Field>
-      <TriggerPreviewBox preview={model.preview} isEvent={form.kind === "event"} />
-      <Stack direction="row" gap="sm" justify="end">
-        <Button onClick={model.handleCancel}>Cancel</Button>
-        <Button tone="primary" isBusy={model.isBusy} disabled={!model.canSave} onClick={model.handleSave}>
-          {trigger === null ? "Create trigger" : "Save trigger"}
-        </Button>
-      </Stack>
-    </Stack>
+    </SubmitForm>
   );
 };
 

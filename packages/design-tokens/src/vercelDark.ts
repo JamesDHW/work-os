@@ -13,7 +13,8 @@ export const vercelDark: Tokens = {
     borderStrong: "#333333",
     text: "#ededed",
     muted: "#a1a1a1",
-    faint: "#666666",
+    // 4.5:1 on surface and background (phase 3 §9).
+    faint: "#7d7d7d",
     accent: "#0070f3",
     accentHover: "#3291ff",
     accentInk: "#ffffff",

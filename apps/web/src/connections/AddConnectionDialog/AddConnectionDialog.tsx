@@ -1,6 +1,7 @@
 import type { FC } from "react";
 
 import type { ConnectionKind } from "#web/api/apiTypes.ts";
+import { SubmitForm } from "#web/ui/SubmitForm/SubmitForm.tsx";
 import { Button } from "#web/ui/Button/Button.tsx";
 import { Dialog } from "#web/ui/Dialog/Dialog.tsx";
 import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
@@ -35,21 +36,23 @@ const AddConnectionForm: FC<AddConnectionFormProps> = ({ workspaceId, kind, onCl
   const model = useAddConnection(workspaceId, kind, handleAdded);
 
   return (
-    <Stack>
-      <Field label="Label">
-        <TextInput value={model.label} onChange={model.handleLabelChange} placeholder={`Personal ${kind.label}`} />
-      </Field>
-      {kind.fields.map((field) => (
-        <ConnectionFieldInput key={field.name} field={field} model={model} />
-      ))}
-      <ErrorNotice message={model.errorMessage} />
-      <Stack direction="row" gap="sm" justify="end">
-        <Button onClick={handleCancel}>Cancel</Button>
-        <Button tone="primary" isBusy={model.isBusy} disabled={!model.canAdd} onClick={model.handleAdd}>
-          Add connection
-        </Button>
+    <SubmitForm onSubmit={model.handleAdd}>
+      <Stack>
+        <Field label="Label">
+          <TextInput value={model.label} onChange={model.handleLabelChange} placeholder={`Personal ${kind.label}`} />
+        </Field>
+        {kind.fields.map((field) => (
+          <ConnectionFieldInput key={field.name} field={field} model={model} />
+        ))}
+        <ErrorNotice message={model.errorMessage} />
+        <Stack direction="row" gap="sm" justify="end">
+          <Button onClick={handleCancel}>Cancel</Button>
+          <Button tone="primary" type="submit" isBusy={model.isBusy} disabled={!model.canAdd}>
+            Add connection
+          </Button>
+        </Stack>
       </Stack>
-    </Stack>
+    </SubmitForm>
   );
 };
 

@@ -18,7 +18,16 @@ export const SCREENSHOT_SECTIONS = [
   { link: "Settings", file: "settings" },
 ] as const;
 
+export const SCREENSHOT_THEMES = ["dark", "light"] as const;
+
+/** Phone screenshots go by URL: the side rail is a menu at that width. */
+export const PHONE_SCREENSHOT_SECTIONS = [
+  { file: "home", path: (workspaceId: string): string => `/w/${workspaceId}` },
+  { file: "inbox", path: (workspaceId: string): string => `/w/${workspaceId}/inbox` },
+] as const;
+
 export const SETTINGS_SCREENSHOT_SECTIONS = [
+  { link: "General", file: "settings-general" },
   { link: "Models", file: "settings-models" },
   { link: "Machines", file: "settings-machines" },
   { link: "Connectors", file: "settings-connections" },

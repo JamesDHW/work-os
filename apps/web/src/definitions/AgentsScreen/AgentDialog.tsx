@@ -1,6 +1,7 @@
 import type { FC } from "react";
 
 import type { AgentPreset, Skill } from "#web/api/apiTypes.ts";
+import { SubmitForm } from "#web/ui/SubmitForm/SubmitForm.tsx";
 import { Button } from "#web/ui/Button/Button.tsx";
 import { Chip } from "#web/ui/Chip/Chip.tsx";
 import { Dialog } from "#web/ui/Dialog/Dialog.tsx";
@@ -54,81 +55,83 @@ const AgentForm: FC<AgentFormProps> = ({ workspaceId, agent, skills, onClose }) 
   const addable = skills.filter((skill) => !form.skills.includes(skill.name));
 
   return (
-    <Stack>
-      <Field label="Name">
-        <TextInput value={form.name} onChange={model.handleTextChange("name")} />
-      </Field>
-      <Stack direction="row" gap="sm">
-        <Field label="Model" hint="An alias (default, fast, capable) or provider/model.">
-          <TextInput value={form.model} onChange={model.handleTextChange("model")} />
+    <SubmitForm onSubmit={model.handleSave}>
+      <Stack>
+        <Field label="Name">
+          <TextInput value={form.name} onChange={model.handleTextChange("name")} />
         </Field>
-        <Field label="Tier" hint="Wins over the model when set.">
-          <SelectInput value={form.tier} onChange={model.handleTierChange}>
-            {AGENT_TIERS.map((tier) => (
-              <option key={tier} value={tier}>
-                {tier === "" ? "None" : tier}
-              </option>
-            ))}
-          </SelectInput>
-        </Field>
-        <Field label="Thinking" hint="How much it reasons before acting.">
-          <SelectInput value={form.thinkingLevel} onChange={model.handleThinkingChange}>
-            {THINKING_LEVELS.map((level) => (
-              <option key={level} value={level}>
-                {level}
-              </option>
-            ))}
-          </SelectInput>
-        </Field>
-      </Stack>
-      <Stack direction="row" gap="sm">
-        {form.skills.map((skill) => (
-          <span key={skill}>
-            <Chip isMono>{skill}</Chip>
-            <Button
-              tone="ghost"
-              size="small"
-              aria-label={`Remove ${skill}`}
-              onClick={model.handleSkillRemove(skill)}
-            >
-              <Icon name="close" size="small" />
-            </Button>
-          </span>
-        ))}
-        <SelectInput
-          value={model.skillToAdd}
-          onChange={model.handleSkillToAddChange}
-          aria-label="Skill to add"
-        >
-          <option value="">Add a skill…</option>
-          {addable.map((skill) => (
-            <option key={skill.name} value={skill.name}>
-              {skill.name}
-            </option>
+        <Stack direction="row" gap="sm">
+          <Field label="Model" hint="An alias (default, fast, capable) or provider/model.">
+            <TextInput value={form.model} onChange={model.handleTextChange("model")} />
+          </Field>
+          <Field label="Tier" hint="Wins over the model when set.">
+            <SelectInput value={form.tier} onChange={model.handleTierChange}>
+              {AGENT_TIERS.map((tier) => (
+                <option key={tier} value={tier}>
+                  {tier === "" ? "None" : tier}
+                </option>
+              ))}
+            </SelectInput>
+          </Field>
+          <Field label="Thinking" hint="How much it reasons before acting.">
+            <SelectInput value={form.thinkingLevel} onChange={model.handleThinkingChange}>
+              {THINKING_LEVELS.map((level) => (
+                <option key={level} value={level}>
+                  {level}
+                </option>
+              ))}
+            </SelectInput>
+          </Field>
+        </Stack>
+        <Stack direction="row" gap="sm">
+          {form.skills.map((skill) => (
+            <span key={skill}>
+              <Chip isMono>{skill}</Chip>
+              <Button
+                tone="ghost"
+                size="small"
+                aria-label={`Remove ${skill}`}
+                onClick={model.handleSkillRemove(skill)}
+              >
+                <Icon name="close" size="small" />
+              </Button>
+            </span>
           ))}
-        </SelectInput>
-        <Button
-          size="small"
-          disabled={model.skillToAdd.length === 0}
-          aria-label="Add skill"
-          onClick={model.handleSkillAdd}
-        >
-          Add
-        </Button>
+          <SelectInput
+            value={model.skillToAdd}
+            onChange={model.handleSkillToAddChange}
+            aria-label="Skill to add"
+          >
+            <option value="">Add a skill…</option>
+            {addable.map((skill) => (
+              <option key={skill.name} value={skill.name}>
+                {skill.name}
+              </option>
+            ))}
+          </SelectInput>
+          <Button
+            size="small"
+            disabled={model.skillToAdd.length === 0}
+            aria-label="Add skill"
+            onClick={model.handleSkillAdd}
+          >
+            Add
+          </Button>
+        </Stack>
+        <Field label="Instructions" hint="The agent's standing instructions, before the standard's.">
+          <TextArea
+            isCode
+            value={form.instructions}
+            onChange={model.handleTextChange("instructions")}
+          />
+        </Field>
+        <Stack direction="row" gap="sm" justify="end">
+          <Button onClick={handleCancel}>Cancel</Button>
+          <Button tone="primary" type="submit" isBusy={model.isBusy}>
+            Save agent
+          </Button>
+        </Stack>
       </Stack>
-      <Field label="Instructions" hint="The agent's standing instructions, before the standard's.">
-        <TextArea
-          isCode
-          value={form.instructions}
-          onChange={model.handleTextChange("instructions")}
-        />
-      </Field>
-      <Stack direction="row" gap="sm" justify="end">
-        <Button onClick={handleCancel}>Cancel</Button>
-        <Button tone="primary" isBusy={model.isBusy} onClick={model.handleSave}>
-          Save agent
-        </Button>
-      </Stack>
-    </Stack>
+    </SubmitForm>
   );
 };

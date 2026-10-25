@@ -21,7 +21,7 @@ export const SettingsPicker: FC<SettingsPickerProps> = ({ target, settings, mode
 
   return (
     <div className={picker}>
-      <SelectInput aria-label="Model" value={settings.model ?? AGENT_OWN_VALUE} onChange={model.handleModelChange} disabled={model.isBusy}>
+      <SelectInput isCompact aria-label="Model" value={settings.model ?? AGENT_OWN_VALUE} onChange={model.handleModelChange} disabled={model.isBusy}>
         <option value={AGENT_OWN_VALUE}>{`Agent's model (${ownModel})`}</option>
         {groupModels(models).map((group) => (
           <optgroup key={group.providerId} label={group.providerId}>
@@ -33,7 +33,7 @@ export const SettingsPicker: FC<SettingsPickerProps> = ({ target, settings, mode
           </optgroup>
         ))}
       </SelectInput>
-      <SelectInput aria-label="Effort" value={settings.effort ?? AGENT_OWN_VALUE} onChange={model.handleEffortChange} disabled={model.isBusy}>
+      <SelectInput isCompact aria-label="Effort" value={settings.effort ?? AGENT_OWN_VALUE} onChange={model.handleEffortChange} disabled={model.isBusy}>
         <option value={AGENT_OWN_VALUE}>{`Agent's effort (${ownEffort})`}</option>
         {EFFORT_OPTIONS.map((option) => (
           <option key={option.value} value={option.value}>

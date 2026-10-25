@@ -12,7 +12,8 @@ export const vercelLight: Tokens = {
     borderStrong: "#d1d1d1",
     text: "#171717",
     muted: "#5c5c5c",
-    faint: "#8f8f8f",
+    // 4.5:1 on surface and background (phase 3 §9): faint carries meta text, placeholders and dictation in progress.
+    faint: "#737373",
     accent: "#0070f3",
     accentHover: "#0761d1",
     accentInk: "#ffffff",

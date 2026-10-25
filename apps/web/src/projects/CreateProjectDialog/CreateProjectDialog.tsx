@@ -1,6 +1,7 @@
 import type { FC } from "react";
 
 import type { Connection, Environment, Runner } from "#web/api/apiTypes.ts";
+import { SubmitForm } from "#web/ui/SubmitForm/SubmitForm.tsx";
 import { Button } from "#web/ui/Button/Button.tsx";
 import { Checkbox } from "#web/ui/Checkbox/Checkbox.tsx";
 import { Dialog } from "#web/ui/Dialog/Dialog.tsx";
@@ -31,51 +32,53 @@ export const CreateProjectDialog: FC<CreateProjectDialogProps> = ({ runners, env
 
   return (
     <Dialog title="Add a project" trigger={trigger} isOpen={model.isOpen} onOpenChange={model.handleOpenChange}>
-      <Stack>
-        <Field label="Machine">
-          <SelectInput value={model.runnerId} onChange={model.handleRunnerChange}>
-            {runners.map((runner) => (
-              <option key={runner.id} value={runner.id}>
-                {runner.name} {runner.isOnline ? "" : "(offline)"}
-              </option>
-            ))}
-          </SelectInput>
-        </Field>
-        <Field label="Folder" hint="A folder on that machine. Runs mount it into their container.">
-          <TextInput value={model.path} onChange={model.handlePathChange} placeholder="/Users/you/Repos/project" />
-        </Field>
-        <FolderPicker key={model.runnerId} workspaceId={workspaceId} runnerId={model.runnerId} onSelect={model.handleFolderSelect} />
-        <Field label="Name">
-          <TextInput value={model.name} onChange={model.handleNameChange} />
-        </Field>
-        <Field label="Environment">
-          <SelectInput value={model.environmentId} onChange={model.handleEnvironmentChange}>
-            {environments.map((environment) => (
-              <option key={environment.id} value={environment.id}>
-                {environment.id}
-              </option>
-            ))}
-          </SelectInput>
-        </Field>
-        {connections.length > 0 ? (
-          <Field label="Connections this project may use">
-            {connections.map((connection) => (
-              <Checkbox
-                key={connection.id}
-                label={`${connection.label} (${connection.kind})`}
-                isChecked={model.connectionIds.includes(connection.id)}
-                onChange={model.handleConnectionToggle(connection.id)}
-              />
-            ))}
+      <SubmitForm onSubmit={model.handleCreateClick}>
+        <Stack>
+          <Field label="Machine">
+            <SelectInput value={model.runnerId} onChange={model.handleRunnerChange}>
+              {runners.map((runner) => (
+                <option key={runner.id} value={runner.id}>
+                  {runner.name} {runner.isOnline ? "" : "(offline)"}
+                </option>
+              ))}
+            </SelectInput>
           </Field>
-        ) : null}
-        <ErrorNotice message={model.errorMessage} />
-        <Stack direction="row" justify="end">
-          <Button tone="primary" disabled={!canCreate} onClick={model.handleCreateClick}>
-            Add project
-          </Button>
+          <Field label="Folder" hint="A folder on that machine. Runs mount it into their container.">
+            <TextInput value={model.path} onChange={model.handlePathChange} placeholder="/Users/you/Repos/project" />
+          </Field>
+          <FolderPicker key={model.runnerId} workspaceId={workspaceId} runnerId={model.runnerId} onSelect={model.handleFolderSelect} />
+          <Field label="Name">
+            <TextInput value={model.name} onChange={model.handleNameChange} />
+          </Field>
+          <Field label="Environment">
+            <SelectInput value={model.environmentId} onChange={model.handleEnvironmentChange}>
+              {environments.map((environment) => (
+                <option key={environment.id} value={environment.id}>
+                  {environment.id}
+                </option>
+              ))}
+            </SelectInput>
+          </Field>
+          {connections.length > 0 ? (
+            <Field label="Connections this project may use">
+              {connections.map((connection) => (
+                <Checkbox
+                  key={connection.id}
+                  label={`${connection.label} (${connection.kind})`}
+                  isChecked={model.connectionIds.includes(connection.id)}
+                  onChange={model.handleConnectionToggle(connection.id)}
+                />
+              ))}
+            </Field>
+          ) : null}
+          <ErrorNotice message={model.errorMessage} />
+          <Stack direction="row" justify="end">
+            <Button tone="primary" type="submit" disabled={!canCreate}>
+              Add project
+            </Button>
+          </Stack>
         </Stack>
-      </Stack>
+      </SubmitForm>
     </Dialog>
   );
 };

@@ -252,7 +252,7 @@ export default defineArchitecture({
       },
       dependencies: {
         internal: [
-          "shared", "domain", "protocol", "config", "core", "api", "db", "harness", "secrets", "push", "speech", "packageStore",
+          "shared", "domain", "protocol", "config", "designTokens", "core", "api", "db", "harness", "secrets", "push", "speech", "packageStore",
           "sandbox", "egressGateway", "cli", "sdk", "extension", "webApi", "webShell", "webScreen", "webUi", "test",
         ],
         external: ["vitest", "@testing-library/react", "zod", "node:fs/promises", "node:path", "node:os", "node:http", "node:https", "node:tls"],

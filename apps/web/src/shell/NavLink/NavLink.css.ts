@@ -1,6 +1,7 @@
 import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 
+import { BREAKPOINTS } from "#web/ui/breakpoints.constants.ts";
 import { vars } from "#web/ui/theme.css.ts";
 
 export const navLinkRecipe = recipe({
@@ -32,4 +33,6 @@ export const navLabelRecipe = recipe({
   },
 });
 
-export const navCount = style({ color: vars.color.faint, fontFamily: vars.font.mono, fontSize: vars.fontSize.xs });
+// The narrow rail shows icons only; a count there would push the icon out (phase 3 §9). The top bar's "waiting" chip
+// still counts the inbox.
+export const navCount = style({ color: vars.color.faint, fontFamily: vars.font.mono, fontSize: vars.fontSize.xs, "@media": { [BREAKPOINTS.narrow]: { display: "none" } } });

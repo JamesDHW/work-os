@@ -10,7 +10,7 @@ import { Icon } from "#web/ui/Icon/Icon.tsx";
 import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
 import { Switch } from "#web/ui/Switch/Switch.tsx";
 import type { EnvironmentEditorModel } from "./EnvironmentEditor.hook.ts";
-import { hostList, hostRow } from "./EnvironmentsSection.css.ts";
+import { entryDetail, entryRow, hostList, hostRow, inputRow, switchRow } from "./EnvironmentsSection.css.ts";
 import { GROUP_PREFIX } from "./environments.constants.ts";
 import { expandEntry, isGroupEntry } from "./networkPolicy.ts";
 
@@ -30,16 +30,16 @@ export const NetworkAccessCard: FC<NetworkAccessCardProps> = ({ model }) => {
       {model.egress.length === 0 ? <EmptyState>No hosts. Runs in this environment reach nothing outside.</EmptyState> : null}
       <ul className={hostList} aria-label="Allowed hosts">
         {model.egress.map((entry) => (
-          <li key={entry} className={hostRow}>
+          <li key={entry} className={entryRow}>
             <code>{entry}</code>
-            {isGroupEntry(entry) ? <GroupExpansion hosts={expandEntry(entry, model.groups)} /> : null}
+            <span className={entryDetail}>{isGroupEntry(entry) ? <GroupExpansion hosts={expandEntry(entry, model.groups)} /> : null}</span>
             <Button tone="ghost" size="small" aria-label={`Remove ${entry}`} disabled={isInvalid} onClick={model.handleHostRemove(entry)}>
               <Icon name="close" size="small" />
             </Button>
           </li>
         ))}
       </ul>
-      <div className={hostRow}>
+      <div className={inputRow}>
         <TextInput value={model.hostToAdd} onChange={model.handleHostToAddChange} placeholder="registry.npmjs.org or *.example.com" aria-label="Host to allow" />
         <Button size="small" disabled={isInvalid || model.hostToAdd.trim().length === 0} onClick={model.handleHostAdd}>
           Allow host
@@ -54,7 +54,7 @@ export const NetworkAccessCard: FC<NetworkAccessCardProps> = ({ model }) => {
           ))}
         </div>
       )}
-      <div className={hostRow}>
+      <div className={switchRow}>
         <Switch label="Inspect HTTPS" isOn={model.inspectTls} onToggle={model.handleInspectToggle} isDisabled={isInvalid} />
         <span>Inspect HTTPS so secrets are masked in encrypted requests too. The container trusts the gateway's own certificate authority, so tools that pin certificates will fail here.</span>
       </div>

@@ -45,7 +45,8 @@ export const addFolderPackage = async (page: Page): Promise<void> => {
   await page.getByRole("button", { name: "Add plugin" }).click();
   const dialog = page.getByRole("dialog", { name: "Add a plugin" });
   await dialog.getByLabel("Folder").fill(folder);
-  await dialog.getByRole("button", { name: "Add plugin" }).click();
+  // Enter runs a dialog's one primary action (phase 3 §9).
+  await dialog.getByLabel("Folder").press("Enter");
   await expect(page.getByText("Added e2e-extras; this workspace now extends it.")).toBeVisible();
 
   const card = page.getByRole("region", { name: "Package e2e-extras" });

@@ -10,7 +10,7 @@ import { MutedText } from "#web/ui/Heading/Heading.tsx";
 import { Icon } from "#web/ui/Icon/Icon.tsx";
 import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
 import type { EnvironmentEditorModel } from "./EnvironmentEditor.hook.ts";
-import { hostList, hostRow } from "./EnvironmentsSection.css.ts";
+import { entryDetail, entryRow, hostList, testInputRow } from "./EnvironmentsSection.css.ts";
 import { TEST_EXPECT_OPTIONS } from "./environments.constants.ts";
 
 export type PolicyTestsCardProps = {
@@ -29,19 +29,21 @@ export const PolicyTestsCard: FC<PolicyTestsCardProps> = ({ model }) => {
         {model.tests.length === 0 ? <EmptyState>No tests. Add a host that must stay blocked, or one a tool needs.</EmptyState> : null}
         <ul className={hostList} aria-label="Tests">
           {model.testResults.map((result) => (
-            <li key={`${result.host}:${result.expect}`} className={hostRow}>
-              <Chip tone={result.isPassing ? "success" : "danger"}>{result.isPassing ? "Passes" : "Fails"}</Chip>
+            <li key={`${result.host}:${result.expect}`} className={entryRow}>
               <code>{result.host}</code>
-              <span>{`must be ${result.expect === "allow" ? "allowed" : "blocked"}; is ${result.actual === "allow" ? "allowed" : "blocked"}`}</span>
+              <span className={entryDetail}>
+                <Chip tone={result.isPassing ? "success" : "danger"}>{result.isPassing ? "Passes" : "Fails"}</Chip>
+                {`must be ${result.expect === "allow" ? "allowed" : "blocked"}; is ${result.actual === "allow" ? "allowed" : "blocked"}`}
+              </span>
               <Button tone="ghost" size="small" aria-label={`Remove the test for ${result.host}`} onClick={model.handleTestRemove(result)}>
                 <Icon name="close" size="small" />
               </Button>
             </li>
           ))}
         </ul>
-        <div className={hostRow}>
+        <div className={testInputRow}>
           <TextInput value={model.testHost} onChange={model.handleTestHostChange} placeholder="pypi.org" aria-label="Host to test" />
-          <SelectInput value={model.testExpect} onChange={model.handleTestExpectChange} aria-label="Expectation">
+          <SelectInput isCompact value={model.testExpect} onChange={model.handleTestExpectChange} aria-label="Expectation">
             {TEST_EXPECT_OPTIONS.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}

@@ -30,3 +30,6 @@ export const control = style({
 export const multiline = style([control, { height: "auto", minHeight: "96px", padding: vars.space.md, lineHeight: vars.lineHeight.normal, resize: "vertical" }]);
 
 export const code = style([multiline, { fontFamily: vars.font.mono, fontSize: vars.fontSize.xs }]);
+
+/** A select or input inside a toolbar, such as the composer's model and effort (D78). */
+export const compactControl = style([control, { height: vars.layout.controlSmall, padding: `0 ${vars.space.sm}`, fontSize: vars.fontSize.xs, width: "auto", maxWidth: "14rem" }]);
