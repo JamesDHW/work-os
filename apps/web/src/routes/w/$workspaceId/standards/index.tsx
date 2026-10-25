@@ -12,14 +12,19 @@ const StandardsRoute: FC = () => {
   const { workspaceId } = Route.useParams();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
-  return <StandardsScreen workspaceId={workspaceId} standards={loaded.value} />;
+  return <StandardsScreen workspaceId={workspaceId} standards={loaded.value.standards} stats={loaded.value.stats} />;
 };
 
 export const Route = createFileRoute("/w/$workspaceId/standards/")({
   loader: async ({ params }) => {
-    const standards = await apiClient.GET("/api/w/{workspaceId}/standards", { params: { path: { workspaceId: params.workspaceId } } });
+    const path = { path: { workspaceId: params.workspaceId } };
+    const [standards, stats] = await Promise.all([
+      apiClient.GET("/api/w/{workspaceId}/standards", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/standard-stats", { params: path }),
+    ]);
     if (standards.data === undefined) return toFailure(standards);
-    return toReady(standards.data);
+    if (stats.data === undefined) return toFailure(stats);
+    return toReady({ standards: standards.data, stats: stats.data });
   },
   component: StandardsRoute,
 });

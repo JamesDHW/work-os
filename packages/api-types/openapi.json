@@ -628,6 +628,9 @@
               "none"
             ]
           },
+          "autonomy": {
+            "$ref": "#/components/schemas/Autonomy"
+          },
           "inputHint": {
             "type": "string"
           },
@@ -648,8 +651,18 @@
           "egress",
           "checks",
           "review",
+          "autonomy",
           "criteria",
           "method"
+        ]
+      },
+      "Autonomy": {
+        "type": "string",
+        "enum": [
+          "observe",
+          "draft",
+          "supervised",
+          "trusted"
         ]
       },
       "SaveStandardRequest": {
@@ -716,6 +729,9 @@
               "none"
             ]
           },
+          "autonomy": {
+            "$ref": "#/components/schemas/Autonomy"
+          },
           "inputHint": {
             "type": "string"
           },
@@ -736,6 +752,7 @@
           "egress",
           "checks",
           "review",
+          "autonomy",
           "criteria",
           "method"
         ]
@@ -847,6 +864,41 @@
           "effect",
           "executionSite",
           "editableFields"
+        ]
+      },
+      "StandardStats": {
+        "type": "object",
+        "properties": {
+          "standardId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$/u"
+          },
+          "runCount": {
+            "type": "integer"
+          },
+          "acceptedCount": {
+            "type": "integer"
+          },
+          "lastRunAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "standardId",
+          "runCount",
+          "acceptedCount",
+          "lastRunAt"
+        ]
+      },
+      "StandardSettings": {
+        "type": "object",
+        "properties": {
+          "criteriaLineBudget": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "criteriaLineBudget"
         ]
       },
       "Connection": {
@@ -4136,6 +4188,205 @@
                   "items": {
                     "$ref": "#/components/schemas/Capability"
                   }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A machine or service is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/w/{workspaceId}/standard-stats": {
+      "get": {
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "required": true,
+            "name": "workspaceId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Runs and accepted reviews per standard.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StandardStats"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A machine or service is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/w/{workspaceId}/standard-settings": {
+      "get": {
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "required": true,
+            "name": "workspaceId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "How standards are kept in this workspace.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandardSettings"
                 }
               }
             }

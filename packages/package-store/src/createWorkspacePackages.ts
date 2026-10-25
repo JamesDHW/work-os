@@ -58,5 +58,10 @@ export const createWorkspacePackages = (options: WorkspacePackagesOptions): Work
       return readModelAliases(chain);
     },
     saveDefaultModel: createSaveDefaultModel({ workspaceDirectory }),
+    readStandardSettings: async (workspaceId) => {
+      const chain = await chainFor(workspaceId);
+      if (chain instanceof WorkOsError) return chain;
+      return chain.manifest.standards;
+    },
   };
 };

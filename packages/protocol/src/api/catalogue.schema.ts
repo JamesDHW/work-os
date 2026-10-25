@@ -12,7 +12,7 @@ import {
 } from "../common/identifiers.schema.ts";
 import { OpaqueJsonObjectSchema } from "../common/json.schema.ts";
 import { ThinkingLevelSchema } from "../package/agentFrontmatter.schema.ts";
-import { CheckSchema, ReviewPolicySchema } from "../package/standardFrontmatter.schema.ts";
+import { AutonomySchema, CheckSchema, ReviewPolicySchema } from "../package/standardFrontmatter.schema.ts";
 
 export const StandardSchema = z
   .object({
@@ -25,6 +25,7 @@ export const StandardSchema = z
     egress: z.array(z.string()),
     checks: z.array(CheckSchema),
     review: ReviewPolicySchema,
+    autonomy: AutonomySchema.meta({ id: "Autonomy" }),
     inputHint: z.string().optional(),
     criteria: z.string(),
     method: z.string(),
@@ -60,3 +61,9 @@ export const CapabilitySchema = z
   .meta({ id: "Capability" }) satisfies z.ZodType<CapabilityDefinition>;
 
 export const StandardParamsSchema = z.object({ standardId: StandardIdSchema });
+
+export const StandardStatsSchema = z
+  .object({ standardId: StandardIdSchema, runCount: z.number().int(), acceptedCount: z.number().int(), lastRunAt: z.string() })
+  .meta({ id: "StandardStats" });
+
+export const StandardSettingsSchema = z.object({ criteriaLineBudget: z.number().int() }).meta({ id: "StandardSettings" });

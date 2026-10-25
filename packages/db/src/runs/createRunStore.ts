@@ -8,6 +8,7 @@ import { and, desc, eq, notInArray } from "drizzle-orm";
 
 import { runs } from "../tables/runs.ts";
 import type { WorkOsDatabase } from "../WorkOsDatabase.ts";
+import { listStandardStats } from "./listStandardStats.ts";
 import { FINISHED_RUN_STATUSES, RUN_LIST_LIMIT } from "./runs.constants.ts";
 
 type RunRow = typeof runs.$inferSelect;
@@ -53,7 +54,7 @@ export const createRunStore = (database: WorkOsDatabase): RunStore => {
     return findRun(runId);
   };
 
-  return { createRun, findRun, listRuns, listActiveRuns, updateRun };
+  return { createRun, findRun, listRuns, listActiveRuns, updateRun, listStandardStats: async (workspaceId) => listStandardStats(database, workspaceId) };
 };
 
 const toRun = (row: RunRow): Run => ({

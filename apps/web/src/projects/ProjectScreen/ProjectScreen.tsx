@@ -1,12 +1,17 @@
+import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
 import type { Project, Runner, RunSummary, Standard } from "../../api/apiTypes.ts";
-import { RunList } from "../../runs/RunList/RunList.tsx";
+import { RunTable } from "../../runs/RunTable/RunTable.tsx";
 import { StartRunDialog } from "../../runs/StartRunDialog/StartRunDialog.tsx";
-import { Heading } from "../../ui/Heading/Heading.tsx";
+import { Card } from "../../ui/Card/Card.tsx";
+import { Chip } from "../../ui/Chip/Chip.tsx";
+import { KeyValue } from "../../ui/KeyValue/KeyValue.tsx";
 import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
-import { ProjectCard } from "../ProjectCard/ProjectCard.tsx";
+import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
+import { StatusBadge } from "../../ui/StatusBadge/StatusBadge.tsx";
+import { RECENT_RUNS_SHOWN } from "../projects.constants.ts";
+import { projectColumn, projectColumns, projectPage, standardList } from "./ProjectScreen.css.ts";
 
 export type ProjectScreenProps = {
   readonly workspaceId: string;
@@ -19,13 +24,40 @@ export type ProjectScreenProps = {
 export const ProjectScreen: FC<ProjectScreenProps> = ({ runners, project, workspaceId, standards, runs }) => {
   const runner = runners.find((candidate) => candidate.id === project.location.runnerId);
   const actions = <StartRunDialog workspaceId={workspaceId} projects={[project]} standards={standards} projectId={project.id} />;
+  const facts = [
+    { label: "Machine", value: <StatusBadge tone={runner?.isOnline === true ? "success" : "neutral"} label={runner?.name ?? "Unknown machine"} /> },
+    { label: "Folder", value: project.location.path, isMono: true },
+    { label: "Environment", value: project.environmentId, isMono: true },
+    { label: "Connections", value: project.connectionIds.length === 0 ? "None" : `${project.connectionIds.length}` },
+  ];
 
   return (
-    <Stack gap="lg">
-      <PageHeader title={project.name} actions={actions} />
-      <ProjectCard workspaceId={workspaceId} project={project} runner={runner} />
-      <Heading level="section">Runs</Heading>
-      <RunList workspaceId={workspaceId} runs={runs} projects={[project]} emptyText="No runs on this project yet." />
-    </Stack>
+    <div className={projectPage}>
+      <PageHeader title={project.name} description={project.location.path} actions={actions} />
+      <div className={projectColumns}>
+        <div className={projectColumn}>
+          <SectionLabel count={runs.length}>Recent runs</SectionLabel>
+          <Card padding="none">
+            <RunTable workspaceId={workspaceId} runs={runs.slice(0, RECENT_RUNS_SHOWN)} projects={[project]} emptyText="No runs on this project yet." />
+          </Card>
+        </div>
+        <div className={projectColumn}>
+          <Card>
+            <SectionLabel>Project</SectionLabel>
+            <KeyValue entries={facts} />
+          </Card>
+          <Card>
+            <SectionLabel count={standards.length}>Standards</SectionLabel>
+            <div className={standardList}>
+              {standards.map((standard) => (
+                <Link key={standard.id} to="/w/$workspaceId/standards/$standardId" params={{ workspaceId, standardId: standard.id }}>
+                  <Chip isMono>{standard.id}</Chip>
+                </Link>
+              ))}
+            </div>
+          </Card>
+        </div>
+      </div>
+    </div>
   );
 };

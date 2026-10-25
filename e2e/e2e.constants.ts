@@ -14,3 +14,8 @@ export const SCREENSHOT_SECTIONS = [
   { link: "Projects", file: "projects" },
   { link: "Settings", file: "settings" },
 ] as const;
+
+export const SETTINGS_SCREENSHOT_SECTIONS = [
+  { link: "Models", file: "settings-models" },
+  { link: "Machines", file: "settings-machines" },
+] as const;

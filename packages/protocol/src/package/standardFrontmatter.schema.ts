@@ -9,6 +9,8 @@ export const CheckSchema = z.object({
 
 export const ReviewPolicySchema = z.enum(["required", "optional", "none"]);
 
+export const AutonomySchema = z.enum(["observe", "draft", "supervised", "trusted"]);
+
 export const StandardFrontmatterSchema = z.object({
   id: StandardIdSchema,
   describes: z.string().min(1),
@@ -19,6 +21,7 @@ export const StandardFrontmatterSchema = z.object({
   egress: z.array(z.string().min(1)).default([]),
   checks: z.array(CheckSchema).default([]),
   review: ReviewPolicySchema.default("required"),
+  autonomy: AutonomySchema.default("supervised"),
   input: z.string().optional(),
 });
 

@@ -19,6 +19,7 @@ const ProjectsRoute: FC = () => {
       runners={loaded.value.runners}
       environments={loaded.value.environments}
       connections={loaded.value.connections}
+      runs={loaded.value.runs}
     />
   );
 };
@@ -26,17 +27,19 @@ const ProjectsRoute: FC = () => {
 export const Route = createFileRoute("/w/$workspaceId/projects/")({
   loader: async ({ params }) => {
     const path = { path: { workspaceId: params.workspaceId } };
-    const [projects, runners, environments, connections] = await Promise.all([
+    const [projects, runners, environments, connections, runs] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/projects", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/runners", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/environments", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/connections", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/runs", { params: path }),
     ]);
     if (projects.data === undefined) return toFailure(projects);
     if (runners.data === undefined) return toFailure(runners);
     if (environments.data === undefined) return toFailure(environments);
     if (connections.data === undefined) return toFailure(connections);
-    return toReady({ projects: projects.data, runners: runners.data, environments: environments.data, connections: connections.data });
+    if (runs.data === undefined) return toFailure(runs);
+    return toReady({ projects: projects.data, runners: runners.data, environments: environments.data, connections: connections.data, runs: runs.data });
   },
   component: ProjectsRoute,
 });

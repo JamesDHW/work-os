@@ -15,3 +15,11 @@ export const PROVIDER_URL_PLACEHOLDERS = {
 } as const satisfies Readonly<Record<ModelProviderKind, string>>;
 
 export const FIXED_PROVIDER_IDS = { lmStudio: "lmstudio", anthropic: "anthropic" } as const;
+
+export const PROVIDER_TABLE_COLUMNS = [
+  { id: "provider", label: "Provider" },
+  { id: "kind", label: "Kind" },
+  { id: "url", label: "Address" },
+  { id: "credential", label: "Key" },
+  { id: "actions", label: "" },
+] as const;

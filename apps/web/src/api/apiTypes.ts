@@ -26,3 +26,5 @@ export type PushSubscriptionBody = Schemas["PushSubscription"];
 export type ModelProvider = Schemas["ModelProvider"];
 export type ModelProviderKind = Schemas["ModelProviderKind"];
 export type ModelSummary = Schemas["ModelSummary"];
+export type StandardStats = Schemas["StandardStats"];
+export type StandardSettings = Schemas["StandardSettings"];

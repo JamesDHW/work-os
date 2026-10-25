@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { Standard } from "../api/apiTypes.ts";
-import { toReviewMode, toSaveStandardRequest, toStandardForm } from "./standardForm.ts";
+import { toAutonomyLevel, toReviewMode, toSaveStandardRequest, toStandardForm } from "./standardForm.ts";
 
 const standard: Standard = {
   id: "code-change",
@@ -13,6 +13,7 @@ const standard: Standard = {
   egress: ["registry.npmjs.org"],
   checks: [{ name: "tests", command: "pnpm test" }],
   review: "required",
+  autonomy: "supervised",
   criteria: "Tests pass.",
   method: "Work in small steps.",
 };
@@ -34,8 +35,10 @@ describe("standardForm", () => {
     ]);
   });
 
-  it("accepts only known review modes", () => {
+  it("accepts only known review modes and autonomy levels", () => {
     expect(toReviewMode("optional")).toBe("optional");
     expect(toReviewMode("sometimes")).toBeUndefined();
+    expect(toAutonomyLevel("trusted")).toBe("trusted");
+    expect(toAutonomyLevel("reckless")).toBeUndefined();
   });
 });

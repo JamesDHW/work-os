@@ -87,7 +87,7 @@ export type ApiServices = {
     readonly createProject: CreateProject;
   };
   readonly catalogue: {
-    readonly workspacePackages: Pick<WorkspacePackages, "listStandards" | "readStandard" | "listAgents" | "listEnvironments">;
+    readonly workspacePackages: Pick<WorkspacePackages, "listStandards" | "readStandard" | "listAgents" | "listEnvironments" | "readStandardSettings">;
     readonly capabilityRegistry: Pick<CapabilityRegistry, "listCapabilities">;
     readonly saveStandard: SaveStandard;
   };
@@ -96,7 +96,7 @@ export type ApiServices = {
     readonly createConnection: CreateConnection;
   };
   readonly runs: {
-    readonly runStore: Pick<RunStore, "listRuns">;
+    readonly runStore: Pick<RunStore, "listRuns" | "listStandardStats">;
     readonly startRun: StartRun;
     readonly getRunDetail: GetRunDetail;
     readonly sendRunMessage: SendRunMessage;

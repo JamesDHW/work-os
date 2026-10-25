@@ -27,8 +27,6 @@ export const ConnectionsSection: FC<ConnectionsSectionProps> = ({ capabilities, 
 
   return (
     <Card>
-      <Heading level="section">Connections</Heading>
-      <MutedText>Credentials for outside services. They stay encrypted on the server and never enter a container.</MutedText>
       {connections.length === 0 ? <EmptyState>No connections yet.</EmptyState> : null}
       <ul className={connectionList}>
         {connections.map((connection) => (

@@ -1,6 +1,7 @@
 import type { CapabilityCall } from "@work-os/domain/capabilities/CapabilityCall";
 import { decideApproval } from "@work-os/domain/capabilities/decideApproval";
 import type { Run } from "@work-os/domain/runs/Run";
+import { DEFAULT_AUTONOMY } from "@work-os/domain/standards/Autonomy.constants";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
 import type { RecordObservation } from "../observations/recordObservation.ts";
@@ -52,7 +53,7 @@ const authorizeAndExecute = async (
   if (grants instanceof WorkOsError) return grants;
 
   const call: CapabilityCall = { ...input, standardId: run.standardId };
-  const decision = decideApproval(capability.definition, call, grants);
+  const decision = decideApproval(capability.definition, call, grants, run.spec.standard.autonomy ?? DEFAULT_AUTONOMY);
   if (decision.kind === "allow") return dependencies.executeCapability({ run, capability, taskId: input.taskId, call });
 
   const approval = await dependencies.seekCapabilityApproval({ run, capability, taskId: input.taskId, call, durations: decision.durations });

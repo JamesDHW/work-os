@@ -35,18 +35,18 @@ const standardGrant: Grant = {
 
 describe("decideApproval", () => {
   it("allows reads without asking", () => {
-    expect(decideApproval(capabilityWithEffect("read"), call, [])).toEqual({ kind: "allow", reason: "read" });
+    expect(decideApproval(capabilityWithEffect("read"), call, [], "supervised")).toEqual({ kind: "allow", reason: "read" });
   });
 
   it("asks with every duration for a reversible write without a grant", () => {
-    expect(decideApproval(capabilityWithEffect("reversible"), call, [])).toEqual({
+    expect(decideApproval(capabilityWithEffect("reversible"), call, [], "supervised")).toEqual({
       kind: "ask",
       durations: ["once", "run", "standard"],
     });
   });
 
   it("allows a reversible write covered by a standing grant", () => {
-    expect(decideApproval(capabilityWithEffect("reversible"), call, [standardGrant])).toEqual({
+    expect(decideApproval(capabilityWithEffect("reversible"), call, [standardGrant], "supervised")).toEqual({
       kind: "allow",
       reason: "grant",
       grantId: standardGrant.id,
@@ -54,7 +54,7 @@ describe("decideApproval", () => {
   });
 
   it("always asks once for an irreversible action, even with a grant", () => {
-    expect(decideApproval(capabilityWithEffect("irreversible"), call, [standardGrant])).toEqual({
+    expect(decideApproval(capabilityWithEffect("irreversible"), call, [standardGrant], "supervised")).toEqual({
       kind: "ask",
       durations: ["once"],
     });
@@ -62,6 +62,15 @@ describe("decideApproval", () => {
 
   it("ignores a grant for a different target", () => {
     const otherTarget = { ...standardGrant, target: "acme/other" };
-    expect(decideApproval(capabilityWithEffect("reversible"), call, [otherTarget]).kind).toBe("ask");
+    expect(decideApproval(capabilityWithEffect("reversible"), call, [otherTarget], "supervised").kind).toBe("ask");
+  });
+
+  it("asks every time, once only, for draft work even when a grant matches", () => {
+    expect(decideApproval(capabilityWithEffect("reversible"), call, [standardGrant], "draft")).toEqual({ kind: "ask", durations: ["once"] });
+  });
+
+  it("lets trusted work make reversible writes but still asks for irreversible ones", () => {
+    expect(decideApproval(capabilityWithEffect("reversible"), call, [], "trusted")).toEqual({ kind: "allow", reason: "trusted" });
+    expect(decideApproval(capabilityWithEffect("irreversible"), call, [standardGrant], "trusted")).toEqual({ kind: "ask", durations: ["once"] });
   });
 });

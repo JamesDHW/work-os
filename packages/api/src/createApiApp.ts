@@ -4,6 +4,7 @@ import type { UpgradeWebSocket } from "hono/ws";
 import type { ApiEnv } from "./ApiEnv.ts";
 import type { ApiServices } from "./ApiServices.ts";
 import { registerCatalogueRoutes } from "./catalogue/catalogueRoutes.ts";
+import { registerStandardInsightRoutes } from "./catalogue/standardInsightRoutes.ts";
 import { registerConnectionRoutes } from "./connections/connectionRoutes.ts";
 import { registerEventRoutes } from "./events/eventRoutes.ts";
 import { registerGrantRoutes } from "./grants/grantRoutes.ts";
@@ -36,6 +37,7 @@ export const createApiApp = (services: ApiServices, upgradeWebSocket: UpgradeWeb
   registerRunnerLinkRoute(app, services, upgradeWebSocket);
   registerProjectRoutes(app, services);
   registerCatalogueRoutes(app, services);
+  registerStandardInsightRoutes(app, services);
   registerConnectionRoutes(app, services);
   registerRunRoutes(app, services);
   registerInboxRoutes(app, services);

@@ -1,4 +1,5 @@
 import type { AgentId, CapabilityId, StandardId } from "../identifiers/Identifiers.ts";
+import type { Autonomy } from "./Autonomy.ts";
 
 export type ReviewPolicy = "required" | "optional" | "none";
 
@@ -17,6 +18,7 @@ export type Standard = {
   readonly egress: readonly string[];
   readonly checks: readonly Check[];
   readonly review: ReviewPolicy;
+  readonly autonomy: Autonomy;
   readonly inputHint?: string | undefined;
   readonly criteria: string;
   readonly method: string;

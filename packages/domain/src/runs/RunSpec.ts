@@ -2,6 +2,7 @@ import type { AgentId, CapabilityId, EnvironmentId, ProjectId, RunId, RunnerId, 
 import type { ModelReference } from "../agents/ModelReference.ts";
 import type { ThinkingLevel } from "../agents/AgentPreset.ts";
 import type { JsonObject } from "../json/Json.ts";
+import type { Autonomy } from "../standards/Autonomy.ts";
 import type { Check, ReviewPolicy } from "../standards/Standard.ts";
 import type { RunTrigger } from "./RunTrigger.ts";
 
@@ -20,6 +21,8 @@ export type RunSpec = {
     readonly method: string;
     readonly checks: readonly Check[];
     readonly review: ReviewPolicy;
+    /** Absent in runs recorded before 2026-10-25, which ran supervised. */
+    readonly autonomy?: Autonomy;
   };
   readonly agent: {
     readonly id: AgentId;

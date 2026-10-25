@@ -1,7 +1,9 @@
 import type { SaveStandardRequest, Standard } from "../api/apiTypes.ts";
-import { REVIEW_MODES } from "./standards.constants.ts";
+import { AUTONOMY_SEGMENTS, REVIEW_MODES } from "./standards.constants.ts";
 
 export type ReviewMode = Standard["review"];
+
+export type AutonomyLevel = Standard["autonomy"];
 
 export type StandardForm = {
   readonly describes: string;
@@ -12,12 +14,13 @@ export type StandardForm = {
   readonly egress: string;
   readonly checks: string;
   readonly review: ReviewMode;
+  readonly autonomy: AutonomyLevel;
   readonly inputHint: string;
   readonly criteria: string;
   readonly method: string;
 };
 
-export type StandardTextField = Exclude<keyof StandardForm, "capabilities" | "review">;
+export type StandardTextField = Exclude<keyof StandardForm, "capabilities" | "review" | "autonomy">;
 
 const toLines = (text: string): readonly string[] =>
   text
@@ -34,6 +37,8 @@ const toCheck = (line: string): Standard["checks"][number] => {
 
 export const toReviewMode = (value: string): ReviewMode | undefined => REVIEW_MODES.find((mode) => mode === value);
 
+export const toAutonomyLevel = (value: string): AutonomyLevel | undefined => AUTONOMY_SEGMENTS.find((segment) => segment.value === value)?.value;
+
 export const toStandardForm = (standard: Standard): StandardForm => ({
   describes: standard.describes,
   consumer: standard.consumer,
@@ -43,6 +48,7 @@ export const toStandardForm = (standard: Standard): StandardForm => ({
   egress: standard.egress.join("\n"),
   checks: standard.checks.map((check) => `${check.name}: ${check.command}`).join("\n"),
   review: standard.review,
+  autonomy: standard.autonomy,
   inputHint: standard.inputHint ?? "",
   criteria: standard.criteria,
   method: standard.method,
@@ -66,6 +72,7 @@ const toRequiredFields = (form: StandardForm): Omit<SaveStandardRequest, "id" | 
   egress: [...toLines(form.egress)],
   checks: toLines(form.checks).map(toCheck),
   review: form.review,
+  autonomy: form.autonomy,
   criteria: form.criteria,
   method: form.method,
 });

@@ -33,6 +33,7 @@ export const composeRunSpec = (ingredients: RunSpecIngredients): RunSpec => {
       method: standard.method,
       checks: standard.checks,
       review: standard.review,
+      autonomy: standard.autonomy,
     },
     agent: { id: agent.id, model: ingredients.model, thinkingLevel: agent.thinkingLevel, instructions: agent.instructions },
     skills: sortedUnique([...agent.skills, ...standard.skills]),

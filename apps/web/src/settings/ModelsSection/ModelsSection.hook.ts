@@ -17,6 +17,9 @@ export type ModelsSectionModel = {
   readonly isBusy: boolean;
   readonly needsUrl: boolean;
   readonly needsId: boolean;
+  readonly canSaveProvider: boolean;
+  readonly isProviderDialogOpen: boolean;
+  readonly handleProviderDialogChange: (isOpen: boolean) => void;
   readonly handleKindChange: (event: ChangeEvent<HTMLSelectElement>) => void;
   readonly handleProviderIdChange: (event: ChangeEvent<HTMLInputElement>) => void;
   readonly handleNameChange: (event: ChangeEvent<HTMLInputElement>) => void;
@@ -40,6 +43,10 @@ export const useModelsSection = (workspaceId: string, currentDefault: string): M
   const [isBusy, setIsBusy] = useState(false);
   const needsUrl = kind !== "anthropic";
   const needsId = kind === "openaiCompatible";
+  const [isProviderDialogOpen, setIsProviderDialogOpen] = useState(false);
+  const isUrlMissing = needsUrl && baseUrl.trim().length === 0;
+  const isIdMissing = needsId && providerId.trim().length === 0;
+  const canSaveProvider = !isBusy && !isUrlMissing && !isIdMissing;
 
   const saveProvider = async (): Promise<void> => {
     setIsBusy(true);
@@ -51,6 +58,7 @@ export const useModelsSection = (workspaceId: string, currentDefault: string): M
     setErrorMessage(failure);
     if (failure === null) {
       setApiKey("");
+      setIsProviderDialogOpen(false);
     }
     await router.invalidate();
   };
@@ -80,6 +88,9 @@ export const useModelsSection = (workspaceId: string, currentDefault: string): M
     isBusy,
     needsUrl,
     needsId,
+    canSaveProvider,
+    isProviderDialogOpen,
+    handleProviderDialogChange: setIsProviderDialogOpen,
     handleKindChange: (event) => setKind(PROVIDER_KINDS.find((candidate) => candidate === event.target.value) ?? "lmStudio"),
     handleProviderIdChange: (event) => setProviderId(event.target.value),
     handleNameChange: (event) => setName(event.target.value),

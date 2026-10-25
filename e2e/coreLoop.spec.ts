@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, writeFile } from "fs/promises";
 import { tmpdir } from "os";
 import path from "path";
 
-import { E2E_SERVER_URL, E2E_SETUP_CODE, RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS } from "./e2e.constants.ts";
+import { E2E_SERVER_URL, E2E_SETUP_CODE, RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS, SETTINGS_SCREENSHOT_SECTIONS } from "./e2e.constants.ts";
 
 // The core loop through the browser: first-run setup, pairing a machine, adding a project, a run that changes a file,
 // and accepting its review from the inbox. The server runs a scripted model; the runner uses the host driver.
@@ -54,6 +54,7 @@ const createAccount = async (page: Page): Promise<void> => {
 
 const pairMachine = async (page: Page, dataDirectory: string): Promise<void> => {
   await openSection(page, "Settings");
+  await page.getByRole("navigation", { name: "Settings" }).getByRole("link", { name: "Machines" }).click();
   await page.getByRole("button", { name: "Pair a machine" }).click();
   const command = await page.getByText("work-os pair").textContent();
   const code = /pair \S+ (\S+)/u.exec(command ?? "")?.[1] ?? "";
@@ -168,6 +169,11 @@ test("screenshots of every screen", async () =>
       await openSection(page, section.link);
       await page.waitForTimeout(600);
       await page.screenshot({ path: path.join(folder, `${section.file}.png`) });
+    }
+    for (const settingsSection of SETTINGS_SCREENSHOT_SECTIONS) {
+      await page.getByRole("navigation", { name: "Settings" }).getByRole("link", { name: settingsSection.link }).click();
+      await page.waitForTimeout(400);
+      await page.screenshot({ path: path.join(folder, `${settingsSection.file}.png`) });
     }
     await openSection(page, "Runs");
     await page.getByRole("link", { name: "Stream a long answer" }).click();

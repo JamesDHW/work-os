@@ -4,27 +4,34 @@ import { useState, type ChangeEvent } from "react";
 import type { Standard } from "../../api/apiTypes.ts";
 import { apiClient } from "../../api/client.ts";
 import { describeFailure } from "../../api/describeFailure.ts";
-import { toReviewMode, toSaveStandardRequest, toStandardForm, type StandardForm, type StandardTextField } from "../standardForm.ts";
+import { showToast } from "../../ui/Toast/toasts.state.ts";
+import { toAutonomyLevel, toReviewMode, toSaveStandardRequest, toStandardForm, type StandardForm, type StandardTextField } from "../standardForm.ts";
+import { EDITOR_TABS, type EditorTab } from "../standards.constants.ts";
 
 type TextControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
 export type StandardEditorModel = {
   readonly form: StandardForm;
-  readonly errorMessage: string | null;
-  readonly savedMessage: string | null;
   readonly isBusy: boolean;
+  readonly activeTab: EditorTab;
+  readonly capabilityToAdd: string;
   readonly handleTextChange: (field: StandardTextField) => (event: ChangeEvent<TextControl>) => void;
   readonly handleReviewChange: (event: ChangeEvent<HTMLSelectElement>) => void;
-  readonly handleCapabilityToggle: (capabilityId: string) => (event: ChangeEvent<HTMLInputElement>) => void;
-  readonly handleSaveClick: () => Promise<void>;
+  readonly handleAutonomySelect: (value: string) => () => void;
+  readonly handleCapabilityToAddChange: (event: ChangeEvent<HTMLSelectElement>) => void;
+  readonly handleCapabilityAddClick: () => void;
+  readonly handleCapabilityRemove: (capabilityId: string) => () => void;
+  readonly handleTabSelect: (tabId: string) => () => void;
+  readonly handleSaveClick: () => void;
 };
 
 export const useStandardEditor = (workspaceId: string, standard: Standard): StandardEditorModel => {
   const router = useRouter();
   const [form, setForm] = useState<StandardForm>(() => toStandardForm(standard));
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [savedMessage, setSavedMessage] = useState<string | null>(null);
   const [isBusy, setIsBusy] = useState(false);
+  const [activeTab, setActiveTab] = useState<EditorTab>("criteria");
+  const [capabilityToAdd, setCapabilityToAdd] = useState("");
+  const change = (update: Partial<StandardForm>): void => setForm((previousForm) => ({ ...previousForm, ...update }));
 
   const save = async (): Promise<void> => {
     setIsBusy(true);
@@ -32,30 +39,31 @@ export const useStandardEditor = (workspaceId: string, standard: Standard): Stan
     const result = await apiClient.PUT("/api/w/{workspaceId}/standards/{standardId}", { params, body: toSaveStandardRequest(standard.id, form) });
     setIsBusy(false);
     const failure = describeFailure(result);
-    setErrorMessage(failure);
-    setSavedMessage(failure === null ? "Saved and committed to the workspace package." : null);
+    showToast(failure === null ? { tone: "success", message: `Saved ${standard.id} and committed it to the workspace package.` } : { tone: "danger", message: failure });
     await router.invalidate();
   };
 
-  const handleTextChange = (field: StandardTextField) => (event: ChangeEvent<TextControl>): void => {
-    const { value } = event.target;
-    setForm((previousForm) => ({ ...previousForm, [field]: value }));
+  const addCapability = (): void => {
+    if (capabilityToAdd.length === 0) return;
+    change({ capabilities: [...form.capabilities.filter((existing) => existing !== capabilityToAdd), capabilityToAdd] });
+    setCapabilityToAdd("");
   };
 
-  const handleReviewChange = (event: ChangeEvent<HTMLSelectElement>): void => {
-    const review = toReviewMode(event.target.value);
-    if (review === undefined) return;
-
-    setForm((previousForm) => ({ ...previousForm, review }));
+  return {
+    form,
+    isBusy,
+    activeTab,
+    capabilityToAdd,
+    handleTextChange: (field) => (event) => {
+      const { value } = event.target;
+      setForm((previousForm) => ({ ...previousForm, [field]: value }));
+    },
+    handleReviewChange: (event) => change({ review: toReviewMode(event.target.value) ?? form.review }),
+    handleAutonomySelect: (value) => () => change({ autonomy: toAutonomyLevel(value) ?? form.autonomy }),
+    handleCapabilityToAddChange: (event) => setCapabilityToAdd(event.target.value),
+    handleCapabilityAddClick: addCapability,
+    handleCapabilityRemove: (capabilityId) => () => change({ capabilities: form.capabilities.filter((existing) => existing !== capabilityId) }),
+    handleTabSelect: (tabId) => () => setActiveTab(EDITOR_TABS.find((tab) => tab.id === tabId)?.id ?? "criteria"),
+    handleSaveClick: () => void save(),
   };
-
-  const handleCapabilityToggle = (capabilityId: string) => (event: ChangeEvent<HTMLInputElement>): void => {
-    const { checked: isChecked } = event.target;
-    setForm((previousForm) => {
-      const capabilities = isChecked ? [...previousForm.capabilities, capabilityId] : previousForm.capabilities.filter((existingId) => existingId !== capabilityId);
-      return { ...previousForm, capabilities };
-    });
-  };
-
-  return { form, errorMessage, savedMessage, isBusy, handleTextChange, handleReviewChange, handleCapabilityToggle, handleSaveClick: save };
 };

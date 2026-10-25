@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as SignInIndexRouteImport } from './routes/signIn/index'
 import { Route as WWorkspaceIdRouteRouteImport } from './routes/w/$workspaceId/route'
 import { Route as WWorkspaceIdIndexRouteImport } from './routes/w/$workspaceId/index'
+import { Route as WWorkspaceIdSettingsRouteRouteImport } from './routes/w/$workspaceId/settings/route'
 import { Route as WWorkspaceIdInboxIndexRouteImport } from './routes/w/$workspaceId/inbox/index'
 import { Route as WWorkspaceIdProjectsIndexRouteImport } from './routes/w/$workspaceId/projects/index'
 import { Route as WWorkspaceIdRunsIndexRouteImport } from './routes/w/$workspaceId/runs/index'
@@ -21,6 +22,13 @@ import { Route as WWorkspaceIdStandardsIndexRouteImport } from './routes/w/$work
 import { Route as WWorkspaceIdInboxItemIdIndexRouteImport } from './routes/w/$workspaceId/inbox/$itemId/index'
 import { Route as WWorkspaceIdPProjectIdIndexRouteImport } from './routes/w/$workspaceId/p/$projectId/index'
 import { Route as WWorkspaceIdRunsRunIdIndexRouteImport } from './routes/w/$workspaceId/runs/$runId/index'
+import { Route as WWorkspaceIdSettingsApprovalsIndexRouteImport } from './routes/w/$workspaceId/settings/approvals/index'
+import { Route as WWorkspaceIdSettingsConnectionsIndexRouteImport } from './routes/w/$workspaceId/settings/connections/index'
+import { Route as WWorkspaceIdSettingsGeneralIndexRouteImport } from './routes/w/$workspaceId/settings/general/index'
+import { Route as WWorkspaceIdSettingsMachinesIndexRouteImport } from './routes/w/$workspaceId/settings/machines/index'
+import { Route as WWorkspaceIdSettingsModelsIndexRouteImport } from './routes/w/$workspaceId/settings/models/index'
+import { Route as WWorkspaceIdSettingsNotificationsIndexRouteImport } from './routes/w/$workspaceId/settings/notifications/index'
+import { Route as WWorkspaceIdSettingsPasskeysIndexRouteImport } from './routes/w/$workspaceId/settings/passkeys/index'
 import { Route as WWorkspaceIdStandardsStandardIdIndexRouteImport } from './routes/w/$workspaceId/standards/$standardId/index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -43,6 +51,12 @@ const WWorkspaceIdIndexRoute = WWorkspaceIdIndexRouteImport.update({
   path: '/',
   getParentRoute: () => WWorkspaceIdRouteRoute,
 } as any)
+const WWorkspaceIdSettingsRouteRoute =
+  WWorkspaceIdSettingsRouteRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => WWorkspaceIdRouteRoute,
+  } as any)
 const WWorkspaceIdInboxIndexRoute = WWorkspaceIdInboxIndexRouteImport.update({
   id: '/inbox/',
   path: '/inbox/',
@@ -61,9 +75,9 @@ const WWorkspaceIdRunsIndexRoute = WWorkspaceIdRunsIndexRouteImport.update({
 } as any)
 const WWorkspaceIdSettingsIndexRoute =
   WWorkspaceIdSettingsIndexRouteImport.update({
-    id: '/settings/',
-    path: '/settings/',
-    getParentRoute: () => WWorkspaceIdRouteRoute,
+    id: '/',
+    path: '/',
+    getParentRoute: () => WWorkspaceIdSettingsRouteRoute,
   } as any)
 const WWorkspaceIdStandardsIndexRoute =
   WWorkspaceIdStandardsIndexRouteImport.update({
@@ -89,6 +103,48 @@ const WWorkspaceIdRunsRunIdIndexRoute =
     path: '/runs/$runId/',
     getParentRoute: () => WWorkspaceIdRouteRoute,
   } as any)
+const WWorkspaceIdSettingsApprovalsIndexRoute =
+  WWorkspaceIdSettingsApprovalsIndexRouteImport.update({
+    id: '/approvals/',
+    path: '/approvals/',
+    getParentRoute: () => WWorkspaceIdSettingsRouteRoute,
+  } as any)
+const WWorkspaceIdSettingsConnectionsIndexRoute =
+  WWorkspaceIdSettingsConnectionsIndexRouteImport.update({
+    id: '/connections/',
+    path: '/connections/',
+    getParentRoute: () => WWorkspaceIdSettingsRouteRoute,
+  } as any)
+const WWorkspaceIdSettingsGeneralIndexRoute =
+  WWorkspaceIdSettingsGeneralIndexRouteImport.update({
+    id: '/general/',
+    path: '/general/',
+    getParentRoute: () => WWorkspaceIdSettingsRouteRoute,
+  } as any)
+const WWorkspaceIdSettingsMachinesIndexRoute =
+  WWorkspaceIdSettingsMachinesIndexRouteImport.update({
+    id: '/machines/',
+    path: '/machines/',
+    getParentRoute: () => WWorkspaceIdSettingsRouteRoute,
+  } as any)
+const WWorkspaceIdSettingsModelsIndexRoute =
+  WWorkspaceIdSettingsModelsIndexRouteImport.update({
+    id: '/models/',
+    path: '/models/',
+    getParentRoute: () => WWorkspaceIdSettingsRouteRoute,
+  } as any)
+const WWorkspaceIdSettingsNotificationsIndexRoute =
+  WWorkspaceIdSettingsNotificationsIndexRouteImport.update({
+    id: '/notifications/',
+    path: '/notifications/',
+    getParentRoute: () => WWorkspaceIdSettingsRouteRoute,
+  } as any)
+const WWorkspaceIdSettingsPasskeysIndexRoute =
+  WWorkspaceIdSettingsPasskeysIndexRouteImport.update({
+    id: '/passkeys/',
+    path: '/passkeys/',
+    getParentRoute: () => WWorkspaceIdSettingsRouteRoute,
+  } as any)
 const WWorkspaceIdStandardsStandardIdIndexRoute =
   WWorkspaceIdStandardsStandardIdIndexRouteImport.update({
     id: '/standards/$standardId/',
@@ -100,6 +156,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/w/$workspaceId': typeof WWorkspaceIdRouteRouteWithChildren
   '/signIn/': typeof SignInIndexRoute
+  '/w/$workspaceId/settings': typeof WWorkspaceIdSettingsRouteRouteWithChildren
   '/w/$workspaceId/': typeof WWorkspaceIdIndexRoute
   '/w/$workspaceId/inbox/': typeof WWorkspaceIdInboxIndexRoute
   '/w/$workspaceId/projects/': typeof WWorkspaceIdProjectsIndexRoute
@@ -109,6 +166,13 @@ export interface FileRoutesByFullPath {
   '/w/$workspaceId/inbox/$itemId/': typeof WWorkspaceIdInboxItemIdIndexRoute
   '/w/$workspaceId/p/$projectId/': typeof WWorkspaceIdPProjectIdIndexRoute
   '/w/$workspaceId/runs/$runId/': typeof WWorkspaceIdRunsRunIdIndexRoute
+  '/w/$workspaceId/settings/approvals/': typeof WWorkspaceIdSettingsApprovalsIndexRoute
+  '/w/$workspaceId/settings/connections/': typeof WWorkspaceIdSettingsConnectionsIndexRoute
+  '/w/$workspaceId/settings/general/': typeof WWorkspaceIdSettingsGeneralIndexRoute
+  '/w/$workspaceId/settings/machines/': typeof WWorkspaceIdSettingsMachinesIndexRoute
+  '/w/$workspaceId/settings/models/': typeof WWorkspaceIdSettingsModelsIndexRoute
+  '/w/$workspaceId/settings/notifications/': typeof WWorkspaceIdSettingsNotificationsIndexRoute
+  '/w/$workspaceId/settings/passkeys/': typeof WWorkspaceIdSettingsPasskeysIndexRoute
   '/w/$workspaceId/standards/$standardId/': typeof WWorkspaceIdStandardsStandardIdIndexRoute
 }
 export interface FileRoutesByTo {
@@ -123,6 +187,13 @@ export interface FileRoutesByTo {
   '/w/$workspaceId/inbox/$itemId': typeof WWorkspaceIdInboxItemIdIndexRoute
   '/w/$workspaceId/p/$projectId': typeof WWorkspaceIdPProjectIdIndexRoute
   '/w/$workspaceId/runs/$runId': typeof WWorkspaceIdRunsRunIdIndexRoute
+  '/w/$workspaceId/settings/approvals': typeof WWorkspaceIdSettingsApprovalsIndexRoute
+  '/w/$workspaceId/settings/connections': typeof WWorkspaceIdSettingsConnectionsIndexRoute
+  '/w/$workspaceId/settings/general': typeof WWorkspaceIdSettingsGeneralIndexRoute
+  '/w/$workspaceId/settings/machines': typeof WWorkspaceIdSettingsMachinesIndexRoute
+  '/w/$workspaceId/settings/models': typeof WWorkspaceIdSettingsModelsIndexRoute
+  '/w/$workspaceId/settings/notifications': typeof WWorkspaceIdSettingsNotificationsIndexRoute
+  '/w/$workspaceId/settings/passkeys': typeof WWorkspaceIdSettingsPasskeysIndexRoute
   '/w/$workspaceId/standards/$standardId': typeof WWorkspaceIdStandardsStandardIdIndexRoute
 }
 export interface FileRoutesById {
@@ -130,6 +201,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/w/$workspaceId': typeof WWorkspaceIdRouteRouteWithChildren
   '/signIn/': typeof SignInIndexRoute
+  '/w/$workspaceId/settings': typeof WWorkspaceIdSettingsRouteRouteWithChildren
   '/w/$workspaceId/': typeof WWorkspaceIdIndexRoute
   '/w/$workspaceId/inbox/': typeof WWorkspaceIdInboxIndexRoute
   '/w/$workspaceId/projects/': typeof WWorkspaceIdProjectsIndexRoute
@@ -139,6 +211,13 @@ export interface FileRoutesById {
   '/w/$workspaceId/inbox/$itemId/': typeof WWorkspaceIdInboxItemIdIndexRoute
   '/w/$workspaceId/p/$projectId/': typeof WWorkspaceIdPProjectIdIndexRoute
   '/w/$workspaceId/runs/$runId/': typeof WWorkspaceIdRunsRunIdIndexRoute
+  '/w/$workspaceId/settings/approvals/': typeof WWorkspaceIdSettingsApprovalsIndexRoute
+  '/w/$workspaceId/settings/connections/': typeof WWorkspaceIdSettingsConnectionsIndexRoute
+  '/w/$workspaceId/settings/general/': typeof WWorkspaceIdSettingsGeneralIndexRoute
+  '/w/$workspaceId/settings/machines/': typeof WWorkspaceIdSettingsMachinesIndexRoute
+  '/w/$workspaceId/settings/models/': typeof WWorkspaceIdSettingsModelsIndexRoute
+  '/w/$workspaceId/settings/notifications/': typeof WWorkspaceIdSettingsNotificationsIndexRoute
+  '/w/$workspaceId/settings/passkeys/': typeof WWorkspaceIdSettingsPasskeysIndexRoute
   '/w/$workspaceId/standards/$standardId/': typeof WWorkspaceIdStandardsStandardIdIndexRoute
 }
 export interface FileRouteTypes {
@@ -147,6 +226,7 @@ export interface FileRouteTypes {
     | '/'
     | '/w/$workspaceId'
     | '/signIn/'
+    | '/w/$workspaceId/settings'
     | '/w/$workspaceId/'
     | '/w/$workspaceId/inbox/'
     | '/w/$workspaceId/projects/'
@@ -156,6 +236,13 @@ export interface FileRouteTypes {
     | '/w/$workspaceId/inbox/$itemId/'
     | '/w/$workspaceId/p/$projectId/'
     | '/w/$workspaceId/runs/$runId/'
+    | '/w/$workspaceId/settings/approvals/'
+    | '/w/$workspaceId/settings/connections/'
+    | '/w/$workspaceId/settings/general/'
+    | '/w/$workspaceId/settings/machines/'
+    | '/w/$workspaceId/settings/models/'
+    | '/w/$workspaceId/settings/notifications/'
+    | '/w/$workspaceId/settings/passkeys/'
     | '/w/$workspaceId/standards/$standardId/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -170,12 +257,20 @@ export interface FileRouteTypes {
     | '/w/$workspaceId/inbox/$itemId'
     | '/w/$workspaceId/p/$projectId'
     | '/w/$workspaceId/runs/$runId'
+    | '/w/$workspaceId/settings/approvals'
+    | '/w/$workspaceId/settings/connections'
+    | '/w/$workspaceId/settings/general'
+    | '/w/$workspaceId/settings/machines'
+    | '/w/$workspaceId/settings/models'
+    | '/w/$workspaceId/settings/notifications'
+    | '/w/$workspaceId/settings/passkeys'
     | '/w/$workspaceId/standards/$standardId'
   id:
     | '__root__'
     | '/'
     | '/w/$workspaceId'
     | '/signIn/'
+    | '/w/$workspaceId/settings'
     | '/w/$workspaceId/'
     | '/w/$workspaceId/inbox/'
     | '/w/$workspaceId/projects/'
@@ -185,6 +280,13 @@ export interface FileRouteTypes {
     | '/w/$workspaceId/inbox/$itemId/'
     | '/w/$workspaceId/p/$projectId/'
     | '/w/$workspaceId/runs/$runId/'
+    | '/w/$workspaceId/settings/approvals/'
+    | '/w/$workspaceId/settings/connections/'
+    | '/w/$workspaceId/settings/general/'
+    | '/w/$workspaceId/settings/machines/'
+    | '/w/$workspaceId/settings/models/'
+    | '/w/$workspaceId/settings/notifications/'
+    | '/w/$workspaceId/settings/passkeys/'
     | '/w/$workspaceId/standards/$standardId/'
   fileRoutesById: FileRoutesById
 }
@@ -224,6 +326,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WWorkspaceIdIndexRouteImport
       parentRoute: typeof WWorkspaceIdRouteRoute
     }
+    '/w/$workspaceId/settings': {
+      id: '/w/$workspaceId/settings'
+      path: '/settings'
+      fullPath: '/w/$workspaceId/settings'
+      preLoaderRoute: typeof WWorkspaceIdSettingsRouteRouteImport
+      parentRoute: typeof WWorkspaceIdRouteRoute
+    }
     '/w/$workspaceId/inbox/': {
       id: '/w/$workspaceId/inbox/'
       path: '/inbox'
@@ -247,10 +356,10 @@ declare module '@tanstack/react-router' {
     }
     '/w/$workspaceId/settings/': {
       id: '/w/$workspaceId/settings/'
-      path: '/settings'
+      path: '/'
       fullPath: '/w/$workspaceId/settings/'
       preLoaderRoute: typeof WWorkspaceIdSettingsIndexRouteImport
-      parentRoute: typeof WWorkspaceIdRouteRoute
+      parentRoute: typeof WWorkspaceIdSettingsRouteRoute
     }
     '/w/$workspaceId/standards/': {
       id: '/w/$workspaceId/standards/'
@@ -280,6 +389,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WWorkspaceIdRunsRunIdIndexRouteImport
       parentRoute: typeof WWorkspaceIdRouteRoute
     }
+    '/w/$workspaceId/settings/approvals/': {
+      id: '/w/$workspaceId/settings/approvals/'
+      path: '/approvals'
+      fullPath: '/w/$workspaceId/settings/approvals/'
+      preLoaderRoute: typeof WWorkspaceIdSettingsApprovalsIndexRouteImport
+      parentRoute: typeof WWorkspaceIdSettingsRouteRoute
+    }
+    '/w/$workspaceId/settings/connections/': {
+      id: '/w/$workspaceId/settings/connections/'
+      path: '/connections'
+      fullPath: '/w/$workspaceId/settings/connections/'
+      preLoaderRoute: typeof WWorkspaceIdSettingsConnectionsIndexRouteImport
+      parentRoute: typeof WWorkspaceIdSettingsRouteRoute
+    }
+    '/w/$workspaceId/settings/general/': {
+      id: '/w/$workspaceId/settings/general/'
+      path: '/general'
+      fullPath: '/w/$workspaceId/settings/general/'
+      preLoaderRoute: typeof WWorkspaceIdSettingsGeneralIndexRouteImport
+      parentRoute: typeof WWorkspaceIdSettingsRouteRoute
+    }
+    '/w/$workspaceId/settings/machines/': {
+      id: '/w/$workspaceId/settings/machines/'
+      path: '/machines'
+      fullPath: '/w/$workspaceId/settings/machines/'
+      preLoaderRoute: typeof WWorkspaceIdSettingsMachinesIndexRouteImport
+      parentRoute: typeof WWorkspaceIdSettingsRouteRoute
+    }
+    '/w/$workspaceId/settings/models/': {
+      id: '/w/$workspaceId/settings/models/'
+      path: '/models'
+      fullPath: '/w/$workspaceId/settings/models/'
+      preLoaderRoute: typeof WWorkspaceIdSettingsModelsIndexRouteImport
+      parentRoute: typeof WWorkspaceIdSettingsRouteRoute
+    }
+    '/w/$workspaceId/settings/notifications/': {
+      id: '/w/$workspaceId/settings/notifications/'
+      path: '/notifications'
+      fullPath: '/w/$workspaceId/settings/notifications/'
+      preLoaderRoute: typeof WWorkspaceIdSettingsNotificationsIndexRouteImport
+      parentRoute: typeof WWorkspaceIdSettingsRouteRoute
+    }
+    '/w/$workspaceId/settings/passkeys/': {
+      id: '/w/$workspaceId/settings/passkeys/'
+      path: '/passkeys'
+      fullPath: '/w/$workspaceId/settings/passkeys/'
+      preLoaderRoute: typeof WWorkspaceIdSettingsPasskeysIndexRouteImport
+      parentRoute: typeof WWorkspaceIdSettingsRouteRoute
+    }
     '/w/$workspaceId/standards/$standardId/': {
       id: '/w/$workspaceId/standards/$standardId/'
       path: '/standards/$standardId'
@@ -290,12 +448,46 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface WWorkspaceIdSettingsRouteRouteChildren {
+  WWorkspaceIdSettingsIndexRoute: typeof WWorkspaceIdSettingsIndexRoute
+  WWorkspaceIdSettingsApprovalsIndexRoute: typeof WWorkspaceIdSettingsApprovalsIndexRoute
+  WWorkspaceIdSettingsConnectionsIndexRoute: typeof WWorkspaceIdSettingsConnectionsIndexRoute
+  WWorkspaceIdSettingsGeneralIndexRoute: typeof WWorkspaceIdSettingsGeneralIndexRoute
+  WWorkspaceIdSettingsMachinesIndexRoute: typeof WWorkspaceIdSettingsMachinesIndexRoute
+  WWorkspaceIdSettingsModelsIndexRoute: typeof WWorkspaceIdSettingsModelsIndexRoute
+  WWorkspaceIdSettingsNotificationsIndexRoute: typeof WWorkspaceIdSettingsNotificationsIndexRoute
+  WWorkspaceIdSettingsPasskeysIndexRoute: typeof WWorkspaceIdSettingsPasskeysIndexRoute
+}
+
+const WWorkspaceIdSettingsRouteRouteChildren: WWorkspaceIdSettingsRouteRouteChildren =
+  {
+    WWorkspaceIdSettingsIndexRoute: WWorkspaceIdSettingsIndexRoute,
+    WWorkspaceIdSettingsApprovalsIndexRoute:
+      WWorkspaceIdSettingsApprovalsIndexRoute,
+    WWorkspaceIdSettingsConnectionsIndexRoute:
+      WWorkspaceIdSettingsConnectionsIndexRoute,
+    WWorkspaceIdSettingsGeneralIndexRoute:
+      WWorkspaceIdSettingsGeneralIndexRoute,
+    WWorkspaceIdSettingsMachinesIndexRoute:
+      WWorkspaceIdSettingsMachinesIndexRoute,
+    WWorkspaceIdSettingsModelsIndexRoute: WWorkspaceIdSettingsModelsIndexRoute,
+    WWorkspaceIdSettingsNotificationsIndexRoute:
+      WWorkspaceIdSettingsNotificationsIndexRoute,
+    WWorkspaceIdSettingsPasskeysIndexRoute:
+      WWorkspaceIdSettingsPasskeysIndexRoute,
+  }
+
+const WWorkspaceIdSettingsRouteRouteWithChildren =
+  WWorkspaceIdSettingsRouteRoute._addFileChildren(
+    WWorkspaceIdSettingsRouteRouteChildren,
+  )
+
 interface WWorkspaceIdRouteRouteChildren {
+  WWorkspaceIdSettingsRouteRoute: typeof WWorkspaceIdSettingsRouteRouteWithChildren
   WWorkspaceIdIndexRoute: typeof WWorkspaceIdIndexRoute
   WWorkspaceIdInboxIndexRoute: typeof WWorkspaceIdInboxIndexRoute
   WWorkspaceIdProjectsIndexRoute: typeof WWorkspaceIdProjectsIndexRoute
   WWorkspaceIdRunsIndexRoute: typeof WWorkspaceIdRunsIndexRoute
-  WWorkspaceIdSettingsIndexRoute: typeof WWorkspaceIdSettingsIndexRoute
   WWorkspaceIdStandardsIndexRoute: typeof WWorkspaceIdStandardsIndexRoute
   WWorkspaceIdInboxItemIdIndexRoute: typeof WWorkspaceIdInboxItemIdIndexRoute
   WWorkspaceIdPProjectIdIndexRoute: typeof WWorkspaceIdPProjectIdIndexRoute
@@ -304,11 +496,11 @@ interface WWorkspaceIdRouteRouteChildren {
 }
 
 const WWorkspaceIdRouteRouteChildren: WWorkspaceIdRouteRouteChildren = {
+  WWorkspaceIdSettingsRouteRoute: WWorkspaceIdSettingsRouteRouteWithChildren,
   WWorkspaceIdIndexRoute: WWorkspaceIdIndexRoute,
   WWorkspaceIdInboxIndexRoute: WWorkspaceIdInboxIndexRoute,
   WWorkspaceIdProjectsIndexRoute: WWorkspaceIdProjectsIndexRoute,
   WWorkspaceIdRunsIndexRoute: WWorkspaceIdRunsIndexRoute,
-  WWorkspaceIdSettingsIndexRoute: WWorkspaceIdSettingsIndexRoute,
   WWorkspaceIdStandardsIndexRoute: WWorkspaceIdStandardsIndexRoute,
   WWorkspaceIdInboxItemIdIndexRoute: WWorkspaceIdInboxItemIdIndexRoute,
   WWorkspaceIdPProjectIdIndexRoute: WWorkspaceIdPProjectIdIndexRoute,

@@ -9,6 +9,10 @@ import type { WorkOsError } from "@work-os/shared/WorkOsError";
 
 export type ModelAliases = Readonly<Record<string, string>>;
 
+export type StandardSettings = {
+  readonly criteriaLineBudget: number;
+};
+
 export type WorkspacePackages = {
   readonly ensurePackage: (workspace: Workspace) => Promise<string | WorkOsError>;
   readonly readRevision: (workspaceId: WorkspaceId) => Promise<string | WorkOsError>;
@@ -25,4 +29,5 @@ export type WorkspacePackages = {
   readonly readSkill: (workspaceId: WorkspaceId, name: string) => Promise<Skill | NotFoundError | WorkOsError>;
   readonly readModelAliases: (workspaceId: WorkspaceId) => Promise<ModelAliases | WorkOsError>;
   readonly saveDefaultModel: (workspaceId: WorkspaceId, model: string) => Promise<WorkOsError | undefined>;
+  readonly readStandardSettings: (workspaceId: WorkspaceId) => Promise<StandardSettings | WorkOsError>;
 };
