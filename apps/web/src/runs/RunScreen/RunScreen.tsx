@@ -1,6 +1,7 @@
 import type { FC } from "react";
 
-import type { Capability, ModelSummary, Observation, Project, RunDetail, RunUsage, SpeechStatus } from "#web/api/apiTypes.ts";
+import type { Capability, ModelSummary, Observation, Project, Runner, RunDetail, RunUsage, SpeechStatus } from "#web/api/apiTypes.ts";
+import { findOfflineMachine } from "../findOfflineMachine.ts";
 import { isActiveRun } from "../isActiveRun.ts";
 import { MessageBox } from "../MessageBox/MessageBox.tsx";
 import { RunHeader } from "../RunHeader/RunHeader.tsx";
@@ -18,9 +19,10 @@ export type RunScreenProps = {
   readonly observations: readonly Observation[];
   readonly models: readonly ModelSummary[];
   readonly speech: SpeechStatus;
+  readonly runners: readonly Runner[];
 };
 
-export const RunScreen: FC<RunScreenProps> = ({ workspaceId, detail, capabilities, projects, usage, observations, models, speech }) => {
+export const RunScreen: FC<RunScreenProps> = ({ workspaceId, detail, capabilities, projects, usage, observations, models, speech, runners }) => {
   const { run } = detail;
   const model = useRunScreen(workspaceId, run.id);
   const isActive = isActiveRun(run);
@@ -28,7 +30,7 @@ export const RunScreen: FC<RunScreenProps> = ({ workspaceId, detail, capabilitie
 
   return (
     <div className={runPage}>
-      <RunHeader workspaceId={workspaceId} run={run} projectName={projectName} isStopping={model.isStopping} onStop={model.handleStop} />
+      <RunHeader workspaceId={workspaceId} run={run} projectName={projectName} isStopping={model.isStopping} onStop={model.handleStop} offlineMachine={findOfflineMachine(run, projects, runners)?.name ?? null} />
       <div className={runBody}>
         <div className={conversationColumn}>
           <Transcript entries={detail.transcript} streamingText={detail.streamingText} isWorking={run.state.status === "running"} />

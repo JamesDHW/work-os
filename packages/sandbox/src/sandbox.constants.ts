@@ -6,6 +6,7 @@ export const EGRESS_GATEWAY_CONTAINER = "work-os-egress-gateway";
 export const EGRESS_PROXY_PORT = 3128;
 export const EGRESS_CONTROL_PORT = 3129;
 export const RUN_LABEL = "work-os.run";
+export const WORKSPACE_LABEL = "work-os.workspace";
 export const MANIFEST_SKIPPED_FOLDERS: readonly string[] = [".git", "node_modules"];
 export const HASHED_FILE_SIZE_LIMIT = 5_000_000;
 export const DOCKER_COMMAND_TIMEOUT_SECONDS = 120;

@@ -16,4 +16,6 @@ export const createHostDriver = (manifestStore: Pick<ManifestStore, "readProject
     return runProcess({ ...input, command: "bash", arguments: ["-c", input.command], cwd: input.cwd ?? projectPath });
   },
   stop: async () => undefined,
+  // The host driver runs in the project folder itself: there is nothing to remove.
+  sweep: async () => [],
 });

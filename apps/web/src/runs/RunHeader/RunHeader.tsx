@@ -20,9 +20,11 @@ export type RunHeaderProps = {
   readonly projectName: string;
   readonly isStopping: boolean;
   readonly onStop: () => void;
+  /** The machine the run waits on, when it is offline (D79). */
+  readonly offlineMachine: string | null;
 };
 
-export const RunHeader: FC<RunHeaderProps> = ({ workspaceId, run, projectName, isStopping, onStop }) => (
+export const RunHeader: FC<RunHeaderProps> = ({ workspaceId, run, projectName, isStopping, onStop, offlineMachine }) => (
   <header className={runHeader}>
     <nav className={crumbs} aria-label="Breadcrumb">
       <Link className={crumbLink} to="/w/$workspaceId/runs" params={{ workspaceId }}>
@@ -47,6 +49,11 @@ export const RunHeader: FC<RunHeaderProps> = ({ workspaceId, run, projectName, i
         {run.standardId}
       </Chip>
       <Chip icon="folder">{projectName}</Chip>
+      {offlineMachine === null ? null : (
+        <Chip tone="warning" icon="machine" title="The run continues when the machine reconnects.">
+          {`Machine offline: ${offlineMachine}`}
+        </Chip>
+      )}
       <TriggerLabel workspaceId={workspaceId} trigger={run.trigger} />
       <span className={metaSeparator}>·</span>
       <span>

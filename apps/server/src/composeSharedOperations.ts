@@ -4,6 +4,7 @@ import { createCloseRunItems, type CloseRunItems } from "@work-os/core/inbox/clo
 import { createNotifyBlockingItem } from "@work-os/core/notifications/notifyBlockingItem";
 import { createRecordObservation, type RecordObservation } from "@work-os/core/observations/recordObservation";
 import { createAwaitRunDecision, type AwaitRunDecision } from "@work-os/core/runs/awaitRunDecision";
+import { createSweepRunnerEnvironments, type SweepRunnerEnvironments } from "@work-os/core/runners/sweepRunnerEnvironments";
 import { createStopRunEnvironment, type StopRunEnvironment } from "@work-os/core/runs/stopRunEnvironment";
 import { createTransitionRun, type TransitionRun } from "@work-os/core/runs/transitionRun";
 import { createRecordWorkOsSignal, type RecordWorkOsSignal } from "@work-os/core/triggers/recordWorkOsSignal";
@@ -18,6 +19,7 @@ export type SharedOperations = {
   readonly transitionRun: TransitionRun;
   readonly awaitRunDecision: AwaitRunDecision;
   readonly stopRunEnvironment: StopRunEnvironment;
+  readonly sweepRunnerEnvironments: SweepRunnerEnvironments;
   readonly findConnectionSecret: FindConnectionSecret;
 };
 
@@ -36,6 +38,7 @@ export const composeSharedOperations = (context: ServerContext): SharedOperation
     transitionRun,
     awaitRunDecision: createAwaitRunDecision({ ...stores, inboxWaiters, openInboxItem, transitionRun }),
     stopRunEnvironment: createStopRunEnvironment({ runnerGateway: context.runnerHub, logger }),
+    sweepRunnerEnvironments: createSweepRunnerEnvironments({ runStore: stores.runStore, runnerGateway: context.runnerHub, logger }),
     findConnectionSecret: createFindConnectionSecret({ connectionStore: stores.connectionStore, secretVault: context.secretVault }),
   };
 };

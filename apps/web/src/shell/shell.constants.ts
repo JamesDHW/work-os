@@ -15,7 +15,7 @@ export const RUN_ROUTE_ID = "/w/$workspaceId/runs/$runId/";
 export const ROUTES_BY_EVENT = {
   runUpdated: ["/w/$workspaceId/", "/w/$workspaceId/runs/", "/w/$workspaceId/p/$projectId/", RUN_ROUTE_ID, "/w/$workspaceId/inbox/$itemId/"],
   inboxUpdated: [WORKSPACE_ROUTE_ID, "/w/$workspaceId/", "/w/$workspaceId/inbox/", "/w/$workspaceId/inbox/$itemId/"],
-  runnersUpdated: ["/w/$workspaceId/", "/w/$workspaceId/setup/", "/w/$workspaceId/projects/", "/w/$workspaceId/p/$projectId/", "/w/$workspaceId/settings/machines/"],
+  runnersUpdated: ["/w/$workspaceId/", "/w/$workspaceId/setup/", "/w/$workspaceId/projects/", "/w/$workspaceId/p/$projectId/", "/w/$workspaceId/settings/machines/", RUN_ROUTE_ID],
   projectsUpdated: [WORKSPACE_ROUTE_ID, "/w/$workspaceId/", "/w/$workspaceId/setup/", "/w/$workspaceId/projects/", "/w/$workspaceId/p/$projectId/", "/w/$workspaceId/runs/"],
   catalogueUpdated: [WORKSPACE_ROUTE_ID, "/w/$workspaceId/standards/", "/w/$workspaceId/standards/$standardId/", "/w/$workspaceId/runs/", "/w/$workspaceId/settings/models/", "/w/$workspaceId/settings/connections/", "/w/$workspaceId/settings/approvals/", RUN_ROUTE_ID],
   homeUpdated: ["/w/$workspaceId/"],

@@ -6,6 +6,7 @@ import { writeLine } from "../writeLine.ts";
 import { checkConnections, checkPackages } from "./checkWorkspace.ts";
 import { checkDocker, checkEgressImage, checkSecretMasking } from "./checkDocker.ts";
 import { checkNetworkRules } from "./checkNetworkRules.ts";
+import { checkRunContainers } from "./checkRunContainers.ts";
 import { checkNodeVersion } from "./checkNodeVersion.ts";
 import { checkSpeech } from "./checkSpeech.ts";
 import { checkRunnerPairing } from "./checkRunnerPairing.ts";
@@ -41,6 +42,7 @@ export const runDoctor = async (input: DoctorInput): Promise<boolean> => {
     await checkDocker(),
     await checkEgressImage(),
     await checkSecretMasking(),
+    await checkRunContainers(),
     await checkRunnerPairing(input.runnerDataDirectory),
     server,
     ...(await checkWorkspace(input, server)),

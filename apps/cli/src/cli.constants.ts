@@ -96,3 +96,6 @@ Profiles live in ~/.work-os/<name>/. "default" is used unless --profile or WORK_
 export const SPEECH_POLL_MILLISECONDS = 1_000;
 
 export const BYTES_PER_MEGABYTE = 1_048_576;
+
+/** The label the runner puts on every run container (packages/sandbox, D79). */
+export const RUN_CONTAINER_LABEL = "work-os.run";

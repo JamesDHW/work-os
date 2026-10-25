@@ -54,7 +54,7 @@ export const createRunnerHub = (dependencies: CreateRunnerHubDependencies): Runn
 
   const isOnline = (runnerId: RunnerId): boolean => connections.find(runnerId) !== undefined;
 
-  return { request, attach: connections.attach, detach, receive, isOnline };
+  return { request, attach: connections.attach, detach, receive, isOnline, listOnlineRunnerIds: connections.listRunnerIds };
 };
 
 const deliverReply = (pendingRequests: PendingRequests, pending: PendingRequest, reply: RunnerReply): void => {

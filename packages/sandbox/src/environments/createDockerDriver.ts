@@ -5,6 +5,8 @@ import { mkdir, writeFile } from "fs/promises";
 import { join } from "path";
 
 import { findRunContainer } from "../docker/findRunContainer.ts";
+import { listRunContainers } from "../docker/listRunContainers.ts";
+import { removeRunContainer } from "../docker/removeRunContainer.ts";
 import { runDockerExpectingSuccess } from "../docker/runDocker.ts";
 import { collectFolderSecrets } from "../egress/collectFolderSecrets.ts";
 import type { EgressController, EgressGrant } from "../egress/EgressController.ts";
@@ -20,7 +22,8 @@ export type DockerDriverOptions = {
   readonly egressController: EgressController;
 };
 
-// Each run's container is found by its work-os.run label on every call, so a runner restart loses nothing.
+// Each run's container is found by its work-os.run label on every call, so a runner restart loses nothing; the
+// server sweeps away the containers of ended runs when the runner connects and every ten minutes (D79).
 export const createDockerDriver = (options: DockerDriverOptions): EnvironmentDriver => {
   return {
     prepare: async (input) => {
@@ -36,13 +39,22 @@ export const createDockerDriver = (options: DockerDriverOptions): EnvironmentDri
       const dockerArguments = ["exec", "--interactive", "--workdir", input.cwd ?? WORKSPACE_MOUNT_PATH, containerId, "bash", "-c", input.command];
       return runProcess({ command: "docker", arguments: dockerArguments, timeoutSeconds: input.timeoutSeconds, onOutput: input.onOutput, stdin: input.stdin });
     },
+    // Stopped containers too (D79): one that exited on its own would otherwise stay on the machine for good.
     stop: async (runId) => {
-      const containerId = await findRunContainer(runId);
-      if (containerId instanceof WorkOsError) return undefined;
+      const containers = await listRunContainers(runId);
+      if (containers instanceof WorkOsError) return containers;
 
-      await options.egressController.revoke(containerId);
-      const removed = await runDockerExpectingSuccess(["rm", "--force", containerId]);
-      return removed instanceof WorkOsError ? removed : undefined;
+      const removed = await Promise.all(containers.map(async (container) => removeRunContainer(options.egressController, container)));
+      return removed.find((outcome) => outcome instanceof WorkOsError);
+    },
+    sweep: async (activeRunIds) => {
+      const containers = await listRunContainers();
+      if (containers instanceof WorkOsError) return containers;
+
+      const active = new Set(activeRunIds);
+      const orphans = containers.filter((container) => !active.has(container.runId));
+      await Promise.all(orphans.map(async (container) => removeRunContainer(options.egressController, container)));
+      return [...new Set(orphans.map((container) => container.runId))];
     },
   };
 };
@@ -116,7 +128,7 @@ const writeRunFile = async (runsDirectory: string, runId: RunId, fileName: strin
 const writeEffectiveConfig = async (runsDirectory: string, input: PrepareEnvironmentInput, caCertificatePath: string | null): Promise<string | WorkOsError> => {
   const runDirectory = join(runsDirectory, input.runId);
   const configPath = join(runDirectory, "devcontainer.json");
-  const effective = composeEffectiveDevcontainer({ devcontainer: input.devcontainer, projectPath: input.projectPath, runId: input.runId, caCertificatePath });
+  const effective = composeEffectiveDevcontainer({ devcontainer: input.devcontainer, projectPath: input.projectPath, runId: input.runId, workspaceId: input.workspaceId ?? null, caCertificatePath });
   const written = await tryCatchAsync(async () => {
     await mkdir(runDirectory, { recursive: true });
     await writeFile(configPath, JSON.stringify(effective, null, 2));

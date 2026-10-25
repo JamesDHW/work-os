@@ -28,6 +28,10 @@ export const createSandbox = (parts: SandboxParts): Sandbox => ({
         const stopped = await parts.driver.stop(request.runId);
         return stopped ?? { kind: "stopEnvironment" };
       }
+      case "sweepEnvironments": {
+        const removedRunIds = await parts.driver.sweep(request.activeRunIds);
+        return removedRunIds instanceof WorkOsError ? removedRunIds : { kind: "sweepEnvironments", removedRunIds };
+      }
       case "exec": {
         const outcome = await parts.driver.exec({ ...request, onOutput });
         return outcome instanceof WorkOsError ? outcome : { kind: "exec", ...outcome };

@@ -6,6 +6,7 @@ import type { ProtectRunSecrets } from "../egress/protectRunSecrets.ts";
 import type { RunnerGateway } from "../runners/RunnerGateway.ts";
 import type { Logger } from "../system/Logger.ts";
 import type { AgentRuntime } from "./AgentRuntime.ts";
+import type { StopRunEnvironment } from "./stopRunEnvironment.ts";
 import type { TransitionRun } from "./transitionRun.ts";
 
 export type RunMessage = {
@@ -19,6 +20,7 @@ type PrepareRunDependencies = {
   readonly transitionRun: TransitionRun;
   readonly logger: Logger;
   readonly protectRunSecrets: ProtectRunSecrets;
+  readonly stopRunEnvironment: StopRunEnvironment;
 };
 
 export type PrepareRun = (run: Run, message: RunMessage) => Promise<undefined>;
@@ -30,6 +32,8 @@ export const createPrepareRun = (dependencies: PrepareRunDependencies): PrepareR
 
     dependencies.logger.error("Run preparation failed.", { runId: run.id, message: started.message });
     await dependencies.transitionRun({ run, event: { kind: "failed", message: started.message } });
+    // D79: the container may have come up before the step that failed (the agent, or a runner request that timed out).
+    await dependencies.stopRunEnvironment(run);
     return undefined;
   };
 };
@@ -41,6 +45,7 @@ const startEnvironmentAndAgent = async (dependencies: PrepareRunDependencies, ru
   const environment = await dependencies.runnerGateway.request(run.spec.project.runnerId, {
     kind: "prepareEnvironment",
     runId: run.id,
+    workspaceId: run.workspaceId,
     projectPath: run.spec.project.path,
     devcontainer: run.spec.environment.devcontainer,
     egress: run.spec.environment.egress,

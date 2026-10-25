@@ -1,5 +1,5 @@
 import type { SecretProtection } from "../egress/SecretProtection.ts";
-import type { RunId } from "../identifiers/Identifiers.ts";
+import type { RunId, WorkspaceId } from "../identifiers/Identifiers.ts";
 import type { JsonObject } from "../json/Json.ts";
 
 export type HostCredential = {
@@ -11,6 +11,8 @@ export type RunnerRequest =
   | {
       readonly kind: "prepareEnvironment";
       readonly runId: RunId;
+      /** Labels the container (D79); absent from servers before phase 3. */
+      readonly workspaceId?: WorkspaceId | undefined;
       readonly projectPath: string;
       readonly devcontainer: JsonObject;
       readonly egress: readonly string[];
@@ -18,6 +20,8 @@ export type RunnerRequest =
       readonly secretProtection?: SecretProtection | undefined;
     }
   | { readonly kind: "stopEnvironment"; readonly runId: RunId }
+  /** D79: remove every run container on the machine whose run is not one of these. */
+  | { readonly kind: "sweepEnvironments"; readonly activeRunIds: readonly RunId[] }
   | {
       readonly kind: "exec";
       readonly runId: RunId;

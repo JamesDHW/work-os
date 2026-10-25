@@ -36,7 +36,7 @@ export const composeRunOperations = (context: ServerContext, shared: SharedOpera
   const { stores, clock, randomSource, logger, eventBus, inboxWaiters } = context;
   const runnerGateway = context.runnerHub;
   const protectRunSecrets = createProtectRunSecrets({ ...stores, capabilityRegistry: context.capabilityRegistry, secretVault: context.secretVault, randomSource });
-  const prepareRun = createPrepareRun({ runnerGateway, agentRuntime, transitionRun: shared.transitionRun, logger, protectRunSecrets });
+  const prepareRun = createPrepareRun({ runnerGateway, agentRuntime, transitionRun: shared.transitionRun, stopRunEnvironment: shared.stopRunEnvironment, logger, protectRunSecrets });
   const composeRunSpecForProject = createComposeRunSpecForProject({ ...stores, workspacePackages: context.workspacePackages });
   const routeInboxAnswer = createRouteRunInboxAnswer({
     replyToWaitingRun: createReplyToWaitingRun({ ...stores, ...shared, agentRuntime }),

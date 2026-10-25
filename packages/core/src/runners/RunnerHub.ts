@@ -23,4 +23,6 @@ export type RunnerHub = RunnerGateway & {
   readonly attach: (runnerId: RunnerId, connection: RunnerConnection) => void;
   readonly detach: (runnerId: RunnerId, connection: RunnerConnection) => void;
   readonly receive: (reply: RunnerReply) => void;
+  /** The machines connected now (D79: the periodic sweep visits each). */
+  readonly listOnlineRunnerIds: () => readonly RunnerId[];
 };

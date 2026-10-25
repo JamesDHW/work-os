@@ -6,6 +6,7 @@ import type { Logger } from "../system/Logger.ts";
 import type { SystemClock } from "../system/SystemClock.ts";
 import type { RunnerConnection, RunnerHub } from "./RunnerHub.ts";
 import type { RunnerStore } from "./RunnerStore.ts";
+import type { SweepRunnerEnvironments } from "./sweepRunnerEnvironments.ts";
 
 export type RunnerSession = {
   readonly disconnect: () => Promise<undefined>;
@@ -17,6 +18,7 @@ type ConnectRunnerDependencies = {
   readonly eventBus: Pick<EventBus, "publish">;
   readonly logger: Logger;
   readonly clock: SystemClock;
+  readonly sweepRunnerEnvironments: SweepRunnerEnvironments;
 };
 
 export type ConnectRunner = (runner: Runner, connection: RunnerConnection) => Promise<RunnerSession>;
@@ -26,6 +28,7 @@ export const createConnectRunner = (dependencies: ConnectRunnerDependencies): Co
     dependencies.runnerHub.attach(runner.id, connection);
     await markSeen(dependencies, runner);
     dependencies.logger.info("Runner connected.", { runnerId: runner.id, name: runner.name });
+    void dependencies.sweepRunnerEnvironments(runner.id);
 
     const disconnect = async (): Promise<undefined> => {
       dependencies.runnerHub.detach(runner.id, connection);

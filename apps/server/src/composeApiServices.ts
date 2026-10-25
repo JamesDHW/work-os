@@ -90,7 +90,7 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
       pairingCodes: context.pairingCodes,
       pairRunner: createPairRunner({ ...stores, pairingCodes: context.pairingCodes, eventBus, randomSource, clock }),
       authenticateRunner: createAuthenticateRunner({ ...stores, randomSource }),
-      connectRunner: createConnectRunner({ ...stores, runnerHub: context.runnerHub, eventBus, logger, clock }),
+      connectRunner: createConnectRunner({ ...stores, runnerHub: context.runnerHub, eventBus, logger, clock, sweepRunnerEnvironments: shared.sweepRunnerEnvironments }),
       runnerHub: context.runnerHub,
       listRunners: createListRunners({ ...stores, runnerGateway }),
       listRunnerFolders: createListRunnerFolders({ ...stores, runnerGateway }),

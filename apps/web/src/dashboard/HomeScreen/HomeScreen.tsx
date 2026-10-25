@@ -56,7 +56,7 @@ export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems,
           )}
           <section className={sideSection} aria-label="Moving">
             <SectionLabel count={activeRuns.length}>Moving</SectionLabel>
-            <RunList workspaceId={workspaceId} runs={activeRuns} projects={projects} emptyText="Nothing is running." />
+            <RunList workspaceId={workspaceId} runs={activeRuns} projects={projects} runners={runners} emptyText="Nothing is running." />
           </section>
           <section className={sideSection} aria-label="Signals">
             <SectionLabel>Signals</SectionLabel>

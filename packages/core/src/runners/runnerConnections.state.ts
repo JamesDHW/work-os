@@ -7,6 +7,7 @@ export type RunnerConnections = {
   readonly attach: (runnerId: RunnerId, connection: RunnerConnection) => void;
   readonly detach: (runnerId: RunnerId, connection: RunnerConnection) => boolean;
   readonly find: (runnerId: RunnerId) => RunnerConnection | undefined;
+  readonly listRunnerIds: () => readonly RunnerId[];
 };
 
 export const createRunnerConnections = (): RunnerConnections => {
@@ -24,5 +25,6 @@ export const createRunnerConnections = (): RunnerConnections => {
       return true;
     },
     find: (runnerId) => connections.get(runnerId),
+    listRunnerIds: () => [...connections.keys()],
   };
 };

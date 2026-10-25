@@ -4,6 +4,7 @@ import { tryCatchAsync } from "@work-os/shared/tryCatch";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
 import type { TriggerOperations } from "./composeTriggerOperations.ts";
+import { ENVIRONMENT_SWEEP_MILLISECONDS } from "./server.constants.ts";
 import { createTickGuard } from "./schedulerTicks.state.ts";
 
 export type Scheduler = {
@@ -12,6 +13,8 @@ export type Scheduler = {
 
 type SchedulerOptions = {
   readonly triggers: Pick<TriggerOperations, "evaluateSchedules" | "pollTriggerSources">;
+  /** D79: every machine connected now removes the containers of ended runs, every ten minutes. */
+  readonly sweepEnvironments: () => Promise<undefined>;
   readonly clock: SystemClock;
   readonly logger: Logger;
   readonly tickSeconds: number;
@@ -37,9 +40,11 @@ export const startScheduler = (options: SchedulerOptions): Scheduler => {
   };
 
   const interval = setInterval(() => void tick(), options.tickSeconds * 1000);
+  const sweeps = setInterval(() => void options.sweepEnvironments(), ENVIRONMENT_SWEEP_MILLISECONDS);
   return {
     stop: () => {
       clearInterval(interval);
+      clearInterval(sweeps);
       return undefined;
     },
   };

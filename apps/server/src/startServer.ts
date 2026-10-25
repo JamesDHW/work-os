@@ -100,6 +100,10 @@ export const composeServer = async (config: ServerConfig, logger: Logger): Promi
     opened.close();
     return undefined;
   };
-  const startBackgroundWork = (): Scheduler => startScheduler({ triggers, clock: context.clock, logger, tickSeconds: config.schedulerTickSeconds });
+  const sweepEnvironments = async (): Promise<undefined> => {
+    await Promise.all(context.runnerHub.listOnlineRunnerIds().map(async (runnerId) => shared.sweepRunnerEnvironments(runnerId)));
+    return undefined;
+  };
+  const startBackgroundWork = (): Scheduler => startScheduler({ triggers, sweepEnvironments, clock: context.clock, logger, tickSeconds: config.schedulerTickSeconds });
   return { ...createRootApp(services, config.webDistDirectory), resumeActiveRuns: runs.resumeActiveRuns, startBackgroundWork, close };
 };

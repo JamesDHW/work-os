@@ -18,13 +18,13 @@ export type TranscriptProps = {
 };
 
 export const Transcript: FC<TranscriptProps> = ({ entries, streamingText, isWorking, emptyText }) => {
-  const model = useTranscript(entries.length + (streamingText?.length ?? 0));
   const isEmpty = entries.length === 0 && streamingText === null;
+  const model = useTranscript(isEmpty);
   if (isEmpty) return <EmptyState>{isWorking ? "The agent is starting…" : (emptyText ?? "The agent has not said anything yet.")}</EmptyState>;
 
   return (
-    <div ref={model.scrollRef} className={scrollContainer} onScroll={model.handleScroll} data-testid="transcript">
-      <ol className={transcript}>
+    <div ref={model.scrollRef} className={scrollContainer} data-testid="transcript">
+      <ol ref={model.contentRef} className={transcript}>
         {entries.map((entry) => (
           <li key={entry.id} className={entryRecipe({ role: entry.role, isError: entry.isError })}>
             <TranscriptText entry={entry} />

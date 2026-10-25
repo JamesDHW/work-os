@@ -82,7 +82,8 @@ test("the transcript keeps its scroll position while a run streams", async () =>
     })()`);
     const scrolledTo = await readTranscript(page, "(transcript.scrollTo({ top: 80 }), transcript.scrollTop)");
     await expect.poll(async () => Number(await page.evaluate("window.workOsRunUpdates")), { timeout: RUN_TIMEOUT_MS }).toBeGreaterThanOrEqual(2);
-    await page.waitForTimeout(400);
+    // Two frames: the last update has rendered and its ResizeObserver callback has run (D79's deterministic follow).
+    await page.evaluate("new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))");
 
     expect(await readTranscript(page, "transcript.scrollTop")).toBe(scrolledTo);
     expect(await page.evaluate("window.scrollY")).toBe(0);
