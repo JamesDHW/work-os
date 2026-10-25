@@ -284,3 +284,7 @@ Built autonomously from `docs/plans/2026-10-25-overnight-build.md`. Decisions D5
 - **Schedules in your time zone.** Crons are read in the server's local time; check that a "0 9 * * 1" trigger fires at 09:00 on the Mac.
 - **The project summary step** costs one `fast`-tier call per completed run. Set `fast` to a small local model if you do not want it on your default model.
 - **Light theme** on the new screens (Triggers, setup, Settings sections); screenshots here are dark only.
+
+## Phase 2 — 2026-10-25
+
+Work from `docs/plans/2026-10-25-phase-2.md`, on `overnight-build` after the phase 1 report commit. Decisions are D62–D67 (from the plan's table) and D68 (the implicit Home package, which phase 1 recorded as D62 and which was renumbered so the plan's numbers hold).

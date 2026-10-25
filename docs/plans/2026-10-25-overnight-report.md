@@ -1,6 +1,6 @@
 # work-os — overnight build report (2026-10-25)
 
-Built from `docs/plans/2026-10-25-overnight-build.md` on the `overnight-build` branch (14 commits after `59a1c0a`). Every commit passed `pnpm typecheck`, `./node_modules/.bin/architecture-check`, `pnpm test`, `pnpm smoke` and `pnpm e2e` before it was made. Details, deviations and decisions on the way are in `BUILD-NOTES.md` under "Overnight build — 2026-10-25"; decisions are D54–D62 in `DECISIONS.md`.
+Built from `docs/plans/2026-10-25-overnight-build.md` on the `overnight-build` branch (14 commits after `59a1c0a`). Every commit passed `pnpm typecheck`, `./node_modules/.bin/architecture-check`, `pnpm test`, `pnpm smoke` and `pnpm e2e` before it was made. Details, deviations and decisions on the way are in `BUILD-NOTES.md` under "Overnight build — 2026-10-25"; decisions are D54–D61 and D68 in `DECISIONS.md`.
 
 ## Look at this first
 
