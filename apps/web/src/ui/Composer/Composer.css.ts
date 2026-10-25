@@ -32,6 +32,8 @@ export const composerInput = style({
 
 export const composerBar = style({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: vars.space.sm });
 
-export const composerSlot = style({ display: "flex", alignItems: "center", gap: vars.space.xs, minWidth: 0 });
+
+// The right slot wraps its pickers above the send button on a phone rather than running under it.
+export const composerSlot = style({ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", alignItems: "center", gap: vars.space.xs, minWidth: 0 });
 
 export const composerInterim = style({ margin: 0, padding: `0 ${vars.space.xs}`, color: vars.color.faint, fontSize: vars.fontSize.sm, fontStyle: "italic" });
