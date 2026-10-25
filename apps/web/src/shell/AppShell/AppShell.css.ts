@@ -1,34 +1,30 @@
 import { style } from "@vanilla-extract/css";
+import { recipe } from "@vanilla-extract/recipes";
 
 import { vars } from "../../ui/theme.css.ts";
+import { BREAKPOINTS } from "../../ui/breakpoints.constants.ts";
 
-export const shell = style({
-  display: "grid",
-  gridTemplateColumns: `${vars.size.sidebar} minmax(0, 1fr)`,
-  height: "100%",
-  "@media": { "screen and (max-width: 720px)": { gridTemplateColumns: "minmax(0, 1fr)", gridTemplateRows: "auto minmax(0, 1fr)" } },
+export const shellRecipe = recipe({
+  base: {
+    display: "grid",
+    gridTemplateAreas: '"top top" "rail main"',
+    gridTemplateRows: `${vars.layout.topBar} minmax(0, 1fr)`,
+    gridTemplateColumns: `${vars.layout.sideRail} minmax(0, 1fr)`,
+    height: "100%",
+    "@media": { [BREAKPOINTS.compact]: { gridTemplateColumns: `${vars.layout.sideRailCollapsed} minmax(0, 1fr)` } },
+  },
+  variants: {
+    isRailCollapsed: { true: { gridTemplateColumns: `${vars.layout.sideRailCollapsed} minmax(0, 1fr)` }, false: {} },
+  },
 });
-
-export const sidebar = style({
-  background: vars.color.panel,
-  borderRight: `1px solid ${vars.color.line}`,
-  padding: vars.space.md,
-  display: "flex",
-  flexDirection: "column",
-  gap: vars.space.xs,
-  "@media": { "screen and (max-width: 720px)": { flexDirection: "row", flexWrap: "wrap", borderRight: "none", borderBottom: `1px solid ${vars.color.line}` } },
-});
-
-export const brand = style({ fontFamily: vars.font.display, fontWeight: 700, padding: vars.space.sm, color: vars.color.ink });
-
-export const workspaceLabel = style({ color: vars.color.ink3, fontSize: vars.size.small, padding: `0 ${vars.space.sm} ${vars.space.md}` });
-
-export const footer = style({ marginTop: "auto", display: "flex", gap: vars.space.xs });
 
 export const main = style({
-  padding: vars.space.xl,
-  height: "100%",
+  gridArea: "main",
   minWidth: 0,
+  minHeight: 0,
   overflowY: "auto",
-  "@media": { "screen and (max-width: 720px)": { padding: vars.space.md } },
+  padding: `${vars.space.xl} ${vars.space.xxl}`,
+  "@media": { [BREAKPOINTS.compact]: { padding: vars.space.md } },
 });
+
+export const mainInner = style({ maxWidth: vars.layout.content, height: "100%", margin: "0 auto" });

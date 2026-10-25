@@ -1,14 +1,19 @@
-import { style } from "@vanilla-extract/css";
+import { recipe } from "@vanilla-extract/recipes";
 
 import { vars } from "../theme.css.ts";
 
-export const card = style({
-  background: vars.color.card,
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: vars.radius.md,
-  padding: vars.space.lg,
-  boxShadow: vars.shadow.card,
-  display: "flex",
-  flexDirection: "column",
-  gap: vars.space.md,
+export const cardRecipe = recipe({
+  base: {
+    background: vars.color.surface,
+    border: `1px solid ${vars.color.border}`,
+    borderRadius: vars.radius.card,
+    display: "flex",
+    flexDirection: "column",
+    gap: vars.space.md,
+    minWidth: 0,
+  },
+  variants: {
+    padding: { regular: { padding: vars.space.lg }, none: { padding: 0, overflow: "hidden" } },
+  },
+  defaultVariants: { padding: "regular" },
 });

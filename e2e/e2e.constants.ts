@@ -5,3 +5,12 @@ export const E2E_SETUP_CODE = "E2E-SETUP-CODE";
 export const E2E_SERVER_URL = `http://localhost:${E2E_PORT}`;
 
 export const RUN_TIMEOUT_MS = 60_000;
+
+export const SCREENSHOT_SECTIONS = [
+  { link: "Home", file: "home" },
+  { link: "Inbox", file: "inbox" },
+  { link: "Runs", file: "runs" },
+  { link: "Standards", file: "standards" },
+  { link: "Projects", file: "projects" },
+  { link: "Settings", file: "settings" },
+] as const;

@@ -1,5 +1,10 @@
 import type { FC, TextareaHTMLAttributes } from "react";
 
-import { multiline } from "./Field.css.ts";
+import { code, multiline } from "./Field.css.ts";
 
-export const TextArea: FC<TextareaHTMLAttributes<HTMLTextAreaElement>> = ({ ...textAreaProps }) => <textarea {...textAreaProps} className={multiline} />;
+export type TextAreaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
+  /** Monospace, for Markdown sources, commands and payloads. */
+  readonly isCode?: boolean;
+};
+
+export const TextArea: FC<TextAreaProps> = ({ isCode, ...textAreaProps }) => <textarea {...textAreaProps} className={isCode === true ? code : multiline} />;

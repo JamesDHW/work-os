@@ -1,9 +1,9 @@
-import { harbourDark } from "@work-os/design-tokens/harbourDark";
-import { harbourLight } from "@work-os/design-tokens/harbourLight";
+import { vercelDark } from "@work-os/design-tokens/vercelDark";
+import { vercelLight } from "@work-os/design-tokens/vercelLight";
 import { createGlobalTheme, createGlobalThemeContract } from "@vanilla-extract/css";
 
-export const vars = createGlobalThemeContract(harbourDark, (_value, path) => `work-os-${path.join("-")}`);
+export const vars = createGlobalThemeContract(vercelDark, (_value, path) => `work-os-${path.join("-")}`);
 
-createGlobalTheme(":root", vars, harbourDark);
-createGlobalTheme('[data-theme="dark"]', vars, harbourDark);
-createGlobalTheme('[data-theme="light"]', vars, harbourLight);
+createGlobalTheme(":root", vars, vercelDark);
+createGlobalTheme('[data-theme="dark"]', vars, vercelDark);
+createGlobalTheme('[data-theme="light"]', vars, vercelLight);

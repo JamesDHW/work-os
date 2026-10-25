@@ -4,7 +4,7 @@ import { mkdir, mkdtemp, readFile, writeFile } from "fs/promises";
 import { tmpdir } from "os";
 import path from "path";
 
-import { E2E_SERVER_URL, E2E_SETUP_CODE, RUN_TIMEOUT_MS } from "./e2e.constants.ts";
+import { E2E_SERVER_URL, E2E_SETUP_CODE, RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS } from "./e2e.constants.ts";
 
 // The core loop through the browser: first-run setup, pairing a machine, adding a project, a run that changes a file,
 // and accepting its review from the inbox. The server runs a scripted model; the runner uses the host driver.
@@ -150,4 +150,20 @@ test("choosing an option fills the reply and only Send answers", async () =>
     await expect(page.locator("section", { hasText: "Which file should I write?" }).getByLabel("Reply")).toHaveCount(0);
     await question.getByRole("link", { name: "Open the run" }).click();
     await expect(page.getByText("todo.md please").first()).toBeVisible();
+  }));
+
+// Screenshots of every screen for the build report, only when WORK_OS_SCREENSHOTS names a folder.
+test("screenshots of every screen", async () =>
+  withSignedInPage(async (page) => {
+    const folder = process.env["WORK_OS_SCREENSHOTS"];
+    test.skip(folder === undefined, "Set WORK_OS_SCREENSHOTS to a folder to capture screenshots.");
+    if (folder === undefined) return;
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.evaluate("localStorage.setItem('work-os.theme', 'dark'); document.documentElement.dataset.theme = 'dark'");
+    for (const section of SCREENSHOT_SECTIONS) {
+      await openSection(page, section.link);
+      await page.waitForTimeout(600);
+      await page.screenshot({ path: path.join(folder, `${section.file}.png`) });
+    }
   }));

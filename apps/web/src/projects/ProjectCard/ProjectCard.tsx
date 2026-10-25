@@ -19,7 +19,7 @@ export const ProjectCard: FC<ProjectCardProps> = ({ workspaceId, project, runner
       <Link className={projectLink} to="/w/$workspaceId/p/$projectId" params={{ workspaceId, projectId: project.id }}>
         {project.name}
       </Link>
-      <StatusBadge tone={runner?.isOnline === true ? "ok" : "queued"} label={runner?.name ?? "Unknown machine"} />
+      <StatusBadge tone={runner?.isOnline === true ? "success" : "neutral"} label={runner?.name ?? "Unknown machine"} />
     </Stack>
     <span className={projectPath}>{project.location.path}</span>
     <span className={projectPath}>environment: {project.environmentId}</span>

@@ -22,9 +22,9 @@ export const sideColumn = style({ display: "flex", flexDirection: "column", gap:
 
 export const capabilityChip = style({
   fontFamily: vars.font.mono,
-  fontSize: vars.size.small,
+  fontSize: vars.fontSize.xs,
   padding: `2px ${vars.space.sm}`,
-  border: `1px solid ${vars.color.line2}`,
+  border: `1px solid ${vars.color.borderStrong}`,
   borderRadius: vars.radius.sm,
-  color: vars.color.ink2,
+  color: vars.color.muted,
 });

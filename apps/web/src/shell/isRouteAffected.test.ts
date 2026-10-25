@@ -17,7 +17,11 @@ describe("isRouteAffected", () => {
   });
 
   it("leaves routes alone that show nothing the events change", () => {
-    expect(isRouteAffected(layout, [{ kind: "runUpdated", runId: "run-1" }, { kind: "inboxUpdated", runId: null }])).toBe(false);
+    expect(isRouteAffected(layout, [{ kind: "runUpdated", runId: "run-1" }])).toBe(false);
     expect(isRouteAffected(runsList, [{ kind: "runnersUpdated", runId: null }])).toBe(false);
+  });
+
+  it("reloads the workspace layout for its pending count when the inbox changes", () => {
+    expect(isRouteAffected(layout, [{ kind: "inboxUpdated", runId: null }])).toBe(true);
   });
 });

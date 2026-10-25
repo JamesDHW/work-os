@@ -29,7 +29,7 @@ export const MachinesSection: FC<MachinesSectionProps> = ({ workspaceId, runners
             <span>
               {runner.name} <span className={settingsMeta}>({runner.platform})</span>
             </span>
-            <StatusBadge tone={runner.isOnline ? "ok" : "queued"} label={runner.isOnline ? "Online" : "Offline"} />
+            <StatusBadge tone={runner.isOnline ? "success" : "neutral"} label={runner.isOnline ? "Online" : "Offline"} />
           </li>
         ))}
       </ul>

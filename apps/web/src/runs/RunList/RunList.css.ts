@@ -10,14 +10,14 @@ export const runRow = style({
   alignItems: "center",
   gap: vars.space.md,
   padding: `${vars.space.sm} ${vars.space.md}`,
-  background: vars.color.card,
-  border: `1px solid ${vars.color.line}`,
-  borderRadius: vars.radius.md,
-  color: vars.color.ink,
+  background: vars.color.raised,
+  border: `1px solid ${vars.color.border}`,
+  borderRadius: vars.radius.control,
+  color: vars.color.text,
   textDecoration: "none",
-  selectors: { "&:hover": { borderColor: vars.color.line2 } },
+  selectors: { "&:hover": { borderColor: vars.color.borderStrong } },
 });
 
 export const runText = style({ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" });
 
-export const runMeta = style({ color: vars.color.ink3, fontSize: vars.size.small, whiteSpace: "nowrap" });
+export const runMeta = style({ color: vars.color.faint, fontSize: vars.fontSize.xs, whiteSpace: "nowrap" });

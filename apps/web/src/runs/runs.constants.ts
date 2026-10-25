@@ -3,14 +3,14 @@ import type { StatusTone } from "../ui/StatusBadge/StatusBadge.tsx";
 export type RunStatus = "preparing" | "running" | "waiting" | "checking" | "reviewing" | "completed" | "failed" | "stopped";
 
 export const RUN_STATUS_TONES = {
-  preparing: "queued",
-  running: "run",
-  waiting: "review",
-  checking: "run",
-  reviewing: "review",
-  completed: "ok",
+  preparing: "neutral",
+  running: "info",
+  waiting: "warning",
+  checking: "info",
+  reviewing: "warning",
+  completed: "success",
   failed: "danger",
-  stopped: "queued",
+  stopped: "neutral",
 } as const satisfies Readonly<Record<RunStatus, StatusTone>>;
 
 export const RUN_STATUS_LABELS = {
@@ -46,10 +46,10 @@ export const CHANGE_LABELS = {
 } as const;
 
 export const CALL_STATUS_TONES = {
-  pending: "review",
-  succeeded: "ok",
+  pending: "warning",
+  succeeded: "success",
   failed: "danger",
-  refused: "queued",
+  refused: "neutral",
 } as const satisfies Readonly<Record<"pending" | "succeeded" | "failed" | "refused", StatusTone>>;
 
 export const MESSAGE_MODE_LABELS = {

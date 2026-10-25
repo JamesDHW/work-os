@@ -15,7 +15,13 @@ const RunsRoute: FC = () => {
   return <RunsScreen workspaceId={workspaceId} runs={loaded.value.runs} projects={loaded.value.projects} standards={loaded.value.standards} />;
 };
 
+export type RunsSearch = {
+  /** A standard id: opens the start-run dialog with it chosen (from the command palette). */
+  readonly start?: string;
+};
+
 export const Route = createFileRoute("/w/$workspaceId/runs/")({
+  validateSearch: (search: Record<string, unknown>): RunsSearch => (typeof search["start"] === "string" ? { start: search["start"] } : {}),
   loader: async ({ params }) => {
     const path = { path: { workspaceId: params.workspaceId } };
     const [runs, projects, standards] = await Promise.all([

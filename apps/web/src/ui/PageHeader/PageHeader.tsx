@@ -1,11 +1,11 @@
 import type { FC, ReactNode } from "react";
 
 import { Heading, MutedText } from "../Heading/Heading.tsx";
-import { pageHeader, titles } from "./PageHeader.css.ts";
+import { pageActions, pageHeader, titles } from "./PageHeader.css.ts";
 
 export type PageHeaderProps = {
   readonly title: string;
-  readonly description?: string;
+  readonly description?: ReactNode;
   readonly actions?: ReactNode;
 };
 
@@ -15,6 +15,6 @@ export const PageHeader: FC<PageHeaderProps> = ({ title, description, actions })
       <Heading level="page">{title}</Heading>
       {description === undefined ? null : <MutedText>{description}</MutedText>}
     </div>
-    {actions}
+    {actions === undefined ? null : <div className={pageActions}>{actions}</div>}
   </header>
 );

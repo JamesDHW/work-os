@@ -1,12 +1,19 @@
 import type { FC } from "react";
 
-import { statusBadgeRecipe } from "./StatusBadge.css.ts";
+import { Dot, type Tone } from "../Dot/Dot.tsx";
+import { statusBadge } from "./StatusBadge.css.ts";
 
-export type StatusTone = "ok" | "review" | "run" | "danger" | "queued";
+export type StatusTone = Tone;
 
 export type StatusBadgeProps = {
   readonly tone: StatusTone;
   readonly label: string;
+  readonly isPulsing?: boolean;
 };
 
-export const StatusBadge: FC<StatusBadgeProps> = ({ tone, label }) => <span className={statusBadgeRecipe({ tone: tone })}>{label}</span>;
+export const StatusBadge: FC<StatusBadgeProps> = ({ tone, label, isPulsing }) => (
+  <span className={statusBadge}>
+    <Dot tone={tone} isPulsing={isPulsing ?? false} />
+    {label}
+  </span>
+);

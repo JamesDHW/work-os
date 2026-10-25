@@ -18,7 +18,7 @@ export const InboxItemCard: FC<InboxItemCardProps> = ({ workspaceId, inboxItem }
   <Card>
     <Stack direction="row" justify="between">
       <Stack direction="row" gap="sm">
-        <StatusBadge tone={inboxItem.isBlocking ? "review" : "queued"} label={KIND_LABELS[inboxItem.payload.kind]} />
+        <StatusBadge tone={inboxItem.isBlocking ? "warning" : "neutral"} label={KIND_LABELS[inboxItem.payload.kind]} />
         <span className={title}>{inboxItem.title}</span>
       </Stack>
       <span className={meta}>{new Date(inboxItem.createdAt).toLocaleString()}</span>

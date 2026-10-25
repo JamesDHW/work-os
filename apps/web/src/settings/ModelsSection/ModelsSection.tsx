@@ -38,7 +38,7 @@ export const ModelsSection: FC<ModelsSectionProps> = ({ workspaceId, providers, 
               {provider.name} <span className={settingsMeta}>({provider.id} · {PROVIDER_KIND_LABELS[provider.kind]}{provider.baseUrl === null ? "" : ` · ${provider.baseUrl}`})</span>
             </span>
             <Stack direction="row" gap="sm">
-              <StatusBadge tone={provider.hasApiKey ? "ok" : "queued"} label={credentialLabel(provider)} />
+              <StatusBadge tone={provider.hasApiKey ? "success" : "neutral"} label={credentialLabel(provider)} />
               {provider.source === "settings" ? (
                 <Button tone="ghost" onClick={model.handleRemoveClick(provider.id)}>
                   Remove

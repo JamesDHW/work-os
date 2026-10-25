@@ -18,3 +18,10 @@ minimumReleaseAgeExclude:
 
 # Exact versions for every added dependency (STYLE.md §10).
 savePrefix: ""
+
+# geist ships the Geist fonts for Next.js and declares next as a peer; work-os only uses its font files.
+packageExtensions:
+  geist:
+    peerDependenciesMeta:
+      next:
+        optional: true

@@ -6,4 +6,4 @@ export const connectionList = style({ listStyle: "none", margin: 0, padding: 0, 
 
 export const connectionRow = style({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: vars.space.md });
 
-export const connectionMeta = style({ color: vars.color.ink3, fontSize: vars.size.small });
+export const connectionMeta = style({ color: vars.color.faint, fontSize: vars.fontSize.xs });

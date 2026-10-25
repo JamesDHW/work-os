@@ -4,6 +4,14 @@ import { emptyState } from "./EmptyState.css.ts";
 
 export type EmptyStateProps = {
   readonly children: ReactNode;
+  /** One primary action, when there is an obvious next step. */
+  readonly action?: ReactNode;
 };
 
-export const EmptyState: FC<EmptyStateProps> = ({ children }) => <div className={emptyState}>{children}</div>;
+/** A quiet, centred sentence. No dashed boxes. */
+export const EmptyState: FC<EmptyStateProps> = ({ children, action }) => (
+  <div className={emptyState}>
+    <span>{children}</span>
+    {action}
+  </div>
+);

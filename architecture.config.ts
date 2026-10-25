@@ -203,7 +203,17 @@ export default defineArchitecture({
       exclude: TESTS,
       dependencies: {
         internal: ["webUi", "designTokens"],
-        external: [...REACT, ...VANILLA_EXTRACT, "@radix-ui/react-dropdown-menu", "@radix-ui/react-popover", "@radix-ui/react-dialog", "@tabler/icons-react", "react-markdown", "remark-gfm"],
+        external: [
+          ...REACT,
+          ...VANILLA_EXTRACT,
+          "@radix-ui/react-dropdown-menu",
+          "@radix-ui/react-popover",
+          "@radix-ui/react-dialog",
+          "@tabler/icons-react",
+          "react-markdown",
+          "remark-gfm",
+          "geist-fonts/**",
+        ],
       },
     },
 

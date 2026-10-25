@@ -1,0 +1,1 @@
+export const TOAST_LIFETIME_MILLISECONDS = 5000;
