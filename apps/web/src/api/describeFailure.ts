@@ -4,14 +4,13 @@ type FailedResponse = {
   readonly response: Response;
 };
 
-const readErrorMessage = (body: unknown): string | undefined => {
-  const hasError = typeof body === "object" && body !== null && "error" in body;
-  if (!hasError) return undefined;
+const readErrorMessage = (body: unknown): string | undefined => (hasErrorMessage(body) ? body.error.message : undefined);
 
-  const { error } = body;
-  const hasMessage = typeof error === "object" && error !== null && "message" in error;
-  return hasMessage && typeof error.message === "string" ? error.message : undefined;
-};
+const hasErrorMessage = (value: unknown): value is { readonly error: { readonly message: string } } =>
+  isObjectWith(value, "error") && isObjectWith(value.error, "message") && typeof value.error.message === "string";
+
+const isObjectWith = <Key extends string>(value: unknown, key: Key): value is Readonly<Record<Key, unknown>> =>
+  typeof value === "object" && value !== null && key in value;
 
 export const describeFailure = (result: FailedResponse): string | null => {
   if (result.response.ok) return null;

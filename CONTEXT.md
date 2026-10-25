@@ -326,7 +326,9 @@ An **inbox item** is anything that needs a principal's attention. Items are gene
 | Agent run | question (`ask_user`), capability approval, review request, escalation |
 | External (via Signals, later) | Slack mention, email, Linear assignment, PR review request |
 
-Each item has a requester (human or agent), an ask (question, approval, review, FYI), whether it is **blocking** something, and a cost of waiting. Answers route back to the source: answering an agent resolves its pending hook; answering a Slack message produces a draft reply that a capability sends.
+Each item has a requester (human or agent), an ask (question, approval, review, FYI), whether it is **blocking** something, and a cost of waiting.
+
+**Since D72 (phase 3) the inbox holds only what needs a person:** a **Question** (the run needs information: `ask_user`, an escalation) or an **Approval** (the run needs permission: capability approvals and reviews). Blocking is a sort key, not a kind. FYI notes are signals on Home, and an item closes on its own when its run stops, fails or is deleted. This supersedes the asks listed above and the external examples, which arrive as signals and become drafts that ask for approval. Answers route back to the source: answering an agent resolves its pending hook; answering a Slack message produces a draft reply that a capability sends.
 
 ## 5.13 Trigger
 

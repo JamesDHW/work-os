@@ -99,6 +99,15 @@
 | D68 | The Home package is always installed | `home` is an implicit bundled package in every workspace's chain |
 | D69 | HTTPS inspection is opt-in per environment | The gateway always masks plain HTTP; it decrypts HTTPS only for environments with `inspectTls`, until verified with Docker |
 | D70 | The CLI signs itself in with a sign-in code | On the server's machine the CLI writes a one-time code, exchanges it for a session and keeps that in the profile (mode 600) |
+| D71 | Three kinds of extension | Built-ins are always present (every `bundled/*`); plugins are third-party code added in Settings → Packages and the only use of `extends`; content is Markdown with frontmatter. No new configuration files |
+| D72 | The inbox holds only what needs James | Two kinds, Question and Approval (reviews are approvals); FYI leaves the inbox for signals on Home; items close with their run |
+| D73 | Standards and skills are workspace-level | A project binds standards and supplies local parameters; a "project-specific" standard is one bound to a single project |
+| D74 | One file per project | `projects/<id>/PROJECT.md` (frontmatter configuration, body = summary) beside `notes/*.md`; migrated on start |
+| D75 | The project selector is a scope | `?project=` scopes Home's context, Inbox, Runs, Signals, Standards and Start a run; it never navigates |
+| D76 | Workspaces are created in the app | Each with its own package, memory, Home conversation, connections and triggers; providers are server-level, tiers per workspace |
+| D77 | Network rules borrow three practices | Named host groups, policy tests on an environment, and rules authored from the request log |
+| D78 | Speech stays on James's machines | On-device Whisper on the server (`@huggingface/transformers`, no remote models), fetched once by `work-os models fetch-speech`; no browser speech API |
+| D79 | Every run's container is torn down | At the run's end, by an orphan sweep at runner start and every 10 minutes; containers labelled with run and workspace ids |
 
 ---
 
@@ -819,3 +828,101 @@ Taken with `docs/plans/2026-10-25-phase-2.md`. The implicit Home package, record
 
 **Status:** Accepted, 2026-10-25.
 
+## Decisions of 2026-10-25 (phase 3)
+
+Taken with `docs/plans/2026-10-25-phase-3.md`.
+
+### D71 — Three kinds of extension
+
+**Context.** Phase 2 made connectors packages that a workspace opted into through `extends` in `workos.yaml`. Existing workspaces were created with `[base, github]`, so Slack, email and calendar did not appear until James edited a file. Built-in behaviour behind an opt-in is a configuration step nobody wants.
+
+**Decision.** There are three kinds of extension, and each has one home:
+
+- **Built-ins** — connection kinds and their capabilities, trigger sources, the Home agent, the speech service. Present in every workspace with no opt-in: every `bundled/*` package is implicit (`IMPLICIT_PACKAGES`).
+- **Plugins** — third-party packages of code added through Settings → Packages. `extends` in `workos.yaml` exists only for them.
+- **Content** — standards, agents, skills, memory and project files: Markdown with frontmatter, one file per thing, edited in the app.
+
+No other configuration files are introduced. A new setting goes into one of these three places or into the database.
+
+**Consequences.** `DEFAULT_EXTENDS` is removed; bundled names in an existing `extends` are dropped on start (anything else is kept). Settings → Packages shows **Built in** (read-only) and **Plugins** (add, update, remove). `sdk`'s README documents the three kinds.
+
+**Status:** Accepted, 2026-10-25. Supersedes the opt-in part of D68 (Home was the first implicit package; now all bundled packages are).
+
+### D72 — The inbox holds only what needs James
+
+**Context.** The inbox mixed questions, approvals, reviews, escalations and FYI notes. FYI items asked for nothing, so they diluted the one list meant to hold what waits on him, and items of a stopped run stayed open with nothing to answer them.
+
+**Decision.** Two open kinds:
+
+- **Question** — the run needs information (`ask_user`, an escalation).
+- **Approval** — the run needs permission (capability approvals, and reviews, which approve the run's output).
+
+Filters All · Questions · Approvals · Handled, default All. "Blocking" is a sort key and a chip, not a kind. FYI leaves the inbox: informational items are **signals** shown on Home. An item whose run stops, fails or is deleted closes on its own ("run stopped", "run failed", "run deleted") into Handled; items of finished runs can be dismissed; a live question cannot.
+
+**Consequences.** Items record `closedAt` and `closedReason` (`answered`, `runStopped`, `runFailed`, `runDeleted`, `dismissed`). Existing FYI items become signals and close. `workos.inbox.note` and `observe` triggers write signals. Push only notifies open blocking items. Supersedes the kinds table in `CONTEXT.md` §5.12.
+
+**Status:** Accepted, 2026-10-25.
+
+### D73 — Standards and skills are workspace-level, always
+
+**Context.** Some standards only make sense for one repository (release notes for one product), which invited "project standards" and with them two places to look for judgement.
+
+**Decision.** Standards are reusable judgement and skills reusable procedure; both live in the workspace. A project **binds** standards and supplies local parameters (checks, environment, connections, egress, local criteria). A "project-specific" standard is one bound to a single project; it lives in `standards/` like any other. A procedure that applies to one project is a project note, not a skill; recurrence across projects is the signal to promote it. Agent presets carry no project knowledge (D02).
+
+**Consequences.** Bindings are written in `PROJECT.md` (D74). Composing a run resolves the standard with the project's binding and records where each value came from. The Home agent proposes promoting a note to a skill when the same topic appears in two projects' notes.
+
+**Status:** Accepted, 2026-10-25.
+
+### D74 — One file per project
+
+**Context.** A project's configuration was spread over a database row, a JSON settings column and `projects/<id>/summary.md`.
+
+**Decision.** `projects/<projectId>/PROJECT.md` in the workspace package: frontmatter for the machine, folder, environment, connections, `standards:` bindings with their local parameters and routing hints (`github.repository`, `slack.channel`); the body is the summary the end-of-run step maintains (≤ 40 lines). `notes/*.md` sit beside it. The database row stays for ids and the machine link; the file is the source of truth for everything else.
+
+**Consequences.** Migrated on start from the row, its settings and `summary.md`. Validated with zod on load and by `doctor`. `GET/PUT /projects/{id}/file` for the editor.
+
+**Status:** Accepted, 2026-10-25.
+
+### D75 — The project selector is a scope
+
+**Decision.** The top bar's project selector scopes the app instead of navigating: Home's agent gets `PROJECT.md` and notes in context (never the folder), Inbox, Runs and Signals filter to the project, Standards lists bound standards first, and Start a run defaults to it. "All projects" is the chief-of-staff view. The scope lives in the URL (`?project=`), so links carry it, and defaults from the last choice in this browser.
+
+**Status:** Accepted, 2026-10-25.
+
+### D76 — Workspaces are created in the app
+
+**Decision.** `POST /api/workspaces` creates a workspace with its own package, memory, Home conversation, connections and triggers (D22), and a membership for the creator; `PATCH` renames it; the switcher has "New workspace…". Model providers are server-level (shared keys); model tiers are per workspace and copied from the workspace it was created from. A new workspace shows the setup checklist's last three steps (machine, project, standard), since machines are server-level and already paired.
+
+**Consequences.** Workspace deletion is not built.
+
+**Status:** Accepted, 2026-10-25.
+
+### D77 — Network rules borrow three practices
+
+**Context.** Environment allowlists were lists of host patterns repeated in every environment and standard, edited by trial and error.
+
+**Decision.** Three practices from network policy tools:
+
+1. **Named host groups**, defined once and referenced as `group:<name>` wherever a host is allowed (environment allowlist, standard `egress`, binding `egress`). Groups live in an environment's `customizations.workos.groups` or, shared, in `workos.yaml` under `network.groups` (D71: no new file). The base environment ships `node-registries`, `python-registries`, `git-hosts` and `apt-mirrors`.
+2. **Policy tests** on an environment (`customizations.workos.tests: [{ host, expect: allow | block }]`), evaluated live by the editor and by `doctor`.
+3. **Rules authored from the request log**: an environment's recent requests, each blocked one with "Allow in this environment" and "Allow for standard <id>".
+
+Rules stay per environment; model calls run on the server and are never subject to them (D42).
+
+**Status:** Accepted, 2026-10-25.
+
+### D78 — Speech stays on James's machines
+
+**Decision.** Transcription runs on the server with an on-device Whisper model (`@huggingface/transformers` on `onnxruntime-node`, `allowRemoteModels = false`, `localModelPath` in the profile's data folder). The model files are fetched once by `work-os models fetch-speech` (offered by `doctor` and the setup wizard) and checked against sizes recorded in the code. The browser only captures audio and posts it to the server. No browser speech API and no third-party inference, ever. A desktop build can later ship the same files beside the binary.
+
+**Consequences.** Without the model the microphone is disabled with a hint. The weights are not an npm package and are too large for the repository, so the fetch step is the bundle.
+
+**Status:** Accepted, 2026-10-25.
+
+### D79 — Every run's container is torn down
+
+**Context.** A devcontainer outlived its run by ten hours.
+
+**Decision.** Run containers are labelled `work-os.run=<id>` and `work-os.workspace=<id>`. They are torn down on every exit path of the run (complete, stop, fail, delete), by the runner at start (an orphan sweep of containers whose run is not active) and by a sweep every 10 minutes. The shared egress gateway container is never swept.
+
+**Status:** Accepted, 2026-10-25.

@@ -378,3 +378,15 @@ Work from `docs/plans/2026-10-25-phase-2.md`, on `overnight-build` after the pha
 - **Signing in (D70):** the CLI writes itself a one-time sign-in code in the server's data folder, exchanges it at `POST /api/sign-in-code` and keeps the session cookie's token in `~/.work-os/<profile>/cli-session` (mode 600), sent as `Authorization: Bearer` from then on. A rejected saved session signs in again. So the work commands run only on the server's machine; on a runner-only machine they say the server has not run there.
 - **`work-os doctor`** now signs in and tests every connection of the workspace (the same test as Settings → Connections), one line each, and lists each package with files that do not parse (a warning, with the reasons), or one line saying every file parses.
 - e2e: `scripts/e2e-server.sh` keeps its data where profile `e2e` expects it under a fixed home folder, so the spec runs the real CLI: `runs list` shows an earlier run, `triggers list` the schedule made from the Standards editor, `inbox list` works, a bad `inbox answer` is refused with the help, and `doctor` tests the GitHub connection and reports the broken file in `e2e-extras`.
+
+## Phase 3 — 2026-10-25
+
+Work from `docs/plans/2026-10-25-phase-3.md`. Decisions are D71–D79.
+
+### How this phase was built
+
+- **Committed straight to `main`.** The plan says to branch `phase-3` and never merge to `main`; James's instruction when starting the session was to start from `main` and commit directly to it, and that instruction wins. One commit per numbered item still holds.
+- **Where it ran.** A Linux x86-64 cloud container with Node 24.22.0 (the npm `node-linux-x64` build, since nodejs.org is not reachable from it), pnpm 11.27.1 and the preinstalled Chromium 1243 for Playwright. The repository was cloned from a bundle of James's `main` and each commit was carried back to the Mac's checkout as a bundle and fast-forwarded, so his `node_modules` (macOS binaries) were never touched.
+- **`architecture-rules` from GitHub** (`codeload.github.com`) is not reachable from the container; the same commit's tarball was fetched on the Mac and installed from a local file for the container only. `package.json` and `pnpm-lock.yaml` still pin `github:JamesDHW/architecture-rules#6d19d2e`.
+- **No Docker daemon** in the container (the client is there, the socket is not), so the Docker driver, the egress gateway image and container sweeps against real containers are "to verify on the Mac".
+- **Gates per commit:** `pnpm typecheck && ./node_modules/.bin/architecture-check && pnpm test && pnpm smoke && pnpm e2e`. The baseline (`3290016`) had one architecture error (`named-predicates` in `apps/web/src/api/describeFailure.ts`, from the last refactor commit); it is fixed in the first commit of this phase.
