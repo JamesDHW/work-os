@@ -14,6 +14,7 @@ import { PROVIDER_KIND_LABELS } from "#web/models/models.constants.ts";
 import { useProviderForm, type ProviderFormModel } from "#web/models/ProviderForm/ProviderForm.hook.ts";
 import { ProviderForm } from "#web/models/ProviderForm/ProviderForm.tsx";
 import { TierTable } from "#web/models/TierTable/TierTable.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
 import { SettingsSection } from "../SettingsSection/SettingsSection.tsx";
 import { PROVIDER_TABLE_COLUMNS } from "./ModelsSection.constants.ts";
 import { ProviderUsageTable } from "./ProviderUsageTable.tsx";
@@ -38,14 +39,16 @@ export const ModelsSection: FC<ModelsSectionProps> = ({ workspaceId, providers, 
   return (
     <SettingsSection
       title="Models"
-      description="Where runs get their model. Add a provider, then choose a model for each tier. Keys are kept in the vault."
+      description="Where runs get their model. Providers and their keys are shared by every workspace on this server (D76) and kept in the vault; the model for each tier is this workspace's own."
       actions={
         <Dialog title="Add or update a provider" trigger={addButton} isOpen={model.isProviderDialogOpen} onOpenChange={model.handleProviderDialogChange}>
           <ProviderForm model={model} />
         </Dialog>
       }
     >
+      <SectionLabel>Tiers in this workspace</SectionLabel>
       <TierTable workspaceId={workspaceId} tiers={tiers} models={models} />
+      <SectionLabel>Providers, shared by every workspace</SectionLabel>
       {providers.length === 0 ? <EmptyState>{describeNoProviders(models)}</EmptyState> : <ProviderTable model={model} providers={providers} />}
       <ErrorNotice message={model.isProviderDialogOpen ? null : model.errorMessage} />
       <ProviderUsageTable usage={providerUsage} />

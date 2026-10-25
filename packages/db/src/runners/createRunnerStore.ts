@@ -4,8 +4,10 @@ import type { Runner } from "@work-os/domain/runners/Runner";
 import { NotFoundError } from "@work-os/shared/NotFoundError";
 import { tryCatchAsync } from "@work-os/shared/tryCatch";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
-import { and, asc, eq, type SQL } from "drizzle-orm";
+import { and, asc, eq, inArray, type SQL } from "drizzle-orm";
+import { alias } from "drizzle-orm/sqlite-core";
 
+import { memberships } from "../tables/memberships.ts";
 import { runners } from "../tables/runners.ts";
 import type { WorkOsDatabase } from "../WorkOsDatabase.ts";
 
@@ -28,9 +30,20 @@ export const createRunnerStore = (database: WorkOsDatabase): RunnerStore => {
     return runner;
   };
 
+  // D76: machines are server-level. A workspace sees every machine paired in any workspace its members belong to.
+  const isVisibleFrom = (workspaceId: WorkspaceId): SQL => {
+    const fellow = alias(memberships, "fellow");
+    const sharedWorkspaceIds = database
+      .select({ workspaceId: memberships.workspaceId })
+      .from(memberships)
+      .innerJoin(fellow, eq(fellow.userId, memberships.userId))
+      .where(eq(fellow.workspaceId, workspaceId));
+    return inArray(runners.workspaceId, sharedWorkspaceIds);
+  };
+
   const listRunners = async (workspaceId: WorkspaceId): Promise<readonly Runner[] | WorkOsError> => {
     const rows = await tryCatchAsync(() =>
-      database.select().from(runners).where(eq(runners.workspaceId, workspaceId)).orderBy(asc(runners.name)),
+      database.select().from(runners).where(isVisibleFrom(workspaceId)).orderBy(asc(runners.name)),
     );
     if (rows instanceof WorkOsError) return rows;
 
@@ -38,7 +51,7 @@ export const createRunnerStore = (database: WorkOsDatabase): RunnerStore => {
   };
 
   const findRunner = async (workspaceId: WorkspaceId, runnerId: RunnerId): Promise<Runner | WorkOsError> => {
-    return findOne(and(eq(runners.workspaceId, workspaceId), eq(runners.id, runnerId)), `Machine ${runnerId}`);
+    return findOne(and(isVisibleFrom(workspaceId), eq(runners.id, runnerId)), `Machine ${runnerId}`);
   };
 
   const findRunnerByTokenHash = async (tokenHash: string): Promise<Runner | WorkOsError> => {

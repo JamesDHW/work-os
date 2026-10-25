@@ -10,4 +10,5 @@ export type WorkspaceStore = {
   readonly listMemberIds: (workspaceId: WorkspaceId) => Promise<readonly UserId[] | WorkOsError>;
   /** Every workspace on this server, for background work such as polling trigger sources. */
   readonly listWorkspaceIds: () => Promise<readonly WorkspaceId[] | WorkOsError>;
+  readonly renameWorkspace: (workspaceId: WorkspaceId, name: string) => Promise<WorkOsError | undefined>;
 };

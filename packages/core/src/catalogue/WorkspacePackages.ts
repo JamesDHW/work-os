@@ -50,6 +50,8 @@ export type WorkspacePackages = {
   readonly removePackage: (workspaceId: WorkspaceId, name: string) => Promise<WorkOsError | undefined>;
   /** Brings a workspace package written by an earlier version up to date, once per start; says what it changed. */
   readonly upgradePackage: (workspaceId: WorkspaceId) => Promise<readonly string[] | WorkOsError>;
+  /** Renames the workspace package (`name` in workos.yaml) with the workspace. */
+  readonly renamePackage: (workspaceId: WorkspaceId, name: string) => Promise<WorkOsError | undefined>;
   /** Saved versions of a standard in the workspace package, newest first. */
   readonly readStandardHistory: (workspaceId: WorkspaceId, standardId: StandardId, limit: number) => Promise<readonly StandardChange[] | WorkOsError>;
 };

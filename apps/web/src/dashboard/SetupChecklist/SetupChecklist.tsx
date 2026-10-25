@@ -17,10 +17,15 @@ export type SetupChecklistProps = {
   readonly runs: readonly RunSummary[];
 };
 
-/** The setup wizard's steps, until every one is done. */
+/**
+ * The setup wizard's steps, until every one is done. Models and machines are the server's (D76), so in a second
+ * workspace the model step is already done and is left out: it shows the machine, project and standard steps.
+ */
 export const SetupChecklist: FC<SetupChecklistProps> = ({ workspaceId, models, runners, projects, runs }) => {
   const doneSteps = findDoneSteps({ models, runners, projects, runs });
   if (doneSteps.size === SETUP_STEPS.length) return null;
+
+  const shownSteps = SETUP_STEPS.filter((step) => step.id !== "model" || !doneSteps.has("model"));
 
   return (
     <Card>
@@ -35,7 +40,7 @@ export const SetupChecklist: FC<SetupChecklistProps> = ({ workspaceId, models, r
         Set up
       </SectionLabel>
       <ol className={checklist}>
-        {SETUP_STEPS.map((step) => (
+        {shownSteps.map((step) => (
           <li key={step.id} className={checklistItem}>
             <Icon name={doneSteps.has(step.id) ? "checkCircle" : "clock"} size="small" />
             <span className={doneSteps.has(step.id) ? doneLabel : undefined}>{step.label}</span>

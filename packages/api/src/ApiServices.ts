@@ -45,6 +45,8 @@ import type { ConnectionKindRegistry } from "@work-os/core/connections/Connectio
 import type { TestConnection } from "@work-os/core/connections/testConnection";
 import type { UsageStore } from "@work-os/core/usage/UsageStore";
 import type { SystemClock } from "@work-os/core/system/SystemClock";
+import type { CreateWorkspace } from "@work-os/core/workspaces/createWorkspace";
+import type { RenameWorkspace } from "@work-os/core/workspaces/renameWorkspace";
 import type { RequireMembership } from "@work-os/core/workspaces/requireMembership";
 import type { WorkspaceStore } from "@work-os/core/workspaces/WorkspaceStore";
 
@@ -80,6 +82,8 @@ export type ApiServices = {
   readonly workspaces: {
     readonly workspaceStore: Pick<WorkspaceStore, "listWorkspacesForUser">;
     readonly requireMembership: RequireMembership;
+    readonly createWorkspace: CreateWorkspace;
+    readonly renameWorkspace: RenameWorkspace;
   };
   readonly runners: {
     readonly pairingCodes: Pick<PairingCodes, "issuePairingCode">;

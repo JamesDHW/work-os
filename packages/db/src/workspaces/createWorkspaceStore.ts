@@ -56,7 +56,12 @@ export const createWorkspaceStore = (database: WorkOsDatabase): WorkspaceStore =
     return rows.map((row) => toWorkspaceId(row.id));
   };
 
-  return { createWorkspace, listWorkspacesForUser, findMemberWorkspace, listMemberIds, listWorkspaceIds };
+  const renameWorkspace = async (workspaceId: WorkspaceId, name: string): Promise<WorkOsError | undefined> => {
+    const updated = await tryCatchAsync(() => database.update(workspaces).set({ name }).where(eq(workspaces.id, workspaceId)));
+    return updated instanceof WorkOsError ? updated : undefined;
+  };
+
+  return { createWorkspace, listWorkspacesForUser, findMemberWorkspace, listMemberIds, listWorkspaceIds, renameWorkspace };
 };
 
 const selectMemberWorkspaces = (database: WorkOsDatabase, condition: ReturnType<typeof eq> | undefined) => {

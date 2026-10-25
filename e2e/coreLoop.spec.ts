@@ -12,6 +12,7 @@ import { captureScreenshots } from "./flows/screenshots.ts";
 import { addFolderPackage, editEnvironment, showNotificationState, showRunSpec } from "./flows/settingsLibrary.ts";
 import { improveStandard, raiseAutonomy } from "./flows/improveStandard.ts";
 import { closeItemsWithTheirRun } from "./flows/inboxKinds.ts";
+import { createAWorkspace } from "./flows/newWorkspace.ts";
 import { authorAStandardOnlyHere, bindAndRunWithTheBinding, scopeTheApp } from "./flows/projectScope.ts";
 import { replyToSlackMention } from "./flows/slackReply.ts";
 import { previewTriggerFilters } from "./flows/triggerFilters.ts";
@@ -186,6 +187,9 @@ test("the project selector scopes Standards, Runs and Home and clears to All pro
 test("author-standard binds a standard only to its project", async () => withSignedInPage(authorAStandardOnlyHere));
 
 test("the CLI lists runs, triggers and the inbox, and the doctor tests connections and packages", useCli);
+
+// After the CLI test: the CLI uses the first workspace when none is named.
+test("a new workspace starts on its own Home with the server's machines", async () => withSignedInPage(createAWorkspace));
 
 test("screenshots of every screen", async () =>
   withSignedInPage(async (page) => {

@@ -20,3 +20,9 @@ export const SessionResponseSchema = z
   .meta({ id: "SessionResponse" });
 
 export const WorkspaceParamsSchema = z.object({ workspaceId: WorkspaceIdSchema });
+
+export const CreateWorkspaceRequestSchema = z
+  .object({ name: z.string().trim().min(1).max(100), fromWorkspaceId: WorkspaceIdSchema.optional() })
+  .meta({ id: "CreateWorkspaceRequest" });
+
+export const RenameWorkspaceRequestSchema = z.object({ name: z.string().trim().min(1).max(100) }).meta({ id: "RenameWorkspaceRequest" });

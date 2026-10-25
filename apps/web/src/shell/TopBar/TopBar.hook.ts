@@ -1,4 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 
 import type { Project, Workspace } from "#web/api/apiTypes.ts";
 import type { MenuItem } from "#web/ui/Menu/Menu.tsx";
@@ -9,12 +10,15 @@ export type TopBarModel = {
   readonly projectLabel: string;
   readonly workspaceEntries: readonly MenuItem[];
   readonly projectEntries: readonly MenuItem[];
+  readonly isCreatingWorkspace: boolean;
+  readonly handleCreatingWorkspaceChange: (isOpen: boolean) => void;
 };
 
 // D75: the project selector is a scope. Choosing a project filters the app to it and never navigates.
 export const useTopBar = (workspaceId: string, workspaces: readonly Workspace[], projects: readonly Project[]): TopBarModel => {
   const navigate = useNavigate();
   const scope = useProjectScope(workspaceId);
+  const [isCreatingWorkspace, setIsCreatingWorkspace] = useState(false);
   useStoredProjectScope(workspaceId, projects);
   const currentProjectId = scope.projectId;
   const currentProject = projects.find((project) => project.id === currentProjectId);
@@ -33,5 +37,12 @@ export const useTopBar = (workspaceId: string, workspaces: readonly Workspace[],
     onSelect: () => scope.setProjectId(project.id),
   }));
 
-  return { projectLabel: currentProject?.name ?? "All projects", workspaceEntries, projectEntries: [allProjects, ...projectEntries] };
+  const newWorkspace = { id: "new", label: "New workspace…", icon: "plus" as const, onSelect: () => setIsCreatingWorkspace(true) };
+  return {
+    projectLabel: currentProject?.name ?? "All projects",
+    workspaceEntries: [...workspaceEntries, newWorkspace],
+    projectEntries: [allProjects, ...projectEntries],
+    isCreatingWorkspace,
+    handleCreatingWorkspaceChange: setIsCreatingWorkspace,
+  };
 };

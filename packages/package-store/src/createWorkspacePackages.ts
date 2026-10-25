@@ -22,6 +22,7 @@ import { createAddPackage } from "./packages/addPackage.ts";
 import { createRemovePackage } from "./packages/removePackage.ts";
 import { createUpdatePackage } from "./packages/updatePackage.ts";
 import { upgradeWorkspacePackage } from "./workspace/upgradeWorkspacePackage.ts";
+import { renameManifest } from "./manifest/renameManifest.ts";
 import { describePackage } from "./packages/describePackage.ts";
 import { readPackageVersion } from "./packages/readPackageVersion.ts";
 
@@ -85,6 +86,7 @@ export const createWorkspacePackages = (options: WorkspacePackagesOptions): Work
     addPackage: createAddPackage({ workspaceDirectory, ...options }),
     updatePackage: createUpdatePackage(options),
     removePackage: createRemovePackage({ workspaceDirectory }),
+    renamePackage: async (workspaceId, name) => renameManifest(workspaceDirectory(workspaceId), name),
     upgradePackage: async (workspaceId) => upgradeWorkspacePackage({ workspaceDirectory: workspaceDirectory(workspaceId), bundledDirectory: options.bundledDirectory }),
     readStandardHistory: async (workspaceId, standardId, limit) => readStandardHistory(workspaceDirectory(workspaceId), standardId, limit),
     readStandardSettings: async (workspaceId) => {

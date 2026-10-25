@@ -7,6 +7,7 @@ import { Dot } from "#web/ui/Dot/Dot.tsx";
 import { Icon } from "#web/ui/Icon/Icon.tsx";
 import { Kbd } from "#web/ui/Kbd/Kbd.tsx";
 import { Menu, type MenuItem } from "#web/ui/Menu/Menu.tsx";
+import { NewWorkspaceDialog } from "../NewWorkspaceDialog/NewWorkspaceDialog.tsx";
 import { actions, brandMark, pendingChip, scope, scopeButton, scopeName, scopeSeparator, searchButton, searchLabel, topBar } from "./TopBar.css.ts";
 import { useTopBar } from "./TopBar.hook.ts";
 
@@ -71,6 +72,7 @@ export const TopBar: FC<TopBarProps> = ({ workspace, workspaces, projects, userN
           }
         />
       </div>
+      <NewWorkspaceDialog fromWorkspaceId={workspace.id} isOpen={model.isCreatingWorkspace} onOpenChange={model.handleCreatingWorkspaceChange} />
     </header>
   );
 };

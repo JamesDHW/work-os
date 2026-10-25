@@ -27,6 +27,7 @@ import { registerModelRoutes } from "./models/modelRoutes.ts";
 import { registerRunRoutes } from "./runs/runRoutes.ts";
 import { registerTriggerRoutes } from "./triggers/triggerRoutes.ts";
 import { registerUsageRoutes } from "./usage/usageRoutes.ts";
+import { registerWorkspaceRoutes } from "./workspaces/workspaceRoutes.ts";
 
 export type ApiApp = OpenAPIHono<ApiEnv>;
 
@@ -39,6 +40,7 @@ export const createApiApp = (services: ApiServices, upgradeWebSocket: UpgradeWeb
   app.use("/api/w/:workspaceId/*", createRequireUser(services), createRequireWorkspace(services));
 
   registerIdentityRoutes(app, services);
+  registerWorkspaceRoutes(app, services);
   registerPasskeyRoutes(app, services);
   registerRunnerRoutes(app, services);
   registerRunnerLinkRoute(app, services, upgradeWebSocket);

@@ -32,6 +32,8 @@ import { createListRunners } from "@work-os/core/runners/listRunners";
 import { createPairRunner } from "@work-os/core/runners/pairRunner";
 import { createRecordEgressBlocked, createRecordEgressMasked } from "@work-os/core/runners/recordEgressBlocked";
 import { createCreatePersonalWorkspace } from "@work-os/core/workspaces/createPersonalWorkspace";
+import { createCreateWorkspace } from "@work-os/core/workspaces/createWorkspace";
+import { createRenameWorkspace } from "@work-os/core/workspaces/renameWorkspace";
 import { createRequireMembership } from "@work-os/core/workspaces/requireMembership";
 
 import type { SignInCodes } from "@work-os/core/identity/SignInCodes";
@@ -76,7 +78,12 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
       signInWithCode: createSignInWithCode({ ...stores, signInCodes: input.signInCodes, issueSession, clock }),
       signInForDevelopment: createSignInForDevelopment({ ...stores, isEnabled: input.settings.isDevAutoSignIn, issueSession }),
     },
-    workspaces: { workspaceStore: stores.workspaceStore, requireMembership: createRequireMembership({ ...stores }) },
+    workspaces: {
+      workspaceStore: stores.workspaceStore,
+      requireMembership: createRequireMembership({ ...stores }),
+      createWorkspace: createCreateWorkspace({ ...stores, workspacePackages: context.workspacePackages, randomSource, clock }),
+      renameWorkspace: createRenameWorkspace({ ...stores, workspacePackages: context.workspacePackages }),
+    },
     runners: {
       pairingCodes: context.pairingCodes,
       pairRunner: createPairRunner({ ...stores, pairingCodes: context.pairingCodes, eventBus, randomSource, clock }),
