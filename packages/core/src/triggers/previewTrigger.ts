@@ -1,6 +1,9 @@
 import type { WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import { describeCron } from "@work-os/domain/triggers/describeCron";
+import { describeEventWhen } from "@work-os/domain/triggers/describeEventWhen";
+import { matchesEventWhen } from "@work-os/domain/triggers/matchesSignal";
 import { renderPromptTemplate } from "@work-os/domain/triggers/renderPromptTemplate";
+import type { Signal } from "@work-os/domain/triggers/Signal";
 import type { TriggerWhen } from "@work-os/domain/triggers/Trigger";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -22,7 +25,12 @@ export type TriggerPreview = {
   /** The prompt as the last matching signal (or none, for a schedule) would fill it. */
   readonly prompt: string;
   readonly problem: string | null;
+  /** How many recent signals of the source the event filters were tried against. */
+  readonly checkedSignalCount: number;
+  readonly matchingSignals: readonly MatchingSignal[];
 };
+
+export type MatchingSignal = Pick<Signal, "id" | "kind" | "title" | "occurredAt">;
 
 type PreviewTriggerDependencies = {
   readonly signalStore: Pick<SignalStore, "listSignals">;
@@ -38,15 +46,17 @@ export const createPreviewTrigger = (dependencies: PreviewTriggerDependencies): 
       case "schedule": {
         const nextFireTimes = computeNextFireTimes(when.cron, dependencies.clock.now(), 3);
         const prompt = renderPromptTemplate(input.promptTemplate, input.name, null);
-        if (nextFireTimes instanceof WorkOsError) return { description: describeCron(when.cron), nextFireTimes: [], prompt, problem: nextFireTimes.message };
-        return { description: describeCron(when.cron), nextFireTimes, prompt, problem: null };
+        const description = describeCron(when.cron);
+        if (nextFireTimes instanceof WorkOsError) return { description, nextFireTimes: [], prompt, problem: nextFireTimes.message, checkedSignalCount: 0, matchingSignals: [] };
+        return { description, nextFireTimes, prompt, problem: null, checkedSignalCount: 0, matchingSignals: [] };
       }
       case "event": {
         const signals = await dependencies.signalStore.listSignals(input.workspaceId, { source: when.source, limit: 50 });
         if (signals instanceof WorkOsError) return signals;
-        const lastSignal = signals.find((signal) => when.signalKinds.length === 0 || when.signalKinds.includes(signal.kind)) ?? null;
-        const kinds = when.signalKinds.length === 0 ? "anything" : when.signalKinds.join(", ");
-        return { description: `On ${kinds} from ${when.source}`, nextFireTimes: [], prompt: renderPromptTemplate(input.promptTemplate, input.name, lastSignal), problem: null };
+        const matching = signals.filter((signal) => matchesEventWhen(when, signal));
+        const prompt = renderPromptTemplate(input.promptTemplate, input.name, matching[0] ?? null);
+        const matchingSignals = matching.map(({ id, kind, title, occurredAt }) => ({ id, kind, title, occurredAt }));
+        return { description: describeEventWhen(when), nextFireTimes: [], prompt, problem: null, checkedSignalCount: signals.length, matchingSignals };
       }
       default:
         return when satisfies never;

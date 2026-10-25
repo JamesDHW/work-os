@@ -137,7 +137,9 @@ const commentSignal = (target: RepositoryPoll, comment: IssueComment, pulls: rea
   const number = Number(/\/issues\/(\d+)$/u.exec(comment.issue_url)?.[1] ?? Number.NaN);
   const payload = { repository: target.repository, number, author: comment.user.login, body: comment.body, commentId: comment.id };
   const signal = { externalId: `comment:${comment.id}`, url: comment.html_url, projectId: target.projectId, payload, occurredAt: comment.created_at };
-  if (comment.body.includes(`@${login}`)) return [{ ...signal, kind: MENTIONED_KIND, title: `${comment.user.login} mentioned you on ${target.repository}#${number}` }];
+  if (comment.body.includes(`@${login}`)) {
+    return [{ ...signal, payload: { ...payload, mentionsMe: true }, kind: MENTIONED_KIND, title: `${comment.user.login} mentioned you on ${target.repository}#${number}` }];
+  }
 
   const isOnOwnPull = pulls.some((pull) => pull.number === number && pull.author === login);
   return isOnOwnPull ? [{ ...signal, kind: PR_COMMENTED_KIND, title: `${comment.user.login} commented on your pull request ${target.repository}#${number}` }] : [];

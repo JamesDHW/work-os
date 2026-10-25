@@ -13,6 +13,7 @@ import { createWorkspacePackages } from "@work-os/package-store/createWorkspaceP
 import { createCapabilityRegistry } from "@work-os/package-store/extensions/createCapabilityRegistry";
 import { createTriggerSourceRegistry } from "@work-os/package-store/extensions/createTriggerSourceRegistry";
 import { createProjectKnowledge } from "@work-os/package-store/projects/createProjectKnowledge";
+import { createRoutingRules } from "@work-os/package-store/routing/createRoutingRules";
 import { createTextModel } from "@work-os/harness/models/createTextModel";
 import { createPushSender } from "@work-os/push/createPushSender";
 import { generatePushKeys } from "@work-os/push/generatePushKeys";
@@ -89,6 +90,7 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
     triggerSourceRegistry: createTriggerSourceRegistry({ workspacesDirectory, bundledDirectory, httpRewrites: config.httpRewrites }),
     projectKnowledgeStore: createProjectKnowledge({ workspacesDirectory, onPackageChanged: (workspaceId) => eventBus.publish({ kind: "projectsUpdated", workspaceId: toWorkspaceId(workspaceId) }) }),
     textModel: createTextModel(modelLayer.modelCatalogue.models),
+    routingRuleStore: createRoutingRules({ workspacesDirectory }),
   };
   return { context, close: opened.close };
 };

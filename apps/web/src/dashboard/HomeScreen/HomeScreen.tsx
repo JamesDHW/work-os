@@ -1,6 +1,6 @@
 import type { FC } from "react";
 
-import type { HomeConversation, InboxItem, ModelSummary, Project, Runner, RunSummary, Trigger } from "../../api/apiTypes.ts";
+import type { HomeConversation, InboxItem, ModelSummary, Project, Runner, RunSummary, Trigger, UnroutedOrigin } from "../../api/apiTypes.ts";
 import { isActiveRun } from "../../runs/isActiveRun.ts";
 import { RunList } from "../../runs/RunList/RunList.tsx";
 import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
@@ -9,6 +9,7 @@ import { HomeChat } from "../HomeChat/HomeChat.tsx";
 import { NeedsYou } from "../NeedsYou/NeedsYou.tsx";
 import { SetupChecklist } from "../SetupChecklist/SetupChecklist.tsx";
 import { Today } from "../Today/Today.tsx";
+import { UnroutedOrigins } from "../UnroutedOrigins/UnroutedOrigins.tsx";
 import { homeBody, homePage, sideColumn, sideSection } from "./HomeScreen.css.ts";
 
 export type HomeScreenProps = {
@@ -20,9 +21,10 @@ export type HomeScreenProps = {
   readonly runners: readonly Runner[];
   readonly models: readonly ModelSummary[];
   readonly triggers: readonly Trigger[];
+  readonly unroutedOrigins: readonly UnroutedOrigin[];
 };
 
-export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems, runs, projects, runners, models, triggers }) => {
+export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins }) => {
   const openItems = inboxItems.filter((inboxItem) => inboxItem.status === "open");
   const activeRuns = runs.filter(isActiveRun);
   const isWaitingForApproval = openItems.some((inboxItem) => inboxItem.runId === null && inboxItem.payload.kind === "approval");
@@ -38,6 +40,12 @@ export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems,
             <SectionLabel count={openItems.length}>Needs you</SectionLabel>
             <NeedsYou workspaceId={workspaceId} inboxItems={openItems} />
           </section>
+          {unroutedOrigins.length === 0 ? null : (
+            <section className={sideSection} aria-label="Not in a project">
+              <SectionLabel count={unroutedOrigins.length}>Not in a project</SectionLabel>
+              <UnroutedOrigins workspaceId={workspaceId} origins={unroutedOrigins} />
+            </section>
+          )}
           <section className={sideSection} aria-label="Moving">
             <SectionLabel count={activeRuns.length}>Moving</SectionLabel>
             <RunList workspaceId={workspaceId} runs={activeRuns} projects={projects} emptyText="Nothing is running." />

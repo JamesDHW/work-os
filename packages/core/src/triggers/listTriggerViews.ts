@@ -1,5 +1,6 @@
 import type { WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import { describeCron } from "@work-os/domain/triggers/describeCron";
+import { describeEventWhen } from "@work-os/domain/triggers/describeEventWhen";
 import type { Trigger } from "@work-os/domain/triggers/Trigger";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -41,8 +42,7 @@ const describeWhen = (trigger: Trigger): string => {
   const { when } = trigger;
   if (when.kind === "schedule") return describeCron(when.cron);
 
-  const kinds = when.signalKinds.length === 0 ? "anything" : when.signalKinds.join(", ");
-  return `On ${kinds} from ${when.source}`;
+  return describeEventWhen(when);
 };
 
 const nextFireAtOf = (trigger: Trigger): string | null => {

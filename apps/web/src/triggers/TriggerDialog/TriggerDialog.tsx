@@ -14,6 +14,7 @@ import { SegmentedControl } from "../../ui/SegmentedControl/SegmentedControl.tsx
 import { Stack } from "../../ui/Stack/Stack.tsx";
 import { PLACEHOLDER_HINT, TRIGGER_KIND_SEGMENTS } from "../triggers.constants.ts";
 import { chipRow } from "./TriggerDialog.css.ts";
+import { SignalFilterRows } from "./SignalFilterRows.tsx";
 import { TriggerPreviewBox } from "./TriggerPreviewBox.tsx";
 import { useTriggerDialog, type TriggerDialogModel } from "./TriggerDialog.hook.ts";
 
@@ -78,7 +79,7 @@ const TriggerFormBody: FC<TriggerFormBodyProps> = ({ workspaceId, trigger, onClo
       <Field label="Prompt" hint={PLACEHOLDER_HINT}>
         <TextArea value={form.promptTemplate} onChange={model.handleTextChange("promptTemplate")} placeholder="Reply to {{signal.title}} ({{signal.url}})" />
       </Field>
-      <TriggerPreviewBox preview={model.preview} />
+      <TriggerPreviewBox preview={model.preview} isEvent={form.kind === "event"} />
       <Stack direction="row" gap="sm" justify="end">
         <Button onClick={model.handleCancel}>Cancel</Button>
         <Button tone="primary" isBusy={model.isBusy} disabled={!model.canSave} onClick={model.handleSave}>
@@ -125,6 +126,7 @@ const EventFields: FC<EventFieldsProps> = ({ model, sources }) => {
           ))}
         </div>
       </FieldGroup>
+      <SignalFilterRows model={model} />
     </>
   );
 };

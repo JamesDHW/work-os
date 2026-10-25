@@ -4,6 +4,7 @@ import { toStandardId } from "@work-os/domain/identifiers/Identifiers";
 import type { InboxItem } from "@work-os/domain/inbox/InboxItem";
 import type { UsageTotals } from "@work-os/domain/models/ModelCall";
 import type { Run } from "@work-os/domain/runs/Run";
+import type { Signal } from "@work-os/domain/triggers/Signal";
 import { CapabilityError } from "@work-os/sdk/CapabilityError";
 import type { WorkOsCaller, WorkOsHost } from "@work-os/sdk/WorkOsHost";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
@@ -90,6 +91,20 @@ export const createWorkOsHost = (source: WorkOsOperationsSource, actor: Capabili
       byStandard: byStandard.map((entry) => ({ ...toUsageListing(entry), standardId: entry.standardId, runCount: entry.runCount })),
     };
   },
+  listSignals: async (filter) => {
+    const operations = source();
+    if (operations === null) return notReady();
+
+    const signals = await operations.signalStore.listSignals(actor.workspaceId, filter);
+    return signals instanceof WorkOsError ? toCapabilityError(signals) : signals.map(toSignalListing);
+  },
+  listUnroutedOrigins: async () => {
+    const operations = source();
+    if (operations === null) return notReady();
+
+    const origins = await operations.triggers.listUnroutedOrigins(actor.workspaceId);
+    return origins instanceof WorkOsError ? toCapabilityError(origins) : origins;
+  },
   listObservations: async (filter) => {
     const operations = source();
     if (operations === null) return notReady();
@@ -121,6 +136,17 @@ const withOperations = async <Result>(source: WorkOsOperationsSource, apply: (op
 
   return apply(operations);
 };
+
+const toSignalListing = (signal: Signal) => ({
+  id: signal.id,
+  source: signal.source,
+  kind: signal.kind,
+  title: signal.title,
+  url: signal.url,
+  projectId: signal.projectId,
+  payload: signal.payload,
+  occurredAt: signal.occurredAt,
+});
 
 const toRunListing = (run: Run) => ({
   id: run.id,

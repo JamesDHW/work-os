@@ -10,6 +10,7 @@ import {
   TriggerPreviewSchema,
   TriggerSchema,
   TriggerSourceSchema,
+  UnroutedOriginSchema,
   UpdateTriggerRequestSchema,
 } from "@work-os/protocol/api/triggers.schema";
 import { WorkspaceParamsSchema } from "@work-os/protocol/api/workspaces.schema";
@@ -111,7 +112,7 @@ export const registerTriggerRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiSer
   app.openapi(previewRoute, async (context) => {
     const preview = await services.triggers.previewTrigger({ ...context.req.valid("json"), workspaceId: context.get("workspace").id });
     if (preview instanceof WorkOsError) return respondWithError(context, preview);
-    return context.json({ ...preview, nextFireTimes: [...preview.nextFireTimes] }, 200);
+    return context.json({ ...preview, nextFireTimes: [...preview.nextFireTimes], matchingSignals: [...preview.matchingSignals] }, 200);
   });
 
   const sourcesRoute = createRoute({
@@ -137,5 +138,17 @@ export const registerTriggerRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiSer
     const signals = await services.triggers.signalStore.listSignals(context.get("workspace").id, filter);
     if (signals instanceof WorkOsError) return respondWithError(context, signals);
     return context.json(signals.map(toSignalBody), 200);
+  });
+
+  const unroutedRoute = createRoute({
+    method: "get",
+    path: "/api/w/{workspaceId}/signals/unrouted",
+    request: { params: WorkspaceParamsSchema },
+    responses: { 200: jsonResponse(z.array(UnroutedOriginSchema), "Origins of recent signals that no project claims (D66)."), ...errorResponses },
+  });
+  app.openapi(unroutedRoute, async (context) => {
+    const origins = await services.triggers.listUnroutedOrigins(context.get("workspace").id);
+    if (origins instanceof WorkOsError) return respondWithError(context, origins);
+    return context.json([...origins], 200);
   });
 };

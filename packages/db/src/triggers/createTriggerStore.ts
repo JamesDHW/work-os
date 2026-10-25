@@ -1,6 +1,6 @@
 import type { TriggerStore } from "@work-os/core/triggers/TriggerStore";
 import { toInboxItemId, toProjectId, toRunId, toSignalId, toStandardId, toTriggerId, toUserId, toWorkspaceId } from "@work-os/domain/identifiers/Identifiers";
-import type { Trigger } from "@work-os/domain/triggers/Trigger";
+import type { Trigger, TriggerWhen } from "@work-os/domain/triggers/Trigger";
 import type { TriggerFiring } from "@work-os/domain/triggers/TriggerFiring";
 import { NotFoundError } from "@work-os/shared/NotFoundError";
 import { tryCatchAsync } from "@work-os/shared/tryCatch";
@@ -8,7 +8,7 @@ import { WorkOsError } from "@work-os/shared/WorkOsError";
 import { and, asc, count, desc, eq, inArray } from "drizzle-orm";
 
 import { triggerFirings } from "../tables/triggerFirings.ts";
-import { triggers } from "../tables/triggers.ts";
+import { triggers, type StoredTriggerWhen } from "../tables/triggers.ts";
 import type { WorkOsDatabase } from "../WorkOsDatabase.ts";
 
 type TriggerRow = typeof triggers.$inferSelect;
@@ -84,12 +84,19 @@ const toTrigger = (row: TriggerRow): Trigger => ({
   projectId: toProjectId(row.projectId),
   autonomy: row.autonomy,
   promptTemplate: row.promptTemplate,
-  when: row.when,
+  when: withFilters(row.when),
   isEnabled: row.isEnabled,
   createdBy: toUserId(row.createdBy),
   createdAt: row.createdAt,
   lastFiredAt: row.lastFiredAt,
 });
+
+/** Event triggers saved before filters existed (D61) have none. */
+const withFilters = (when: StoredTriggerWhen): TriggerWhen => {
+  if (when.kind === "schedule") return when;
+
+  return { ...when, filters: when.filters ?? [] };
+};
 
 const toFiring = (row: FiringRow): TriggerFiring => ({
   ...row,

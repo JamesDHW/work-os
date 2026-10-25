@@ -1,4 +1,5 @@
 import type { TriggerId, WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
+import { matchesEventWhen } from "@work-os/domain/triggers/matchesSignal";
 import type { TriggerFiring } from "@work-os/domain/triggers/TriggerFiring";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -27,7 +28,7 @@ export const createFireTriggerNow = (dependencies: FireTriggerNowDependencies): 
 
     const signals = await dependencies.signalStore.listSignals(workspaceId, { source: when.source, limit: 50 });
     if (signals instanceof WorkOsError) return signals;
-    const lastSignal = signals.find((signal) => when.signalKinds.length === 0 || when.signalKinds.includes(signal.kind)) ?? null;
+    const lastSignal = signals.find((signal) => matchesEventWhen(when, signal)) ?? null;
     return dependencies.fireTrigger({ trigger, signal: lastSignal, firedAt: dependencies.clock.now() });
   };
 };

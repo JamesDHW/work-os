@@ -1,3 +1,4 @@
+import { isValidFilterPattern } from "@work-os/domain/triggers/isValidFilterPattern";
 import type { Trigger } from "@work-os/domain/triggers/Trigger";
 import { InvalidRequestError } from "@work-os/shared/InvalidRequestError";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
@@ -36,6 +37,8 @@ const validateWhen = async (dependencies: ValidateTriggerDependencies, trigger: 
       return fireTimes instanceof WorkOsError ? fireTimes : undefined;
     }
     case "event": {
+      const invalid = trigger.when.filters.find((filter) => !isValidFilterPattern(filter));
+      if (invalid !== undefined) return new InvalidRequestError(`The ${invalid.field} pattern "${invalid.value}" is not a valid regular expression.`);
       const sources = await dependencies.triggerSourceRegistry.listTriggerSources(trigger.workspaceId);
       if (sources instanceof WorkOsError) return sources;
       const { source } = trigger.when;

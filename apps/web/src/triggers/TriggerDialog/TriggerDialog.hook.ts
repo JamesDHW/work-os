@@ -1,13 +1,13 @@
 import { useRouter } from "@tanstack/react-router";
 import { useEffect, useState, type ChangeEvent } from "react";
 
-import type { Trigger, TriggerPreview } from "../../api/apiTypes.ts";
+import type { SignalFilter, Trigger, TriggerPreview } from "../../api/apiTypes.ts";
 import { apiClient } from "../../api/client.ts";
 import { describeFailure } from "../../api/describeFailure.ts";
 import { toAutonomyLevel } from "../../standards/standardForm.ts";
 import { showToast } from "../../ui/Toast/toasts.state.ts";
-import { PREVIEW_DELAY_MILLISECONDS } from "../triggers.constants.ts";
-import { emptyTriggerForm, toTriggerForm, toTriggerWhen, type TriggerForm, type TriggerFormDefaults } from "./triggerForm.ts";
+import { NEW_FILTER, PREVIEW_DELAY_MILLISECONDS } from "../triggers.constants.ts";
+import { changeFilter, emptyTriggerForm, toTriggerForm, toTriggerWhen, type TriggerForm, type TriggerFormDefaults } from "./triggerForm.ts";
 
 type TextField = "name" | "cron" | "standardId" | "projectId" | "promptTemplate" | "source";
 
@@ -20,6 +20,9 @@ export type TriggerDialogModel = {
   readonly handleKindSelect: (kind: string) => () => void;
   readonly handleAutonomySelect: (autonomy: string) => () => void;
   readonly handleSignalKindToggle: (signalKind: string) => () => void;
+  readonly handleFilterAdd: () => void;
+  readonly handleFilterChange: (index: number, key: keyof SignalFilter) => (event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => void;
+  readonly handleFilterRemove: (index: number) => () => void;
   readonly handleSave: () => void;
   readonly handleCancel: () => void;
 };
@@ -46,6 +49,16 @@ const sendTrigger = async (workspaceId: string, trigger: Trigger | null, body: T
   return apiClient.PATCH("/api/w/{workspaceId}/triggers/{triggerId}", { params: { path: { workspaceId, triggerId: trigger.id } }, body });
 };
 
+// A filter the server refuses (an invalid pattern) shows as the preview's problem, and keeps Save disabled.
+const failedPreview = (problem: string | null): TriggerPreview => ({
+  description: "",
+  nextFireTimes: [],
+  prompt: "",
+  problem: problem ?? "Could not preview the trigger.",
+  checkedSignalCount: 0,
+  matchingSignals: [],
+});
+
 export const useTriggerDialog = (input: TriggerDialogInput): TriggerDialogModel => {
   const { workspaceId, trigger } = input;
   const router = useRouter();
@@ -57,7 +70,7 @@ export const useTriggerDialog = (input: TriggerDialogInput): TriggerDialogModel 
     const loadPreview = async (): Promise<void> => {
       const body = { name: form.name, when: toTriggerWhen(form), promptTemplate: form.promptTemplate };
       const result = await apiClient.POST("/api/w/{workspaceId}/triggers/preview", { params: { path: { workspaceId } }, body });
-      setPreview(result.data ?? null);
+      setPreview(result.data ?? failedPreview(describeFailure(result)));
     };
     const timeout = setTimeout(() => void loadPreview(), PREVIEW_DELAY_MILLISECONDS);
     return () => clearTimeout(timeout);
@@ -80,6 +93,8 @@ export const useTriggerDialog = (input: TriggerDialogInput): TriggerDialogModel 
 
   const toggleSignalKind = (signalKind: string): readonly string[] =>
     form.signalKinds.includes(signalKind) ? form.signalKinds.filter((kind) => kind !== signalKind) : [...form.signalKinds, signalKind];
+  const replaceFilter = (index: number, key: keyof SignalFilter, value: string): readonly SignalFilter[] =>
+    form.filters.map((filter, position) => (position === index ? changeFilter(filter, key, value) : filter));
   const hasRequiredFields = [form.name, form.standardId, form.projectId, form.promptTemplate].every((value) => value.trim().length > 0);
 
   return {
@@ -91,6 +106,9 @@ export const useTriggerDialog = (input: TriggerDialogInput): TriggerDialogModel 
     handleKindSelect: (kind) => () => setForm({ ...form, kind: kind === "event" ? "event" : "schedule" }),
     handleAutonomySelect: (autonomy) => () => setForm({ ...form, autonomy: toAutonomyLevel(autonomy) ?? form.autonomy }),
     handleSignalKindToggle: (signalKind) => () => setForm({ ...form, signalKinds: toggleSignalKind(signalKind) }),
+    handleFilterAdd: () => setForm({ ...form, filters: [...form.filters, NEW_FILTER] }),
+    handleFilterChange: (index, key) => (event) => setForm({ ...form, filters: replaceFilter(index, key, event.target.value) }),
+    handleFilterRemove: (index) => () => setForm({ ...form, filters: form.filters.filter((_filter, position) => position !== index) }),
     handleSave: () => void save(),
     handleCancel: () => input.onClose(false),
   };

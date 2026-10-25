@@ -1799,6 +1799,14 @@
                   "maxLength": 100
                 },
                 "maxItems": 20
+              },
+              "filters": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SignalFilter"
+                },
+                "maxItems": 10,
+                "default": []
               }
             },
             "required": [
@@ -1807,6 +1815,40 @@
               "signalKinds"
             ]
           }
+        ]
+      },
+      "SignalFilter": {
+        "type": "object",
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "repository",
+              "channel",
+              "from",
+              "subject",
+              "labels",
+              "isDirect",
+              "mentionsMe"
+            ]
+          },
+          "operator": {
+            "type": "string",
+            "enum": [
+              "equals",
+              "contains",
+              "matches"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "maxLength": 200
+          }
+        },
+        "required": [
+          "field",
+          "operator",
+          "value"
         ]
       },
       "CreateTriggerRequest": {
@@ -1980,13 +2022,46 @@
               "string",
               "null"
             ]
+          },
+          "checkedSignalCount": {
+            "type": "integer"
+          },
+          "matchingSignals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "occurredAt": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "title",
+                "occurredAt"
+              ]
+            }
           }
         },
         "required": [
           "description",
           "nextFireTimes",
           "prompt",
-          "problem"
+          "problem",
+          "checkedSignalCount",
+          "matchingSignals"
         ]
       },
       "PreviewTriggerRequest": {
@@ -2107,6 +2182,33 @@
           "payload",
           "occurredAt",
           "seenAt"
+        ]
+      },
+      "UnroutedOrigin": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string"
+          },
+          "filter": {
+            "$ref": "#/components/schemas/SignalFilter"
+          },
+          "signalCount": {
+            "type": "integer"
+          },
+          "lastTitle": {
+            "type": "string"
+          },
+          "lastSeenAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "filter",
+          "signalCount",
+          "lastTitle",
+          "lastSeenAt"
         ]
       },
       "RunUsage": {
@@ -7729,6 +7831,107 @@
                   "type": "array",
                   "items": {
                     "$ref": "#/components/schemas/Signal"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is invalid.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Sign in first.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not allowed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "A machine or service is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/w/{workspaceId}/signals/unrouted": {
+      "get": {
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "required": true,
+            "name": "workspaceId",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Origins of recent signals that no project claims (D66).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UnroutedOrigin"
                   }
                 }
               }

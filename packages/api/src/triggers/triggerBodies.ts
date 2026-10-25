@@ -10,7 +10,7 @@ type TriggerBody = z.output<typeof TriggerSchema>;
 type SignalBody = z.output<typeof SignalSchema>;
 type WhenBody = z.output<typeof TriggerWhenSchema>;
 
-export const toWhenBody = (when: TriggerWhen): WhenBody => (when.kind === "schedule" ? when : { ...when, signalKinds: [...when.signalKinds] });
+export const toWhenBody = (when: TriggerWhen): WhenBody => (when.kind === "schedule" ? when : { ...when, signalKinds: [...when.signalKinds], filters: [...when.filters] });
 
 export const toTriggerBody = (view: TriggerView): TriggerBody => {
   const { workspaceId, when, ...trigger } = view.trigger;

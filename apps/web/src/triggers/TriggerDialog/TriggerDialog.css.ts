@@ -20,3 +20,7 @@ export const previewPrompt = style({ margin: 0, whiteSpace: "pre-wrap", fontFami
 export const chipRow = style({ display: "flex", flexWrap: "wrap", gap: vars.space.xs });
 
 export const problemText = style({ color: vars.status.danger.text, fontSize: vars.fontSize.xs });
+
+export const filterRow = style({ display: "grid", gridTemplateColumns: "9rem 10rem 1fr auto", gap: vars.space.xs, alignItems: "center" });
+
+export const matchList = style({ margin: 0, paddingLeft: vars.space.md, display: "flex", flexDirection: "column", gap: vars.space.xxs, color: vars.color.muted });

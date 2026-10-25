@@ -12,6 +12,7 @@ import type { RandomSource } from "@work-os/core/system/RandomSource";
 import type { SystemClock } from "@work-os/core/system/SystemClock";
 import type { TextModel } from "@work-os/core/models/TextModel";
 import type { ProjectKnowledgeStore } from "@work-os/core/projects/ProjectKnowledgeStore";
+import type { RoutingRuleStore } from "@work-os/core/routing/RoutingRuleStore";
 import type { TriggerSourceRegistry } from "@work-os/core/triggers/TriggerSourceRegistry";
 import type { OpenedModelCatalogue } from "@work-os/harness/models/createModelCatalogue";
 
@@ -37,4 +38,5 @@ export type ServerContext = {
   readonly triggerSourceRegistry: TriggerSourceRegistry;
   readonly projectKnowledgeStore: ProjectKnowledgeStore;
   readonly textModel: TextModel;
+  readonly routingRuleStore: RoutingRuleStore;
 };

@@ -4740,6 +4740,106 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/w/{workspaceId}/signals/unrouted": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    workspaceId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Origins of recent signals that no project claims (D66). */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UnroutedOrigin"][];
+                    };
+                };
+                /** @description The request is invalid. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Sign in first. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not allowed. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description The request conflicts with the current state. */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Unexpected server error. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description A machine or service is unavailable. */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/w/{workspaceId}/runs/{runId}/usage": {
         parameters: {
             query?: never;
@@ -6822,6 +6922,15 @@ export interface components {
             kind: "event";
             source: string;
             signalKinds: string[];
+            /** @default [] */
+            filters: components["schemas"]["SignalFilter"][];
+        };
+        SignalFilter: {
+            /** @enum {string} */
+            field: "repository" | "channel" | "from" | "subject" | "labels" | "isDirect" | "mentionsMe";
+            /** @enum {string} */
+            operator: "equals" | "contains" | "matches";
+            value: string;
         };
         CreateTriggerRequest: {
             name: string;
@@ -6859,6 +6968,13 @@ export interface components {
             nextFireTimes: string[];
             prompt: string;
             problem: string | null;
+            checkedSignalCount: number;
+            matchingSignals: {
+                id: string;
+                kind: string;
+                title: string;
+                occurredAt: string;
+            }[];
         };
         PreviewTriggerRequest: {
             name: string;
@@ -6886,6 +7002,13 @@ export interface components {
             payload: components["schemas"]["JsonObject"];
             occurredAt: string;
             seenAt: string;
+        };
+        UnroutedOrigin: {
+            source: string;
+            filter: components["schemas"]["SignalFilter"];
+            signalCount: number;
+            lastTitle: string;
+            lastSeenAt: string;
         };
         RunUsage: {
             calls: components["schemas"]["ModelCall"][];

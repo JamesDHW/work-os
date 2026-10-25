@@ -38,7 +38,14 @@ export type WorkOsStandardListing = {
 
 export type WorkOsTriggerWhen =
   | { readonly kind: "schedule"; readonly cron: string }
-  | { readonly kind: "event"; readonly source: string; readonly signalKinds: readonly string[] };
+  | { readonly kind: "event"; readonly source: string; readonly signalKinds: readonly string[]; readonly filters: readonly WorkOsSignalFilter[] };
+
+/** See docs/trigger-filters.md for the fields and what each source puts in them. */
+export type WorkOsSignalFilter = {
+  readonly field: "repository" | "channel" | "from" | "subject" | "labels" | "isDirect" | "mentionsMe";
+  readonly operator: "equals" | "contains" | "matches";
+  readonly value: string;
+};
 
 export type WorkOsTriggerRequest = {
   readonly name: string;
@@ -86,6 +93,25 @@ export type WorkOsObservationListing = {
   readonly createdAt: string;
 };
 
+export type WorkOsSignalListing = {
+  readonly id: string;
+  readonly source: string;
+  readonly kind: string;
+  readonly title: string;
+  readonly url: string | null;
+  readonly projectId: string | null;
+  readonly payload: Readonly<Record<string, unknown>>;
+  readonly occurredAt: string;
+};
+
+export type WorkOsUnroutedOrigin = {
+  readonly source: string;
+  readonly filter: WorkOsSignalFilter;
+  readonly signalCount: number;
+  readonly lastTitle: string;
+  readonly lastSeenAt: string;
+};
+
 /** Who is calling, for provenance (D57). */
 export type WorkOsCaller =
   | { readonly kind: "run"; readonly id: string }
@@ -109,5 +135,9 @@ export type WorkOsHost = {
   /** Model usage of the last `days` days, per provider and per standard (D60). */
   readonly readUsage: (days: number) => Promise<WorkOsUsage | CapabilityError>;
   /** What went wrong or was corrected, newest first, optionally for one standard (D57). */
+  /** Recent signals, newest first, optionally of one source (D65). */
+  readonly listSignals: (filter: { readonly source?: string | undefined; readonly limit: number }) => Promise<readonly WorkOsSignalListing[] | CapabilityError>;
+  /** Origins of recent signals no project claims, for routing rules (D66). */
+  readonly listUnroutedOrigins: () => Promise<readonly WorkOsUnroutedOrigin[] | CapabilityError>;
   readonly listObservations: (filter: { readonly standardId?: string | undefined; readonly limit: number }) => Promise<readonly WorkOsObservationListing[] | CapabilityError>;
 };

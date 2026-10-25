@@ -1,17 +1,30 @@
 import { CapabilityError } from "@work-os/sdk/CapabilityError";
 import { defineCapability } from "@work-os/sdk/defineCapability";
-import type { WorkOsTriggerWhen } from "@work-os/sdk/WorkOsHost";
+import type { WorkOsSignalFilter, WorkOsTriggerWhen } from "@work-os/sdk/WorkOsHost";
 import { z } from "zod";
+
+import { FILTER_FIELDS, FILTER_OPERATORS } from "./home.constants.ts";
 
 const WhenFields = {
   cron: z.string().optional(),
   source: z.string().optional(),
   signalKinds: z.array(z.string()).default([]),
+  filters: z
+    .array(z.object({ field: z.enum(FILTER_FIELDS), operator: z.enum(FILTER_OPERATORS), value: z.string() }))
+    .default([])
+    .describe("Every filter must hold. Fields: repository, channel, from, subject, labels, isDirect, mentionsMe. Operators: equals, contains (both ignore case), matches (a regular expression)."),
 };
 
-const toWhen = (fields: { readonly cron?: string | undefined; readonly source?: string | undefined; readonly signalKinds: readonly string[] }): WorkOsTriggerWhen | CapabilityError => {
+type WhenArguments = {
+  readonly cron?: string | undefined;
+  readonly source?: string | undefined;
+  readonly signalKinds: readonly string[];
+  readonly filters: readonly WorkOsSignalFilter[];
+};
+
+const toWhen = (fields: WhenArguments): WorkOsTriggerWhen | CapabilityError => {
   if (fields.cron !== undefined) return { kind: "schedule", cron: fields.cron };
-  if (fields.source !== undefined) return { kind: "event", source: fields.source, signalKinds: fields.signalKinds };
+  if (fields.source !== undefined) return { kind: "event", source: fields.source, signalKinds: fields.signalKinds, filters: fields.filters };
 
   return new CapabilityError("Give either cron (a schedule such as 0 9 * * 1) or source (such as github) with signalKinds.");
 };
@@ -34,7 +47,7 @@ export const createTriggerCapability = defineCapability({
   id: "workos.trigger.create",
   connectionKind: "",
   description:
-    "Create a trigger that runs a standard on a schedule or when a source sees something. Target: the standard id. Arguments: name, project (id or name), autonomy (observe, draft, supervised or trusted; default draft), promptTemplate (may use {{signal.title}} and {{signal.url}}), and cron, or source with signalKinds. Always asks.",
+    "Create a trigger that runs a standard on a schedule or when a source sees something. Target: the standard id. Arguments: name, project (id or name), autonomy (observe, draft, supervised or trusted; default draft), promptTemplate (may use {{signal.title}} and {{signal.url}}), and cron, or source with signalKinds and optional filters. Always asks.",
   effect: "irreversible",
   executionSite: "server",
   editableFields: ["name", "promptTemplate", "cron"],
@@ -71,9 +84,9 @@ export const updateTriggerCapability = defineCapability({
     ...WhenFields,
   }),
   execute: async (context) => {
-    const { cron, source, signalKinds, ...fields } = context.arguments;
+    const { cron, source, signalKinds, filters, ...fields } = context.arguments;
     const hasNewWhen = cron !== undefined || source !== undefined;
-    const when = hasNewWhen ? toWhen({ cron, source, signalKinds }) : undefined;
+    const when = hasNewWhen ? toWhen({ cron, source, signalKinds, filters }) : undefined;
     if (when instanceof CapabilityError) return when;
 
     const definedFields = Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined));

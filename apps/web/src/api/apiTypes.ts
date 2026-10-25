@@ -40,3 +40,5 @@ export type ModelTierSetting = Schemas["ModelTierSetting"];
 export type ProjectKnowledge = Schemas["ProjectKnowledge"];
 export type KnowledgeNote = Schemas["KnowledgeNote"];
 export type Observation = Schemas["Observation"];
+export type SignalFilter = Schemas["SignalFilter"];
+export type UnroutedOrigin = Schemas["UnroutedOrigin"];

@@ -4,6 +4,7 @@ import { tmpdir } from "os";
 import path from "path";
 
 import { GITHUB_STUB_PORT, RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS, SETTINGS_SCREENSHOT_SECTIONS } from "./e2e.constants.ts";
+import { previewTriggerFilters } from "./flows/triggerFilters.ts";
 import { startGithubStub, type GithubStub } from "./githubStub.ts";
 import {
   acceptReview,
@@ -140,6 +141,8 @@ test("a GitHub review request starts a draft run whose reply waits for approval"
     await openSection(page, "Runs");
     await expect(page.getByRole("row", { name: /Replied on ada\/app#7/u })).toBeVisible({ timeout: RUN_TIMEOUT_MS });
   }));
+
+test("a trigger's filters preview against recent signals", async () => withSignedInPage(previewTriggerFilters));
 
 // Screenshots of every screen for the build report, only when WORK_OS_SCREENSHOTS names a folder.
 test("screenshots of every screen", async () =>

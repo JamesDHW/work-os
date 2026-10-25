@@ -1,13 +1,19 @@
+import { MAXIMUM_SIGNAL_FILTERS } from "@work-os/domain/triggers/signalFilters.constants";
 import { z } from "zod";
 
 import { InboxItemIdSchema, ProjectIdSchema, RunIdSchema, SignalIdSchema, StandardIdSchema, TriggerIdSchema, UserIdSchema } from "../common/identifiers.schema.ts";
 import { OpaqueJsonObjectSchema } from "../common/json.schema.ts";
 import { AutonomySchema } from "../package/standardFrontmatter.schema.ts";
+import { SignalFilterSchema } from "./signalFilter.schema.ts";
 
 export const TriggerWhenSchema = z
   .discriminatedUnion("kind", [
     z.object({ kind: z.literal("schedule"), cron: z.string().min(9).max(100) }),
-    z.object({ kind: z.literal("event"), source: z.string().min(1).max(100), signalKinds: z.array(z.string().min(1).max(100)).max(20) }),
+    z.object({
+      kind: z.literal("event"),
+      source: z.string().min(1).max(100), signalKinds: z.array(z.string().min(1).max(100)).max(20),
+      filters: z.array(SignalFilterSchema).max(MAXIMUM_SIGNAL_FILTERS).default([]),
+    }),
   ])
   .meta({ id: "TriggerWhen" });
 
@@ -49,7 +55,14 @@ export const PreviewTriggerRequestSchema = z
   .meta({ id: "PreviewTriggerRequest" });
 
 export const TriggerPreviewSchema = z
-  .object({ description: z.string(), nextFireTimes: z.array(z.string()), prompt: z.string(), problem: z.string().nullable() })
+  .object({
+    description: z.string(),
+    nextFireTimes: z.array(z.string()),
+    prompt: z.string(),
+    problem: z.string().nullable(),
+    checkedSignalCount: z.number().int(),
+    matchingSignals: z.array(z.object({ id: SignalIdSchema, kind: z.string(), title: z.string(), occurredAt: z.string() })),
+  })
   .meta({ id: "TriggerPreview" });
 
 export const TriggerFiringSchema = z
@@ -89,6 +102,10 @@ export const TriggerSourceSchema = z
     intervalSeconds: z.number().int(),
   })
   .meta({ id: "TriggerSource" });
+
+export const UnroutedOriginSchema = z
+  .object({ source: z.string(), filter: SignalFilterSchema, signalCount: z.number().int(), lastTitle: z.string(), lastSeenAt: z.string() })
+  .meta({ id: "UnroutedOrigin" });
 
 export const TriggerParamsSchema = z.object({ triggerId: TriggerIdSchema });
 

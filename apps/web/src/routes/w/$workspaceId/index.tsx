@@ -12,14 +12,26 @@ const HomeRoute: FC = () => {
   const { workspaceId } = Route.useParams();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
-  const { home, inboxItems, runs, projects, runners, models, triggers } = loaded.value;
-  return <HomeScreen workspaceId={workspaceId} home={home} inboxItems={inboxItems} runs={runs} projects={projects} runners={runners} models={models} triggers={triggers} />;
+  const { home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins } = loaded.value;
+  return (
+    <HomeScreen
+      workspaceId={workspaceId}
+      home={home}
+      inboxItems={inboxItems}
+      runs={runs}
+      projects={projects}
+      runners={runners}
+      models={models}
+      triggers={triggers}
+      unroutedOrigins={unroutedOrigins}
+    />
+  );
 };
 
 export const Route = createFileRoute("/w/$workspaceId/")({
   loader: async ({ params }) => {
     const path = { path: { workspaceId: params.workspaceId } };
-    const [home, inboxItems, runs, projects, runners, models, triggers] = await Promise.all([
+    const [home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/home", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/inbox", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/runs", { params: path }),
@@ -27,6 +39,7 @@ export const Route = createFileRoute("/w/$workspaceId/")({
       apiClient.GET("/api/w/{workspaceId}/runners", { params: path }),
       apiClient.GET("/api/models"),
       apiClient.GET("/api/w/{workspaceId}/triggers", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/signals/unrouted", { params: path }),
     ]);
     if (home.data === undefined) return toFailure(home);
     if (inboxItems.data === undefined) return toFailure(inboxItems);
@@ -35,8 +48,9 @@ export const Route = createFileRoute("/w/$workspaceId/")({
     if (runners.data === undefined) return toFailure(runners);
     if (models.data === undefined) return toFailure(models);
     if (triggers.data === undefined) return toFailure(triggers);
+    if (unroutedOrigins.data === undefined) return toFailure(unroutedOrigins);
     const loaded = { home: home.data, inboxItems: inboxItems.data, runs: runs.data, projects: projects.data, runners: runners.data, models: models.data.models };
-    return toReady({ ...loaded, triggers: triggers.data });
+    return toReady({ ...loaded, triggers: triggers.data, unroutedOrigins: unroutedOrigins.data });
   },
   component: HomeRoute,
 });

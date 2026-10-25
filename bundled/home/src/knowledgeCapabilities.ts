@@ -1,19 +1,10 @@
 import { CapabilityError } from "@work-os/sdk/CapabilityError";
 import { defineCapability } from "@work-os/sdk/defineCapability";
-import type { WorkOsHost } from "@work-os/sdk/WorkOsHost";
 import { z } from "zod";
 
+import { findProjectId } from "./findProjectId.ts";
 import { formatMemoryNote, withCallerSource } from "./formatMemoryNote.ts";
 import { MEMORY_NAME_PATTERN, OBSERVATION_LIST_LIMIT } from "./home.constants.ts";
-
-const findProjectId = async (workos: WorkOsHost, idOrName: string): Promise<string | CapabilityError> => {
-  const projects = await workos.listProjects();
-  if (projects instanceof CapabilityError) return projects;
-
-  const project = projects.find((candidate) => candidate.id === idOrName || candidate.name === idOrName);
-  if (project === undefined) return new CapabilityError(`There is no project "${idOrName}". Use workos.project.list to see them.`);
-  return project.id;
-};
 
 export const readProjectSummaryCapability = defineCapability({
   id: "workos.project.summary.read",

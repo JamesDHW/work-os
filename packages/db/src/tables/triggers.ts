@@ -1,6 +1,9 @@
 import type { Autonomy } from "@work-os/domain/standards/Autonomy";
-import type { TriggerKind, TriggerWhen } from "@work-os/domain/triggers/Trigger";
+import type { EventTriggerWhen, TriggerKind, TriggerWhen } from "@work-os/domain/triggers/Trigger";
 import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+/** Event triggers saved before filters existed have none in their JSON. */
+export type StoredTriggerWhen = Exclude<TriggerWhen, EventTriggerWhen> | (Omit<EventTriggerWhen, "filters"> & { readonly filters?: EventTriggerWhen["filters"] });
 
 export const triggers = sqliteTable(
   "triggers",
@@ -13,7 +16,7 @@ export const triggers = sqliteTable(
     projectId: text("project_id").notNull(),
     autonomy: text("autonomy").$type<Autonomy>().notNull(),
     promptTemplate: text("prompt_template").notNull(),
-    when: text("when", { mode: "json" }).$type<TriggerWhen>().notNull(),
+    when: text("when", { mode: "json" }).$type<StoredTriggerWhen>().notNull(),
     isEnabled: integer("is_enabled", { mode: "boolean" }).notNull(),
     createdBy: text("created_by").notNull(),
     createdAt: text("created_at").notNull(),

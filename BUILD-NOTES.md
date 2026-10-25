@@ -288,3 +288,12 @@ Built autonomously from `docs/plans/2026-10-25-overnight-build.md`. Decisions D5
 ## Phase 2 — 2026-10-25
 
 Work from `docs/plans/2026-10-25-phase-2.md`, on `overnight-build` after the phase 1 report commit. Decisions are D62–D67 (from the plan's table) and D68 (the implicit Home package, which phase 1 recorded as D62 and which was renumbered so the plan's numbers hold).
+
+### §2 Trigger filters, signals and routing for the Home agent
+
+- **Filters** are `when.filters` on event triggers: field (`repository`, `channel`, `from`, `subject`, `labels`, `isDirect`, `mentionsMe`), operator (`equals`/`contains` ignoring case, `matches` as a JavaScript regex) and value; all must hold. They are documented in `docs/trigger-filters.md`, which also says what each source puts in each field. The API refuses an invalid pattern (zod refine) and `validateTrigger` refuses it for triggers the Home agent creates. Triggers saved before filters existed read as having none (the stored JSON type makes `filters` optional; the domain type does not).
+- **The editor preview** now lists which of the source's last 50 signals the kinds and filters keep ("Matches 1 of the last 3 signals", up to five titles), and an invalid pattern shows as the preview's problem with Save disabled. Projects are not considered in the preview.
+- **`workos.signal.list`** (read) lists recent signals or, with `unrouted: true`, the origins no project claims. **`workos.routing.save`** (reversible, asks) writes `memory/routing/<name>.md`: the usual memory-note frontmatter (sources, saved) plus `route: { source, field, operator, value, project }`.
+- **Routing applies when signals arrive**: `receiveSignals` reads the rules only when a draft has no project, and places the signal by the first rule (name order) of its source whose filter holds. Rules do not re-place signals already stored; Home's "Not in a project" list leaves out origins a rule now covers.
+- **Home** shows "Not in a project" (only when there is something in it): each origin (the repository, else the channel, else the sender's domain) with a Route button that asks the Home agent, in the chat, which project it belongs to. The agent does not watch for new origins on its own; asking is the person's click, so no model call happens unprompted.
+- e2e specs now register flows from `e2e/flows/*.ts` in the one serial spec, so later phase 2 tests share the signed-in page without growing `coreLoop.spec.ts` past a line each.

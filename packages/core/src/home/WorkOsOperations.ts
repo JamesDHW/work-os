@@ -2,11 +2,13 @@ import type { WorkspacePackages } from "../catalogue/WorkspacePackages.ts";
 import type { InboxStore } from "../inbox/InboxStore.ts";
 import type { ObservationStore } from "../observations/ObservationStore.ts";
 import type { ProjectStore } from "../projects/ProjectStore.ts";
+import type { ListUnroutedOrigins } from "../routing/listUnroutedOrigins.ts";
 import type { RunStore } from "../runs/RunStore.ts";
 import type { StartRun } from "../runs/startRun.ts";
 import type { CreateTrigger } from "../triggers/createTrigger.ts";
 import type { DeleteTrigger } from "../triggers/deleteTrigger.ts";
 import type { ListTriggerViews } from "../triggers/listTriggerViews.ts";
+import type { SignalStore } from "../triggers/SignalStore.ts";
 import type { UpdateTrigger } from "../triggers/updateTrigger.ts";
 import type { UsageStore } from "../usage/UsageStore.ts";
 
@@ -19,10 +21,12 @@ export type WorkOsOperations = {
   readonly workspacePackages: Pick<WorkspacePackages, "listStandards">;
   readonly usageStore: Pick<UsageStore, "totalsByProvider" | "totalsByStandard">;
   readonly observationStore: Pick<ObservationStore, "listObservations">;
+  readonly signalStore: Pick<SignalStore, "listSignals">;
   readonly triggers: {
     readonly listTriggerViews: ListTriggerViews;
     readonly createTrigger: CreateTrigger;
     readonly updateTrigger: UpdateTrigger;
     readonly deleteTrigger: DeleteTrigger;
+    readonly listUnroutedOrigins: ListUnroutedOrigins;
   };
 };

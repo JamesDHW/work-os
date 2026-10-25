@@ -1,3 +1,4 @@
+import { createListUnroutedOrigins, type ListUnroutedOrigins } from "@work-os/core/routing/listUnroutedOrigins";
 import type { StartRun } from "@work-os/core/runs/startRun";
 import { createCreateTrigger, type CreateTrigger } from "@work-os/core/triggers/createTrigger";
 import { createDeleteTrigger, type DeleteTrigger } from "@work-os/core/triggers/deleteTrigger";
@@ -24,6 +25,7 @@ export type TriggerOperations = {
   readonly previewTrigger: PreviewTrigger;
   readonly evaluateSchedules: EvaluateSchedules;
   readonly pollTriggerSources: PollTriggerSources;
+  readonly listUnroutedOrigins: ListUnroutedOrigins;
 };
 
 export const composeTriggerOperations = (config: ServerConfig, context: ServerContext, shared: SharedOperations, startRun: StartRun): TriggerOperations => {
@@ -31,7 +33,7 @@ export const composeTriggerOperations = (config: ServerConfig, context: ServerCo
   const triggerSourceRegistry = context.triggerSourceRegistry;
   const validateTrigger = createValidateTrigger({ ...stores, workspacePackages: context.workspacePackages, triggerSourceRegistry });
   const fireTrigger = createFireTrigger({ ...stores, startRun, openInboxItem: shared.openInboxItem, eventBus, randomSource });
-  const receiveSignals = createReceiveSignals({ ...stores, fireTrigger, eventBus, randomSource, logger });
+  const receiveSignals = createReceiveSignals({ ...stores, routingRuleStore: context.routingRuleStore, fireTrigger, eventBus, randomSource, logger });
 
   return {
     listTriggerViews: createListTriggerViews({ ...stores }),
@@ -40,6 +42,7 @@ export const composeTriggerOperations = (config: ServerConfig, context: ServerCo
     deleteTrigger: createDeleteTrigger({ ...stores, eventBus }),
     fireTriggerNow: createFireTriggerNow({ ...stores, fireTrigger, clock }),
     previewTrigger: createPreviewTrigger({ ...stores, clock }),
+    listUnroutedOrigins: createListUnroutedOrigins({ ...stores, routingRuleStore: context.routingRuleStore }),
     evaluateSchedules: createEvaluateSchedules({ ...stores, fireTrigger, logger }),
     pollTriggerSources: createPollTriggerSources({
       ...stores,

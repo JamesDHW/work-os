@@ -2,6 +2,7 @@ import { defineExtension } from "@work-os/sdk/defineExtension";
 
 import { listObservationsCapability, readProjectSummaryCapability, saveProjectNoteCapability } from "./knowledgeCapabilities.ts";
 import { readMemoryCapability, saveMemoryCapability, searchMemoryCapability } from "./memoryCapabilities.ts";
+import { listSignalsCapability, saveRoutingRuleCapability } from "./signalCapabilities.ts";
 import { createTriggerCapability, deleteTriggerCapability, listTriggersCapability, updateTriggerCapability } from "./triggerCapabilities.ts";
 import { listInboxCapability, listProjectsCapability, listRunsCapability, listStandardsCapability, readUsageCapability, startRunCapability } from "./workspaceCapabilities.ts";
 
@@ -24,5 +25,7 @@ export const extension = defineExtension({
     readProjectSummaryCapability,
     saveProjectNoteCapability,
     listObservationsCapability,
+    listSignalsCapability,
+    saveRoutingRuleCapability,
   ],
 });

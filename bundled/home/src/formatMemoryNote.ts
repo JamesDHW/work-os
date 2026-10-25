@@ -6,14 +6,17 @@ export type MemorySource = {
   readonly quote: string;
 };
 
-/** A memory note: frontmatter with its `sources:` (D57), then the note. JSON strings are valid YAML scalars. */
-export const formatMemoryNote = (body: string, sources: readonly MemorySource[], savedAt: string): string => {
+/**
+ * A memory note: frontmatter with its `sources:` (D57) and any further lines (a routing rule's `route:`), then the
+ * note. JSON strings are valid YAML scalars.
+ */
+export const formatMemoryNote = (body: string, sources: readonly MemorySource[], savedAt: string, extraLines: readonly string[] = []): string => {
   const sourceLines = sources.flatMap((source) => [
     `  - kind: ${JSON.stringify(source.kind)}`,
     `    id: ${JSON.stringify(source.id)}`,
     `    quote: ${JSON.stringify(source.quote)}`,
   ]);
-  return ["---", "sources:", ...sourceLines, `saved: ${JSON.stringify(savedAt)}`, "---", body.trim(), ""].join("\n");
+  return ["---", ...extraLines, "sources:", ...sourceLines, `saved: ${JSON.stringify(savedAt)}`, "---", body.trim(), ""].join("\n");
 };
 
 /** The caller is always a source, so a note can be traced even when the agent forgets to cite one. */

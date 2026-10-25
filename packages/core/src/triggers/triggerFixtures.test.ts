@@ -28,7 +28,7 @@ export const eventTrigger: Trigger = {
   name: "PR reviews",
   autonomy: "draft",
   promptTemplate: "Respond to {{signal.title}}",
-  when: { kind: "event", source: "github", signalKinds: ["github.reviewRequested"] },
+  when: { kind: "event", source: "github", signalKinds: ["github.reviewRequested"], filters: [] },
 };
 
 export const reviewSignal: Signal = {

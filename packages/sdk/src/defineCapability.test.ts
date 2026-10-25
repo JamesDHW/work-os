@@ -22,6 +22,8 @@ const hostServices: HostServices = {
     deleteTrigger: async () => new CapabilityError("no triggers in tests"),
     readUsage: async () => ({ days: 30, byProvider: [], byStandard: [] }),
     listObservations: async () => [],
+    listSignals: async () => [],
+    listUnroutedOrigins: async () => [],
   },
 };
 

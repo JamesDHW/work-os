@@ -13,7 +13,7 @@ const trigger: Trigger = {
   projectId: toProjectId("project-1"),
   autonomy: "draft",
   promptTemplate: "",
-  when: { kind: "event", source: "github", signalKinds: ["github.reviewRequested"] },
+  when: { kind: "event", source: "github", signalKinds: ["github.reviewRequested"], filters: [] },
   isEnabled: true,
   createdBy: toUserId("user-1"),
   createdAt: "2026-10-25T08:00:00.000Z",
@@ -45,5 +45,25 @@ describe("matchesSignal", () => {
     expect(matchesSignal(trigger, { ...signal, projectId: toProjectId("project-2") })).toBe(false);
     expect(matchesSignal({ ...trigger, isEnabled: false }, signal)).toBe(false);
     expect(matchesSignal({ ...trigger, when: { kind: "schedule", cron: "* * * * *" } }, signal)).toBe(false);
+  });
+
+  it("applies every filter", () => {
+    const filtered: Trigger = {
+      ...trigger,
+      when: {
+        kind: "event",
+        source: "github",
+        signalKinds: [],
+        filters: [
+          { field: "repository", operator: "equals", value: "James/App" },
+          { field: "subject", operator: "matches", value: "^fix" },
+        ],
+      },
+    };
+    const fix = { ...signal, title: "fix the login", payload: { repository: "james/app" } };
+
+    expect(matchesSignal(filtered, fix)).toBe(true);
+    expect(matchesSignal(filtered, { ...fix, title: "Add a page" })).toBe(false);
+    expect(matchesSignal(filtered, { ...fix, payload: { repository: "james/other" } })).toBe(false);
   });
 });

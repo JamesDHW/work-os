@@ -1,5 +1,6 @@
 import type { ProjectId, StandardId, TriggerId, UserId, WorkspaceId } from "../identifiers/Identifiers.ts";
 import type { Autonomy } from "../standards/Autonomy.ts";
+import type { SignalFilter } from "./SignalFilter.ts";
 
 /** When a trigger fires: on a cron schedule, or when a source emits a matching signal (D61). */
 export type TriggerWhen =
@@ -9,7 +10,11 @@ export type TriggerWhen =
       readonly source: string;
       /** Empty matches every signal of the source. */
       readonly signalKinds: readonly string[];
+      /** Every filter must hold; empty matches every signal of those kinds. */
+      readonly filters: readonly SignalFilter[];
     };
+
+export type EventTriggerWhen = Extract<TriggerWhen, { readonly kind: "event" }>;
 
 export type TriggerKind = TriggerWhen["kind"];
 

@@ -37,7 +37,7 @@ export const useSetupWizard = (workspaceId: string, firstOpenStep: WizardStepId)
       projectId: project.id,
       autonomy: "draft" as const,
       promptTemplate: PR_REVIEW_TRIGGER.promptTemplate,
-      when: { kind: "event" as const, source: "github", signalKinds: [PR_REVIEW_TRIGGER.signalKind] },
+      when: { kind: "event" as const, source: "github", signalKinds: [PR_REVIEW_TRIGGER.signalKind], filters: [] },
       isEnabled: true,
     };
     const result = await apiClient.POST("/api/w/{workspaceId}/triggers", { params: { path: { workspaceId } }, body });
