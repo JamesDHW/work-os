@@ -1,6 +1,7 @@
 import type { AssistantMessage, Message } from "@earendil-works/pi-ai";
 import type { EntryRecord } from "@earendil-works/pi-durable";
 import type { TranscriptEntry } from "@work-os/core/runs/RunTranscript";
+import { stripMessageContext } from "@work-os/domain/home/messageContext";
 
 import { messageText } from "./messageText.ts";
 
@@ -11,7 +12,7 @@ export const toTranscript = (entries: readonly EntryRecord[]): readonly Transcri
 const describeMessage = (id: string, message: Message): readonly TranscriptEntry[] => {
   switch (message.role) {
     case "user":
-      return [{ id, role: "user", text: messageText(message), toolName: null, isError: false }];
+      return [{ id, role: "user", text: stripMessageContext(messageText(message)), toolName: null, isError: false }];
     case "assistant":
       return describeAssistant(id, message);
     case "toolResult":

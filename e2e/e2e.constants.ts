@@ -26,3 +26,9 @@ export const GITHUB_STUB_PORT = 4501;
 export const GITHUB_STUB_COMMENT_ROUTE = "POST /repos/ada/app/issues/7/comments";
 
 export const SLACK_STUB_PORT = 4502;
+
+export const CALENDAR_STUB_PORT = 4503;
+
+export const CALENDAR_EVENT_STARTS_IN_MILLISECONDS = 10 * 60_000;
+
+export const CALENDAR_EVENT_LASTS_MILLISECONDS = 30 * 60_000;

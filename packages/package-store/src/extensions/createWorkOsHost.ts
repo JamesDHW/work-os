@@ -98,6 +98,14 @@ export const createWorkOsHost = (source: WorkOsOperationsSource, actor: Capabili
     const signals = await operations.signalStore.listSignals(actor.workspaceId, filter);
     return signals instanceof WorkOsError ? toCapabilityError(signals) : signals.map(toSignalListing);
   },
+  listAgenda: async (range) => {
+    const operations = source();
+    if (operations === null) return notReady();
+
+    const entries = await operations.triggers.listAgenda(actor.workspaceId, range);
+    if (entries instanceof WorkOsError) return toCapabilityError(entries);
+    return entries.map(({ title, startsAt, endsAt, isAllDay, origin, location }) => ({ title, startsAt, endsAt, isAllDay, origin, location }));
+  },
   listUnroutedOrigins: async () => {
     const operations = source();
     if (operations === null) return notReady();

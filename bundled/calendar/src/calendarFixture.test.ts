@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+
+/** A calendar with a London time zone, a weekly standup moved once, a one-off meeting and an all-day event. */
+export const calendarIcs = [
+  "BEGIN:VCALENDAR",
+  "VERSION:2.0",
+  "PRODID:-//work-os//e2e//EN",
+  "BEGIN:VTIMEZONE",
+  "TZID:Europe/London",
+  "BEGIN:DAYLIGHT",
+  "TZOFFSETFROM:+0000",
+  "TZOFFSETTO:+0100",
+  "TZNAME:BST",
+  "DTSTART:19700329T010000",
+  "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU",
+  "END:DAYLIGHT",
+  "BEGIN:STANDARD",
+  "TZOFFSETFROM:+0100",
+  "TZOFFSETTO:+0000",
+  "TZNAME:GMT",
+  "DTSTART:19701025T020000",
+  "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU",
+  "END:STANDARD",
+  "END:VTIMEZONE",
+  "BEGIN:VEVENT",
+  "UID:standup@work-os",
+  "SUMMARY:Standup",
+  "DTSTART;TZID=Europe/London:20261019T093000",
+  "DTEND;TZID=Europe/London:20261019T094500",
+  "RRULE:FREQ=DAILY",
+  "END:VEVENT",
+  "BEGIN:VEVENT",
+  "UID:standup@work-os",
+  "RECURRENCE-ID;TZID=Europe/London:20261026T093000",
+  "SUMMARY:Standup (moved)",
+  "DTSTART;TZID=Europe/London:20261026T110000",
+  "DTEND;TZID=Europe/London:20261026T111500",
+  "END:VEVENT",
+  "BEGIN:VEVENT",
+  "UID:review@work-os",
+  "SUMMARY:Design review",
+  "LOCATION:Room 2",
+  "ORGANIZER:mailto:bob@acme.test",
+  "DTSTART:20261025T140000Z",
+  "DTEND:20261025T150000Z",
+  "END:VEVENT",
+  "BEGIN:VEVENT",
+  "UID:holiday@work-os",
+  "SUMMARY:Holiday",
+  "DTSTART;VALUE=DATE:20261026",
+  "DTEND;VALUE=DATE:20261027",
+  "END:VEVENT",
+  "END:VCALENDAR",
+  "",
+].join("\r\n");
+
+describe("calendar fixture", () => {
+  it("is a calendar", () => {
+    expect(calendarIcs).toContain("BEGIN:VCALENDAR");
+  });
+});

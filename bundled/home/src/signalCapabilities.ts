@@ -4,7 +4,7 @@ import { z } from "zod";
 
 import { findProjectId } from "./findProjectId.ts";
 import { formatMemoryNote, withCallerSource } from "./formatMemoryNote.ts";
-import { FILTER_FIELDS, FILTER_OPERATORS, ROUTING_FOLDER, ROUTING_NAME_PATTERN, SIGNAL_LIST_DEFAULT, SIGNAL_LIST_MAXIMUM } from "./home.constants.ts";
+import { DAY_MILLISECONDS, FILTER_FIELDS, FILTER_OPERATORS, ROUTING_FOLDER, ROUTING_NAME_PATTERN, SIGNAL_LIST_DEFAULT, SIGNAL_LIST_MAXIMUM } from "./home.constants.ts";
 
 export const listSignalsCapability = defineCapability({
   id: "workos.signal.list",
@@ -28,6 +28,26 @@ export const listSignalsCapability = defineCapability({
 
     const signals = await context.workos.listSignals({ source, limit });
     return signals instanceof CapabilityError ? signals : JSON.stringify(signals, null, 2);
+  },
+});
+
+export const readAgendaCapability = defineCapability({
+  id: "workos.agenda.read",
+  connectionKind: "",
+  description: "What the connected calendars have between two times (ISO 8601). Target: empty. Arguments: from, to (default: the next 24 hours). Today's calendar already comes with each message.",
+  effect: "read",
+  executionSite: "server",
+  editableFields: [],
+  argumentsSchema: z.object({ from: z.string().optional(), to: z.string().optional() }),
+  execute: async (context) => {
+    const now = new Date().toISOString();
+    const from = context.arguments.from ?? now;
+    const dayLater = new Date(Date.parse(from) + DAY_MILLISECONDS).toISOString();
+    const to = context.arguments.to ?? dayLater;
+    const entries = await context.workos.listAgenda({ from, to });
+    if (entries instanceof CapabilityError) return entries;
+    if (entries.length === 0) return "Nothing on the calendars in that range (or no calendar is connected).";
+    return JSON.stringify(entries, null, 2);
   },
 });
 

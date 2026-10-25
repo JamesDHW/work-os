@@ -78,6 +78,7 @@ describe("createCapabilityRegistry", () => {
       "workos.observation.list",
       "workos.signal.list",
       "workos.routing.save",
+      "workos.agenda.read",
       "workos.standard.read",
       "workos.standard.save",
       "github.repository.read",

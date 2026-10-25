@@ -1,4 +1,7 @@
+import { describeAgenda } from "@work-os/domain/agenda/describeAgenda";
+import { localDayRange } from "@work-os/domain/agenda/localDayRange";
 import { HOME_AGENT_ID } from "@work-os/domain/home/home.constants";
+import { withMessageContext } from "@work-os/domain/home/messageContext";
 import { composeHomeInstructions } from "@work-os/domain/home/composeHomeInstructions";
 import type { HomeConversation } from "@work-os/domain/home/HomeConversation";
 import { isHomeCapability } from "@work-os/domain/home/isHomeCapability";
@@ -6,6 +9,7 @@ import { chooseRunModel } from "@work-os/domain/models/chooseRunModel";
 import type { UserId, WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
+import type { ListAgenda } from "../agenda/listAgenda.ts";
 import type { CapabilityRegistry } from "../capabilities/CapabilityRegistry.ts";
 import type { WorkspacePackages } from "../catalogue/WorkspacePackages.ts";
 import type { EventBus } from "../events/EventBus.ts";
@@ -28,6 +32,7 @@ type SendHomeMessageDependencies = {
   readonly eventBus: Pick<EventBus, "publish">;
   readonly randomSource: Pick<RandomSource, "createId">;
   readonly clock: SystemClock;
+  readonly listAgenda: ListAgenda;
 };
 
 export type SendHomeMessage = (input: SendHomeMessageInput) => Promise<HomeConversation | WorkOsError>;
@@ -42,12 +47,22 @@ export const createSendHomeMessage = (dependencies: SendHomeMessageDependencies)
     if (watched instanceof WorkOsError) return watched;
 
     const requestId = dependencies.randomSource.createId();
-    const submitted = await dependencies.agentRuntime.submitMessage({ conversationId: conversation.conversationId, text: input.text, mode: "followUp", requestId });
+    const text = await withTodaysCalendar(dependencies, input);
+    const submitted = await dependencies.agentRuntime.submitMessage({ conversationId: conversation.conversationId, text, mode: "followUp", requestId });
     if (submitted instanceof WorkOsError) return submitted;
 
     dependencies.eventBus.publish({ kind: "homeUpdated", workspaceId: input.workspaceId });
     return conversation;
   };
+};
+
+// The agent sees today's calendar with every message, so it can plan around it without a capability call (phase 2 §3.3).
+// Without a calendar, or when it cannot be read, the message goes as written.
+const withTodaysCalendar = async (dependencies: SendHomeMessageDependencies, input: SendHomeMessageInput): Promise<string> => {
+  const agenda = await dependencies.listAgenda(input.workspaceId, localDayRange(dependencies.clock.now()));
+  if (agenda instanceof WorkOsError) return input.text;
+
+  return withMessageContext(input.text, describeAgenda(agenda));
 };
 
 const ensureConversation = async (dependencies: SendHomeMessageDependencies, input: SendHomeMessageInput): Promise<HomeConversation | WorkOsError> => {

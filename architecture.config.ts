@@ -228,7 +228,8 @@ export default defineArchitecture({
       description: "Extension code in bundled packages: adapters, capabilities, modules, memory stores, trigger sources.",
       files: ["bundled/*/src/**/*.ts"],
       exclude: TESTS,
-      dependencies: { internal: ["extension", "sdk"], external: ["zod"] },
+      // Each library sits behind the adapter of the one package that needs it (phase 2 §9).
+      dependencies: { internal: ["extension", "sdk"], external: ["zod", "ical.js", "imapflow", "nodemailer"] },
     },
 
     // ── Verification and tooling ──────────────────────────────────────────────────

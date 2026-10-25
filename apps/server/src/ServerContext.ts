@@ -1,3 +1,4 @@
+import type { AgendaStore } from "@work-os/core/agenda/AgendaStore";
 import type { CapabilityRegistry } from "@work-os/core/capabilities/CapabilityRegistry";
 import type { WorkspacePackages } from "@work-os/core/catalogue/WorkspacePackages";
 import type { ConnectionKindRegistry } from "@work-os/core/connections/ConnectionKindRegistry";
@@ -41,4 +42,5 @@ export type ServerContext = {
   readonly textModel: TextModel;
   readonly routingRuleStore: RoutingRuleStore;
   readonly connectionKindRegistry: ConnectionKindRegistry;
+  readonly agendaStore: AgendaStore;
 };

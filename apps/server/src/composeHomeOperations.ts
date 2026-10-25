@@ -1,3 +1,4 @@
+import { createListAgenda } from "@work-os/core/agenda/listAgenda";
 import { createGetHomeTranscript, type GetHomeTranscript } from "@work-os/core/home/getHomeTranscript";
 import { createSendHomeMessage, type SendHomeMessage } from "@work-os/core/home/sendHomeMessage";
 import type { AgentRuntime } from "@work-os/core/runs/AgentRuntime";
@@ -20,6 +21,7 @@ export const composeHomeOperations = (context: ServerContext, agentRuntime: Agen
       eventBus,
       randomSource,
       clock,
+      listAgenda: createListAgenda({ agendaStore: context.agendaStore, triggerSourceRegistry: context.triggerSourceRegistry }),
     }),
     getHomeTranscript: createGetHomeTranscript({ ...stores, agentRuntime }),
   };

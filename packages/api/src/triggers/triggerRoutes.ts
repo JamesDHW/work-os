@@ -1,6 +1,8 @@
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
 import { toTriggerView } from "@work-os/core/triggers/listTriggerViews";
 import {
+  AgendaEntrySchema,
+  AgendaQuerySchema,
   CreateTriggerRequestSchema,
   PreviewTriggerRequestSchema,
   SignalListQuerySchema,
@@ -138,6 +140,18 @@ export const registerTriggerRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiSer
     const signals = await services.triggers.signalStore.listSignals(context.get("workspace").id, filter);
     if (signals instanceof WorkOsError) return respondWithError(context, signals);
     return context.json(signals.map(toSignalBody), 200);
+  });
+
+  const agendaRoute = createRoute({
+    method: "get",
+    path: "/api/w/{workspaceId}/agenda",
+    request: { params: WorkspaceParamsSchema, query: AgendaQuerySchema },
+    responses: { 200: jsonResponse(z.array(AgendaEntrySchema), "What the sources know is coming up between from and to (calendar events), in start order."), ...errorResponses },
+  });
+  app.openapi(agendaRoute, async (context) => {
+    const entries = await services.triggers.listAgenda(context.get("workspace").id, context.req.valid("query"));
+    if (entries instanceof WorkOsError) return respondWithError(context, entries);
+    return context.json([...entries], 200);
   });
 
   const unroutedRoute = createRoute({

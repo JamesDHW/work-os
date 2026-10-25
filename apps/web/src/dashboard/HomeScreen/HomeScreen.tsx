@@ -1,6 +1,6 @@
 import type { FC } from "react";
 
-import type { HomeConversation, InboxItem, ModelSummary, Project, Runner, RunSummary, Trigger, UnroutedOrigin } from "../../api/apiTypes.ts";
+import type { AgendaEntry, HomeConversation, InboxItem, ModelSummary, Project, Runner, RunSummary, Trigger, UnroutedOrigin } from "../../api/apiTypes.ts";
 import { isActiveRun } from "../../runs/isActiveRun.ts";
 import { RunList } from "../../runs/RunList/RunList.tsx";
 import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
@@ -22,9 +22,10 @@ export type HomeScreenProps = {
   readonly models: readonly ModelSummary[];
   readonly triggers: readonly Trigger[];
   readonly unroutedOrigins: readonly UnroutedOrigin[];
+  readonly agenda: readonly AgendaEntry[];
 };
 
-export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins }) => {
+export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins, agenda }) => {
   const openItems = inboxItems.filter((inboxItem) => inboxItem.status === "open");
   const activeRuns = runs.filter(isActiveRun);
   const isWaitingForApproval = openItems.some((inboxItem) => inboxItem.runId === null && inboxItem.payload.kind === "approval");
@@ -52,7 +53,7 @@ export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems,
           </section>
           <section className={sideSection} aria-label="Today">
             <SectionLabel>Today</SectionLabel>
-            <Today workspaceId={workspaceId} triggers={triggers} />
+            <Today workspaceId={workspaceId} triggers={triggers} agenda={agenda} />
           </section>
         </div>
       </div>

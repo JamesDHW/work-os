@@ -50,6 +50,7 @@ import type { CreateTrigger } from "@work-os/core/triggers/createTrigger";
 import type { DeleteTrigger } from "@work-os/core/triggers/deleteTrigger";
 import type { FireTriggerNow } from "@work-os/core/triggers/fireTriggerNow";
 import type { ListTriggerViews } from "@work-os/core/triggers/listTriggerViews";
+import type { ListAgenda } from "@work-os/core/agenda/listAgenda";
 import type { ConnectionKindRegistry } from "@work-os/core/connections/ConnectionKindRegistry";
 import type { TestConnection } from "@work-os/core/connections/testConnection";
 import type { ListSourceStatuses } from "@work-os/core/triggers/listSourceStatuses";
@@ -141,6 +142,7 @@ export type ApiServices = {
     readonly listUnroutedOrigins: ListUnroutedOrigins;
     readonly pollSourceNow: PollSourceNow;
     readonly listSourceStatuses: ListSourceStatuses;
+    readonly listAgenda: ListAgenda;
     readonly triggerStore: Pick<TriggerStore, "findTrigger" | "listFirings">;
     readonly signalStore: Pick<SignalStore, "listSignals">;
     readonly triggerSourceRegistry: TriggerSourceRegistry;

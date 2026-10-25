@@ -1,3 +1,4 @@
+import type { ListAgenda } from "../agenda/listAgenda.ts";
 import type { WorkspacePackages } from "../catalogue/WorkspacePackages.ts";
 import type { InboxStore } from "../inbox/InboxStore.ts";
 import type { ObservationStore } from "../observations/ObservationStore.ts";
@@ -28,5 +29,6 @@ export type WorkOsOperations = {
     readonly updateTrigger: UpdateTrigger;
     readonly deleteTrigger: DeleteTrigger;
     readonly listUnroutedOrigins: ListUnroutedOrigins;
+    readonly listAgenda: ListAgenda;
   };
 };

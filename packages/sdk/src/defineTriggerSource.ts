@@ -30,9 +30,24 @@ export type TriggerSourcePoll = {
   readonly now: string;
 };
 
+/** Something coming up that the source knows of, such as a calendar event, for Home's "Today" and the Home agent. */
+export type AgendaEntry = {
+  readonly id: string;
+  readonly title: string;
+  readonly startsAt: string;
+  readonly endsAt: string;
+  readonly isAllDay: boolean;
+  /** Where the entry comes from, such as the calendar's label. */
+  readonly origin: string;
+  readonly location: string | null;
+  readonly url: string | null;
+};
+
 export type TriggerSourcePollResult = {
   readonly signals: readonly SignalDraft[];
   readonly state: JsonObject;
+  /** Replaces what the source last reported as coming up; omit to keep it. */
+  readonly agenda?: readonly AgendaEntry[];
 };
 
 export type SignalKindDeclaration = {

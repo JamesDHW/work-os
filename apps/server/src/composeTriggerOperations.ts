@@ -1,3 +1,4 @@
+import { createListAgenda, type ListAgenda } from "@work-os/core/agenda/listAgenda";
 import { createListUnroutedOrigins, type ListUnroutedOrigins } from "@work-os/core/routing/listUnroutedOrigins";
 import type { StartRun } from "@work-os/core/runs/startRun";
 import { createCreateTrigger, type CreateTrigger } from "@work-os/core/triggers/createTrigger";
@@ -29,6 +30,7 @@ export type TriggerOperations = {
   readonly listUnroutedOrigins: ListUnroutedOrigins;
   readonly pollSourceNow: PollSourceNow;
   readonly listSourceStatuses: ListSourceStatuses;
+  readonly listAgenda: ListAgenda;
 };
 
 export const composeTriggerOperations = (config: ServerConfig, context: ServerContext, shared: SharedOperations, startRun: StartRun): TriggerOperations => {
@@ -38,6 +40,7 @@ export const composeTriggerOperations = (config: ServerConfig, context: ServerCo
   const fireTrigger = createFireTrigger({ ...stores, startRun, openInboxItem: shared.openInboxItem, eventBus, randomSource });
   const pollDependencies = (receiveSignals: ReceiveSignals) => ({
     ...stores,
+    agendaStore: context.agendaStore,
     triggerSourceRegistry,
     secretVault: context.secretVault,
     receiveSignals,
@@ -58,5 +61,6 @@ export const composeTriggerOperations = (config: ServerConfig, context: ServerCo
     pollTriggerSources: createPollTriggerSources(pollDependencies(receiveSignals)),
     pollSourceNow: createPollSourceNow(pollDependencies(receiveSignals)),
     listSourceStatuses: createListSourceStatuses({ ...stores, triggerSourceRegistry }),
+    listAgenda: createListAgenda({ agendaStore: context.agendaStore, triggerSourceRegistry }),
   };
 };

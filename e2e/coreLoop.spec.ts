@@ -4,6 +4,7 @@ import { tmpdir } from "os";
 import path from "path";
 
 import { GITHUB_STUB_PORT, RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS, SETTINGS_SCREENSHOT_SECTIONS } from "./e2e.constants.ts";
+import { showCalendarToday } from "./flows/calendarToday.ts";
 import { replyToSlackMention } from "./flows/slackReply.ts";
 import { previewTriggerFilters } from "./flows/triggerFilters.ts";
 import { startGithubStub } from "./githubStub.ts";
@@ -146,6 +147,8 @@ test("a GitHub review request starts a draft run whose reply waits for approval"
 test("a trigger's filters preview against recent signals", async () => withSignedInPage(previewTriggerFilters));
 
 test("a Slack mention starts a draft reply, and the Home agent routes the channel", async () => withSignedInPage(async (page) => replyToSlackMention(page, startedStubs)));
+
+test("a calendar fills Today and an event about to start raises an FYI item", async () => withSignedInPage(async (page) => showCalendarToday(page, startedStubs)));
 
 // Screenshots of every screen for the build report, only when WORK_OS_SCREENSHOTS names a folder.
 test("screenshots of every screen", async () =>

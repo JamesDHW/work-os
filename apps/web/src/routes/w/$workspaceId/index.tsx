@@ -4,6 +4,7 @@ import type { FC } from "react";
 import { apiClient } from "#web/api/client.ts";
 import { toFailure } from "#web/api/toFailure.ts";
 import { toReady } from "#web/api/toReady.ts";
+import { localDayRange } from "#web/dashboard/Today/localDayRange.ts";
 import { HomeScreen } from "#web/dashboard/HomeScreen/HomeScreen.tsx";
 import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
 
@@ -12,7 +13,7 @@ const HomeRoute: FC = () => {
   const { workspaceId } = Route.useParams();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
-  const { home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins } = loaded.value;
+  const { home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins, agenda } = loaded.value;
   return (
     <HomeScreen
       workspaceId={workspaceId}
@@ -24,6 +25,7 @@ const HomeRoute: FC = () => {
       models={models}
       triggers={triggers}
       unroutedOrigins={unroutedOrigins}
+      agenda={agenda}
     />
   );
 };
@@ -31,7 +33,8 @@ const HomeRoute: FC = () => {
 export const Route = createFileRoute("/w/$workspaceId/")({
   loader: async ({ params }) => {
     const path = { path: { workspaceId: params.workspaceId } };
-    const [home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins] = await Promise.all([
+    const today = localDayRange(new Date());
+    const [home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins, agenda] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/home", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/inbox", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/runs", { params: path }),
@@ -40,6 +43,7 @@ export const Route = createFileRoute("/w/$workspaceId/")({
       apiClient.GET("/api/models"),
       apiClient.GET("/api/w/{workspaceId}/triggers", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/signals/unrouted", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/agenda", { params: { ...path, query: today } }),
     ]);
     if (home.data === undefined) return toFailure(home);
     if (inboxItems.data === undefined) return toFailure(inboxItems);
@@ -49,8 +53,9 @@ export const Route = createFileRoute("/w/$workspaceId/")({
     if (models.data === undefined) return toFailure(models);
     if (triggers.data === undefined) return toFailure(triggers);
     if (unroutedOrigins.data === undefined) return toFailure(unroutedOrigins);
+    if (agenda.data === undefined) return toFailure(agenda);
     const loaded = { home: home.data, inboxItems: inboxItems.data, runs: runs.data, projects: projects.data, runners: runners.data, models: models.data.models };
-    return toReady({ ...loaded, triggers: triggers.data, unroutedOrigins: unroutedOrigins.data });
+    return toReady({ ...loaded, triggers: triggers.data, unroutedOrigins: unroutedOrigins.data, agenda: agenda.data });
   },
   component: HomeRoute,
 });

@@ -107,6 +107,22 @@ export const UnroutedOriginSchema = z
   .object({ source: z.string(), filter: SignalFilterSchema, signalCount: z.number().int(), lastTitle: z.string(), lastSeenAt: z.string() })
   .meta({ id: "UnroutedOrigin" });
 
+export const AgendaEntrySchema = z
+  .object({
+    id: z.string(),
+    sourceId: z.string(),
+    title: z.string(),
+    startsAt: z.string(),
+    endsAt: z.string(),
+    isAllDay: z.boolean(),
+    origin: z.string(),
+    location: z.string().nullable(),
+    url: z.string().nullable(),
+  })
+  .meta({ id: "AgendaEntry" });
+
+export const AgendaQuerySchema = z.object({ from: z.iso.datetime({ offset: true }), to: z.iso.datetime({ offset: true }) });
+
 export const TriggerParamsSchema = z.object({ triggerId: TriggerIdSchema });
 
 export const SignalListQuerySchema = z.object({ source: z.string().optional() });

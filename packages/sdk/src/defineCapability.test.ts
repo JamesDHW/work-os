@@ -24,6 +24,7 @@ const hostServices: HostServices = {
     listObservations: async () => [],
     listSignals: async () => [],
     listUnroutedOrigins: async () => [],
+    listAgenda: async () => [],
   },
 };
 

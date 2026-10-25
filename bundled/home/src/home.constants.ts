@@ -21,3 +21,5 @@ export const ROUTING_NAME_PATTERN = /^[a-z0-9][a-z0-9-]*$/u;
 export const SIGNAL_LIST_DEFAULT = 20;
 
 export const SIGNAL_LIST_MAXIMUM = 100;
+
+export const DAY_MILLISECONDS = 86_400_000;

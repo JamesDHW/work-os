@@ -3,6 +3,7 @@ import type { JsonObject } from "@work-os/domain/json/Json";
 import { NotFoundError } from "@work-os/shared/NotFoundError";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
+import type { AgendaStore } from "../agenda/AgendaStore.ts";
 import type { StoredConnection } from "../connections/Connection.ts";
 import type { ConnectionStore } from "../connections/ConnectionStore.ts";
 import type { SecretVault } from "../connections/SecretVault.ts";
@@ -12,7 +13,7 @@ import type { SettingsStore } from "../system/SettingsStore.ts";
 import type { WorkspaceStore } from "../workspaces/WorkspaceStore.ts";
 import type { ReceiveSignals } from "./receiveSignals.ts";
 import { readSourceState, sourceStateKey, toSourceStatus, type SourceStatus } from "./sourceState.ts";
-import type { TriggerSourceImplementation, TriggerSourceRegistry } from "./TriggerSourceRegistry.ts";
+import type { TriggerSourceImplementation, TriggerSourcePollOutput, TriggerSourceRegistry } from "./TriggerSourceRegistry.ts";
 
 type PollTriggerSourcesDependencies = {
   readonly workspaceStore: Pick<WorkspaceStore, "listWorkspaceIds">;
@@ -20,6 +21,7 @@ type PollTriggerSourcesDependencies = {
   readonly connectionStore: Pick<ConnectionStore, "listConnections">;
   readonly projectStore: Pick<ProjectStore, "listProjects">;
   readonly settingsStore: SettingsStore;
+  readonly agendaStore: Pick<AgendaStore, "saveAgenda">;
   readonly secretVault: Pick<SecretVault, "openSecret">;
   readonly receiveSignals: ReceiveSignals;
   readonly logger: Logger;
@@ -113,12 +115,21 @@ const pollSource = async (dependencies: PollTriggerSourcesDependencies, input: P
     return written ?? output;
   }
 
+  const savedAgenda = await saveAgenda(dependencies, input, output);
+  if (savedAgenda instanceof WorkOsError) return savedAgenda;
   const received = await dependencies.receiveSignals({ workspaceId, source: source.definition.id, drafts: output.signals, now });
   const lastError = received instanceof WorkOsError ? received.message : null;
   const lastSignalCount = received instanceof WorkOsError ? 0 : received.length;
   const written = await dependencies.settingsStore.writeSetting(stateKey, JSON.stringify({ ...output.state, lastPolledAt: now, lastError, lastSignalCount }));
   if (written instanceof WorkOsError) return written;
   return received instanceof WorkOsError ? received : undefined;
+};
+
+const saveAgenda = async (dependencies: PollTriggerSourcesDependencies, input: PollSourceInput, output: TriggerSourcePollOutput): Promise<WorkOsError | undefined> => {
+  if (output.agenda === undefined) return undefined;
+
+  const sourceId = input.source.definition.id;
+  return dependencies.agendaStore.saveAgenda(input.workspaceId, sourceId, output.agenda.map((entry) => ({ ...entry, sourceId })));
 };
 
 const isDue = (state: JsonObject, now: string, intervalSeconds: number): boolean => {

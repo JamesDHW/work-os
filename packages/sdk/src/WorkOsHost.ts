@@ -112,6 +112,15 @@ export type WorkOsUnroutedOrigin = {
   readonly lastSeenAt: string;
 };
 
+export type WorkOsAgendaEntry = {
+  readonly title: string;
+  readonly startsAt: string;
+  readonly endsAt: string;
+  readonly isAllDay: boolean;
+  readonly origin: string;
+  readonly location: string | null;
+};
+
 /** Who is calling, for provenance (D57). */
 export type WorkOsCaller =
   | { readonly kind: "run"; readonly id: string }
@@ -138,6 +147,8 @@ export type WorkOsHost = {
   /** Recent signals, newest first, optionally of one source (D65). */
   readonly listSignals: (filter: { readonly source?: string | undefined; readonly limit: number }) => Promise<readonly WorkOsSignalListing[] | CapabilityError>;
   /** Origins of recent signals no project claims, for routing rules (D66). */
+  /** What the sources know is coming up (calendar events) between two instants. */
+  readonly listAgenda: (range: { readonly from: string; readonly to: string }) => Promise<readonly WorkOsAgendaEntry[] | CapabilityError>;
   readonly listUnroutedOrigins: () => Promise<readonly WorkOsUnroutedOrigin[] | CapabilityError>;
   readonly listObservations: (filter: { readonly standardId?: string | undefined; readonly limit: number }) => Promise<readonly WorkOsObservationListing[] | CapabilityError>;
 };
