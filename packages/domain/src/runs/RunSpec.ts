@@ -31,6 +31,8 @@ export type RunSpec = {
     readonly instructions: string;
   };
   readonly skills: readonly string[];
+  /** Each skill's one-line description, so the agent knows which to load (D38); absent before phase 2 §7. */
+  readonly skillDescriptions?: Readonly<Record<string, string>>;
   readonly capabilities: readonly CapabilityId[];
   readonly environment: {
     readonly id: EnvironmentId;

@@ -15,12 +15,16 @@ export type StandardEditorModel = {
   readonly isBusy: boolean;
   readonly activeTab: EditorTab;
   readonly capabilityToAdd: string;
+  readonly skillToAdd: string;
   readonly handleTextChange: (field: StandardTextField) => (event: ChangeEvent<TextControl>) => void;
   readonly handleReviewChange: (event: ChangeEvent<HTMLSelectElement>) => void;
   readonly handleAutonomySelect: (value: string) => () => void;
   readonly handleCapabilityToAddChange: (event: ChangeEvent<HTMLSelectElement>) => void;
   readonly handleCapabilityAddClick: () => void;
   readonly handleCapabilityRemove: (capabilityId: string) => () => void;
+  readonly handleSkillToAddChange: (event: ChangeEvent<HTMLSelectElement>) => void;
+  readonly handleSkillAddClick: () => void;
+  readonly handleSkillRemove: (skill: string) => () => void;
   readonly handleTabSelect: (tabId: string) => () => void;
   readonly handleSaveClick: () => void;
   /** A rung above the saved one, waiting for the person to confirm it (D55). */
@@ -37,6 +41,7 @@ export const useStandardEditor = (workspaceId: string, standard: Standard): Stan
   const [isBusy, setIsBusy] = useState(false);
   const [activeTab, setActiveTab] = useState<EditorTab>("criteria");
   const [capabilityToAdd, setCapabilityToAdd] = useState("");
+  const [skillToAdd, setSkillToAdd] = useState("");
   const [pendingAutonomy, setPendingAutonomy] = useState<StandardForm["autonomy"] | null>(null);
   const change = (update: Partial<StandardForm>): void => setForm((previousForm) => ({ ...previousForm, ...update }));
 
@@ -56,11 +61,18 @@ export const useStandardEditor = (workspaceId: string, standard: Standard): Stan
     setCapabilityToAdd("");
   };
 
+  const addSkill = (): void => {
+    if (skillToAdd.length === 0) return;
+    change({ skills: [...form.skills.filter((existing) => existing !== skillToAdd), skillToAdd] });
+    setSkillToAdd("");
+  };
+
   return {
     form,
     isBusy,
     activeTab,
     capabilityToAdd,
+    skillToAdd,
     handleTextChange: (field) => (event) => {
       const { value } = event.target;
       setForm((previousForm) => ({ ...previousForm, [field]: value }));
@@ -85,6 +97,9 @@ export const useStandardEditor = (workspaceId: string, standard: Standard): Stan
     handleCapabilityToAddChange: (event) => setCapabilityToAdd(event.target.value),
     handleCapabilityAddClick: addCapability,
     handleCapabilityRemove: (capabilityId) => () => change({ capabilities: form.capabilities.filter((existing) => existing !== capabilityId) }),
+    handleSkillToAddChange: (event) => setSkillToAdd(event.target.value),
+    handleSkillAddClick: addSkill,
+    handleSkillRemove: (skill) => () => change({ skills: form.skills.filter((existing) => existing !== skill) }),
     handleTabSelect: (tabId) => () => setActiveTab(EDITOR_TABS.find((tab) => tab.id === tabId)?.id ?? "criteria"),
     handleSaveClick: () => void save(),
   };

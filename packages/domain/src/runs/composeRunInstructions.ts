@@ -26,8 +26,14 @@ const describeCapabilities = (spec: RunSpec): string => {
   return `Declared capabilities: ${spec.capabilities.join(", ")}.`;
 };
 
+const describeSkill = (spec: RunSpec, skill: string): string => {
+  const description = spec.skillDescriptions?.[skill] ?? "";
+  return description.length === 0 ? `- ${skill}` : `- ${skill}: ${description}`;
+};
+
+// D38: the agent sees each skill's name and description, and loads the whole SKILL.md only when it needs it.
 const describeSkills = (spec: RunSpec): string => {
   if (spec.skills.length === 0) return "";
 
-  return `Skills you can load with load_skill: ${spec.skills.join(", ")}.`;
+  return [`Skills you can load with load_skill when the work calls for them:`, ...spec.skills.map((skill) => describeSkill(spec, skill))].join("\n");
 };

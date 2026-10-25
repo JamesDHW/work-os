@@ -27,6 +27,7 @@ export const toEnvironmentBody = (environment: EnvironmentDefinition): Environme
   ...environment,
   devcontainer: toOpaqueJson(environment.devcontainer),
   egress: [...environment.egress],
+  secretFiles: [...environment.secretFiles],
 });
 
 export const toCapabilityBody = (capability: CapabilityDefinition): CapabilityBody => ({ ...capability, editableFields: [...capability.editableFields] });

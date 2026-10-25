@@ -1,3 +1,4 @@
+import type { JsonObject } from "@work-os/domain/json/Json";
 import type { StandardChange } from "@work-os/domain/standards/StandardChange";
 import type { AgentPreset } from "@work-os/domain/agents/AgentPreset";
 import type { EnvironmentDefinition } from "@work-os/domain/environments/EnvironmentDefinition";
@@ -29,6 +30,9 @@ export type WorkspacePackages = {
     environmentId: EnvironmentId,
   ) => Promise<EnvironmentDefinition | NotFoundError | WorkOsError>;
   readonly readSkill: (workspaceId: WorkspaceId, name: string) => Promise<Skill | NotFoundError | WorkOsError>;
+  readonly listSkills: (workspaceId: WorkspaceId) => Promise<readonly Skill[] | WorkOsError>;
+  readonly saveAgent: (workspaceId: WorkspaceId, agent: AgentPreset) => Promise<AgentPreset | WorkOsError>;
+  readonly saveEnvironment: (workspaceId: WorkspaceId, environmentId: EnvironmentId, devcontainer: JsonObject) => Promise<EnvironmentDefinition | WorkOsError>;
   readonly readModelAliases: (workspaceId: WorkspaceId) => Promise<ModelAliases | WorkOsError>;
   readonly saveDefaultModel: (workspaceId: WorkspaceId, model: string) => Promise<WorkOsError | undefined>;
   readonly saveModelTier: (workspaceId: WorkspaceId, tier: ModelTier, model: string) => Promise<WorkOsError | undefined>;

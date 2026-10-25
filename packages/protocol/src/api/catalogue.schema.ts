@@ -48,7 +48,7 @@ export const AgentPresetSchema = z
   .meta({ id: "AgentPreset" }) satisfies z.ZodType<AgentPreset>;
 
 export const EnvironmentSchema = z
-  .object({ id: EnvironmentIdSchema, devcontainer: OpaqueJsonObjectSchema, egress: z.array(z.string()) })
+  .object({ id: EnvironmentIdSchema, devcontainer: OpaqueJsonObjectSchema, egress: z.array(z.string()), secretFiles: z.array(z.string()), inspectTls: z.boolean() })
   .meta({ id: "Environment" });
 
 export const CapabilitySchema = z
@@ -84,5 +84,13 @@ export const StandardInsightSchema = z
   .meta({ id: "StandardInsight" });
 
 export const StandardSignalsSchema = z.object({ standardId: z.string(), observationCount: z.number().int() }).meta({ id: "StandardSignals" });
+
+export const SkillSchema = z.object({ name: z.string(), description: z.string(), body: z.string() }).meta({ id: "Skill" });
+
+export const AgentParamsSchema = z.object({ agentId: AgentIdSchema });
+
+export const EnvironmentParamsSchema = z.object({ environmentId: EnvironmentIdSchema });
+
+export const SaveEnvironmentRequestSchema = z.object({ devcontainer: OpaqueJsonObjectSchema }).meta({ id: "SaveEnvironmentRequest" });
 
 export const StandardSettingsSchema = z.object({ criteriaLineBudget: z.number().int() }).meta({ id: "StandardSettings" });

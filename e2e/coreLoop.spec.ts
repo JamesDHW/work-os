@@ -5,6 +5,7 @@ import path from "path";
 
 import { GITHUB_STUB_PORT, RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS, SETTINGS_SCREENSHOT_SECTIONS } from "./e2e.constants.ts";
 import { showCalendarToday } from "./flows/calendarToday.ts";
+import { addStandardSkillAndSchedule, editAgentAndSkills } from "./flows/definitions.ts";
 import { replyToEmail } from "./flows/emailReply.ts";
 import { improveStandard, raiseAutonomy } from "./flows/improveStandard.ts";
 import { replyToSlackMention } from "./flows/slackReply.ts";
@@ -159,6 +160,10 @@ test("raising a standard's autonomy is confirmed against its record", async () =
 test("improve-standard cites an observation, and the change shows on the standard", async () => withSignedInPage(improveStandard));
 
 // Screenshots of every screen for the build report, only when WORK_OS_SCREENSHOTS names a folder.
+test("skills and agents are listed and an agent preset saves", async () => withSignedInPage(editAgentAndSkills));
+
+test("the standards editor adds a skill chip and a schedule", async () => withSignedInPage(addStandardSkillAndSchedule));
+
 test("screenshots of every screen", async () =>
   withSignedInPage(async (page) => {
     const folder = process.env["WORK_OS_SCREENSHOTS"];

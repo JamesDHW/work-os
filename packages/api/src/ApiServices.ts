@@ -119,7 +119,10 @@ export type ApiServices = {
     readonly observationStore: Pick<ObservationStore, "listObservations">;
   };
   readonly catalogue: {
-    readonly workspacePackages: Pick<WorkspacePackages, "listStandards" | "readStandard" | "listAgents" | "listEnvironments" | "readStandardSettings">;
+    readonly workspacePackages: Pick<
+      WorkspacePackages,
+      "listStandards" | "readStandard" | "listAgents" | "listEnvironments" | "readStandardSettings" | "listSkills" | "saveAgent" | "saveEnvironment"
+    >;
     readonly capabilityRegistry: Pick<CapabilityRegistry, "listCapabilities">;
     readonly saveStandard: SaveStandard;
   };

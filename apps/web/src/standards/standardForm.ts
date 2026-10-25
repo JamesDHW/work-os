@@ -9,7 +9,7 @@ export type StandardForm = {
   readonly describes: string;
   readonly consumer: string;
   readonly agentId: string;
-  readonly skills: string;
+  readonly skills: readonly string[];
   readonly capabilities: readonly string[];
   readonly egress: string;
   readonly checks: string;
@@ -22,7 +22,7 @@ export type StandardForm = {
   readonly method: string;
 };
 
-export type StandardTextField = Exclude<keyof StandardForm, "capabilities" | "review" | "autonomy">;
+export type StandardTextField = Exclude<keyof StandardForm, "capabilities" | "skills" | "review" | "autonomy">;
 
 const toLines = (text: string): readonly string[] =>
   text
@@ -45,7 +45,7 @@ export const toStandardForm = (standard: Standard): StandardForm => ({
   describes: standard.describes,
   consumer: standard.consumer,
   agentId: standard.agentId,
-  skills: standard.skills.join(", "),
+  skills: standard.skills,
   capabilities: standard.capabilities,
   egress: standard.egress.join("\n"),
   checks: standard.checks.map((check) => `${check.name}: ${check.command}`).join("\n"),
@@ -69,10 +69,7 @@ const toRequiredFields = (form: StandardForm): Omit<SaveStandardRequest, "id" | 
   describes: form.describes.trim(),
   consumer: form.consumer.trim(),
   agentId: form.agentId,
-  skills: form.skills
-    .split(",")
-    .map((skill) => skill.trim())
-    .filter((skill) => skill.length > 0),
+  skills: [...form.skills],
   capabilities: [...form.capabilities],
   egress: [...toLines(form.egress)],
   checks: toLines(form.checks).map(toCheck),

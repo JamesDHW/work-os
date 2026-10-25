@@ -17,6 +17,8 @@ export type RunSpecIngredients = {
   readonly model: ModelReference;
   readonly environment: EnvironmentDefinition;
   readonly trigger: RunTrigger;
+  /** Descriptions of the skills the workspace has; the run gets those of its own skills. */
+  readonly skillDescriptions: Readonly<Record<string, string>>;
 };
 
 export const composeRunSpec = (ingredients: RunSpecIngredients): RunSpec => {
@@ -37,6 +39,7 @@ export const composeRunSpec = (ingredients: RunSpecIngredients): RunSpec => {
     },
     agent: { id: agent.id, model: ingredients.model, thinkingLevel: agent.thinkingLevel, instructions: agent.instructions },
     skills: sortedUnique([...agent.skills, ...standard.skills]),
+    skillDescriptions: Object.fromEntries(sortedUnique([...agent.skills, ...standard.skills]).map((skill) => [skill, ingredients.skillDescriptions[skill] ?? ""])),
     capabilities: sortedUnique(standard.capabilities),
     environment: {
       id: environment.id,

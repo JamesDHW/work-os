@@ -31,3 +31,4 @@ export const lineCountRecipe = recipe({
 export const autonomyExplanation = style({ margin: 0, color: vars.color.muted, fontSize: vars.fontSize.xs });
 
 export const capabilityRow = style({ display: "flex", flexWrap: "wrap", gap: vars.space.xs, alignItems: "center" });
+export const scheduleList = style({ display: "flex", flexDirection: "column", gap: vars.space.xs, margin: 0, padding: 0, listStyle: "none" });

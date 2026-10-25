@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { AgentPreset, Capability, Observation, Standard, StandardInsight } from "../../api/apiTypes.ts";
+import type { AgentPreset, Capability, Observation, Project, Skill, Standard, StandardInsight, Trigger, TriggerSource } from "../../api/apiTypes.ts";
 import { Button } from "../../ui/Button/Button.tsx";
 import { buttonRecipe } from "../../ui/Button/Button.css.ts";
 import { Icon } from "../../ui/Icon/Icon.tsx";
@@ -10,6 +10,7 @@ import { AutonomyRaiseDialog } from "./AutonomyRaiseDialog.tsx";
 import { editorColumns, editorPage, formColumn } from "./StandardEditor.css.ts";
 import { useStandardEditor } from "./StandardEditor.hook.ts";
 import { StandardDocuments } from "./StandardDocuments.tsx";
+import { StandardSchedules } from "./StandardSchedules.tsx";
 import { StandardSettingsForm } from "./StandardSettingsForm.tsx";
 
 export type StandardEditorProps = {
@@ -20,9 +21,13 @@ export type StandardEditorProps = {
   readonly criteriaLineBudget: number;
   readonly insight: StandardInsight;
   readonly observations: readonly Observation[];
+  readonly skills: readonly Skill[];
+  readonly triggers: readonly Trigger[];
+  readonly projects: readonly Project[];
+  readonly sources: readonly TriggerSource[];
 };
 
-export const StandardEditor: FC<StandardEditorProps> = ({ workspaceId, standard, agents, capabilities, criteriaLineBudget, insight, observations }) => {
+export const StandardEditor: FC<StandardEditorProps> = ({ workspaceId, standard, agents, capabilities, criteriaLineBudget, insight, observations, skills, triggers, projects, sources }) => {
   const model = useStandardEditor(workspaceId, standard);
   const actions = (
     <>
@@ -41,7 +46,8 @@ export const StandardEditor: FC<StandardEditorProps> = ({ workspaceId, standard,
       <PageHeader title={standard.id} description={standard.describes} actions={actions} />
       <div className={editorColumns}>
         <div className={formColumn}>
-          <StandardSettingsForm model={model} agents={agents} capabilities={capabilities} />
+          <StandardSettingsForm model={model} agents={agents} capabilities={capabilities} skills={skills} />
+          <StandardSchedules workspaceId={workspaceId} standard={standard} triggers={triggers} projects={projects} sources={sources} />
         </div>
         <StandardDocuments workspaceId={workspaceId} model={model} criteriaLineBudget={criteriaLineBudget} insight={insight} observations={observations} />
       </div>

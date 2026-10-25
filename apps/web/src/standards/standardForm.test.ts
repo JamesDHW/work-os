@@ -23,11 +23,11 @@ describe("standardForm", () => {
     expect(toSaveStandardRequest(standard.id, toStandardForm(standard))).toEqual(standard);
   });
 
-  it("parses checks, egress lines and skills from text", () => {
-    const form = { ...toStandardForm(standard), skills: " a, ,b ", egress: "x.com\n\n y.com ", checks: "lint: pnpm lint\npnpm build" };
+  it("parses checks and egress lines from text", () => {
+    const form = { ...toStandardForm(standard), egress: "x.com\n\n y.com ", checks: "lint: pnpm lint\npnpm build" };
     const request = toSaveStandardRequest("s", form);
 
-    expect(request.skills).toEqual(["a", "b"]);
+    expect(request.skills).toEqual(["testing", "git"]);
     expect(request.egress).toEqual(["x.com", "y.com"]);
     expect(request.checks).toEqual([
       { name: "lint", command: "pnpm lint" },

@@ -29,6 +29,8 @@ export type NavigationTarget =
   | "/w/$workspaceId/standards"
   | "/w/$workspaceId/projects"
   | "/w/$workspaceId/triggers"
+  | "/w/$workspaceId/agents"
+  | "/w/$workspaceId/skills"
   | "/w/$workspaceId/settings";
 
 export type NavigationLink = {
@@ -58,6 +60,8 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
       { label: "Standards", to: "/w/$workspaceId/standards", icon: "standard", shortcut: "g s" },
       { label: "Projects", to: "/w/$workspaceId/projects", icon: "folder", shortcut: "g p" },
       { label: "Triggers", to: "/w/$workspaceId/triggers", icon: "trigger", shortcut: "g t" },
+      { label: "Agents", to: "/w/$workspaceId/agents", icon: "agent", shortcut: "g a" },
+      { label: "Skills", to: "/w/$workspaceId/skills", icon: "file", shortcut: "g k" },
     ],
   },
   { label: "System", links: [{ label: "Settings", to: "/w/$workspaceId/settings", icon: "settings", shortcut: "g ," }] },
@@ -71,6 +75,8 @@ export const GO_TO_KEYS: Readonly<Record<string, NavigationTarget>> = {
   s: "/w/$workspaceId/standards",
   p: "/w/$workspaceId/projects",
   t: "/w/$workspaceId/triggers",
+  a: "/w/$workspaceId/agents",
+  k: "/w/$workspaceId/skills",
   ",": "/w/$workspaceId/settings",
 };
 

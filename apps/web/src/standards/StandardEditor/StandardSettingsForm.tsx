@@ -1,6 +1,6 @@
 import type { FC } from "react";
 
-import type { AgentPreset, Capability } from "../../api/apiTypes.ts";
+import type { AgentPreset, Capability, Skill } from "../../api/apiTypes.ts";
 import { Button } from "../../ui/Button/Button.tsx";
 import { Card } from "../../ui/Card/Card.tsx";
 import { Chip } from "../../ui/Chip/Chip.tsx";
@@ -19,9 +19,10 @@ export type StandardSettingsFormProps = {
   readonly model: StandardEditorModel;
   readonly agents: readonly AgentPreset[];
   readonly capabilities: readonly Capability[];
+  readonly skills: readonly Skill[];
 };
 
-export const StandardSettingsForm: FC<StandardSettingsFormProps> = ({ model, agents, capabilities }) => {
+export const StandardSettingsForm: FC<StandardSettingsFormProps> = ({ model, agents, capabilities, skills }) => {
   const { form } = model;
   const autonomy = AUTONOMY_SEGMENTS.find((segment) => segment.value === form.autonomy);
   const addable = capabilities.filter((capability) => !form.capabilities.includes(capability.id));
@@ -56,9 +57,7 @@ export const StandardSettingsForm: FC<StandardSettingsFormProps> = ({ model, age
             ))}
           </SelectInput>
         </Field>
-        <Field label="Skills" hint="Comma separated skill ids.">
-          <TextInput value={form.skills} onChange={model.handleTextChange("skills")} />
-        </Field>
+        <SkillChips model={model} skills={skills} />
         <Field label="Model tier" hint="Fast, default or capable; Settings → Models says which model each is.">
           <SelectInput value={form.tier} onChange={model.handleTextChange("tier")}>
             <option value="">The agent's tier</option>
@@ -111,6 +110,44 @@ export const StandardSettingsForm: FC<StandardSettingsFormProps> = ({ model, age
           <TextArea isCode value={form.checks} onChange={model.handleTextChange("checks")} />
         </Field>
       </Card>
+    </>
+  );
+};
+
+type SkillChipsProps = {
+  readonly model: StandardEditorModel;
+  readonly skills: readonly Skill[];
+};
+
+/** The skills this standard adds to its agent's; the agent loads one when the work calls for it (D38). */
+const SkillChips: FC<SkillChipsProps> = ({ model, skills }) => {
+  const addable = skills.filter((skill) => !model.form.skills.includes(skill.name));
+  return (
+    <>
+      <SectionLabel count={model.form.skills.length}>Skills</SectionLabel>
+      <div className={capabilityRow}>
+        {model.form.skills.map((skill) => (
+          <span key={skill} className={capabilityRow} title={skills.find((candidate) => candidate.name === skill)?.description}>
+            <Chip isMono>{skill}</Chip>
+            <Button tone="ghost" size="small" aria-label={`Remove ${skill}`} onClick={model.handleSkillRemove(skill)}>
+              <Icon name="close" size="small" />
+            </Button>
+          </span>
+        ))}
+      </div>
+      <div className={capabilityRow}>
+        <SelectInput value={model.skillToAdd} onChange={model.handleSkillToAddChange} aria-label="Skill to add">
+          <option value="">Add a skill…</option>
+          {addable.map((skill) => (
+            <option key={skill.name} value={skill.name}>
+              {skill.name}
+            </option>
+          ))}
+        </SelectInput>
+        <Button size="small" aria-label="Add skill" disabled={model.skillToAdd.length === 0} onClick={model.handleSkillAddClick}>
+          Add
+        </Button>
+      </div>
     </>
   );
 };

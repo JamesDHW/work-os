@@ -15,6 +15,8 @@ import { readSkill } from "./skills/readSkill.ts";
 import { readStandard } from "./standards/readStandard.ts";
 import { createEnsurePackage } from "./workspace/ensurePackage.ts";
 import { createSaveModelAlias } from "./workspace/saveDefaultModel.ts";
+import { createSaveAgentFile } from "./workspace/saveAgentFile.ts";
+import { createSaveEnvironmentFile } from "./workspace/saveEnvironmentFile.ts";
 import { createSaveStandardFiles } from "./workspace/saveStandardFiles.ts";
 
 export type WorkspacePackagesOptions = {
@@ -54,6 +56,9 @@ export const createWorkspacePackages = (options: WorkspacePackagesOptions): Work
     listEnvironments: async (workspaceId) => listEntries(workspaceId, ENVIRONMENTS_FOLDER, readEnvironment),
     readEnvironment: async (workspaceId, environmentId) => readEntry(workspaceId, ENVIRONMENTS_FOLDER, environmentId, readEnvironment),
     readSkill: async (workspaceId, name) => readEntry(workspaceId, SKILLS_FOLDER, name, readSkill),
+    listSkills: async (workspaceId) => listEntries(workspaceId, SKILLS_FOLDER, readSkill),
+    saveAgent: createSaveAgentFile({ workspaceDirectory }),
+    saveEnvironment: createSaveEnvironmentFile({ workspaceDirectory }),
     readModelAliases: async (workspaceId) => {
       const chain = await chainFor(workspaceId);
       if (chain instanceof WorkOsError) return chain;

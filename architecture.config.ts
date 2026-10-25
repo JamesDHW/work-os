@@ -2,7 +2,7 @@ import { defineArchitecture } from "architecture-rules";
 
 // Proposed architecture for work-os (revision 2). ARCHITECTURE.md explains each layer.
 const TESTS = ["**/*.test.ts", "**/*.test.tsx"];
-const WEB_CONCEPTS = "apps/web/src/{inbox,runs,standards,projects,agents,connections,environments,chiefOfStaff,dashboard,identity,settings,triggers}";
+const WEB_CONCEPTS = "apps/web/src/{inbox,runs,standards,projects,agents,connections,environments,chiefOfStaff,dashboard,identity,settings,triggers,definitions}";
 const REACT = ["react", "react/jsx-runtime"];
 const VANILLA_EXTRACT = ["@vanilla-extract/css", "@vanilla-extract/recipes"];
 

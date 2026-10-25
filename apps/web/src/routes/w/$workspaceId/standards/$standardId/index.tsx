@@ -22,6 +22,10 @@ const StandardRoute: FC = () => {
       criteriaLineBudget={loaded.value.settings.criteriaLineBudget}
       insight={loaded.value.insight}
       observations={loaded.value.observations}
+      skills={loaded.value.skills}
+      triggers={loaded.value.triggers}
+      projects={loaded.value.projects}
+      sources={loaded.value.sources}
     />
   );
 };
@@ -30,13 +34,17 @@ export const Route = createFileRoute("/w/$workspaceId/standards/$standardId/")({
   loader: async ({ params }) => {
     const { workspaceId, standardId } = params;
     const path = { path: { workspaceId } };
-    const [standard, agents, capabilities, settings, insight, observations] = await Promise.all([
+    const [standard, agents, capabilities, settings, insight, observations, skills, triggers, projects, sources] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/standards/{standardId}", { params: { path: { workspaceId, standardId } } }),
       apiClient.GET("/api/w/{workspaceId}/agents", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/capabilities", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/standard-settings", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/standards/{standardId}/insight", { params: { path: { workspaceId, standardId } } }),
       apiClient.GET("/api/w/{workspaceId}/observations", { params: { ...path, query: { standardId, limit: 200 } } }),
+      apiClient.GET("/api/w/{workspaceId}/skills", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/triggers", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/projects", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/trigger-sources", { params: path }),
     ]);
     if (standard.data === undefined) return toFailure(standard);
     if (agents.data === undefined) return toFailure(agents);
@@ -44,8 +52,13 @@ export const Route = createFileRoute("/w/$workspaceId/standards/$standardId/")({
     if (settings.data === undefined) return toFailure(settings);
     if (insight.data === undefined) return toFailure(insight);
     if (observations.data === undefined) return toFailure(observations);
+    if (skills.data === undefined) return toFailure(skills);
+    if (triggers.data === undefined) return toFailure(triggers);
+    if (projects.data === undefined) return toFailure(projects);
+    if (sources.data === undefined) return toFailure(sources);
     const loaded = { standard: standard.data, agents: agents.data, capabilities: capabilities.data, settings: settings.data };
-    return toReady({ ...loaded, insight: insight.data, observations: observations.data });
+    const schedules = { triggers: triggers.data, projects: projects.data, sources: sources.data };
+    return toReady({ ...loaded, ...schedules, insight: insight.data, observations: observations.data, skills: skills.data });
   },
   component: StandardRoute,
 });
