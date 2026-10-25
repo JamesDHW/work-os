@@ -1,8 +1,8 @@
 import type { FC } from "react";
 
-import type { InboxItem } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Menu } from "../../ui/Menu/Menu.tsx";
+import type { InboxItem } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Menu } from "#web/ui/Menu/Menu.tsx";
 import { DURATION_LABELS } from "../inbox.constants.ts";
 import { panelActions } from "./InboxItemPanel.css.ts";
 import type { InboxItemPanelModel } from "./InboxItemPanel.hook.ts";

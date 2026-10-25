@@ -1,4 +1,4 @@
-import type { StatusTone } from "../ui/StatusBadge/StatusBadge.tsx";
+import type { StatusTone } from "#web/ui/StatusBadge/StatusBadge.tsx";
 
 export type RunStatus = "preparing" | "running" | "waiting" | "checking" | "reviewing" | "completed" | "failed" | "stopped";
 

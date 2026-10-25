@@ -1,4 +1,4 @@
-import type { IconName } from "../ui/Icon/Icon.tsx";
+import type { IconName } from "#web/ui/Icon/Icon.tsx";
 
 export const SERVER_EVENT_KINDS = ["runUpdated", "inboxUpdated", "runnersUpdated", "projectsUpdated", "catalogueUpdated", "homeUpdated", "triggersUpdated"] as const;
 

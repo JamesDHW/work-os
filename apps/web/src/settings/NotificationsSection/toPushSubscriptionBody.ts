@@ -1,4 +1,4 @@
-import type { PushSubscriptionBody } from "../../api/apiTypes.ts";
+import type { PushSubscriptionBody } from "#web/api/apiTypes.ts";
 
 export const toPushSubscriptionBody = (subscription: PushSubscriptionJSON): PushSubscriptionBody | null => {
   const { endpoint, keys } = subscription;

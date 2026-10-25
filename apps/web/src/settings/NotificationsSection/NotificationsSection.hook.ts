@@ -1,11 +1,11 @@
 import { useRouter } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-import type { PushDevice } from "../../api/apiTypes.ts";
-import { apiClient } from "../../api/client.ts";
-import { captureFailure } from "../../api/captureFailure.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
-import { showToast } from "../../ui/Toast/toasts.state.ts";
+import type { PushDevice } from "#web/api/apiTypes.ts";
+import { apiClient } from "#web/api/client.ts";
+import { captureFailure } from "#web/api/captureFailure.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
+import { showToast } from "#web/ui/Toast/toasts.state.ts";
 import { enablePushNotifications } from "./enablePushNotifications.ts";
 import { DEVICE_STATE_TEXT } from "./notifications.constants.ts";
 import { readThisDevice, type ThisDevice } from "./readThisDevice.ts";

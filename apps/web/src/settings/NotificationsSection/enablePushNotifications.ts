@@ -1,5 +1,5 @@
-import { apiClient } from "../../api/client.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
+import { apiClient } from "#web/api/client.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
 import { toPushSubscriptionBody } from "./toPushSubscriptionBody.ts";
 
 export const enablePushNotifications = async (): Promise<string | null> => {

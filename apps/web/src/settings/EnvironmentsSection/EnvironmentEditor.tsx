@@ -1,18 +1,18 @@
 import type { FC } from "react";
 
-import type { Environment } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Card } from "../../ui/Card/Card.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { ErrorNotice } from "../../ui/ErrorNotice/ErrorNotice.tsx";
-import { Field } from "../../ui/Field/Field.tsx";
-import { TextArea } from "../../ui/Field/TextArea.tsx";
-import { TextInput } from "../../ui/Field/TextInput.tsx";
-import { MutedText } from "../../ui/Heading/Heading.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
-import { Switch } from "../../ui/Switch/Switch.tsx";
+import type { Environment } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
+import { Field } from "#web/ui/Field/Field.tsx";
+import { TextArea } from "#web/ui/Field/TextArea.tsx";
+import { TextInput } from "#web/ui/Field/TextInput.tsx";
+import { MutedText } from "#web/ui/Heading/Heading.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
+import { Switch } from "#web/ui/Switch/Switch.tsx";
 import { hostList, hostRow } from "./EnvironmentsSection.css.ts";
 import { useEnvironmentEditor } from "./EnvironmentEditor.hook.ts";
 

@@ -1,12 +1,12 @@
 import { useState, type FC } from "react";
 
-import type { AgentPreset, Skill } from "../../api/apiTypes.ts";
-import { Card } from "../../ui/Card/Card.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
-import { Table } from "../../ui/Table/Table.tsx";
-import { TableCell } from "../../ui/Table/TableCell.tsx";
-import { TableRow } from "../../ui/Table/TableRow.tsx";
+import type { AgentPreset, Skill } from "#web/api/apiTypes.ts";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
+import { Table } from "#web/ui/Table/Table.tsx";
+import { TableCell } from "#web/ui/Table/TableCell.tsx";
+import { TableRow } from "#web/ui/Table/TableRow.tsx";
 import { AGENT_TABLE_COLUMNS } from "../definitions.constants.ts";
 import { AgentDialog } from "./AgentDialog.tsx";
 

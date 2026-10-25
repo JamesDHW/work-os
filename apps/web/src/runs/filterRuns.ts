@@ -1,4 +1,4 @@
-import type { RunSummary } from "../api/apiTypes.ts";
+import type { RunSummary } from "#web/api/apiTypes.ts";
 import { describeRun } from "./describeRun.ts";
 import { isActiveRun } from "./isActiveRun.ts";
 import type { RunStatusFilter, TriggerFilter } from "./runs.constants.ts";

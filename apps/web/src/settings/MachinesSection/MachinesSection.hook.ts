@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-import { apiClient } from "../../api/client.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
+import { apiClient } from "#web/api/client.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
 
 export type PairingCode = {
   readonly code: string;

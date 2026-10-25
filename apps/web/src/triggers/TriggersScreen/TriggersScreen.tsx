@@ -1,12 +1,12 @@
 import type { FC } from "react";
 
-import type { Project, Signal, Standard, Trigger, TriggerSource } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
-import { Tabs } from "../../ui/Tabs/Tabs.tsx";
+import type { Project, Signal, Standard, Trigger, TriggerSource } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
+import { Tabs } from "#web/ui/Tabs/Tabs.tsx";
 import { SignalTable } from "../SignalTable/SignalTable.tsx";
 import { TriggerDialog } from "../TriggerDialog/TriggerDialog.tsx";
 import { TriggerTable } from "../TriggerTable/TriggerTable.tsx";

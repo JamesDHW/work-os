@@ -1,4 +1,4 @@
-import type { RunSummary } from "../api/apiTypes.ts";
+import type { RunSummary } from "#web/api/apiTypes.ts";
 
 export const describeRun = (run: RunSummary): string => {
   if (run.summary !== null) return run.summary;

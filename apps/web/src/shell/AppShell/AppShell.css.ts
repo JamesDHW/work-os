@@ -1,8 +1,8 @@
 import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 
-import { vars } from "../../ui/theme.css.ts";
-import { BREAKPOINTS } from "../../ui/breakpoints.constants.ts";
+import { vars } from "#web/ui/theme.css.ts";
+import { BREAKPOINTS } from "#web/ui/breakpoints.constants.ts";
 
 export const shellRecipe = recipe({
   base: {

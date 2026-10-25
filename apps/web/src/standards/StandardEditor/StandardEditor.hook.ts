@@ -1,10 +1,10 @@
 import { useRouter } from "@tanstack/react-router";
 import { useState, type ChangeEvent } from "react";
 
-import type { Standard } from "../../api/apiTypes.ts";
-import { apiClient } from "../../api/client.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
-import { showToast } from "../../ui/Toast/toasts.state.ts";
+import type { Standard } from "#web/api/apiTypes.ts";
+import { apiClient } from "#web/api/client.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
+import { showToast } from "#web/ui/Toast/toasts.state.ts";
 import { toAutonomyLevel, toReviewMode, toSaveStandardRequest, toStandardForm, type StandardForm, type StandardTextField } from "../standardForm.ts";
 import { AUTONOMY_SEGMENTS, EDITOR_TABS, type EditorTab } from "../standards.constants.ts";
 

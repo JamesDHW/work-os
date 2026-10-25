@@ -1,16 +1,16 @@
 import type { FC } from "react";
 
-import type { AgentPreset, Capability, Skill } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Card } from "../../ui/Card/Card.tsx";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { Field } from "../../ui/Field/Field.tsx";
-import { SelectInput } from "../../ui/Field/SelectInput.tsx";
-import { TextArea } from "../../ui/Field/TextArea.tsx";
-import { TextInput } from "../../ui/Field/TextInput.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
-import { SegmentedControl } from "../../ui/SegmentedControl/SegmentedControl.tsx";
+import type { AgentPreset, Capability, Skill } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { Field } from "#web/ui/Field/Field.tsx";
+import { SelectInput } from "#web/ui/Field/SelectInput.tsx";
+import { TextArea } from "#web/ui/Field/TextArea.tsx";
+import { TextInput } from "#web/ui/Field/TextInput.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
+import { SegmentedControl } from "#web/ui/SegmentedControl/SegmentedControl.tsx";
 import { AUTONOMY_SEGMENTS, MODEL_TIERS, REVIEW_MODE_LABELS, REVIEW_MODES } from "../standards.constants.ts";
 import { autonomyExplanation, capabilityRow } from "./StandardEditor.css.ts";
 import type { StandardEditorModel } from "./StandardEditor.hook.ts";

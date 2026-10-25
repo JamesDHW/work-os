@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { vars } from "../../ui/theme.css.ts";
+import { vars } from "#web/ui/theme.css.ts";
 
 export const folderPicker = style({ display: "flex", flexDirection: "column", gap: vars.space.sm, padding: vars.space.sm, border: `1px solid ${vars.color.border}`, borderRadius: vars.radius.control });
 

@@ -1,4 +1,4 @@
-import type { SignalFilter } from "../api/apiTypes.ts";
+import type { SignalFilter } from "#web/api/apiTypes.ts";
 
 export const TRIGGER_TABLE_COLUMNS = [
   { id: "enabled", label: "On" },

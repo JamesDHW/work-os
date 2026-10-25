@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 
-import type { Observation, Standard } from "../../api/apiTypes.ts";
-import { apiClient } from "../../api/client.ts";
+import type { Observation, Standard } from "#web/api/apiTypes.ts";
+import { apiClient } from "#web/api/client.ts";
 
 export type StandardProposalData = {
   readonly current: Standard | null;

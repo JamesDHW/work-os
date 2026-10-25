@@ -1,8 +1,8 @@
 import { useState } from "react";
 
-import type { FolderListing } from "../../api/apiTypes.ts";
-import { apiClient } from "../../api/client.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
+import type { FolderListing } from "#web/api/apiTypes.ts";
+import { apiClient } from "#web/api/client.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
 
 export type FolderPickerModel = {
   readonly listing: FolderListing | null;

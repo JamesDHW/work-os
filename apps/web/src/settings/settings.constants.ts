@@ -1,4 +1,4 @@
-import type { IconName } from "../ui/Icon/Icon.tsx";
+import type { IconName } from "#web/ui/Icon/Icon.tsx";
 
 export type SettingsSectionPath =
   | "/w/$workspaceId/settings/general"

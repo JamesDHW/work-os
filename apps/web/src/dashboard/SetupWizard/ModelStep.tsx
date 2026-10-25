@@ -1,12 +1,12 @@
 import type { FC } from "react";
 
-import type { ModelSummary, ModelTierSetting } from "../../api/apiTypes.ts";
-import { useModelsSection } from "../../settings/ModelsSection/ModelsSection.hook.ts";
-import { ProviderForm } from "../../settings/ModelsSection/ProviderForm.tsx";
-import { TierTable } from "../../settings/ModelsSection/TierTable.tsx";
-import { Card } from "../../ui/Card/Card.tsx";
-import { MutedText } from "../../ui/Heading/Heading.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
+import type { ModelSummary, ModelTierSetting } from "#web/api/apiTypes.ts";
+import { useModelsSection } from "#web/settings/ModelsSection/ModelsSection.hook.ts";
+import { ProviderForm } from "#web/settings/ModelsSection/ProviderForm.tsx";
+import { TierTable } from "#web/settings/ModelsSection/TierTable.tsx";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { MutedText } from "#web/ui/Heading/Heading.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
 
 export type ModelStepProps = {
   readonly workspaceId: string;

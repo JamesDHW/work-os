@@ -1,9 +1,9 @@
 import { useRouter } from "@tanstack/react-router";
 import { useState, type ChangeEvent } from "react";
 
-import type { ModelProviderKind } from "../../api/apiTypes.ts";
-import { apiClient } from "../../api/client.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
+import type { ModelProviderKind } from "#web/api/apiTypes.ts";
+import { apiClient } from "#web/api/client.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
 import { FIXED_PROVIDER_IDS, PROVIDER_KINDS } from "./models.constants.ts";
 
 export type ModelsSectionModel = {

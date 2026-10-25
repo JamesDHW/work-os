@@ -1,9 +1,9 @@
 import { useRouter } from "@tanstack/react-router";
 import { useState, type ChangeEvent } from "react";
 
-import { apiClient } from "../../api/client.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
-import { showToast } from "../../ui/Toast/toasts.state.ts";
+import { apiClient } from "#web/api/client.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
+import { showToast } from "#web/ui/Toast/toasts.state.ts";
 import { PACKAGE_SOURCE_SEGMENTS } from "./packages.constants.ts";
 
 type SourceKind = (typeof PACKAGE_SOURCE_SEGMENTS)[number]["value"];

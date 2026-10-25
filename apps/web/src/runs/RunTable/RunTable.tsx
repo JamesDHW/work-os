@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { Project, RunSummary } from "../../api/apiTypes.ts";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
-import { Table } from "../../ui/Table/Table.tsx";
-import { TableCell } from "../../ui/Table/TableCell.tsx";
-import { TableRow } from "../../ui/Table/TableRow.tsx";
+import type { Project, RunSummary } from "#web/api/apiTypes.ts";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
+import { Table } from "#web/ui/Table/Table.tsx";
+import { TableCell } from "#web/ui/Table/TableCell.tsx";
+import { TableRow } from "#web/ui/Table/TableRow.tsx";
 import { describeRun } from "../describeRun.ts";
 import { describeTrigger } from "../describeTrigger.ts";
 import { formatTokens } from "../formatTokens.ts";

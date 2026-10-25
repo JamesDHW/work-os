@@ -1,4 +1,4 @@
-import type { RunSummary } from "../api/apiTypes.ts";
+import type { RunSummary } from "#web/api/apiTypes.ts";
 import { TRIGGER_SOURCE_LABELS } from "./runs.constants.ts";
 
 /** How a run started, in a word or two: "Manual", "Schedule", "GitHub PR", "Home agent". */

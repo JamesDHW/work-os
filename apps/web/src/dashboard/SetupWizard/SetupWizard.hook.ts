@@ -1,10 +1,10 @@
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 
-import type { Project } from "../../api/apiTypes.ts";
-import { apiClient } from "../../api/client.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
-import { showToast } from "../../ui/Toast/toasts.state.ts";
+import type { Project } from "#web/api/apiTypes.ts";
+import { apiClient } from "#web/api/client.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
+import { showToast } from "#web/ui/Toast/toasts.state.ts";
 import { DAILY_BRIEF_TRIGGER, PR_REVIEW_TRIGGER, WIZARD_STEPS, type WizardStepId } from "../dashboard.constants.ts";
 
 export type SetupWizardModel = {

@@ -1,10 +1,10 @@
 import type { FC } from "react";
 
-import type { Environment } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { TextInput } from "../../ui/Field/TextInput.tsx";
-import { Tabs } from "../../ui/Tabs/Tabs.tsx";
+import type { Environment } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { TextInput } from "#web/ui/Field/TextInput.tsx";
+import { Tabs } from "#web/ui/Tabs/Tabs.tsx";
 import { SettingsSection } from "../SettingsSection/SettingsSection.tsx";
 import { EnvironmentEditor } from "./EnvironmentEditor.tsx";
 import { hostRow } from "./EnvironmentsSection.css.ts";

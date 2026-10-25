@@ -1,9 +1,9 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 
-import { apiClient } from "../../api/client.ts";
-import { captureFailure } from "../../api/captureFailure.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
+import { apiClient } from "#web/api/client.ts";
+import { captureFailure } from "#web/api/captureFailure.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
 import { registerPasskey } from "../registerPasskey.ts";
 import { signInWithPasskey } from "../signInWithPasskey.ts";
 

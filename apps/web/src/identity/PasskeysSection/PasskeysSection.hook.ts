@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { captureFailure } from "../../api/captureFailure.ts";
+import { captureFailure } from "#web/api/captureFailure.ts";
 import { registerPasskey } from "../registerPasskey.ts";
 
 export type PasskeysSectionModel = {

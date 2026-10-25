@@ -1,9 +1,9 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useRef, useState, type RefObject } from "react";
 
-import { apiClient } from "../../api/client.ts";
-import type { MenuItem } from "../../ui/Menu/Menu.tsx";
-import { setThemeMode, useThemeMode } from "../../ui/theme.state.ts";
+import { apiClient } from "#web/api/client.ts";
+import type { MenuItem } from "#web/ui/Menu/Menu.tsx";
+import { setThemeMode, useThemeMode } from "#web/ui/theme.state.ts";
 import { readStoredFlag, storeFlag } from "../readStoredFlag.ts";
 import { SIDE_RAIL_STORAGE_KEY } from "../shell.constants.ts";
 import { useGlobalShortcuts } from "../useGlobalShortcuts.ts";

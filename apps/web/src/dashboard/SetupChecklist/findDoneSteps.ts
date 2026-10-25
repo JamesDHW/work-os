@@ -1,4 +1,4 @@
-import type { ModelSummary, Project, Runner, RunSummary } from "../../api/apiTypes.ts";
+import type { ModelSummary, Project, Runner, RunSummary } from "#web/api/apiTypes.ts";
 import type { SetupStepId } from "../dashboard.constants.ts";
 
 export type SetupState = {

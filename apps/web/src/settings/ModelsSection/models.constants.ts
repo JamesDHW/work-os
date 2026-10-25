@@ -1,4 +1,4 @@
-import type { ModelProviderKind } from "../../api/apiTypes.ts";
+import type { ModelProviderKind } from "#web/api/apiTypes.ts";
 
 export const PROVIDER_KINDS: readonly ModelProviderKind[] = ["lmStudio", "anthropic", "openaiCompatible"];
 

@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import type { FC, ReactNode } from "react";
 
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { SETTINGS_SECTIONS } from "../settings.constants.ts";
 import { sectionContent, settingsLayout, subNavigation, subNavigationLink } from "./SettingsLayout.css.ts";
 

@@ -1,4 +1,4 @@
-import type { InboxItem } from "../../api/apiTypes.ts";
+import type { InboxItem } from "#web/api/apiTypes.ts";
 
 /** Blocking items first, then the oldest first within each group: the longest wait is answered first. */
 export const rankForHome = (inboxItems: readonly InboxItem[]): readonly InboxItem[] => inboxItems.toSorted(compareForHome);

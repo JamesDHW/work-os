@@ -1,10 +1,10 @@
 import type { FC } from "react";
 
-import type { Project, RunSummary, Standard } from "../../api/apiTypes.ts";
-import { Card } from "../../ui/Card/Card.tsx";
-import { SelectInput } from "../../ui/Field/SelectInput.tsx";
-import { TextInput } from "../../ui/Field/TextInput.tsx";
-import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
+import type { Project, RunSummary, Standard } from "#web/api/apiTypes.ts";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { SelectInput } from "#web/ui/Field/SelectInput.tsx";
+import { TextInput } from "#web/ui/Field/TextInput.tsx";
+import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
 import { RunTable } from "../RunTable/RunTable.tsx";
 import { RUN_STATUS_FILTERS, TRIGGER_FILTERS } from "../runs.constants.ts";
 import { StartRunDialog } from "../StartRunDialog/StartRunDialog.tsx";

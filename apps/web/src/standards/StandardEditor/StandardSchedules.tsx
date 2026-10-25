@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type FC } from "react";
 
-import type { Project, Standard, Trigger, TriggerSource } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Card } from "../../ui/Card/Card.tsx";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
-import { TriggerDialog } from "../../triggers/TriggerDialog/TriggerDialog.tsx";
+import type { Project, Standard, Trigger, TriggerSource } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
+import { TriggerDialog } from "#web/triggers/TriggerDialog/TriggerDialog.tsx";
 import { capabilityRow, scheduleList } from "./StandardEditor.css.ts";
 
 export type StandardSchedulesProps = {

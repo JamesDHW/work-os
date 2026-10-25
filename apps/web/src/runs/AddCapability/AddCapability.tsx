@@ -1,10 +1,10 @@
 import type { FC } from "react";
 
-import type { Capability } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { ErrorNotice } from "../../ui/ErrorNotice/ErrorNotice.tsx";
-import { SelectInput } from "../../ui/Field/SelectInput.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import type { Capability } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
+import { SelectInput } from "#web/ui/Field/SelectInput.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { useAddCapability } from "./AddCapability.hook.ts";
 
 export type AddCapabilityProps = {

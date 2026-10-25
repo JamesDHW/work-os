@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { InboxItem } from "../../api/apiTypes.ts";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
-import { StatusBadge } from "../../ui/StatusBadge/StatusBadge.tsx";
+import type { InboxItem } from "#web/api/apiTypes.ts";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
+import { StatusBadge } from "#web/ui/StatusBadge/StatusBadge.tsx";
 import { KIND_LABELS, KIND_TONES } from "../inbox.constants.ts";
 import { handledLabel, inboxList, rowMeta, rowRecipe, rowTitle, rowTop } from "./InboxList.css.ts";
 

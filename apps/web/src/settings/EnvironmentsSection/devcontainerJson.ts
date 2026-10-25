@@ -1,4 +1,4 @@
-import { parseJson } from "../../api/parseJson.ts";
+import { parseJson } from "#web/api/parseJson.ts";
 
 export type DevcontainerJson = Readonly<Record<string, unknown>>;
 

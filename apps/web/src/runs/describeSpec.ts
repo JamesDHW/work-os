@@ -1,4 +1,4 @@
-import type { KeyValueEntry } from "../ui/KeyValue/KeyValue.tsx";
+import type { KeyValueEntry } from "#web/ui/KeyValue/KeyValue.tsx";
 import { readSpecList, readSpecText, readSpecValue } from "./readSpecValue.ts";
 
 const joined = (values: readonly string[]): string => (values.length === 0 ? "None" : values.join(", "));

@@ -1,11 +1,11 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useState, type ChangeEvent } from "react";
 
-import type { Project, Standard } from "../../api/apiTypes.ts";
-import { apiClient } from "../../api/client.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
-import type { PaletteItem } from "../../ui/CommandPalette/PaletteItem.ts";
-import { showToast } from "../../ui/Toast/toasts.state.ts";
+import type { Project, Standard } from "#web/api/apiTypes.ts";
+import { apiClient } from "#web/api/client.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
+import type { PaletteItem } from "#web/ui/CommandPalette/PaletteItem.ts";
+import { showToast } from "#web/ui/Toast/toasts.state.ts";
 import { NAVIGATION_GROUPS } from "../shell.constants.ts";
 
 export type CommandMenuModel = {

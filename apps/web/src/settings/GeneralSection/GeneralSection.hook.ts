@@ -1,4 +1,4 @@
-import { setThemeMode, useThemeMode, type ThemeMode } from "../../ui/theme.state.ts";
+import { setThemeMode, useThemeMode, type ThemeMode } from "#web/ui/theme.state.ts";
 
 export type GeneralSectionModel = {
   readonly themeMode: ThemeMode;

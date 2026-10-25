@@ -1,10 +1,10 @@
 import type { FC } from "react";
 
-import type { StandardInsight } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Dialog } from "../../ui/Dialog/Dialog.tsx";
-import { MutedText } from "../../ui/Heading/Heading.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import type { StandardInsight } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Dialog } from "#web/ui/Dialog/Dialog.tsx";
+import { MutedText } from "#web/ui/Heading/Heading.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { AUTONOMY_SEGMENTS } from "../standards.constants.ts";
 import type { StandardEditorModel } from "./StandardEditor.hook.ts";
 

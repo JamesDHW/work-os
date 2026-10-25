@@ -1,9 +1,9 @@
 import type { FC } from "react";
 
-import { Button } from "../../ui/Button/Button.tsx";
-import { ErrorNotice } from "../../ui/ErrorNotice/ErrorNotice.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { currentPath, folderButton, folderList, folderPicker } from "./FolderPicker.css.ts";
 import { useFolderPicker } from "./FolderPicker.hook.ts";
 

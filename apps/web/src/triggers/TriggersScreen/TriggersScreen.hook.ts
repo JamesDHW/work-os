@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import type { Trigger } from "../../api/apiTypes.ts";
+import type { Trigger } from "#web/api/apiTypes.ts";
 import type { TriggersTab } from "../triggers.constants.ts";
 
 type Editing = { readonly kind: "closed" } | { readonly kind: "new" } | { readonly kind: "edit"; readonly trigger: Trigger };

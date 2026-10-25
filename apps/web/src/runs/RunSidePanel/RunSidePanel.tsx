@@ -1,10 +1,10 @@
 import type { FC } from "react";
 
-import type { Capability, Observation, RunDetail, RunUsage } from "../../api/apiTypes.ts";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
-import { Tabs } from "../../ui/Tabs/Tabs.tsx";
+import type { Capability, Observation, RunDetail, RunUsage } from "#web/api/apiTypes.ts";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
+import { Tabs } from "#web/ui/Tabs/Tabs.tsx";
 import { AddCapability } from "../AddCapability/AddCapability.tsx";
 import { CapabilityCalls } from "../CapabilityCalls/CapabilityCalls.tsx";
 import { ChangedFiles } from "../ChangedFiles/ChangedFiles.tsx";

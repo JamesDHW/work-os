@@ -1,12 +1,12 @@
 import type { FC } from "react";
 
-import type { Observation, RunDetail } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { MutedText } from "../../ui/Heading/Heading.tsx";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import type { Observation, RunDetail } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { MutedText } from "#web/ui/Heading/Heading.tsx";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { readSpecList, readSpecValue } from "../readSpecValue.ts";
 import { boundaryList, boundaryMeta, boundaryRow } from "./RunBoundaryPanel.css.ts";
 import { useRunBoundary } from "./RunBoundaryPanel.hook.ts";

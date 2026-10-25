@@ -1,4 +1,4 @@
-import type { SignalFilter, Trigger, TriggerWhen } from "../../api/apiTypes.ts";
+import type { SignalFilter, Trigger, TriggerWhen } from "#web/api/apiTypes.ts";
 import { DEFAULT_CRON, FILTER_FIELD_OPTIONS, FILTER_OPERATOR_OPTIONS } from "../triggers.constants.ts";
 
 export type TriggerAutonomy = Trigger["autonomy"];

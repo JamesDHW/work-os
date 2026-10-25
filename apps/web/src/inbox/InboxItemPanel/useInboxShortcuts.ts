@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { isTypingTarget } from "../../ui/isTypingTarget.ts";
+import { isTypingTarget } from "#web/ui/isTypingTarget.ts";
 import { REPLY_FIELD_ID } from "../inbox.constants.ts";
 
 export type InboxShortcutActions = {

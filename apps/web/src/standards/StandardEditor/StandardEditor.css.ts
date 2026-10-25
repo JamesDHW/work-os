@@ -1,8 +1,8 @@
 import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 
-import { BREAKPOINTS } from "../../ui/breakpoints.constants.ts";
-import { vars } from "../../ui/theme.css.ts";
+import { BREAKPOINTS } from "#web/ui/breakpoints.constants.ts";
+import { vars } from "#web/ui/theme.css.ts";
 
 export const editorPage = style({ display: "flex", flexDirection: "column", gap: vars.space.lg, height: "100%", minHeight: 0, "@media": { [BREAKPOINTS.narrow]: { height: "auto" } } });
 

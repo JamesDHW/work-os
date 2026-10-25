@@ -1,9 +1,9 @@
 import type { FC } from "react";
 
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
-import { SplitPane } from "../../ui/SplitPane/SplitPane.tsx";
-import { Tabs } from "../../ui/Tabs/Tabs.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
+import { SplitPane } from "#web/ui/SplitPane/SplitPane.tsx";
+import { Tabs } from "#web/ui/Tabs/Tabs.tsx";
 import { InboxItemPanel } from "../InboxItemPanel/InboxItemPanel.tsx";
 import { InboxList } from "../InboxList/InboxList.tsx";
 import type { InboxView } from "../loadInboxView.ts";

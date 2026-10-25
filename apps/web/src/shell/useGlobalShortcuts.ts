@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 
-import { isTypingTarget } from "../ui/isTypingTarget.ts";
+import { isTypingTarget } from "#web/ui/isTypingTarget.ts";
 import { createKeySequence } from "./keySequence.state.ts";
 import { GO_TO_KEYS } from "./shell.constants.ts";
 

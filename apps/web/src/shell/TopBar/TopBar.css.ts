@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 
-import { vars } from "../../ui/theme.css.ts";
-import { BREAKPOINTS } from "../../ui/breakpoints.constants.ts";
+import { vars } from "#web/ui/theme.css.ts";
+import { BREAKPOINTS } from "#web/ui/breakpoints.constants.ts";
 
 export const topBar = style({
   gridArea: "top",

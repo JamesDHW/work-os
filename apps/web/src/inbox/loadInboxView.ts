@@ -1,8 +1,8 @@
-import type { InboxItem, RunDetail } from "../api/apiTypes.ts";
-import { apiClient } from "../api/client.ts";
-import type { LoadResult } from "../api/LoadResult.ts";
-import { toFailure } from "../api/toFailure.ts";
-import { toReady } from "../api/toReady.ts";
+import type { InboxItem, RunDetail } from "#web/api/apiTypes.ts";
+import { apiClient } from "#web/api/client.ts";
+import type { LoadResult } from "#web/api/LoadResult.ts";
+import { toFailure } from "#web/api/toFailure.ts";
+import { toReady } from "#web/api/toReady.ts";
 
 export type InboxView = {
   readonly inboxItems: readonly InboxItem[];

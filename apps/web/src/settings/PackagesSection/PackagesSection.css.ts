@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { vars } from "../../ui/theme.css.ts";
+import { vars } from "#web/ui/theme.css.ts";
 
 export const packageHeader = style({ display: "flex", flexWrap: "wrap", alignItems: "center", gap: vars.space.sm });
 

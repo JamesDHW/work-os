@@ -1,11 +1,11 @@
 import { useRouter } from "@tanstack/react-router";
 import { useState, type FC } from "react";
 
-import type { UnroutedOrigin } from "../../api/apiTypes.ts";
-import { apiClient } from "../../api/client.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { showToast } from "../../ui/Toast/toasts.state.ts";
+import type { UnroutedOrigin } from "#web/api/apiTypes.ts";
+import { apiClient } from "#web/api/client.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { showToast } from "#web/ui/Toast/toasts.state.ts";
 import { originDetail, originList, originRow, originText } from "./UnroutedOrigins.css.ts";
 
 export type UnroutedOriginsProps = {

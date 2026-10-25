@@ -1,10 +1,10 @@
 import { useRouter } from "@tanstack/react-router";
 import { useState, type ChangeEvent } from "react";
 
-import type { AgentPreset } from "../../api/apiTypes.ts";
-import { apiClient } from "../../api/client.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
-import { showToast } from "../../ui/Toast/toasts.state.ts";
+import type { AgentPreset } from "#web/api/apiTypes.ts";
+import { apiClient } from "#web/api/client.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
+import { showToast } from "#web/ui/Toast/toasts.state.ts";
 import { AGENT_TIERS, THINKING_LEVELS } from "../definitions.constants.ts";
 
 export type AgentForm = {

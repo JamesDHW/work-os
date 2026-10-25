@@ -1,11 +1,11 @@
 import type { FC } from "react";
 
-import type { Project, Signal } from "../../api/apiTypes.ts";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
-import { Table } from "../../ui/Table/Table.tsx";
-import { TableCell } from "../../ui/Table/TableCell.tsx";
-import { TableRow } from "../../ui/Table/TableRow.tsx";
+import type { Project, Signal } from "#web/api/apiTypes.ts";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
+import { Table } from "#web/ui/Table/Table.tsx";
+import { TableCell } from "#web/ui/Table/TableCell.tsx";
+import { TableRow } from "#web/ui/Table/TableRow.tsx";
 import { SIGNAL_TABLE_COLUMNS } from "../triggers.constants.ts";
 import { payloadText } from "./SignalTable.css.ts";
 

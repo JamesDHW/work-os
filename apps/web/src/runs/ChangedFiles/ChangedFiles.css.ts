@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { vars } from "../../ui/theme.css.ts";
+import { vars } from "#web/ui/theme.css.ts";
 
 export const fileList = style({ listStyle: "none", margin: 0, padding: 0, fontFamily: vars.font.mono, fontSize: vars.fontSize.xs });
 

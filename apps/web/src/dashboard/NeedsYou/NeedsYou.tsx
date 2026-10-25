@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { InboxItem } from "../../api/apiTypes.ts";
-import { InboxItemPanel } from "../../inbox/InboxItemPanel/InboxItemPanel.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
+import type { InboxItem } from "#web/api/apiTypes.ts";
+import { InboxItemPanel } from "#web/inbox/InboxItemPanel/InboxItemPanel.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
 import { NEEDS_YOU_LIMIT } from "../dashboard.constants.ts";
 import { rankForHome } from "./rankForHome.ts";
 

@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { Project, RunSummary } from "../../api/apiTypes.ts";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
+import type { Project, RunSummary } from "#web/api/apiTypes.ts";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
 import { describeRun } from "../describeRun.ts";
 import { describeTrigger } from "../describeTrigger.ts";
 import { RunStatusBadge } from "../RunStatusBadge/RunStatusBadge.tsx";

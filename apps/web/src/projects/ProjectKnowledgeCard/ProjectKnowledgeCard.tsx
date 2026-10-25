@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { KnowledgeNote, ProjectKnowledge } from "../../api/apiTypes.ts";
-import { Card } from "../../ui/Card/Card.tsx";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { Markdown } from "../../ui/Markdown/Markdown.tsx";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
+import type { KnowledgeNote, ProjectKnowledge } from "#web/api/apiTypes.ts";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { Markdown } from "#web/ui/Markdown/Markdown.tsx";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
 import { noteBlock, sourceRow } from "./ProjectKnowledgeCard.css.ts";
 
 export type ProjectKnowledgeCardProps = {

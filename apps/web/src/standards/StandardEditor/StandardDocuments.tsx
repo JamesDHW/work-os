@@ -1,8 +1,8 @@
 import type { FC } from "react";
 
-import type { Observation, StandardInsight } from "../../api/apiTypes.ts";
-import { TextArea } from "../../ui/Field/TextArea.tsx";
-import { Tabs } from "../../ui/Tabs/Tabs.tsx";
+import type { Observation, StandardInsight } from "#web/api/apiTypes.ts";
+import { TextArea } from "#web/ui/Field/TextArea.tsx";
+import { Tabs } from "#web/ui/Tabs/Tabs.tsx";
 import { countCriteriaLines } from "../countCriteriaLines.ts";
 import { EDITOR_TABS } from "../standards.constants.ts";
 import { StandardInsightPanel } from "../StandardInsightPanel/StandardInsightPanel.tsx";

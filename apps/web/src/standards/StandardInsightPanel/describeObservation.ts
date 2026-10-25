@@ -1,4 +1,4 @@
-import type { Observation } from "../../api/apiTypes.ts";
+import type { Observation } from "#web/api/apiTypes.ts";
 
 const text = (observation: Observation, key: string): string => {
   const value = observation.detail[key];

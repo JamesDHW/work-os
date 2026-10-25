@@ -1,4 +1,4 @@
-import type { InboxItem } from "../api/apiTypes.ts";
+import type { InboxItem } from "#web/api/apiTypes.ts";
 import type { InboxFilter } from "./inbox.constants.ts";
 
 /** Open items in one inbox tab. FYI is everything that blocks nothing. */

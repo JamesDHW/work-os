@@ -1,14 +1,14 @@
 import type { FC } from "react";
 
-import type { Project, Standard } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Dialog } from "../../ui/Dialog/Dialog.tsx";
-import { ErrorNotice } from "../../ui/ErrorNotice/ErrorNotice.tsx";
-import { Field } from "../../ui/Field/Field.tsx";
-import { SelectInput } from "../../ui/Field/SelectInput.tsx";
-import { TextArea } from "../../ui/Field/TextArea.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import type { Project, Standard } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Dialog } from "#web/ui/Dialog/Dialog.tsx";
+import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
+import { Field } from "#web/ui/Field/Field.tsx";
+import { SelectInput } from "#web/ui/Field/SelectInput.tsx";
+import { TextArea } from "#web/ui/Field/TextArea.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { useStartRunDialog } from "./StartRunDialog.hook.ts";
 
 export type StartRunDialogProps = {

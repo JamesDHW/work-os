@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { AgendaEntry } from "../../api/apiTypes.ts";
+import type { AgendaEntry } from "#web/api/apiTypes.ts";
 import { findNextEntry } from "./findNextEntry.ts";
 
 const entry = (id: string, startsAt: string, endsAt: string, isAllDay = false): AgendaEntry => ({

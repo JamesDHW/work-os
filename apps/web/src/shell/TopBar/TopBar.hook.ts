@@ -1,7 +1,7 @@
 import { useMatch, useNavigate, useParams } from "@tanstack/react-router";
 
-import type { Project, Workspace } from "../../api/apiTypes.ts";
-import type { MenuItem } from "../../ui/Menu/Menu.tsx";
+import type { Project, Workspace } from "#web/api/apiTypes.ts";
+import type { MenuItem } from "#web/ui/Menu/Menu.tsx";
 
 export type TopBarModel = {
   readonly projectLabel: string;

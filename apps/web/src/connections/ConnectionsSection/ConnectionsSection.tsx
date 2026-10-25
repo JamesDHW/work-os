@@ -1,8 +1,8 @@
 import type { FC } from "react";
 
-import type { Connection, ConnectionKind } from "../../api/apiTypes.ts";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import type { Connection, ConnectionKind } from "#web/api/apiTypes.ts";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { ConnectionKindCard } from "../ConnectionKindCard/ConnectionKindCard.tsx";
 
 export type ConnectionsSectionProps = {

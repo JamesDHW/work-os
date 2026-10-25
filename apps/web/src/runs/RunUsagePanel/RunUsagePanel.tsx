@@ -1,12 +1,12 @@
 import type { FC } from "react";
 
-import type { RunUsage } from "../../api/apiTypes.ts";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { KeyValue } from "../../ui/KeyValue/KeyValue.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
-import { Table } from "../../ui/Table/Table.tsx";
-import { TableCell } from "../../ui/Table/TableCell.tsx";
-import { TableRow } from "../../ui/Table/TableRow.tsx";
+import type { RunUsage } from "#web/api/apiTypes.ts";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { KeyValue } from "#web/ui/KeyValue/KeyValue.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
+import { Table } from "#web/ui/Table/Table.tsx";
+import { TableCell } from "#web/ui/Table/TableCell.tsx";
+import { TableRow } from "#web/ui/Table/TableRow.tsx";
 import { formatCost } from "../formatCost.ts";
 import { formatTokens } from "../formatTokens.ts";
 import { USAGE_TABLE_COLUMNS } from "../runs.constants.ts";

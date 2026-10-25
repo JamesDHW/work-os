@@ -1,13 +1,13 @@
 import type { FC } from "react";
 
-import type { Grant } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { ErrorNotice } from "../../ui/ErrorNotice/ErrorNotice.tsx";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
-import { Table } from "../../ui/Table/Table.tsx";
-import { TableCell } from "../../ui/Table/TableCell.tsx";
-import { TableRow } from "../../ui/Table/TableRow.tsx";
+import type { Grant } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
+import { Table } from "#web/ui/Table/Table.tsx";
+import { TableCell } from "#web/ui/Table/TableCell.tsx";
+import { TableRow } from "#web/ui/Table/TableRow.tsx";
 import { GRANT_TABLE_COLUMNS } from "../settings.constants.ts";
 import { SettingsSection } from "../SettingsSection/SettingsSection.tsx";
 import { useGrantsSection } from "./GrantsSection.hook.ts";

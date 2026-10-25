@@ -1,7 +1,7 @@
 import { startRegistration } from "@simplewebauthn/browser";
 
-import { apiClient } from "../api/client.ts";
-import { describeFailure } from "../api/describeFailure.ts";
+import { apiClient } from "#web/api/client.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
 import { isCreationOptions } from "./isPasskeyOptions.ts";
 
 export const registerPasskey = async (): Promise<string | null> => {

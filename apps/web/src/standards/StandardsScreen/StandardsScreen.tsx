@@ -1,16 +1,16 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { Standard, StandardSignals, StandardStats } from "../../api/apiTypes.ts";
-import { Card } from "../../ui/Card/Card.tsx";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
-import { Table } from "../../ui/Table/Table.tsx";
-import { TableCell } from "../../ui/Table/TableCell.tsx";
-import { TableRow } from "../../ui/Table/TableRow.tsx";
-import { formatTokens } from "../../runs/formatTokens.ts";
+import type { Standard, StandardSignals, StandardStats } from "#web/api/apiTypes.ts";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
+import { Table } from "#web/ui/Table/Table.tsx";
+import { TableCell } from "#web/ui/Table/TableCell.tsx";
+import { TableRow } from "#web/ui/Table/TableRow.tsx";
+import { formatTokens } from "#web/runs/formatTokens.ts";
 import { describeAcceptance } from "../describeAcceptance.ts";
 import { STANDARD_TABLE_COLUMNS } from "../standards.constants.ts";
 import { standardCell, standardDescribes, standardLink, standardsPage } from "./StandardsScreen.css.ts";

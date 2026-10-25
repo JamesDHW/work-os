@@ -1,15 +1,15 @@
 import type { FC } from "react";
 
-import type { ModelProvider, ModelSummary, ModelTierSetting, ProviderUsage } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Dialog } from "../../ui/Dialog/Dialog.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { ErrorNotice } from "../../ui/ErrorNotice/ErrorNotice.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { StatusBadge } from "../../ui/StatusBadge/StatusBadge.tsx";
-import { Table } from "../../ui/Table/Table.tsx";
-import { TableCell } from "../../ui/Table/TableCell.tsx";
-import { TableRow } from "../../ui/Table/TableRow.tsx";
+import type { ModelProvider, ModelSummary, ModelTierSetting, ProviderUsage } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Dialog } from "#web/ui/Dialog/Dialog.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { StatusBadge } from "#web/ui/StatusBadge/StatusBadge.tsx";
+import { Table } from "#web/ui/Table/Table.tsx";
+import { TableCell } from "#web/ui/Table/TableCell.tsx";
+import { TableRow } from "#web/ui/Table/TableRow.tsx";
 import { SettingsSection } from "../SettingsSection/SettingsSection.tsx";
 import { PROVIDER_KIND_LABELS, PROVIDER_TABLE_COLUMNS } from "./models.constants.ts";
 import { useModelsSection, type ModelsSectionModel } from "./ModelsSection.hook.ts";

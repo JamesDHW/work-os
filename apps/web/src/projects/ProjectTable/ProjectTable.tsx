@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { Project, Runner, RunSummary } from "../../api/apiTypes.ts";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
-import { StatusBadge } from "../../ui/StatusBadge/StatusBadge.tsx";
-import { Table } from "../../ui/Table/Table.tsx";
-import { TableCell } from "../../ui/Table/TableCell.tsx";
-import { TableRow } from "../../ui/Table/TableRow.tsx";
+import type { Project, Runner, RunSummary } from "#web/api/apiTypes.ts";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
+import { StatusBadge } from "#web/ui/StatusBadge/StatusBadge.tsx";
+import { Table } from "#web/ui/Table/Table.tsx";
+import { TableCell } from "#web/ui/Table/TableCell.tsx";
+import { TableRow } from "#web/ui/Table/TableRow.tsx";
 import { PROJECT_TABLE_COLUMNS } from "../projects.constants.ts";
 import { useProjectTable } from "./ProjectTable.hook.ts";
 

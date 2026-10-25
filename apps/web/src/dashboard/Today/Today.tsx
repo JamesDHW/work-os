@@ -1,8 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { AgendaEntry, Trigger } from "../../api/apiTypes.ts";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
+import type { AgendaEntry, Trigger } from "#web/api/apiTypes.ts";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
 import { eventCard, eventOrigin, eventStrip, eventTime, eventTitle, nextEventCard, todayList, todayRow, todayTime } from "./Today.css.ts";
 import { findNextEntry } from "./findNextEntry.ts";
 import { firesToday } from "./firesToday.ts";

@@ -1,9 +1,9 @@
 import type { FC } from "react";
 
-import type { CapabilityCallRecord } from "../../api/apiTypes.ts";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
-import { StatusBadge } from "../../ui/StatusBadge/StatusBadge.tsx";
+import type { CapabilityCallRecord } from "#web/api/apiTypes.ts";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
+import { StatusBadge } from "#web/ui/StatusBadge/StatusBadge.tsx";
 import { CALL_STATUS_TONES } from "../runs.constants.ts";
 import { callList, callResult, callRow } from "./CapabilityCalls.css.ts";
 

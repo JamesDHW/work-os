@@ -1,11 +1,11 @@
 import type { FC } from "react";
 
-import { Button } from "../../ui/Button/Button.tsx";
-import { ErrorNotice } from "../../ui/ErrorNotice/ErrorNotice.tsx";
-import { Field } from "../../ui/Field/Field.tsx";
-import { SelectInput } from "../../ui/Field/SelectInput.tsx";
-import { TextInput } from "../../ui/Field/TextInput.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
+import { Field } from "#web/ui/Field/Field.tsx";
+import { SelectInput } from "#web/ui/Field/SelectInput.tsx";
+import { TextInput } from "#web/ui/Field/TextInput.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { PROVIDER_KIND_LABELS, PROVIDER_KINDS, PROVIDER_URL_PLACEHOLDERS } from "./models.constants.ts";
 import type { ModelsSectionModel } from "./ModelsSection.hook.ts";
 

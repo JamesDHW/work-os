@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { ModelSummary, Project, Runner, RunSummary } from "../../api/apiTypes.ts";
-import { Card } from "../../ui/Card/Card.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
+import type { ModelSummary, Project, Runner, RunSummary } from "#web/api/apiTypes.ts";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
 import { SETUP_STEPS } from "../dashboard.constants.ts";
 import { checklist, checklistItem, doneLabel, stepHint } from "./SetupChecklist.css.ts";
 import { findDoneSteps } from "./findDoneSteps.ts";

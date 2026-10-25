@@ -1,12 +1,12 @@
 import type { FC } from "react";
 
-import type { ModelSummary, ModelTierSetting } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { SelectInput } from "../../ui/Field/SelectInput.tsx";
-import { StatusBadge } from "../../ui/StatusBadge/StatusBadge.tsx";
-import { Table } from "../../ui/Table/Table.tsx";
-import { TableCell } from "../../ui/Table/TableCell.tsx";
-import { TableRow } from "../../ui/Table/TableRow.tsx";
+import type { ModelSummary, ModelTierSetting } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { SelectInput } from "#web/ui/Field/SelectInput.tsx";
+import { StatusBadge } from "#web/ui/StatusBadge/StatusBadge.tsx";
+import { Table } from "#web/ui/Table/Table.tsx";
+import { TableCell } from "#web/ui/Table/TableCell.tsx";
+import { TableRow } from "#web/ui/Table/TableRow.tsx";
 import { TIER_DESCRIPTIONS, TIER_TABLE_COLUMNS } from "./models.constants.ts";
 import { tierSelect } from "./TierTable.css.ts";
 import { useTierTable } from "./TierTable.hook.ts";

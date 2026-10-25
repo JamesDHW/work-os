@@ -1,7 +1,7 @@
 import type { FC } from "react";
 
-import type { Project, Standard } from "../../api/apiTypes.ts";
-import { CommandPalette } from "../../ui/CommandPalette/CommandPalette.tsx";
+import type { Project, Standard } from "#web/api/apiTypes.ts";
+import { CommandPalette } from "#web/ui/CommandPalette/CommandPalette.tsx";
 import { useCommandMenu } from "./CommandMenu.hook.ts";
 
 export type CommandMenuProps = {

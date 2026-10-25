@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 
-import { vars } from "../../ui/theme.css.ts";
+import { vars } from "#web/ui/theme.css.ts";
 
 export const inboxList = style({ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column" });
 

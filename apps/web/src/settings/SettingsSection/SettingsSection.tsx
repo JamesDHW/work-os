@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from "react";
 
-import { MutedText } from "../../ui/Heading/Heading.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import { MutedText } from "#web/ui/Heading/Heading.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { sectionHeader, sectionTitle, sectionTitles } from "./SettingsSection.css.ts";
 
 export type SettingsSectionProps = {

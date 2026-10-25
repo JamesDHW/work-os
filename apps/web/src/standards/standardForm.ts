@@ -1,4 +1,4 @@
-import type { SaveStandardRequest, Standard } from "../api/apiTypes.ts";
+import type { SaveStandardRequest, Standard } from "#web/api/apiTypes.ts";
 import { AUTONOMY_SEGMENTS, MODEL_TIERS, REVIEW_MODES } from "./standards.constants.ts";
 
 export type ReviewMode = Standard["review"];

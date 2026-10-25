@@ -1,9 +1,9 @@
 import type { FC } from "react";
 
-import type { TranscriptEntry } from "../../api/apiTypes.ts";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { Markdown } from "../../ui/Markdown/Markdown.tsx";
+import type { TranscriptEntry } from "#web/api/apiTypes.ts";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { Markdown } from "#web/ui/Markdown/Markdown.tsx";
 import { entryRecipe, scrollContainer, streamingCursor, toolName, toolOutput, toolPreview, toolSummary, transcript } from "./Transcript.css.ts";
 import { useTranscript } from "./Transcript.hook.ts";
 import { toToolPreview } from "./toToolPreview.ts";

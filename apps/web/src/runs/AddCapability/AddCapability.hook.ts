@@ -1,8 +1,8 @@
 import { useRouter } from "@tanstack/react-router";
 import { useState, type ChangeEvent } from "react";
 
-import { apiClient } from "../../api/client.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
+import { apiClient } from "#web/api/client.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
 
 export type AddCapabilityModel = {
   readonly capabilityId: string;

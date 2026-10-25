@@ -1,11 +1,11 @@
 import type { FC } from "react";
 
-import { Button } from "../../ui/Button/Button.tsx";
-import { ChoiceChip } from "../../ui/ChoiceChip/ChoiceChip.tsx";
-import { TextArea } from "../../ui/Field/TextArea.tsx";
-import { MutedText } from "../../ui/Heading/Heading.tsx";
-import { Markdown } from "../../ui/Markdown/Markdown.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { ChoiceChip } from "#web/ui/ChoiceChip/ChoiceChip.tsx";
+import { TextArea } from "#web/ui/Field/TextArea.tsx";
+import { MutedText } from "#web/ui/Heading/Heading.tsx";
+import { Markdown } from "#web/ui/Markdown/Markdown.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { REPLY_FIELD_ID } from "../inbox.constants.ts";
 import type { InboxItemPanelModel } from "./InboxItemPanel.hook.ts";
 

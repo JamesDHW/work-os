@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Standard } from "../api/apiTypes.ts";
+import type { Standard } from "#web/api/apiTypes.ts";
 import { toAutonomyLevel, toReviewMode, toSaveStandardRequest, toStandardForm } from "./standardForm.ts";
 
 const standard: Standard = {

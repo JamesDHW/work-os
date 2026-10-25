@@ -1,7 +1,7 @@
 import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 
-import { vars } from "../../ui/theme.css.ts";
+import { vars } from "#web/ui/theme.css.ts";
 
 export const panelRecipe = recipe({
   base: { display: "flex", flexDirection: "column", minWidth: 0 },

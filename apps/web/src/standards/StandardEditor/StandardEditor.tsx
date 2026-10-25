@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { AgentPreset, Capability, Observation, Project, Skill, Standard, StandardInsight, Trigger, TriggerSource } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { buttonRecipe } from "../../ui/Button/Button.css.ts";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
+import type { AgentPreset, Capability, Observation, Project, Skill, Standard, StandardInsight, Trigger, TriggerSource } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { buttonRecipe } from "#web/ui/Button/Button.css.ts";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
 import { AutonomyRaiseDialog } from "./AutonomyRaiseDialog.tsx";
 import { editorColumns, editorPage, formColumn } from "./StandardEditor.css.ts";
 import { useStandardEditor } from "./StandardEditor.hook.ts";

@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { Project, Trigger } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
-import { Switch } from "../../ui/Switch/Switch.tsx";
-import { Table } from "../../ui/Table/Table.tsx";
-import { TableCell } from "../../ui/Table/TableCell.tsx";
-import { TableRow } from "../../ui/Table/TableRow.tsx";
+import type { Project, Trigger } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
+import { Switch } from "#web/ui/Switch/Switch.tsx";
+import { Table } from "#web/ui/Table/Table.tsx";
+import { TableCell } from "#web/ui/Table/TableCell.tsx";
+import { TableRow } from "#web/ui/Table/TableRow.tsx";
 import { TRIGGER_TABLE_COLUMNS } from "../triggers.constants.ts";
 import { rowActions } from "./TriggerTable.css.ts";
 import type { TriggerTableModel } from "./TriggerTable.hook.ts";

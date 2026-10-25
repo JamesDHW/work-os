@@ -1,6 +1,6 @@
 import { useState, type ChangeEvent } from "react";
 
-import type { RunSummary } from "../../api/apiTypes.ts";
+import type { RunSummary } from "#web/api/apiTypes.ts";
 import { filterRuns, type RunFilters } from "../filterRuns.ts";
 import { NO_RUN_FILTERS, RUN_STATUS_FILTERS, TRIGGER_FILTERS } from "../runs.constants.ts";
 

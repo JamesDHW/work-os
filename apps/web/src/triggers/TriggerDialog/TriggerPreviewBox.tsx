@@ -1,6 +1,6 @@
 import type { FC } from "react";
 
-import type { TriggerPreview } from "../../api/apiTypes.ts";
+import type { TriggerPreview } from "#web/api/apiTypes.ts";
 import { PREVIEW_MATCH_LIMIT } from "../triggers.constants.ts";
 import { matchList, previewBox, previewLabel, previewPrompt, problemText } from "./TriggerDialog.css.ts";
 

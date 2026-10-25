@@ -1,14 +1,14 @@
 import type { FC } from "react";
 
-import { Button } from "../../ui/Button/Button.tsx";
-import { Dialog } from "../../ui/Dialog/Dialog.tsx";
-import { ErrorNotice } from "../../ui/ErrorNotice/ErrorNotice.tsx";
-import { Field } from "../../ui/Field/Field.tsx";
-import { TextInput } from "../../ui/Field/TextInput.tsx";
-import { MutedText } from "../../ui/Heading/Heading.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { SegmentedControl } from "../../ui/SegmentedControl/SegmentedControl.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Dialog } from "#web/ui/Dialog/Dialog.tsx";
+import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
+import { Field } from "#web/ui/Field/Field.tsx";
+import { TextInput } from "#web/ui/Field/TextInput.tsx";
+import { MutedText } from "#web/ui/Heading/Heading.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { SegmentedControl } from "#web/ui/SegmentedControl/SegmentedControl.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { useAddPackageDialog } from "./AddPackageDialog.hook.ts";
 import { PACKAGE_SOURCE_HINTS, PACKAGE_SOURCE_SEGMENTS } from "./packages.constants.ts";
 

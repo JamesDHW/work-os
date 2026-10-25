@@ -1,12 +1,12 @@
 import type { FC } from "react";
 
-import { Button } from "../../ui/Button/Button.tsx";
-import { Card } from "../../ui/Card/Card.tsx";
-import { ErrorNotice } from "../../ui/ErrorNotice/ErrorNotice.tsx";
-import { Field } from "../../ui/Field/Field.tsx";
-import { TextInput } from "../../ui/Field/TextInput.tsx";
-import { Heading, MutedText } from "../../ui/Heading/Heading.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
+import { Field } from "#web/ui/Field/Field.tsx";
+import { TextInput } from "#web/ui/Field/TextInput.tsx";
+import { Heading, MutedText } from "#web/ui/Heading/Heading.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { page, panel } from "./SignInScreen.css.ts";
 import { useSignInScreen, type SignInScreenModel } from "./SignInScreen.hook.ts";
 

@@ -1,13 +1,13 @@
 import type { FC } from "react";
 
-import type { ConnectionKind } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Dialog } from "../../ui/Dialog/Dialog.tsx";
-import { ErrorNotice } from "../../ui/ErrorNotice/ErrorNotice.tsx";
-import { Field } from "../../ui/Field/Field.tsx";
-import { TextArea } from "../../ui/Field/TextArea.tsx";
-import { TextInput } from "../../ui/Field/TextInput.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import type { ConnectionKind } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Dialog } from "#web/ui/Dialog/Dialog.tsx";
+import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
+import { Field } from "#web/ui/Field/Field.tsx";
+import { TextArea } from "#web/ui/Field/TextArea.tsx";
+import { TextInput } from "#web/ui/Field/TextInput.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { useAddConnection, type AddConnectionModel } from "./AddConnectionDialog.hook.ts";
 
 export type AddConnectionDialogProps = {

@@ -1,10 +1,10 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { InboxItem, RunDetail } from "../../api/apiTypes.ts";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
-import { StatusBadge } from "../../ui/StatusBadge/StatusBadge.tsx";
+import type { InboxItem, RunDetail } from "#web/api/apiTypes.ts";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
+import { StatusBadge } from "#web/ui/StatusBadge/StatusBadge.tsx";
 import { KIND_LABELS, KIND_TONES } from "../inbox.constants.ts";
 import { InboxItemActions } from "./InboxItemActions.tsx";
 import { panelHeader, panelMeta, panelRecipe, panelTitle, panelTitles } from "./InboxItemPanel.css.ts";

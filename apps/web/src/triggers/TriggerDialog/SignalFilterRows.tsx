@@ -1,11 +1,11 @@
 import type { FC } from "react";
 
-import type { SignalFilter } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { FieldGroup } from "../../ui/Field/FieldGroup.tsx";
-import { SelectInput } from "../../ui/Field/SelectInput.tsx";
-import { TextInput } from "../../ui/Field/TextInput.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
+import type { SignalFilter } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { FieldGroup } from "#web/ui/Field/FieldGroup.tsx";
+import { SelectInput } from "#web/ui/Field/SelectInput.tsx";
+import { TextInput } from "#web/ui/Field/TextInput.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
 import { FILTER_FIELD_OPTIONS, FILTER_HINT, FILTER_OPERATOR_OPTIONS } from "../triggers.constants.ts";
 import { filterRow } from "./TriggerDialog.css.ts";
 import type { TriggerDialogModel } from "./TriggerDialog.hook.ts";

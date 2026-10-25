@@ -1,12 +1,12 @@
 import type { FC } from "react";
 
-import type { Connection, ConnectionKind, SourceStatus } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Card } from "../../ui/Card/Card.tsx";
-import { Heading, MutedText } from "../../ui/Heading/Heading.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
-import { StatusBadge } from "../../ui/StatusBadge/StatusBadge.tsx";
+import type { Connection, ConnectionKind, SourceStatus } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { Heading, MutedText } from "#web/ui/Heading/Heading.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
+import { StatusBadge } from "#web/ui/StatusBadge/StatusBadge.tsx";
 import { AddConnectionDialog } from "../AddConnectionDialog/AddConnectionDialog.tsx";
 import { useConnectionKindCard, type ConnectionKindCardModel, type TestOutcome } from "./ConnectionKindCard.hook.ts";
 import { cardHeader, connectionActions, connectionList, connectionMeta, connectionRow, outcomeText, sourceRow } from "./ConnectionKindCard.css.ts";

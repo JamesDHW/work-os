@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { RunSummary } from "../api/apiTypes.ts";
+import type { RunSummary } from "#web/api/apiTypes.ts";
 import { filterRuns, type RunFilters } from "./filterRuns.ts";
 
 const run = (id: string, overrides: Partial<RunSummary>): RunSummary => ({

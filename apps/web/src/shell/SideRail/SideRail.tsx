@@ -1,7 +1,7 @@
 import type { FC } from "react";
 
-import { Button } from "../../ui/Button/Button.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
 import { NavLink } from "../NavLink/NavLink.tsx";
 import { NAVIGATION_GROUPS } from "../shell.constants.ts";
 import { railFooter, railGroup, railGroupLabel, sideRail } from "./SideRail.css.ts";

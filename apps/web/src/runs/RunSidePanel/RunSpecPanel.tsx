@@ -1,7 +1,7 @@
 import type { FC } from "react";
 
-import { KeyValue } from "../../ui/KeyValue/KeyValue.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import { KeyValue } from "#web/ui/KeyValue/KeyValue.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { describeSpec } from "../describeSpec.ts";
 import { specJson, specSummary } from "./RunSidePanel.css.ts";
 

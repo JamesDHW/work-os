@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { vars } from "../../ui/theme.css.ts";
+import { vars } from "#web/ui/theme.css.ts";
 
 export const sectionHeader = style({ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: vars.space.md, flexWrap: "wrap" });
 

@@ -1,9 +1,9 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
-import type { InboxItem } from "../../api/apiTypes.ts";
-import type { TabItem } from "../../ui/Tabs/Tabs.tsx";
-import { isTypingTarget } from "../../ui/isTypingTarget.ts";
+import type { InboxItem } from "#web/api/apiTypes.ts";
+import type { TabItem } from "#web/ui/Tabs/Tabs.tsx";
+import { isTypingTarget } from "#web/ui/isTypingTarget.ts";
 import { filterInboxItems } from "../filterInboxItems.ts";
 import { HANDLED_ITEMS_SHOWN, INBOX_FILTERS, type InboxFilter } from "../inbox.constants.ts";
 

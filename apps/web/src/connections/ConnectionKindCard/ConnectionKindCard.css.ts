@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 
-import { vars } from "../../ui/theme.css.ts";
+import { vars } from "#web/ui/theme.css.ts";
 
 export const cardHeader = style({ display: "flex", alignItems: "center", justifyContent: "space-between", gap: vars.space.md, marginBottom: vars.space.xs });
 

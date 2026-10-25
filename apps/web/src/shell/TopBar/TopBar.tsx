@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { Project, Workspace } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Dot } from "../../ui/Dot/Dot.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { Kbd } from "../../ui/Kbd/Kbd.tsx";
-import { Menu, type MenuItem } from "../../ui/Menu/Menu.tsx";
+import type { Project, Workspace } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Dot } from "#web/ui/Dot/Dot.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { Kbd } from "#web/ui/Kbd/Kbd.tsx";
+import { Menu, type MenuItem } from "#web/ui/Menu/Menu.tsx";
 import { actions, brandMark, pendingChip, scope, scopeButton, scopeName, scopeSeparator, searchButton, searchLabel, topBar } from "./TopBar.css.ts";
 import { useTopBar } from "./TopBar.hook.ts";
 

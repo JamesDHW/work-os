@@ -1,10 +1,10 @@
 import type { FC } from "react";
 
-import { Button } from "../../ui/Button/Button.tsx";
-import { Card } from "../../ui/Card/Card.tsx";
-import { ErrorNotice } from "../../ui/ErrorNotice/ErrorNotice.tsx";
-import { MutedText } from "../../ui/Heading/Heading.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
+import { MutedText } from "#web/ui/Heading/Heading.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
 import { usePasskeysSection } from "./PasskeysSection.hook.ts";
 
 export const PasskeysSection: FC = () => {

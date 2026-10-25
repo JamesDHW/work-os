@@ -1,10 +1,10 @@
 import type { FC } from "react";
 
-import { DiffView } from "../../runs/DiffView/DiffView.tsx";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { MutedText } from "../../ui/Heading/Heading.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import { DiffView } from "#web/runs/DiffView/DiffView.tsx";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { MutedText } from "#web/ui/Heading/Heading.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { lineDiff, toUnifiedText } from "../lineDiff.ts";
 import { stripFrontmatter } from "../stripFrontmatter.ts";
 import { citedList } from "./StandardProposal.css.ts";

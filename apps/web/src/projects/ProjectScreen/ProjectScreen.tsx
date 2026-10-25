@@ -1,15 +1,15 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { Connection, Environment, Project, ProjectKnowledge, Runner, RunSummary, Standard } from "../../api/apiTypes.ts";
-import { RunTable } from "../../runs/RunTable/RunTable.tsx";
-import { StartRunDialog } from "../../runs/StartRunDialog/StartRunDialog.tsx";
-import { Card } from "../../ui/Card/Card.tsx";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { KeyValue } from "../../ui/KeyValue/KeyValue.tsx";
-import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
-import { StatusBadge } from "../../ui/StatusBadge/StatusBadge.tsx";
+import type { Connection, Environment, Project, ProjectKnowledge, Runner, RunSummary, Standard } from "#web/api/apiTypes.ts";
+import { RunTable } from "#web/runs/RunTable/RunTable.tsx";
+import { StartRunDialog } from "#web/runs/StartRunDialog/StartRunDialog.tsx";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { KeyValue } from "#web/ui/KeyValue/KeyValue.tsx";
+import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
+import { StatusBadge } from "#web/ui/StatusBadge/StatusBadge.tsx";
 import { RECENT_RUNS_SHOWN } from "../projects.constants.ts";
 import { ProjectKnowledgeCard } from "../ProjectKnowledgeCard/ProjectKnowledgeCard.tsx";
 import { ProjectSettings } from "../ProjectSettings/ProjectSettings.tsx";

@@ -1,8 +1,8 @@
 import type { FC } from "react";
 
-import type { ChangedFile } from "../../api/apiTypes.ts";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import type { ChangedFile } from "#web/api/apiTypes.ts";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { DiffView } from "../DiffView/DiffView.tsx";
 import { CHANGE_LABELS } from "../runs.constants.ts";
 import { changeMark, fileList } from "./ChangedFiles.css.ts";

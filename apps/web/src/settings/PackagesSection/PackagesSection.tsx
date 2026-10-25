@@ -1,10 +1,10 @@
 import type { FC } from "react";
 
-import type { PackageSummary } from "../../api/apiTypes.ts";
-import { Card } from "../../ui/Card/Card.tsx";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import type { PackageSummary } from "#web/api/apiTypes.ts";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { SettingsSection } from "../SettingsSection/SettingsSection.tsx";
 import { AddPackageDialog } from "./AddPackageDialog.tsx";
 import { PACKAGE_ORIGIN_LABELS } from "./packages.constants.ts";

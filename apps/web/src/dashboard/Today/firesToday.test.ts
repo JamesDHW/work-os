@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { Trigger } from "../../api/apiTypes.ts";
+import type { Trigger } from "#web/api/apiTypes.ts";
 import { firesToday } from "./firesToday.ts";
 
 const trigger = (id: string, nextFireAt: string | null): Trigger => ({

@@ -1,13 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { Observation, StandardInsight } from "../../api/apiTypes.ts";
-import { Card } from "../../ui/Card/Card.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { MutedText } from "../../ui/Heading/Heading.tsx";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import type { Observation, StandardInsight } from "#web/api/apiTypes.ts";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { MutedText } from "#web/ui/Heading/Heading.tsx";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { OBSERVATION_KIND_LABELS } from "../standards.constants.ts";
 import { describeObservation } from "./describeObservation.ts";
 import { insightGrid, insightNumber, observationList, observationRow, observationText } from "./StandardInsightPanel.css.ts";

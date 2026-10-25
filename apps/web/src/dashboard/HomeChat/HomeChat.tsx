@@ -1,8 +1,8 @@
 import type { FC } from "react";
 
-import type { HomeConversation } from "../../api/apiTypes.ts";
-import { Transcript } from "../../runs/Transcript/Transcript.tsx";
-import { Composer } from "../../ui/Composer/Composer.tsx";
+import type { HomeConversation } from "#web/api/apiTypes.ts";
+import { Transcript } from "#web/runs/Transcript/Transcript.tsx";
+import { Composer } from "#web/ui/Composer/Composer.tsx";
 import { HOME_CHAT_EMPTY_TEXT, HOME_CHAT_PLACEHOLDER } from "../dashboard.constants.ts";
 import { chatColumn, chatNote } from "./HomeChat.css.ts";
 import { useHomeChat } from "./HomeChat.hook.ts";

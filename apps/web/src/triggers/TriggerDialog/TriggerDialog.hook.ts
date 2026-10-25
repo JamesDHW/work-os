@@ -1,11 +1,11 @@
 import { useRouter } from "@tanstack/react-router";
 import { useEffect, useState, type ChangeEvent } from "react";
 
-import type { SignalFilter, Trigger, TriggerPreview } from "../../api/apiTypes.ts";
-import { apiClient } from "../../api/client.ts";
-import { describeFailure } from "../../api/describeFailure.ts";
-import { toAutonomyLevel } from "../../standards/standardForm.ts";
-import { showToast } from "../../ui/Toast/toasts.state.ts";
+import type { SignalFilter, Trigger, TriggerPreview } from "#web/api/apiTypes.ts";
+import { apiClient } from "#web/api/client.ts";
+import { describeFailure } from "#web/api/describeFailure.ts";
+import { toAutonomyLevel } from "#web/standards/standardForm.ts";
+import { showToast } from "#web/ui/Toast/toasts.state.ts";
 import { NEW_FILTER, PREVIEW_DELAY_MILLISECONDS } from "../triggers.constants.ts";
 import { changeFilter, emptyTriggerForm, toTriggerForm, toTriggerWhen, type TriggerForm, type TriggerFormDefaults } from "./triggerForm.ts";
 

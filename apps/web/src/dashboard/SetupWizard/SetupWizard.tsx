@@ -1,15 +1,15 @@
 import type { FC } from "react";
 
-import type { Connection, Environment, ModelSummary, ModelTierSetting, Project, Runner, RunSummary } from "../../api/apiTypes.ts";
-import { CreateProjectDialog } from "../../projects/CreateProjectDialog/CreateProjectDialog.tsx";
-import { MachinesSection } from "../../settings/MachinesSection/MachinesSection.tsx";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Card } from "../../ui/Card/Card.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { MutedText } from "../../ui/Heading/Heading.tsx";
-import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import type { Connection, Environment, ModelSummary, ModelTierSetting, Project, Runner, RunSummary } from "#web/api/apiTypes.ts";
+import { CreateProjectDialog } from "#web/projects/CreateProjectDialog/CreateProjectDialog.tsx";
+import { MachinesSection } from "#web/settings/MachinesSection/MachinesSection.tsx";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { MutedText } from "#web/ui/Heading/Heading.tsx";
+import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { DAILY_BRIEF_TRIGGER, PR_REVIEW_TRIGGER, STARTER_STANDARDS, WIZARD_STEPS, type WizardStepId } from "../dashboard.constants.ts";
 import { findDoneSteps } from "../SetupChecklist/findDoneSteps.ts";
 import { ModelStep } from "./ModelStep.tsx";

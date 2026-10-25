@@ -1,7 +1,7 @@
 import type { FC } from "react";
 
-import { Composer } from "../../ui/Composer/Composer.tsx";
-import { SegmentedControl } from "../../ui/SegmentedControl/SegmentedControl.tsx";
+import { Composer } from "#web/ui/Composer/Composer.tsx";
+import { SegmentedControl } from "#web/ui/SegmentedControl/SegmentedControl.tsx";
 import { MESSAGE_MODE_SEGMENTS } from "../runs.constants.ts";
 import { useMessageBox } from "./MessageBox.hook.ts";
 

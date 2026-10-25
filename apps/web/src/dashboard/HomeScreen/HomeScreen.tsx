@@ -1,10 +1,10 @@
 import type { FC } from "react";
 
-import type { AgendaEntry, HomeConversation, InboxItem, ModelSummary, Project, Runner, RunSummary, Trigger, UnroutedOrigin } from "../../api/apiTypes.ts";
-import { isActiveRun } from "../../runs/isActiveRun.ts";
-import { RunList } from "../../runs/RunList/RunList.tsx";
-import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
+import type { AgendaEntry, HomeConversation, InboxItem, ModelSummary, Project, Runner, RunSummary, Trigger, UnroutedOrigin } from "#web/api/apiTypes.ts";
+import { isActiveRun } from "#web/runs/isActiveRun.ts";
+import { RunList } from "#web/runs/RunList/RunList.tsx";
+import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
 import { HomeChat } from "../HomeChat/HomeChat.tsx";
 import { NeedsYou } from "../NeedsYou/NeedsYou.tsx";
 import { SetupChecklist } from "../SetupChecklist/SetupChecklist.tsx";

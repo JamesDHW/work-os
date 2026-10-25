@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import { Icon, type IconName } from "../../ui/Icon/Icon.tsx";
+import { Icon, type IconName } from "#web/ui/Icon/Icon.tsx";
 import type { NavigationTarget } from "../shell.constants.ts";
 import { navCount, navLabelRecipe, navLinkRecipe } from "./NavLink.css.ts";
 

@@ -1,4 +1,4 @@
-import type { RunSummary } from "../api/apiTypes.ts";
+import type { RunSummary } from "#web/api/apiTypes.ts";
 import { formatDuration } from "./formatDuration.ts";
 import { isActiveRun } from "./isActiveRun.ts";
 

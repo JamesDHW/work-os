@@ -1,8 +1,8 @@
 import type { FC } from "react";
 
-import type { RunState } from "../../api/apiTypes.ts";
-import { ErrorNotice } from "../../ui/ErrorNotice/ErrorNotice.tsx";
-import { MutedText } from "../../ui/Heading/Heading.tsx";
+import type { RunState } from "#web/api/apiTypes.ts";
+import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
+import { MutedText } from "#web/ui/Heading/Heading.tsx";
 import { OUTCOME_LABELS, WAITING_REASON_LABELS } from "../runs.constants.ts";
 
 export type RunStateNoteProps = {

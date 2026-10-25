@@ -1,4 +1,4 @@
-import type { Tone } from "../ui/Dot/Dot.tsx";
+import type { Tone } from "#web/ui/Dot/Dot.tsx";
 
 export const DURATION_LABELS = {
   once: "Approve once",

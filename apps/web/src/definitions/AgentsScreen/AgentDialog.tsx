@@ -1,15 +1,15 @@
 import type { FC } from "react";
 
-import type { AgentPreset, Skill } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { Dialog } from "../../ui/Dialog/Dialog.tsx";
-import { Field } from "../../ui/Field/Field.tsx";
-import { SelectInput } from "../../ui/Field/SelectInput.tsx";
-import { TextArea } from "../../ui/Field/TextArea.tsx";
-import { TextInput } from "../../ui/Field/TextInput.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import type { AgentPreset, Skill } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { Dialog } from "#web/ui/Dialog/Dialog.tsx";
+import { Field } from "#web/ui/Field/Field.tsx";
+import { SelectInput } from "#web/ui/Field/SelectInput.tsx";
+import { TextArea } from "#web/ui/Field/TextArea.tsx";
+import { TextInput } from "#web/ui/Field/TextInput.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { AGENT_TIERS, THINKING_LEVELS } from "../definitions.constants.ts";
 import { useAgentDialog } from "./AgentDialog.hook.ts";
 

@@ -1,14 +1,14 @@
 import type { FC } from "react";
 
-import type { InboxItem, RunDetail } from "../../api/apiTypes.ts";
-import { ChangedFiles } from "../../runs/ChangedFiles/ChangedFiles.tsx";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { Field } from "../../ui/Field/Field.tsx";
-import { TextArea } from "../../ui/Field/TextArea.tsx";
-import { MutedText } from "../../ui/Heading/Heading.tsx";
-import { Markdown } from "../../ui/Markdown/Markdown.tsx";
-import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import type { InboxItem, RunDetail } from "#web/api/apiTypes.ts";
+import { ChangedFiles } from "#web/runs/ChangedFiles/ChangedFiles.tsx";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { Field } from "#web/ui/Field/Field.tsx";
+import { TextArea } from "#web/ui/Field/TextArea.tsx";
+import { MutedText } from "#web/ui/Heading/Heading.tsx";
+import { Markdown } from "#web/ui/Markdown/Markdown.tsx";
+import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { REPLY_FIELD_ID, STANDARD_SAVE_CAPABILITY } from "../inbox.constants.ts";
 import { argumentList } from "./InboxItemPanel.css.ts";
 import type { InboxItemPanelModel } from "./InboxItemPanel.hook.ts";

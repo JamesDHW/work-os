@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from "react";
 
-import type { Project, Standard, Workspace } from "../../api/apiTypes.ts";
-import { ToastViewport } from "../../ui/Toast/ToastViewport.tsx";
+import type { Project, Standard, Workspace } from "#web/api/apiTypes.ts";
+import { ToastViewport } from "#web/ui/Toast/ToastViewport.tsx";
 import { CommandMenu } from "../CommandMenu/CommandMenu.tsx";
 import { SideRail } from "../SideRail/SideRail.tsx";
 import { TopBar } from "../TopBar/TopBar.tsx";

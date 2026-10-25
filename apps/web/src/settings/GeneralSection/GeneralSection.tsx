@@ -1,9 +1,9 @@
 import type { FC } from "react";
 
-import { Card } from "../../ui/Card/Card.tsx";
-import { FieldGroup } from "../../ui/Field/FieldGroup.tsx";
-import { KeyValue } from "../../ui/KeyValue/KeyValue.tsx";
-import { SegmentedControl } from "../../ui/SegmentedControl/SegmentedControl.tsx";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { FieldGroup } from "#web/ui/Field/FieldGroup.tsx";
+import { KeyValue } from "#web/ui/KeyValue/KeyValue.tsx";
+import { SegmentedControl } from "#web/ui/SegmentedControl/SegmentedControl.tsx";
 import { THEME_SEGMENTS } from "../settings.constants.ts";
 import { SettingsSection } from "../SettingsSection/SettingsSection.tsx";
 import { useGeneralSection } from "./GeneralSection.hook.ts";

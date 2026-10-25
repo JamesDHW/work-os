@@ -1,4 +1,4 @@
-import { parseJson } from "../api/parseJson.ts";
+import { parseJson } from "#web/api/parseJson.ts";
 import { SERVER_EVENT_KINDS } from "./shell.constants.ts";
 
 export type ServerEventKind = (typeof SERVER_EVENT_KINDS)[number];

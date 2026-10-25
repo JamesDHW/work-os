@@ -1,4 +1,4 @@
-import type { Trigger } from "../../api/apiTypes.ts";
+import type { Trigger } from "#web/api/apiTypes.ts";
 
 /** Enabled schedules whose next firing falls on the viewer's today, soonest first. */
 export const firesToday = (triggers: readonly Trigger[], now: Date): readonly Trigger[] => {

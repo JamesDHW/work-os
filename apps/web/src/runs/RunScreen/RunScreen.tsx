@@ -1,6 +1,6 @@
 import type { FC } from "react";
 
-import type { Capability, Observation, Project, RunDetail, RunUsage } from "../../api/apiTypes.ts";
+import type { Capability, Observation, Project, RunDetail, RunUsage } from "#web/api/apiTypes.ts";
 import { isActiveRun } from "../isActiveRun.ts";
 import { MessageBox } from "../MessageBox/MessageBox.tsx";
 import { RunHeader } from "../RunHeader/RunHeader.tsx";

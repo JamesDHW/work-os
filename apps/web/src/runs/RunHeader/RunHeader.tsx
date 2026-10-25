@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { RunSummary } from "../../api/apiTypes.ts";
-import { Button } from "../../ui/Button/Button.tsx";
-import { Chip } from "../../ui/Chip/Chip.tsx";
-import { Icon } from "../../ui/Icon/Icon.tsx";
-import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
+import type { RunSummary } from "#web/api/apiTypes.ts";
+import { Button } from "#web/ui/Button/Button.tsx";
+import { Chip } from "#web/ui/Chip/Chip.tsx";
+import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
 import { describeRun } from "../describeRun.ts";
 import { describeTrigger } from "../describeTrigger.ts";
 import { isActiveRun } from "../isActiveRun.ts";

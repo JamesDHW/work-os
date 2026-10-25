@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import type { InboxItem } from "../api/apiTypes.ts";
+import type { InboxItem } from "#web/api/apiTypes.ts";
 import { filterInboxItems } from "./filterInboxItems.ts";
 
 const inboxItemWith = (id: string, overrides: Partial<InboxItem>): InboxItem => ({

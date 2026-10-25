@@ -1,10 +1,10 @@
 import type { FC } from "react";
 
-import type { Connection, Environment, Project, Runner, RunSummary } from "../../api/apiTypes.ts";
-import { Card } from "../../ui/Card/Card.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import type { Connection, Environment, Project, Runner, RunSummary } from "#web/api/apiTypes.ts";
+import { Card } from "#web/ui/Card/Card.tsx";
+import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
+import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
+import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { CreateProjectDialog } from "../CreateProjectDialog/CreateProjectDialog.tsx";
 import { ProjectTable } from "../ProjectTable/ProjectTable.tsx";
 
