@@ -158,7 +158,7 @@ export const registerTriggerRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiSer
     method: "get",
     path: "/api/w/{workspaceId}/signals/unrouted",
     request: { params: WorkspaceParamsSchema },
-    responses: { 200: jsonResponse(z.array(UnroutedOriginSchema), "Origins of recent signals that no project claims (D66)."), ...errorResponses },
+    responses: { 200: jsonResponse(z.array(UnroutedOriginSchema), "Origins of recent signals that no project claims."), ...errorResponses },
   });
   app.openapi(unroutedRoute, async (context) => {
     const origins = await services.triggers.listUnroutedOrigins(context.get("workspace").id);

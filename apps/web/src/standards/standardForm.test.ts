@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import type { Standard } from "#web/api/apiTypes.ts";
-import { toAutonomyLevel, toReviewMode, toSaveStandardRequest, toStandardForm } from "./standardForm.ts";
+import { toReviewMode, toSaveStandardRequest, toStandardForm } from "./standardForm.ts";
 
 const standard: Standard = {
   id: "code-change",
@@ -35,10 +35,8 @@ describe("standardForm", () => {
     ]);
   });
 
-  it("accepts only known review modes and autonomy levels", () => {
+  it("accepts only known review modes", () => {
     expect(toReviewMode("optional")).toBe("optional");
     expect(toReviewMode("sometimes")).toBeUndefined();
-    expect(toAutonomyLevel("trusted")).toBe("trusted");
-    expect(toAutonomyLevel("reckless")).toBeUndefined();
   });
 });

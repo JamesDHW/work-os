@@ -9783,7 +9783,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Origins of recent signals that no project claims (D66).",
+            "description": "Origins of recent signals that no project claims.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11115,7 +11115,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Each tier's model, and whether a provider serves it (D59).",
+            "description": "Each tier's model, and whether a provider serves it.",
             "content": {
               "application/json": {
                 "schema": {

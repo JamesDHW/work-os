@@ -11,7 +11,8 @@ import { TextInput } from "#web/ui/Field/TextInput.tsx";
 import { Icon } from "#web/ui/Icon/Icon.tsx";
 import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
 import { SegmentedControl } from "#web/ui/SegmentedControl/SegmentedControl.tsx";
-import { AUTONOMY_SEGMENTS, MODEL_TIERS, REVIEW_MODE_LABELS, REVIEW_MODES } from "../standards.constants.ts";
+import { AUTONOMY_SEGMENTS } from "#web/autonomy/autonomy.constants.ts";
+import { MODEL_TIERS, REVIEW_MODE_LABELS, REVIEW_MODES } from "../standards.constants.ts";
 import { autonomyExplanation, capabilityRow } from "./StandardEditor.css.ts";
 import type { StandardEditorModel } from "./StandardEditor.hook.ts";
 

@@ -102,7 +102,7 @@ export const registerModelRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiServi
     method: "get",
     path: "/api/w/{workspaceId}/models/tiers",
     request: { params: WorkspaceParamsSchema },
-    responses: { 200: jsonResponse(z.array(ModelTierSettingSchema), "Each tier's model, and whether a provider serves it (D59)."), ...errorResponses },
+    responses: { 200: jsonResponse(z.array(ModelTierSettingSchema), "Each tier's model, and whether a provider serves it."), ...errorResponses },
   });
   app.openapi(tiersRoute, async (context) => {
     const tiers = await services.models.readModelTiers(context.get("workspace").id);

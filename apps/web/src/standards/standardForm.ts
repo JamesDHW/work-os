@@ -1,9 +1,8 @@
 import type { SaveStandardRequest, Standard } from "#web/api/apiTypes.ts";
-import { AUTONOMY_SEGMENTS, MODEL_TIERS, REVIEW_MODES } from "./standards.constants.ts";
+import type { AutonomyLevel } from "#web/autonomy/toAutonomyLevel.ts";
+import { MODEL_TIERS, REVIEW_MODES } from "./standards.constants.ts";
 
 export type ReviewMode = Standard["review"];
-
-export type AutonomyLevel = Standard["autonomy"];
 
 export type StandardForm = {
   readonly describes: string;
@@ -38,8 +37,6 @@ const toCheck = (line: string): Standard["checks"][number] => {
 };
 
 export const toReviewMode = (value: string): ReviewMode | undefined => REVIEW_MODES.find((mode) => mode === value);
-
-export const toAutonomyLevel = (value: string): AutonomyLevel | undefined => AUTONOMY_SEGMENTS.find((segment) => segment.value === value)?.value;
 
 export const toStandardForm = (standard: Standard): StandardForm => ({
   describes: standard.describes,

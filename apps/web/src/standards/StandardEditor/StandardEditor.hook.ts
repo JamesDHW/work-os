@@ -5,8 +5,10 @@ import type { Standard } from "#web/api/apiTypes.ts";
 import { apiClient } from "#web/api/client.ts";
 import { describeFailure } from "#web/api/describeFailure.ts";
 import { showToast } from "#web/ui/Toast/toasts.state.ts";
-import { toAutonomyLevel, toReviewMode, toSaveStandardRequest, toStandardForm, type StandardForm, type StandardTextField } from "../standardForm.ts";
-import { AUTONOMY_SEGMENTS, EDITOR_TABS, type EditorTab } from "../standards.constants.ts";
+import { AUTONOMY_SEGMENTS } from "#web/autonomy/autonomy.constants.ts";
+import { toAutonomyLevel } from "#web/autonomy/toAutonomyLevel.ts";
+import { toReviewMode, toSaveStandardRequest, toStandardForm, type StandardForm, type StandardTextField } from "../standardForm.ts";
+import { EDITOR_TABS, type EditorTab } from "../standards.constants.ts";
 
 type TextControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 

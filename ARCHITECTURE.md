@@ -183,6 +183,7 @@ apps/web/src/
 │                                Card/, Menu/, Dialog/, StatusBadge/, Avatar/, EmptyState/ …
 ├── inbox/ · runs/ · standards/ · projects/ · agents/ · connections/ · environments/
 ├── chiefOfStaff/ · dashboard/   concept folders holding screen components
+├── autonomy/ · models/          shared by several concepts: autonomy levels; provider form and tier table
 └── routes/                      file-based routes, scope-shaped (Vercel scope system)
     ├── __root.tsx
     ├── index.tsx                          redirect to the active workspace or sign-in

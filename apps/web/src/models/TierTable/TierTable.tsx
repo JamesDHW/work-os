@@ -7,7 +7,7 @@ import { StatusBadge } from "#web/ui/StatusBadge/StatusBadge.tsx";
 import { Table } from "#web/ui/Table/Table.tsx";
 import { TableCell } from "#web/ui/Table/TableCell.tsx";
 import { TableRow } from "#web/ui/Table/TableRow.tsx";
-import { TIER_DESCRIPTIONS, TIER_TABLE_COLUMNS } from "./models.constants.ts";
+import { TIER_DESCRIPTIONS, TIER_TABLE_COLUMNS } from "../models.constants.ts";
 import { tierSelect } from "./TierTable.css.ts";
 import { useTierTable } from "./TierTable.hook.ts";
 

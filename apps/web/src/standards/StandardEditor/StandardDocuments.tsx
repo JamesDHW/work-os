@@ -45,7 +45,7 @@ export const StandardDocuments: FC<StandardDocumentsProps> = ({ workspaceId, mod
       <div className={documentFooter}>
         <span>{isCriteria ? "What good looks like. Reviewers judge against this file only." : "The best-known way to produce it. Guidance, not a script."}</span>
         {isCriteria ? (
-          <span className={lineCountRecipe({ isOverBudget })} title="Lines with text, against the workspace's budget (D58).">
+          <span className={lineCountRecipe({ isOverBudget })} title="Lines with text, against the workspace's budget.">
             {lineCount} / {criteriaLineBudget} lines
           </span>
         ) : null}

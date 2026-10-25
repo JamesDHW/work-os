@@ -7,8 +7,8 @@ import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { Table } from "#web/ui/Table/Table.tsx";
 import { TableCell } from "#web/ui/Table/TableCell.tsx";
 import { TableRow } from "#web/ui/Table/TableRow.tsx";
-import { formatCost } from "../formatCost.ts";
-import { formatTokens } from "../formatTokens.ts";
+import { formatCost } from "#web/ui/formatCost.ts";
+import { formatTokens } from "#web/ui/formatTokens.ts";
 import { USAGE_TABLE_COLUMNS } from "../runs.constants.ts";
 
 export type RunUsagePanelProps = {

@@ -10,7 +10,7 @@ import { RelativeTime } from "#web/ui/RelativeTime/RelativeTime.tsx";
 import { Table } from "#web/ui/Table/Table.tsx";
 import { TableCell } from "#web/ui/Table/TableCell.tsx";
 import { TableRow } from "#web/ui/Table/TableRow.tsx";
-import { formatTokens } from "#web/runs/formatTokens.ts";
+import { formatTokens } from "#web/ui/formatTokens.ts";
 import { describeAcceptance } from "../describeAcceptance.ts";
 import { STANDARD_TABLE_COLUMNS } from "../standards.constants.ts";
 import { standardCell, standardDescribes, standardLink, standardsPage } from "./StandardsScreen.css.ts";

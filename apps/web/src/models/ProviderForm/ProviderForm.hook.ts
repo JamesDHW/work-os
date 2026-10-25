@@ -4,9 +4,9 @@ import { useState, type ChangeEvent } from "react";
 import type { ModelProviderKind } from "#web/api/apiTypes.ts";
 import { apiClient } from "#web/api/client.ts";
 import { describeFailure } from "#web/api/describeFailure.ts";
-import { FIXED_PROVIDER_IDS, PROVIDER_KINDS } from "./models.constants.ts";
+import { FIXED_PROVIDER_IDS, PROVIDER_KINDS } from "../models.constants.ts";
 
-export type ModelsSectionModel = {
+export type ProviderFormModel = {
   readonly kind: ModelProviderKind;
   readonly providerId: string;
   readonly name: string;
@@ -28,7 +28,7 @@ export type ModelsSectionModel = {
   readonly handleRemoveClick: (providerId: string) => () => Promise<void>;
 };
 
-export const useModelsSection = (): ModelsSectionModel => {
+export const useProviderForm = (): ProviderFormModel => {
   const router = useRouter();
   const [kind, setKind] = useState<ModelProviderKind>("lmStudio");
   const [providerId, setProviderId] = useState("");

@@ -1,7 +1,7 @@
 import type { FC } from "react";
 
 import type { Project, Standard, Trigger, TriggerSource } from "#web/api/apiTypes.ts";
-import { AUTONOMY_SEGMENTS } from "#web/standards/standards.constants.ts";
+import { AUTONOMY_SEGMENTS } from "#web/autonomy/autonomy.constants.ts";
 import { Button } from "#web/ui/Button/Button.tsx";
 import { ChoiceChip } from "#web/ui/ChoiceChip/ChoiceChip.tsx";
 import { Dialog } from "#web/ui/Dialog/Dialog.tsx";

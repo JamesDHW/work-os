@@ -10,12 +10,13 @@ import { StatusBadge } from "#web/ui/StatusBadge/StatusBadge.tsx";
 import { Table } from "#web/ui/Table/Table.tsx";
 import { TableCell } from "#web/ui/Table/TableCell.tsx";
 import { TableRow } from "#web/ui/Table/TableRow.tsx";
+import { PROVIDER_KIND_LABELS } from "#web/models/models.constants.ts";
+import { useProviderForm, type ProviderFormModel } from "#web/models/ProviderForm/ProviderForm.hook.ts";
+import { ProviderForm } from "#web/models/ProviderForm/ProviderForm.tsx";
+import { TierTable } from "#web/models/TierTable/TierTable.tsx";
 import { SettingsSection } from "../SettingsSection/SettingsSection.tsx";
-import { PROVIDER_KIND_LABELS, PROVIDER_TABLE_COLUMNS } from "./models.constants.ts";
-import { useModelsSection, type ModelsSectionModel } from "./ModelsSection.hook.ts";
-import { ProviderForm } from "./ProviderForm.tsx";
+import { PROVIDER_TABLE_COLUMNS } from "./ModelsSection.constants.ts";
 import { ProviderUsageTable } from "./ProviderUsageTable.tsx";
-import { TierTable } from "./TierTable.tsx";
 
 export type ModelsSectionProps = {
   readonly workspaceId: string;
@@ -26,7 +27,7 @@ export type ModelsSectionProps = {
 };
 
 export const ModelsSection: FC<ModelsSectionProps> = ({ workspaceId, providers, models, tiers, providerUsage }) => {
-  const model = useModelsSection();
+  const model = useProviderForm();
   const addButton = (
     <Button tone="primary">
       <Icon name="plus" />
@@ -53,7 +54,7 @@ export const ModelsSection: FC<ModelsSectionProps> = ({ workspaceId, providers, 
 };
 
 type ProviderTableProps = {
-  readonly model: ModelsSectionModel;
+  readonly model: ProviderFormModel;
   readonly providers: readonly ModelProvider[];
 };
 

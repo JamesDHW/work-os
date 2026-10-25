@@ -49,7 +49,7 @@ export const EnvironmentEditor: FC<EnvironmentEditorProps> = ({ workspaceId, env
         </div>
         <div className={hostRow}>
           <Switch label="Inspect HTTPS" isOn={model.inspectTls} onToggle={model.handleInspectToggle} isDisabled={isInvalid} />
-          <span>Inspect HTTPS so secrets are masked in encrypted requests too (D69). The container trusts the gateway's own certificate authority.</span>
+          <span>Inspect HTTPS so secrets are masked in encrypted requests too. The container trusts the gateway's own certificate authority.</span>
         </div>
       </Card>
       <Card>

@@ -1,14 +1,14 @@
 import type { FC } from "react";
 
 import type { ProviderUsage } from "#web/api/apiTypes.ts";
-import { formatCost } from "#web/runs/formatCost.ts";
-import { formatTokens } from "#web/runs/formatTokens.ts";
+import { formatCost } from "#web/ui/formatCost.ts";
+import { formatTokens } from "#web/ui/formatTokens.ts";
 import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
 import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { Table } from "#web/ui/Table/Table.tsx";
 import { TableCell } from "#web/ui/Table/TableCell.tsx";
 import { TableRow } from "#web/ui/Table/TableRow.tsx";
-import { PROVIDER_USAGE_COLUMNS } from "./models.constants.ts";
+import { PROVIDER_USAGE_COLUMNS } from "./ModelsSection.constants.ts";
 
 export type ProviderUsageTableProps = {
   readonly usage: readonly ProviderUsage[];

@@ -5952,7 +5952,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Origins of recent signals that no project claims (D66). */
+                /** @description Origins of recent signals that no project claims. */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -7233,7 +7233,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Each tier's model, and whether a provider serves it (D59). */
+                /** @description Each tier's model, and whether a provider serves it. */
                 200: {
                     headers: {
                         [name: string]: unknown;

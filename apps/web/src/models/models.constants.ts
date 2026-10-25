@@ -16,14 +16,6 @@ export const PROVIDER_URL_PLACEHOLDERS = {
 
 export const FIXED_PROVIDER_IDS = { lmStudio: "lmstudio", anthropic: "anthropic" } as const;
 
-export const PROVIDER_TABLE_COLUMNS = [
-  { id: "provider", label: "Provider" },
-  { id: "kind", label: "Kind" },
-  { id: "url", label: "Address" },
-  { id: "credential", label: "Key" },
-  { id: "actions", label: "" },
-] as const;
-
 export const TIER_TABLE_COLUMNS = [
   { id: "tier", label: "Tier" },
   { id: "model", label: "Model" },
@@ -36,11 +28,3 @@ export const TIER_DESCRIPTIONS = {
   default: "Most runs. The other tiers use it until you set them.",
   capable: "The Home agent and hard work.",
 } as const;
-
-export const PROVIDER_USAGE_COLUMNS = [
-  { id: "provider", label: "Provider" },
-  { id: "calls", label: "Calls" },
-  { id: "input", label: "Input" },
-  { id: "output", label: "Output" },
-  { id: "cost", label: "Estimated cost" },
-] as const;

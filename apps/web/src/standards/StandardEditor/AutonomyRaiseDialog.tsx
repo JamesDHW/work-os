@@ -5,7 +5,7 @@ import { Button } from "#web/ui/Button/Button.tsx";
 import { Dialog } from "#web/ui/Dialog/Dialog.tsx";
 import { MutedText } from "#web/ui/Heading/Heading.tsx";
 import { Stack } from "#web/ui/Stack/Stack.tsx";
-import { AUTONOMY_SEGMENTS } from "../standards.constants.ts";
+import { AUTONOMY_SEGMENTS } from "#web/autonomy/autonomy.constants.ts";
 import type { StandardEditorModel } from "./StandardEditor.hook.ts";
 
 export type AutonomyRaiseDialogProps = {
