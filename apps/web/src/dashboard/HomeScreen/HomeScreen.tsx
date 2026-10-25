@@ -1,11 +1,12 @@
 import type { FC } from "react";
 
-import type { AgendaEntry, HomeConversation, InboxItem, ModelSummary, Project, Runner, RunSummary, Trigger, UnroutedOrigin } from "#web/api/apiTypes.ts";
+import type { AgendaEntry, HomeConversation, InboxItem, ModelSummary, Project, Runner, RunSummary, Signal, Trigger, UnroutedOrigin } from "#web/api/apiTypes.ts";
 import { isActiveRun } from "#web/runs/isActiveRun.ts";
 import { RunList } from "#web/runs/RunList/RunList.tsx";
 import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
 import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
 import { HomeChat } from "../HomeChat/HomeChat.tsx";
+import { HomeSignals } from "../HomeSignals/HomeSignals.tsx";
 import { NeedsYou } from "../NeedsYou/NeedsYou.tsx";
 import { SetupChecklist } from "../SetupChecklist/SetupChecklist.tsx";
 import { Today } from "../Today/Today.tsx";
@@ -23,9 +24,10 @@ export type HomeScreenProps = {
   readonly triggers: readonly Trigger[];
   readonly unroutedOrigins: readonly UnroutedOrigin[];
   readonly agenda: readonly AgendaEntry[];
+  readonly signals: readonly Signal[];
 };
 
-export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins, agenda }) => {
+export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins, agenda, signals }) => {
   const openItems = inboxItems.filter((inboxItem) => inboxItem.status === "open");
   const activeRuns = runs.filter(isActiveRun);
   const isWaitingForApproval = openItems.some((inboxItem) => inboxItem.runId === null && inboxItem.payload.kind === "approval");
@@ -50,6 +52,10 @@ export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems,
           <section className={sideSection} aria-label="Moving">
             <SectionLabel count={activeRuns.length}>Moving</SectionLabel>
             <RunList workspaceId={workspaceId} runs={activeRuns} projects={projects} emptyText="Nothing is running." />
+          </section>
+          <section className={sideSection} aria-label="Signals">
+            <SectionLabel>Signals</SectionLabel>
+            <HomeSignals signals={signals} />
           </section>
           <section className={sideSection} aria-label="Today">
             <SectionLabel>Today</SectionLabel>

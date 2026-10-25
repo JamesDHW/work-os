@@ -11,3 +11,6 @@ test-results/
 playwright-report/
 work-os.tar.gz
 .sync/
+
+# Migration fixtures are real databases (packages/db/fixtures/README.md).
+!packages/db/fixtures/*.sqlite

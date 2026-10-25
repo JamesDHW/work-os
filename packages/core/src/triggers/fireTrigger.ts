@@ -1,4 +1,3 @@
-import { toInboxItemId } from "@work-os/domain/identifiers/Identifiers";
 import type { RunTrigger } from "@work-os/domain/runs/RunTrigger";
 import { renderPromptTemplate } from "@work-os/domain/triggers/renderPromptTemplate";
 import type { Signal } from "@work-os/domain/triggers/Signal";
@@ -7,9 +6,9 @@ import type { TriggerFiring } from "@work-os/domain/triggers/TriggerFiring";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
 import type { EventBus } from "../events/EventBus.ts";
-import type { OpenInboxItem } from "../inbox/openInboxItem.ts";
 import type { StartRun } from "../runs/startRun.ts";
 import type { RandomSource } from "../system/RandomSource.ts";
+import type { RecordWorkOsSignal } from "./recordWorkOsSignal.ts";
 import type { TriggerStore } from "./TriggerStore.ts";
 
 export type FireTriggerInput = {
@@ -21,7 +20,7 @@ export type FireTriggerInput = {
 
 type FireTriggerDependencies = {
   readonly startRun: StartRun;
-  readonly openInboxItem: OpenInboxItem;
+  readonly recordWorkOsSignal: RecordWorkOsSignal;
   readonly triggerStore: Pick<TriggerStore, "recordFiring" | "updateTrigger">;
   readonly eventBus: Pick<EventBus, "publish">;
   readonly randomSource: Pick<RandomSource, "createId">;
@@ -32,7 +31,7 @@ type FiringResult = Pick<TriggerFiring, "runId" | "inboxItemId" | "outcome" | "m
 export type FireTrigger = (input: FireTriggerInput) => Promise<TriggerFiring | WorkOsError>;
 
 // A trigger starts a run exactly as Play does, for the person who created it (D23), under its own autonomy (D55).
-// Under `observe` it only tells: an FYI item, no run.
+// Under `observe` it only tells: a signal on Home, no run and no inbox item (D72).
 export const createFireTrigger = (dependencies: FireTriggerDependencies): FireTrigger => {
   return async (input) => {
     const { trigger, signal } = input;
@@ -79,17 +78,17 @@ const startTriggeredRun = async (dependencies: FireTriggerDependencies, trigger:
 
 const observe = async (dependencies: FireTriggerDependencies, trigger: Trigger, signal: Signal | null, prompt: string): Promise<FiringResult> => {
   const seen = signal === null ? "It is time." : `It saw: ${signal.title}`;
-  const inboxItem = await dependencies.openInboxItem({
+  const recorded = await dependencies.recordWorkOsSignal({
     workspaceId: trigger.workspaceId,
-    runId: null,
-    origin: { kind: "triggerObserved", triggerId: trigger.id },
+    projectId: trigger.projectId,
+    kind: "triggerObserved",
     title: `${trigger.name}: ${signal?.title ?? "scheduled"}`,
-    isBlocking: false,
-    payload: { kind: "fyi", text: `${seen}\n\nUnder observe, nothing ran. At draft or above it would start ${trigger.standardId} with:\n\n> ${prompt}`, url: signal?.url ?? null },
+    text: `${seen}\n\nUnder observe, nothing ran. At draft or above it would start ${trigger.standardId} with:\n\n> ${prompt}`,
+    url: signal?.url ?? null,
   });
-  if (inboxItem instanceof WorkOsError) return { runId: null, inboxItemId: null, outcome: "failed", message: inboxItem.message };
+  if (recorded instanceof WorkOsError) return { runId: null, inboxItemId: null, outcome: "failed", message: recorded.message };
 
-  return { runId: null, inboxItemId: toInboxItemId(inboxItem.id), outcome: "observed", message: null };
+  return { runId: null, inboxItemId: null, outcome: "observed", message: null };
 };
 
 const toRunTrigger = (trigger: Trigger, signal: Signal | null): RunTrigger => {

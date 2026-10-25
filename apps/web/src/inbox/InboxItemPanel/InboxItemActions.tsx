@@ -10,16 +10,34 @@ import type { InboxItemPanelModel } from "./InboxItemPanel.hook.ts";
 export type InboxItemActionsProps = {
   readonly model: InboxItemPanelModel;
   readonly payload: InboxItem["payload"];
+  readonly canDismiss: boolean;
 };
 
-/** Reject, Request revision and Approve, top right of the item. Questions answer from the reply box instead. */
-export const InboxItemActions: FC<InboxItemActionsProps> = ({ model, payload }) => {
+/** The item's actions, top right; Dismiss only once its run has finished (D72). */
+export const InboxItemActions: FC<InboxItemActionsProps> = ({ model, payload, canDismiss }) => (
+  <div className={panelActions}>
+    {canDismiss ? (
+      <Button disabled={model.isBusy} onClick={model.handleDismissClick} title="Nothing waits on this any more">
+        Dismiss
+      </Button>
+    ) : null}
+    <AnswerActions model={model} payload={payload} />
+  </div>
+);
+
+type AnswerActionsProps = {
+  readonly model: InboxItemPanelModel;
+  readonly payload: InboxItem["payload"];
+};
+
+/** Reject, Request revision and Approve. Questions answer from the reply box instead. */
+const AnswerActions: FC<AnswerActionsProps> = ({ model, payload }) => {
   switch (payload.kind) {
     case "approval": {
       const longerDurations = payload.durations.filter((duration) => duration !== "once");
       const moreEntries = longerDurations.map((duration) => ({ id: duration, label: DURATION_LABELS[duration], onSelect: model.handleApproveClick(duration) }));
       return (
-        <div className={panelActions}>
+        <>
           <Button tone="danger" disabled={model.isBusy} onClick={model.handleRejectClick}>
             Reject
           </Button>
@@ -27,12 +45,12 @@ export const InboxItemActions: FC<InboxItemActionsProps> = ({ model, payload }) 
           <Button tone="primary" isBusy={model.isBusy} onClick={model.handleApproveClick("once")}>
             {DURATION_LABELS.once}
           </Button>
-        </div>
+        </>
       );
     }
     case "review":
       return (
-        <div className={panelActions}>
+        <>
           <Button tone="danger" disabled={model.isBusy} onClick={model.handleRejectClick}>
             Reject
           </Button>
@@ -42,16 +60,13 @@ export const InboxItemActions: FC<InboxItemActionsProps> = ({ model, payload }) 
           <Button tone="primary" isBusy={model.isBusy} onClick={model.handleAcceptClick}>
             Accept
           </Button>
-        </div>
+        </>
       );
     case "escalation":
-    case "fyi":
       return (
-        <div className={panelActions}>
-          <Button tone="primary" isBusy={model.isBusy} onClick={model.handleAcknowledgeClick}>
-            Acknowledge
-          </Button>
-        </div>
+        <Button tone="primary" isBusy={model.isBusy} onClick={model.handleAcknowledgeClick}>
+          Acknowledge
+        </Button>
       );
     case "question":
       return null;

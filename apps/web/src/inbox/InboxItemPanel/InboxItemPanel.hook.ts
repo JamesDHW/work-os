@@ -26,6 +26,7 @@ export type InboxItemPanelModel = {
   readonly handleAcceptClick: () => void;
   readonly handleRequestRevisionClick: () => void;
   readonly handleAcknowledgeClick: () => void;
+  readonly handleDismissClick: () => void;
 };
 
 export const useInboxItemPanel = (workspaceId: string, inboxItem: InboxItem, hasShortcuts: boolean): InboxItemPanelModel => {
@@ -46,6 +47,14 @@ export const useInboxItemPanel = (workspaceId: string, inboxItem: InboxItem, has
     await router.invalidate();
   };
   const answer = (value: InboxAnswer) => (): void => void submitAnswer(value);
+  const dismiss = async (): Promise<void> => {
+    setIsBusy(true);
+    const result = await apiClient.POST("/api/w/{workspaceId}/inbox/{inboxItemId}/dismiss", { params: { path: { workspaceId, inboxItemId: inboxItem.id } } });
+    setIsBusy(false);
+    const failure = describeFailure(result);
+    showToast(failure === null ? { tone: "success", message: `Dismissed "${inboxItem.title}".` } : { tone: "danger", message: failure });
+    await router.invalidate();
+  };
   const approveOnce = answer({ kind: "approve", duration: "once", editedArguments: editedFields });
   const reject = answer({ kind: "reject", reason: replyText });
   const accept = answer({ kind: "accept" });
@@ -80,5 +89,6 @@ export const useInboxItemPanel = (workspaceId: string, inboxItem: InboxItem, has
     handleAcceptClick: accept,
     handleRequestRevisionClick: answer({ kind: "requestRevision", comment: replyText }),
     handleAcknowledgeClick: answer({ kind: "acknowledge" }),
+    handleDismissClick: () => void dismiss(),
   };
 };

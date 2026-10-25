@@ -7,8 +7,9 @@ import { captureFailure } from "#web/api/captureFailure.ts";
 import { describeFailure } from "#web/api/describeFailure.ts";
 import { showToast } from "#web/ui/Toast/toasts.state.ts";
 import { enablePushNotifications } from "./enablePushNotifications.ts";
-import { DEVICE_STATE_TEXT } from "./notifications.constants.ts";
+import { DEVICE_STATE_TEXT, TEST_NOT_RECEIVED_HINT, TEST_RECEIPT_WAIT_MILLISECONDS } from "./notifications.constants.ts";
 import { readThisDevice, type ThisDevice } from "./readThisDevice.ts";
+import { usePushReceipts } from "./usePushReceipts.ts";
 
 export type NotificationsSectionModel = {
   readonly thisDevice: ThisDevice | null;
@@ -16,6 +17,8 @@ export type NotificationsSectionModel = {
   readonly isSubscribedHere: boolean;
   readonly errorMessage: string | null;
   readonly isBusy: boolean;
+  /** What happened to the last test in this browser: received at a time, still waiting, or a hint; null before a test. */
+  readonly testReceipt: string | null;
   readonly handleEnableClick: () => void;
   readonly handleTestClick: () => void;
   readonly handleRemove: (endpoint: string) => () => void;
@@ -40,12 +43,29 @@ const describeTest = (result: { readonly sentCount: number; readonly expiredCoun
   return `Sent to ${String(result.sentCount)} devices.${expired}${failed}`;
 };
 
+type ReceiptState = {
+  readonly testSentAt: string | null;
+  readonly lastReceivedAt: string | null;
+  readonly hasWaitedForTest: boolean;
+};
+
+const describeReceipt = ({ testSentAt, lastReceivedAt, hasWaitedForTest }: ReceiptState): string | null => {
+  if (testSentAt === null) return null;
+  const isReceived = lastReceivedAt !== null && lastReceivedAt >= testSentAt;
+  if (isReceived) return `Received here at ${new Date(lastReceivedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}.`;
+
+  return hasWaitedForTest ? TEST_NOT_RECEIVED_HINT : "Waiting for this browser to receive it…";
+};
+
 export const useNotificationsSection = (workspaceId: string, devices: readonly PushDevice[]): NotificationsSectionModel => {
   const router = useRouter();
   const [thisDevice, setThisDevice] = useState<ThisDevice | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isBusy, setIsBusy] = useState(false);
   const isSubscribedHere = devices.some((device) => device.endpoint === thisDevice?.endpoint);
+  const [testSentAt, setTestSentAt] = useState<string | null>(null);
+  const [hasWaitedForTest, setHasWaitedForTest] = useState(false);
+  const lastReceivedAt = usePushReceipts();
 
   const refresh = async (): Promise<void> => {
     setThisDevice(await readThisDevice());
@@ -74,6 +94,9 @@ export const useNotificationsSection = (workspaceId: string, devices: readonly P
       return;
     }
     showToast({ tone: result.data.failures.length === 0 ? "success" : "danger", message: describeTest(result.data) });
+    setTestSentAt(new Date().toISOString());
+    setHasWaitedForTest(false);
+    setTimeout(() => setHasWaitedForTest(true), TEST_RECEIPT_WAIT_MILLISECONDS);
   };
 
   const remove = async (endpoint: string): Promise<void> => {
@@ -88,6 +111,7 @@ export const useNotificationsSection = (workspaceId: string, devices: readonly P
     isSubscribedHere,
     errorMessage,
     isBusy,
+    testReceipt: describeReceipt({ testSentAt, lastReceivedAt, hasWaitedForTest }),
     handleEnableClick: () => void enable(),
     handleTestClick: () => void test(),
     handleRemove: (endpoint) => () => void remove(endpoint),

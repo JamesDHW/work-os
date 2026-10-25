@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { toAgentId, toEnvironmentId, toInboxItemId, toProjectId, toRunId, toRunnerId, toSignalId, toStandardId, toTriggerId, toUserId, toWorkspaceId } from "@work-os/domain/identifiers/Identifiers";
-import type { InboxItem } from "@work-os/domain/inbox/InboxItem";
+import { toAgentId, toEnvironmentId, toProjectId, toRunId, toRunnerId, toSignalId, toStandardId, toTriggerId, toUserId, toWorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import { matchesSignal } from "@work-os/domain/triggers/matchesSignal";
 import type { Run } from "@work-os/domain/runs/Run";
 import type { Signal } from "@work-os/domain/triggers/Signal";
@@ -68,18 +67,6 @@ export const startedRun: Run = {
   conversationId: null,
   createdAt: "2026-10-25T09:01:00.000Z",
   updatedAt: "2026-10-25T09:01:00.000Z",
-};
-
-export const fyiItem: InboxItem = {
-  id: toInboxItemId("item-1"),
-  workspaceId: toWorkspaceId("workspace-1"),
-  runId: null,
-  origin: { kind: "triggerObserved", triggerId: "trigger-2" },
-  title: "",
-  isBlocking: false,
-  payload: { kind: "fyi", text: "", url: null },
-  state: { status: "open" },
-  createdAt: "2026-10-25T09:01:00.000Z",
 };
 
 describe("trigger fixtures", () => {

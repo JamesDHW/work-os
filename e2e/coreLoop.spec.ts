@@ -11,6 +11,7 @@ import { replyToEmail } from "./flows/emailReply.ts";
 import { captureScreenshots } from "./flows/screenshots.ts";
 import { addFolderPackage, editEnvironment, showNotificationState, showRunSpec } from "./flows/settingsLibrary.ts";
 import { improveStandard, raiseAutonomy } from "./flows/improveStandard.ts";
+import { closeItemsWithTheirRun } from "./flows/inboxKinds.ts";
 import { replyToSlackMention } from "./flows/slackReply.ts";
 import { previewTriggerFilters } from "./flows/triggerFilters.ts";
 import { startGithubStub } from "./githubStub.ts";
@@ -104,6 +105,8 @@ test("choosing an option fills the reply and only Send answers", async () =>
     await expect(page.getByText("todo.md please").first()).toBeVisible();
   }));
 
+test("a run's question closes into Handled when the run stops", async () => withSignedInPage(closeItemsWithTheirRun));
+
 test("the Home agent proposes a run, and approving it starts the run", async () =>
   withSignedInPage(async (page) => {
     await openSection(page, "Home");
@@ -154,7 +157,7 @@ test("a trigger's filters preview against recent signals", async () => withSigne
 
 test("a Slack mention starts a draft reply, and the Home agent routes the channel", async () => withSignedInPage(async (page) => replyToSlackMention(page, startedStubs)));
 
-test("a calendar fills Today and an event about to start raises an FYI item", async () => withSignedInPage(async (page) => showCalendarToday(page, startedStubs)));
+test("a calendar fills Today and an event about to start leaves a signal on Home", async () => withSignedInPage(async (page) => showCalendarToday(page, startedStubs)));
 
 test("a new email starts a draft reply that is sent once approved", async () => withSignedInPage(async (page) => replyToEmail(page, startedStubs)));
 

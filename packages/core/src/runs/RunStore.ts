@@ -31,5 +31,6 @@ export type RunStore = {
   readonly listRuns: (workspaceId: WorkspaceId, filter: RunListFilter) => Promise<readonly Run[] | WorkOsError>;
   readonly listActiveRuns: () => Promise<readonly Run[] | WorkOsError>;
   readonly updateRun: (runId: RunId, change: RunChange) => Promise<Run | WorkOsError>;
+  readonly deleteRun: (runId: RunId) => Promise<WorkOsError | undefined>;
   readonly listStandardStats: (workspaceId: WorkspaceId) => Promise<readonly StandardRunStats[] | WorkOsError>;
 };

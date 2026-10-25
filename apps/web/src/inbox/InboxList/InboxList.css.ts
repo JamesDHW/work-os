@@ -27,5 +27,3 @@ export const rowTop = style({ display: "flex", alignItems: "center", justifyCont
 export const rowTitle = style({ fontSize: vars.fontSize.sm, fontWeight: vars.fontWeight.medium, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" });
 
 export const rowMeta = style({ display: "flex", alignItems: "center", gap: vars.space.sm, color: vars.color.faint, fontSize: vars.fontSize.xs });
-
-export const handledLabel = style({ padding: `${vars.space.lg} ${vars.space.lg} ${vars.space.sm}` });

@@ -20,7 +20,6 @@ export const InboxPayloadSchema = z
     }),
     z.object({ kind: z.literal("review"), summary: z.string(), changedFileCount: z.number().int() }),
     z.object({ kind: z.literal("escalation"), reason: z.string() }),
-    z.object({ kind: z.literal("fyi"), text: z.string(), url: z.string().nullable() }),
   ])
   .meta({ id: "InboxPayload" });
 
@@ -39,11 +38,18 @@ export const InboxItemSchema = z
   .object({
     id: InboxItemIdSchema,
     runId: RunIdSchema.nullable(),
+    /** D72: an item needs information (question) or permission (approval); `payload.kind` says exactly what. */
+    kind: z.enum(["question", "approval"]),
     title: z.string(),
     isBlocking: z.boolean(),
     payload: InboxPayloadSchema,
-    status: z.enum(["open", "answered", "withdrawn"]),
+    status: z.enum(["open", "answered", "closed"]),
+    closedReason: z.enum(["answered", "repliedInRun", "runStopped", "runFailed", "runDeleted", "dismissed"]).nullable(),
+    closedAt: z.string().nullable(),
+    answer: z.union([InboxAnswerSchema, z.null()]),
     answeredBy: UserIdSchema.nullable(),
+    /** Whether the item can be moved to Handled without an answer: only once its run has finished (D72). */
+    canDismiss: z.boolean(),
     createdAt: z.string(),
   })
   .meta({ id: "InboxItem" });

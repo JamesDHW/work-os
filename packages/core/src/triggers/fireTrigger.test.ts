@@ -1,18 +1,18 @@
 import { describe, expect, it } from "vitest";
 
-import type { OpenInboxItemInput } from "../inbox/openInboxItem.ts";
 import type { StartRunInput } from "../runs/startRun.ts";
 import { createFireTrigger } from "./fireTrigger.ts";
-import { eventTrigger, fyiItem, reviewSignal, scheduleTrigger, startedRun } from "./triggerFixtures.test.ts";
+import type { RecordWorkOsSignalInput } from "./recordWorkOsSignal.ts";
+import { eventTrigger, reviewSignal, scheduleTrigger, startedRun } from "./triggerFixtures.test.ts";
 import type { TriggerChange } from "./TriggerStore.ts";
 
 const setUp = () => {
   const started: StartRunInput[] = [];
-  const opened: OpenInboxItemInput[] = [];
+  const recorded: RecordWorkOsSignalInput[] = [];
   const changes: TriggerChange[] = [];
   const fireTrigger = createFireTrigger({
     startRun: async (input) => (started.push(input), startedRun),
-    openInboxItem: async (input) => (opened.push(input), fyiItem),
+    recordWorkOsSignal: async (input) => (recorded.push(input), reviewSignal),
     triggerStore: {
       recordFiring: async (firing) => firing,
       updateTrigger: async (_workspaceId, _triggerId, change) => (changes.push(change), scheduleTrigger),
@@ -20,7 +20,7 @@ const setUp = () => {
     eventBus: { publish: () => undefined },
     randomSource: { createId: () => "firing-1" },
   });
-  return { fireTrigger, started, opened, changes };
+  return { fireTrigger, started, recorded, changes };
 };
 
 describe("fireTrigger", () => {
@@ -42,13 +42,13 @@ describe("fireTrigger", () => {
     expect(changes).toEqual([{ lastFiredAt: "2026-10-25T09:01:00.000Z" }]);
   });
 
-  it("only raises an FYI item under observe", async () => {
-    const { fireTrigger, started, opened } = setUp();
+  it("only leaves a signal on Home under observe, never an inbox item", async () => {
+    const { fireTrigger, started, recorded } = setUp();
 
     const firing = await fireTrigger({ trigger: { ...eventTrigger, autonomy: "observe" }, signal: reviewSignal, firedAt: "2026-10-25T09:01:00.000Z" });
 
-    expect(firing).toMatchObject({ outcome: "observed", inboxItemId: "item-1", runId: null });
+    expect(firing).toMatchObject({ outcome: "observed", inboxItemId: null, runId: null });
     expect(started).toEqual([]);
-    expect(opened).toMatchObject([{ isBlocking: false, payload: { kind: "fyi", url: "https://github.com/ada/app/pull/7" } }]);
+    expect(recorded).toMatchObject([{ kind: "triggerObserved", projectId: eventTrigger.projectId, url: "https://github.com/ada/app/pull/7" }]);
   });
 });

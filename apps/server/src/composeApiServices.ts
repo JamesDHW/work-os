@@ -12,7 +12,9 @@ import { createSignInForDevelopment } from "@work-os/core/identity/signInForDeve
 import { createSignInWithCode } from "@work-os/core/identity/signInWithCode";
 import { createSignInWithPasskey } from "@work-os/core/identity/signInWithPasskey";
 import { createSignOut } from "@work-os/core/identity/signOut";
+import { createDismissInboxItem } from "@work-os/core/inbox/dismissInboxItem";
 import { createListInbox } from "@work-os/core/inbox/listInbox";
+import { createReadRunStates } from "@work-os/core/inbox/readRunStates";
 import { createDeleteModelProvider } from "@work-os/core/models/deleteModelProvider";
 import { createListModelProviders } from "@work-os/core/models/listModelProviders";
 import { createReadDefaultModel } from "@work-os/core/models/readDefaultModel";
@@ -57,6 +59,7 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
   const issueSession = createIssueSession({ ...stores, randomSource, clock });
   const createPersonalWorkspace = createCreatePersonalWorkspace({ ...stores, workspacePackages: context.workspacePackages, randomSource, clock });
   const runnerGateway = context.runnerHub;
+  const readRunStates = createReadRunStates(stores.runStore);
 
   return {
     settings: input.settings,
@@ -119,7 +122,11 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
       signalStore: stores.signalStore,
       triggerSourceRegistry: context.triggerSourceRegistry,
     },
-    inbox: { listInbox: createListInbox({ ...stores }), answerInboxItem: runs.answerInboxItem },
+    inbox: {
+      listInbox: createListInbox({ ...stores, readRunStates }),
+      answerInboxItem: runs.answerInboxItem,
+      dismissInboxItem: createDismissInboxItem({ ...stores, inboxWaiters: context.inboxWaiters, eventBus: context.eventBus, clock: context.clock, readRunStates }),
+    },
     grants: { grantStore: stores.grantStore },
     models: {
       listModelProviders: createListModelProviders({ ...stores, modelCatalogue: context.modelCatalogue.catalogue }),

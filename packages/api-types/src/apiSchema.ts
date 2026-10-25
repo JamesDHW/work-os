@@ -4426,7 +4426,90 @@ export interface paths {
         };
         put?: never;
         post?: never;
-        delete?: never;
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    workspaceId: string;
+                    runId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The run is gone; an active one was stopped first and its open items closed. */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description The request is invalid. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Sign in first. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not allowed. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description The request conflicts with the current state. */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Unexpected server error. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description A machine or service is unavailable. */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
         options?: never;
         head?: never;
         patch?: never;
@@ -6363,6 +6446,107 @@ export interface paths {
             };
             responses: {
                 /** @description The answered item. */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["InboxItem"];
+                    };
+                };
+                /** @description The request is invalid. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Sign in first. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not allowed. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description The request conflicts with the current state. */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Unexpected server error. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description A machine or service is unavailable. */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/w/{workspaceId}/inbox/{inboxItemId}/dismiss": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    workspaceId: string;
+                    inboxItemId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The item, now handled. Only items of a finished run can be dismissed. */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -8540,12 +8724,45 @@ export interface components {
         InboxItem: {
             id: string;
             runId: string | null;
+            /** @enum {string} */
+            kind: "question" | "approval";
             title: string;
             isBlocking: boolean;
             payload: components["schemas"]["InboxPayload"];
             /** @enum {string} */
-            status: "open" | "answered" | "withdrawn";
+            status: "open" | "answered" | "closed";
+            /** @enum {string|null} */
+            closedReason: "answered" | "repliedInRun" | "runStopped" | "runFailed" | "runDeleted" | "dismissed" | null;
+            closedAt: string | null;
+            answer: {
+                /** @enum {string} */
+                kind: "reply";
+                text: string;
+            } | {
+                /** @enum {string} */
+                kind: "approve";
+                /** @enum {string} */
+                duration: "once" | "run" | "standard";
+                editedArguments?: {
+                    [key: string]: string;
+                };
+            } | {
+                /** @enum {string} */
+                kind: "reject";
+                reason?: string;
+            } | {
+                /** @enum {string} */
+                kind: "accept";
+            } | {
+                /** @enum {string} */
+                kind: "requestRevision";
+                comment: string;
+            } | {
+                /** @enum {string} */
+                kind: "acknowledge";
+            } | null;
             answeredBy: string | null;
+            canDismiss: boolean;
             createdAt: string;
         };
         InboxPayload: {
@@ -8571,11 +8788,6 @@ export interface components {
             /** @enum {string} */
             kind: "escalation";
             reason: string;
-        } | {
-            /** @enum {string} */
-            kind: "fyi";
-            text: string;
-            url: string | null;
         };
         AnswerInboxItemRequest: {
             answer: components["schemas"]["InboxAnswer"];

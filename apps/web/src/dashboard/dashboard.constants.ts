@@ -5,6 +5,9 @@ export const HOME_CHAT_PLACEHOLDER = "Ask the Home agent";
 /** How many items "Needs you" shows before linking to the Inbox. */
 export const NEEDS_YOU_LIMIT = 5;
 
+/** How many recent signals Home lists (D72). */
+export const HOME_SIGNALS_SHOWN = 6;
+
 export type SetupStepId = "model" | "machine" | "project" | "run";
 
 export type SetupStep = {

@@ -1,5 +1,6 @@
 import type { FC } from "react";
 
+import { Chip } from "#web/ui/Chip/Chip.tsx";
 import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
 import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
 import { SplitPane } from "#web/ui/SplitPane/SplitPane.tsx";
@@ -24,21 +25,22 @@ export const InboxScreen: FC<InboxScreenProps> = ({ workspaceId, view, isItemInU
     <>
       <div className={listTabs}>
         <Tabs label="Filter the inbox" tabs={model.tabs} activeId={model.filter} onSelect={model.handleFilterSelect} />
+        {model.blockingCount > 0 ? <Chip tone="warning">Blocking {model.blockingCount}</Chip> : null}
       </div>
-      {model.openItems.length === 0 ? <EmptyState>Nothing waits on you here.</EmptyState> : null}
-      <InboxList workspaceId={workspaceId} openItems={model.openItems} handledItems={model.handledItems} selectedId={selectedItem?.id ?? null} />
+      {model.shownItems.length === 0 ? <EmptyState>{model.emptyText}</EmptyState> : null}
+      <InboxList workspaceId={workspaceId} inboxItems={model.shownItems} selectedId={selectedItem?.id ?? null} />
     </>
   );
   const detail =
     selectedItem === null ? (
-      <EmptyState>Nothing needs you right now.</EmptyState>
+      <EmptyState>Nothing needs you.</EmptyState>
     ) : (
       <InboxItemPanel key={selectedItem.id} workspaceId={workspaceId} inboxItem={selectedItem} reviewedRun={view.reviewedRun} variant="detail" />
     );
 
   return (
     <div className={inboxPage}>
-      <PageHeader title="Inbox" description="j and k move, a approves, r rejects, e writes a reply." />
+      <PageHeader title="Inbox" description="Questions and approvals from your runs, blocking first. j and k move, a approves, r rejects, e writes a reply." />
       <div className={inboxBody}>
         <SplitPane list={list} detail={detail} isDetailOpen={isItemInUrl} />
       </div>

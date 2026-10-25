@@ -67,7 +67,7 @@ export const composeServer = async (config: ServerConfig, logger: Logger): Promi
   context.workosOperations.provide({
     startRun: runs.startRun,
     ...stores,
-    openInboxItem: shared.openInboxItem,
+    recordWorkOsSignal: shared.recordWorkOsSignal,
     workspacePackages,
     triggers,
     saveStandard: createSaveStandard({ workspacePackages, recordObservation: shared.recordObservation, eventBus: context.eventBus }),

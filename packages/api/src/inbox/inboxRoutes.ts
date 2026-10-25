@@ -19,7 +19,7 @@ export const registerInboxRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiServi
   app.openapi(listRoute, async (context) => {
     const inboxItems = await services.inbox.listInbox(context.get("workspace").id);
     if (inboxItems instanceof WorkOsError) return respondWithError(context, inboxItems);
-    return context.json(inboxItems.map(toInboxItemBody), 200);
+    return context.json(inboxItems.map((entry) => toInboxItemBody(entry.inboxItem, entry.canDismiss)), 200);
   });
 
   const answerRoute = createRoute({
@@ -37,5 +37,17 @@ export const registerInboxRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiServi
     });
     if (answered instanceof WorkOsError) return respondWithError(context, answered);
     return context.json(toInboxItemBody(answered), 200);
+  });
+
+  const dismissRoute = createRoute({
+    method: "post",
+    path: "/api/w/{workspaceId}/inbox/{inboxItemId}/dismiss",
+    request: { params: WorkspaceParamsSchema.extend(InboxItemParamsSchema.shape) },
+    responses: { 200: jsonResponse(InboxItemSchema, "The item, now handled. Only items of a finished run can be dismissed."), ...errorResponses },
+  });
+  app.openapi(dismissRoute, async (context) => {
+    const dismissed = await services.inbox.dismissInboxItem({ workspaceId: context.get("workspace").id, inboxItemId: context.req.valid("param").inboxItemId });
+    if (dismissed instanceof WorkOsError) return respondWithError(context, dismissed);
+    return context.json(toInboxItemBody(dismissed), 200);
   });
 };

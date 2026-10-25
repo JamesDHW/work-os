@@ -78,7 +78,7 @@ const createHarness = (review: ReviewPolicy, checkExitCode: number) => {
     },
   };
   const runnerGateway = createAnsweringGateway((request) => answerRequest(request, checkExitCode));
-  const transitionRun = createTransitionRun({ runStore, eventBus: { publish: () => undefined }, clock });
+  const transitionRun = createTransitionRun({ runStore, eventBus: { publish: () => undefined }, clock, closeRunItems: async () => undefined });
   const openInboxItem = async (input: OpenInboxItemInput): Promise<InboxItem> => {
     openedItems.push(input);
     return { ...input, id: toInboxItemId("item-1"), state: { status: "open" }, createdAt: clock.now() };

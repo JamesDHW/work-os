@@ -93,7 +93,8 @@ export const startRun = async (page: Page, prompt: string, standard = "task"): P
 export const acceptReview = async (page: Page): Promise<void> => {
   await openSection(page, "Inbox");
   await page.getByRole("button", { name: "Accept" }).click();
-  await page.getByRole("list", { name: "Handled" }).getByRole("link", { name: /Write hello\.txt/u }).click();
+  await page.getByRole("tab", { name: /Handled/u }).click();
+  await page.getByRole("list", { name: "Inbox items" }).getByRole("link", { name: /Write hello\.txt/u }).click();
   await page.getByRole("link", { name: "Open the run" }).click();
   await expect(page.getByText("Done", { exact: true })).toBeVisible();
 };

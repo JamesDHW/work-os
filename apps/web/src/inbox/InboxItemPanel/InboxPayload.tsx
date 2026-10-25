@@ -66,8 +66,6 @@ export const InboxPayload: FC<InboxPayloadProps> = ({ workspaceId, model, payloa
       );
     case "escalation":
       return <Markdown text={payload.reason} />;
-    case "fyi":
-      return <FyiPayload text={payload.text} url={payload.url} />;
     default:
       return payload satisfies never;
   }
@@ -82,20 +80,4 @@ const CommentField: FC<CommentFieldProps> = ({ model, placeholder }) => (
   <Field label="Comment">
     <TextArea id={REPLY_FIELD_ID} value={model.replyText} onChange={model.handleReplyChange} placeholder={placeholder} />
   </Field>
-);
-
-type FyiPayloadProps = {
-  readonly text: string;
-  readonly url: string | null;
-};
-
-const FyiPayload: FC<FyiPayloadProps> = ({ text, url }) => (
-  <Stack>
-    <Markdown text={text} />
-    {url === null ? null : (
-      <a href={url} target="_blank" rel="noreferrer">
-        Open in the source
-      </a>
-    )}
-  </Stack>
 );

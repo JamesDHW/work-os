@@ -70,7 +70,7 @@ describe("openDatabase", () => {
     const answered = { status: "answered", answer: { kind: "reply", text: "yes" }, answeredBy: userId, answeredAt: "now" } as const;
 
     const first = await inboxStore.closeInboxItem(approvalItem.id, answered);
-    const second = await inboxStore.closeInboxItem(approvalItem.id, { status: "withdrawn" });
+    const second = await inboxStore.closeInboxItem(approvalItem.id, { status: "closed", reason: "runStopped", closedAt: "now" });
 
     expect(first).toMatchObject({ state: answered });
     expect(second).toBeInstanceOf(ConflictError);

@@ -54,7 +54,12 @@ export const createRunStore = (database: WorkOsDatabase): RunStore => {
     return findRun(runId);
   };
 
-  return { createRun, findRun, listRuns, listActiveRuns, updateRun, listStandardStats: async (workspaceId) => listStandardStats(database, workspaceId) };
+  const deleteRun = async (runId: RunId): Promise<WorkOsError | undefined> => {
+    const deleted = await tryCatchAsync(() => database.delete(runs).where(eq(runs.id, runId)));
+    return deleted instanceof WorkOsError ? deleted : undefined;
+  };
+
+  return { createRun, findRun, listRuns, listActiveRuns, updateRun, deleteRun, listStandardStats: async (workspaceId) => listStandardStats(database, workspaceId) };
 };
 
 const toRun = (row: RunRow): Run => ({

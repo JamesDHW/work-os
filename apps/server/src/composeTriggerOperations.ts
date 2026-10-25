@@ -37,7 +37,7 @@ export const composeTriggerOperations = (config: ServerConfig, context: ServerCo
   const { stores, clock, randomSource, logger, eventBus } = context;
   const triggerSourceRegistry = context.triggerSourceRegistry;
   const validateTrigger = createValidateTrigger({ ...stores, workspacePackages: context.workspacePackages, triggerSourceRegistry });
-  const fireTrigger = createFireTrigger({ ...stores, startRun, openInboxItem: shared.openInboxItem, eventBus, randomSource });
+  const fireTrigger = createFireTrigger({ ...stores, startRun, recordWorkOsSignal: shared.recordWorkOsSignal, eventBus, randomSource });
   const pollDependencies = (receiveSignals: ReceiveSignals) => ({
     ...stores,
     agendaStore: context.agendaStore,

@@ -5,12 +5,13 @@ import type { InboxItem } from "#web/api/apiTypes.ts";
 import type { TabItem } from "#web/ui/Tabs/Tabs.tsx";
 import { isTypingTarget } from "#web/ui/isTypingTarget.ts";
 import { filterInboxItems } from "../filterInboxItems.ts";
-import { HANDLED_ITEMS_SHOWN, INBOX_FILTERS, type InboxFilter } from "../inbox.constants.ts";
+import { INBOX_EMPTY_TEXT, INBOX_FILTERS, type InboxFilter } from "../inbox.constants.ts";
 
 export type InboxScreenModel = {
   readonly filter: InboxFilter;
-  readonly openItems: readonly InboxItem[];
-  readonly handledItems: readonly InboxItem[];
+  readonly shownItems: readonly InboxItem[];
+  readonly emptyText: string;
+  readonly blockingCount: number;
   readonly tabs: readonly TabItem[];
   readonly handleFilterSelect: (filterId: string) => () => void;
 };
@@ -18,10 +19,10 @@ export type InboxScreenModel = {
 export const useInboxScreen = (workspaceId: string, inboxItems: readonly InboxItem[], selectedId: string | null): InboxScreenModel => {
   const navigate = useNavigate();
   const [filter, setFilter] = useState<InboxFilter>("all");
-  const openItems = filterInboxItems(inboxItems, filter);
-  const handledItems = filter === "all" ? inboxItems.filter((inboxItem) => inboxItem.status !== "open").slice(0, HANDLED_ITEMS_SHOWN) : [];
-  const tabs = INBOX_FILTERS.map((option) => ({ id: option.id, label: option.label, count: filterInboxItems(inboxItems, option.id).length }));
-  const visibleIds = [...openItems, ...handledItems].map((inboxItem) => inboxItem.id);
+  const shownItems = filterInboxItems(inboxItems, filter);
+  const blockingCount = inboxItems.filter((inboxItem) => inboxItem.status === "open" && inboxItem.isBlocking).length;
+  const tabs = INBOX_FILTERS.map((option) => ({ id: option.id, label: option.label, count: option.id === "handled" ? undefined : filterInboxItems(inboxItems, option.id).length }));
+  const visibleIds = shownItems.map((inboxItem) => inboxItem.id);
 
   // j and k move through the list the way a mail client does; the URL follows the selection.
   useEffect(() => {
@@ -41,8 +42,9 @@ export const useInboxScreen = (workspaceId: string, inboxItems: readonly InboxIt
 
   return {
     filter,
-    openItems,
-    handledItems,
+    shownItems,
+    emptyText: INBOX_EMPTY_TEXT[filter],
+    blockingCount,
     tabs,
     handleFilterSelect: (filterId) => () => setFilter(INBOX_FILTERS.find((option) => option.id === filterId)?.id ?? "all"),
   };

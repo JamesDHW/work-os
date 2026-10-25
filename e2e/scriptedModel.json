@@ -175,7 +175,7 @@
                 "options": [
                   "notes.md",
                   "todo.md",
-                  "Something else \u2014 tell me what output and who consumes it"
+                  "Something else — tell me what output and who consumes it"
                 ]
               }
             }
@@ -450,6 +450,35 @@
               "name": "complete",
               "arguments": {
                 "summary": "Proposed a change to task: pick obvious choices instead of asking."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match": "Wait for my answer",
+      "responses": [
+        {
+          "toolCalls": [
+            {
+              "name": "ask_user",
+              "arguments": {
+                "question": "Which branch should I use?",
+                "options": [
+                  "main",
+                  "next"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "complete",
+              "arguments": {
+                "summary": "Used the branch you chose."
               }
             }
           ]

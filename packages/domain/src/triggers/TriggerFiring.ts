@@ -1,6 +1,6 @@
 import type { InboxItemId, RunId, SignalId, TriggerId } from "../identifiers/Identifiers.ts";
 
-/** `started`: a run began. `observed`: an FYI item instead, under `observe` autonomy. `failed`: neither happened. */
+/** `started`: a run began. `observed`: a signal on Home instead, under `observe` autonomy (D72); `inboxItemId` is set only on firings from before phase 3. `failed`: neither happened. */
 export type TriggerFiringOutcome = "started" | "observed" | "failed";
 
 export type TriggerFiring = {

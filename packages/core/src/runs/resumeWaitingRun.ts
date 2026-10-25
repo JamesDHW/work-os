@@ -4,6 +4,7 @@ import { WorkOsError } from "@work-os/shared/WorkOsError";
 import type { InboxStore } from "../inbox/InboxStore.ts";
 import type { InboxWaiters } from "../inbox/InboxWaiters.ts";
 import type { EventBus } from "../events/EventBus.ts";
+import type { SystemClock } from "../system/SystemClock.ts";
 import type { TransitionRun } from "./transitionRun.ts";
 
 type ResumeWaitingRunDependencies = {
@@ -11,6 +12,7 @@ type ResumeWaitingRunDependencies = {
   readonly inboxWaiters: Pick<InboxWaiters, "settle">;
   readonly eventBus: Pick<EventBus, "publish">;
   readonly transitionRun: TransitionRun;
+  readonly clock: SystemClock;
 };
 
 export type ResumeWaitingRun = (run: Run) => Promise<Run | WorkOsError>;
@@ -24,10 +26,11 @@ export const createResumeWaitingRun = (dependencies: ResumeWaitingRunDependencie
     if (openItems instanceof WorkOsError) return openItems;
 
     const inputItems = openItems.filter((inboxItem) => inboxItem.origin.kind === "runInput");
+    const repliedState = { status: "closed", reason: "repliedInRun", closedAt: dependencies.clock.now() } as const;
     for (const inboxItem of inputItems) {
-      const withdrawn = await dependencies.inboxStore.closeInboxItem(inboxItem.id, { status: "withdrawn" });
-      if (!(withdrawn instanceof WorkOsError)) {
-        dependencies.inboxWaiters.settle(withdrawn.id, withdrawn.state);
+      const closed = await dependencies.inboxStore.closeInboxItem(inboxItem.id, repliedState);
+      if (!(closed instanceof WorkOsError)) {
+        dependencies.inboxWaiters.settle(closed.id, closed.state);
       }
     }
     dependencies.eventBus.publish({ kind: "inboxUpdated", workspaceId: run.workspaceId });

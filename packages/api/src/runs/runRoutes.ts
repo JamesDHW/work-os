@@ -85,6 +85,18 @@ export const registerRunRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiService
     return context.json(toRunSummaryBody(run), 200);
   });
 
+  const deleteRoute = createRoute({
+    method: "delete",
+    path: "/api/w/{workspaceId}/runs/{runId}",
+    request: { params: runParams },
+    responses: { 204: { description: "The run is gone; an active one was stopped first and its open items closed." }, ...errorResponses },
+  });
+  app.openapi(deleteRoute, async (context) => {
+    const deleted = await services.runs.deleteRun({ workspaceId: context.get("workspace").id, runId: context.req.valid("param").runId });
+    if (deleted instanceof WorkOsError) return respondWithError(context, deleted);
+    return context.body(null, 204);
+  });
+
   const capabilityRoute = createRoute({
     method: "post",
     path: "/api/w/{workspaceId}/runs/{runId}/capabilities",

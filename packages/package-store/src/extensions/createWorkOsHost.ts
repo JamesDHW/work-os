@@ -1,18 +1,14 @@
 import type { CapabilityActor } from "@work-os/core/capabilities/CapabilityActor";
 import type { WorkOsOperations } from "@work-os/core/home/WorkOsOperations";
-import { toStandardId } from "@work-os/domain/identifiers/Identifiers";
+import { toStandardId, type ProjectId } from "@work-os/domain/identifiers/Identifiers";
 import { AUTONOMY_LEVELS } from "@work-os/domain/standards/Autonomy.constants";
-import type { InboxItem } from "@work-os/domain/inbox/InboxItem";
-import type { UsageTotals } from "@work-os/domain/models/ModelCall";
-import type { Run } from "@work-os/domain/runs/Run";
-import type { Signal } from "@work-os/domain/triggers/Signal";
 import { CapabilityError } from "@work-os/sdk/CapabilityError";
 import type { WorkOsCaller, WorkOsHost } from "@work-os/sdk/WorkOsHost";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
+import { createWorkOsListingHost } from "./createWorkOsListingHost.ts";
 import { createWorkOsTriggerHost } from "./createWorkOsTriggerHost.ts";
 import { resolveProject } from "./resolveProject.ts";
-import { DAY_MILLISECONDS } from "./extensions.constants.ts";
 
 export type WorkOsOperationsSource = () => WorkOsOperations | null;
 
@@ -46,59 +42,8 @@ export const createWorkOsHost = (source: WorkOsOperationsSource, actor: Capabili
     });
     return run instanceof WorkOsError ? toCapabilityError(run) : run.id;
   },
-  listRuns: async (limit) => {
-    const operations = source();
-    if (operations === null) return notReady();
-
-    const runs = await operations.runStore.listRuns(actor.workspaceId, {});
-    return runs instanceof WorkOsError ? toCapabilityError(runs) : runs.slice(0, limit).map(toRunListing);
-  },
-  listInbox: async () => {
-    const operations = source();
-    if (operations === null) return notReady();
-
-    const inboxItems = await operations.inboxStore.listInboxItems(actor.workspaceId);
-    if (inboxItems instanceof WorkOsError) return toCapabilityError(inboxItems);
-    return inboxItems.filter((inboxItem) => inboxItem.state.status === "open").map(toInboxListing);
-  },
-  listProjects: async () => {
-    const operations = source();
-    if (operations === null) return notReady();
-
-    const projects = await operations.projectStore.listProjects(actor.workspaceId);
-    if (projects instanceof WorkOsError) return toCapabilityError(projects);
-    return projects.map((project) => ({ id: project.id, name: project.name }));
-  },
-  listStandards: async () => {
-    const operations = source();
-    if (operations === null) return notReady();
-
-    const standards = await operations.workspacePackages.listStandards(actor.workspaceId);
-    if (standards instanceof WorkOsError) return toCapabilityError(standards);
-    return standards.map((standard) => ({ id: standard.id, describes: standard.describes, autonomy: standard.autonomy }));
-  },
+  ...createWorkOsListingHost(source, actor),
   ...triggerHostFor(source, actor),
-  readUsage: async (days) => {
-    const operations = source();
-    if (operations === null) return notReady();
-
-    const since = new Date(Date.now() - days * DAY_MILLISECONDS).toISOString();
-    const [byProvider, byStandard] = await Promise.all([operations.usageStore.totalsByProvider(actor.workspaceId, since), operations.usageStore.totalsByStandard(actor.workspaceId)]);
-    if (byProvider instanceof WorkOsError) return toCapabilityError(byProvider);
-    if (byStandard instanceof WorkOsError) return toCapabilityError(byStandard);
-    return {
-      days,
-      byProvider: byProvider.map((entry) => ({ ...toUsageListing(entry), provider: entry.provider })),
-      byStandard: byStandard.map((entry) => ({ ...toUsageListing(entry), standardId: entry.standardId, runCount: entry.runCount })),
-    };
-  },
-  listSignals: async (filter) => {
-    const operations = source();
-    if (operations === null) return notReady();
-
-    const signals = await operations.signalStore.listSignals(actor.workspaceId, filter);
-    return signals instanceof WorkOsError ? toCapabilityError(signals) : signals.map(toSignalListing);
-  },
   readStandardRecord: async (standardId) => {
     const operations = source();
     if (operations === null) return notReady();
@@ -136,15 +81,9 @@ export const createWorkOsHost = (source: WorkOsOperationsSource, actor: Capabili
     const operations = source();
     if (operations === null) return notReady();
 
-    const inboxItem = await operations.openInboxItem({
-      workspaceId: actor.workspaceId,
-      runId: actor.runId,
-      origin: { kind: "agentNote" },
-      title: note.title,
-      isBlocking: false,
-      payload: { kind: "fyi", text: note.text, url: note.url },
-    });
-    return inboxItem instanceof WorkOsError ? toCapabilityError(inboxItem) : inboxItem.id;
+    const projectId = await projectOfRun(operations, actor);
+    const signal = await operations.recordWorkOsSignal({ workspaceId: actor.workspaceId, projectId, kind: "note", title: note.title, text: note.text, url: note.url });
+    return signal instanceof WorkOsError ? toCapabilityError(signal) : signal.id;
   },
   listAgenda: async (range) => {
     const operations = source();
@@ -161,21 +100,6 @@ export const createWorkOsHost = (source: WorkOsOperationsSource, actor: Capabili
     const origins = await operations.triggers.listUnroutedOrigins(actor.workspaceId);
     return origins instanceof WorkOsError ? toCapabilityError(origins) : origins;
   },
-  listObservations: async (filter) => {
-    const operations = source();
-    if (operations === null) return notReady();
-
-    const standardId = filter.standardId === undefined ? undefined : toStandardId(filter.standardId);
-    const observations = await operations.observationStore.listObservations(actor.workspaceId, { standardId, limit: filter.limit });
-    return observations instanceof WorkOsError ? toCapabilityError(observations) : observations.map((observation) => ({ ...observation }));
-  },
-});
-
-const toUsageListing = (entry: UsageTotals) => ({
-  calls: entry.calls,
-  inputTokens: entry.inputTokens,
-  outputTokens: entry.outputTokens,
-  cost: entry.cost,
 });
 
 // The trigger methods need the operations at call time, like the rest; until they exist every call says so.
@@ -193,31 +117,9 @@ const withOperations = async <Result>(source: WorkOsOperationsSource, apply: (op
   return apply(operations);
 };
 
-const toSignalListing = (signal: Signal) => ({
-  id: signal.id,
-  source: signal.source,
-  kind: signal.kind,
-  title: signal.title,
-  url: signal.url,
-  projectId: signal.projectId,
-  payload: signal.payload,
-  occurredAt: signal.occurredAt,
-});
+const projectOfRun = async (operations: WorkOsOperations, actor: CapabilityActor): Promise<ProjectId | null> => {
+  if (actor.runId === null) return null;
 
-const toRunListing = (run: Run) => ({
-  id: run.id,
-  standardId: run.standardId,
-  projectId: run.projectId,
-  status: run.state.status,
-  summary: run.summary,
-  createdAt: run.createdAt,
-});
-
-const toInboxListing = (inboxItem: InboxItem) => ({
-  id: inboxItem.id,
-  kind: inboxItem.payload.kind,
-  title: inboxItem.title,
-  isBlocking: inboxItem.isBlocking,
-  runId: inboxItem.runId,
-  createdAt: inboxItem.createdAt,
-});
+  const run = await operations.runStore.findRun(actor.runId);
+  return run instanceof WorkOsError ? null : run.projectId;
+};

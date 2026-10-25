@@ -55,6 +55,8 @@ export const showNotificationState = async (page: Page): Promise<void> => {
   await openSettings(page, "Notifications");
   await expect(page.getByText(/Notifications are off on this device|Notifications are blocked|cannot receive push notifications/u)).toBeVisible();
   await expect(page.getByText("No device gets notifications yet.")).toBeVisible();
+  await expect(page.getByText("Service worker")).toBeVisible();
+  await expect(page.getByText("Last test")).toBeVisible();
   await expect(page.getByRole("button", { name: "Send a test notification" })).toBeDisabled();
 };
 

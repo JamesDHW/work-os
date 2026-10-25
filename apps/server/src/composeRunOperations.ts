@@ -4,6 +4,7 @@ import { createAddRunCapability, type AddRunCapability } from "@work-os/core/run
 import type { AgentRuntime } from "@work-os/core/runs/AgentRuntime";
 import { createApplyReviewAnswer } from "@work-os/core/runs/applyReviewAnswer";
 import { createComposeRunSpecForProject } from "@work-os/core/runs/composeRunSpecForProject";
+import { createDeleteRun, type DeleteRun } from "@work-os/core/runs/deleteRun";
 import { createGetRunDetail, type GetRunDetail } from "@work-os/core/runs/getRunDetail";
 import { createPrepareRun } from "@work-os/core/runs/prepareRun";
 import { createReplyToWaitingRun } from "@work-os/core/runs/replyToWaitingRun";
@@ -21,6 +22,7 @@ export type RunOperations = {
   readonly startRun: StartRun;
   readonly sendRunMessage: SendRunMessage;
   readonly stopRun: StopRun;
+  readonly deleteRun: DeleteRun;
   readonly getRunDetail: GetRunDetail;
   readonly addRunCapability: AddRunCapability;
   readonly answerInboxItem: AnswerInboxItem;
@@ -37,12 +39,13 @@ export const composeRunOperations = (context: ServerContext, shared: SharedOpera
     replyToWaitingRun: createReplyToWaitingRun({ ...stores, ...shared, agentRuntime }),
     applyReviewAnswer: createApplyReviewAnswer({ ...stores, ...shared, agentRuntime }),
   });
-  const resumeWaitingRun = createResumeWaitingRun({ inboxStore: stores.inboxStore, inboxWaiters, eventBus, transitionRun: shared.transitionRun });
+  const resumeWaitingRun = createResumeWaitingRun({ inboxStore: stores.inboxStore, inboxWaiters, eventBus, transitionRun: shared.transitionRun, clock });
 
   return {
     startRun: createStartRun({ composeRunSpecForProject, runStore: stores.runStore, prepareRun, eventBus, randomSource, clock }),
     sendRunMessage: createSendRunMessage({ ...stores, ...shared, agentRuntime, resumeWaitingRun, prepareRun, randomSource }),
     stopRun: createStopRun({ ...stores, ...shared, agentRuntime }),
+    deleteRun: createDeleteRun({ ...stores, ...shared, agentRuntime, eventBus }),
     getRunDetail: createGetRunDetail({ ...stores, agentRuntime }),
     addRunCapability: createAddRunCapability({ ...stores, capabilityRegistry: context.capabilityRegistry, agentRuntime, eventBus, randomSource, clock }),
     answerInboxItem: createAnswerInboxItem({ inboxStore: stores.inboxStore, inboxWaiters, eventBus, clock, routeInboxAnswer }),

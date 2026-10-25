@@ -13,7 +13,7 @@ const HomeRoute: FC = () => {
   const { workspaceId } = Route.useParams();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
-  const { home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins, agenda } = loaded.value;
+  const { home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins, agenda, signals } = loaded.value;
   return (
     <HomeScreen
       workspaceId={workspaceId}
@@ -26,6 +26,7 @@ const HomeRoute: FC = () => {
       triggers={triggers}
       unroutedOrigins={unroutedOrigins}
       agenda={agenda}
+      signals={signals}
     />
   );
 };
@@ -34,7 +35,7 @@ export const Route = createFileRoute("/w/$workspaceId/")({
   loader: async ({ params }) => {
     const path = { path: { workspaceId: params.workspaceId } };
     const today = localDayRange(new Date());
-    const [home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins, agenda] = await Promise.all([
+    const [home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins, agenda, signals] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/home", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/inbox", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/runs", { params: path }),
@@ -44,6 +45,7 @@ export const Route = createFileRoute("/w/$workspaceId/")({
       apiClient.GET("/api/w/{workspaceId}/triggers", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/signals/unrouted", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/agenda", { params: { ...path, query: today } }),
+      apiClient.GET("/api/w/{workspaceId}/signals", { params: path }),
     ]);
     if (home.data === undefined) return toFailure(home);
     if (inboxItems.data === undefined) return toFailure(inboxItems);
@@ -54,8 +56,9 @@ export const Route = createFileRoute("/w/$workspaceId/")({
     if (triggers.data === undefined) return toFailure(triggers);
     if (unroutedOrigins.data === undefined) return toFailure(unroutedOrigins);
     if (agenda.data === undefined) return toFailure(agenda);
+    if (signals.data === undefined) return toFailure(signals);
     const loaded = { home: home.data, inboxItems: inboxItems.data, runs: runs.data, projects: projects.data, runners: runners.data, models: models.data.models };
-    return toReady({ ...loaded, triggers: triggers.data, unroutedOrigins: unroutedOrigins.data, agenda: agenda.data });
+    return toReady({ ...loaded, triggers: triggers.data, unroutedOrigins: unroutedOrigins.data, agenda: agenda.data, signals: signals.data });
   },
   component: HomeRoute,
 });

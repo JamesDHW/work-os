@@ -18,7 +18,10 @@ export type WorkOsRunListing = {
 
 export type WorkOsInboxListing = {
   readonly id: string;
+  /** "question" or "approval" (D72). */
   readonly kind: string;
+  /** What exactly is asked: question, escalation, approval or review. */
+  readonly detail: string;
   readonly title: string;
   readonly isBlocking: boolean;
   readonly runId: string | null;
@@ -161,7 +164,7 @@ export type WorkOsHost = {
   readonly readStandardRecord: (standardId: string) => Promise<WorkOsStandardRecord | CapabilityError>;
   /** Changes a standard's autonomy for the person the caller acts for; the change is an observation (D55). */
   readonly setStandardAutonomy: (standardId: string, autonomy: string) => Promise<string | CapabilityError>;
-  /** Leaves an FYI item in the inbox (for a run, on that run); nothing waits on it. Returns its id. */
+  /** Leaves a note as a signal on Home (for a run, in that run's project); nothing waits on it (D72). Returns the signal's id. */
   readonly leaveNote: (note: { readonly title: string; readonly text: string; readonly url: string | null }) => Promise<string | CapabilityError>;
   /** What the sources know is coming up (calendar events) between two instants. */
   readonly listAgenda: (range: { readonly from: string; readonly to: string }) => Promise<readonly WorkOsAgendaEntry[] | CapabilityError>;

@@ -21,20 +21,23 @@ export type InboxPayload =
       readonly durations: readonly GrantDuration[];
     }
   | { readonly kind: "review"; readonly summary: string; readonly changedFileCount: number }
-  | { readonly kind: "escalation"; readonly reason: string }
-  /** Something a trigger saw under `observe` autonomy (D55), or a note a run or the Home agent left: nothing waits on it. */
-  | { readonly kind: "fyi"; readonly text: string; readonly url: string | null };
+  | { readonly kind: "escalation"; readonly reason: string };
 
-export type InboxItemKind = InboxPayload["kind"];
+export type InboxPayloadKind = InboxPayload["kind"];
 
 export type InboxOrigin =
   | { readonly kind: "agentQuestion"; readonly taskId: string }
   | { readonly kind: "runInput" }
   | { readonly kind: "capabilityApproval"; readonly taskId: string }
-  | { readonly kind: "runReview" }
-  | { readonly kind: "triggerObserved"; readonly triggerId: string }
-  /** An FYI a run or the Home agent raised with workos.inbox.note: nothing waits on it. */
-  | { readonly kind: "agentNote" };
+  | { readonly kind: "runReview" };
+
+/**
+ * Why an item stopped waiting (D72). Items of a run close with the run; only a person answers or dismisses one.
+ * `repliedInRun`: a run waiting for input was answered in its chat instead of in the inbox.
+ */
+export type InboxClosedReason = "answered" | "repliedInRun" | "runStopped" | "runFailed" | "runDeleted" | "dismissed";
+
+export type InboxAutomaticCloseReason = Exclude<InboxClosedReason, "answered">;
 
 export type InboxItemState =
   | { readonly status: "open" }
@@ -44,7 +47,7 @@ export type InboxItemState =
       readonly answeredBy: UserId;
       readonly answeredAt: string;
     }
-  | { readonly status: "withdrawn" };
+  | { readonly status: "closed"; readonly reason: InboxAutomaticCloseReason; readonly closedAt: string };
 
 export type InboxItem = {
   readonly id: InboxItemId;

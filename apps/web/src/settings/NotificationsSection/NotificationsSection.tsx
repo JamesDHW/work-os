@@ -13,7 +13,9 @@ import { Stack } from "#web/ui/Stack/Stack.tsx";
 import { Table } from "#web/ui/Table/Table.tsx";
 import { TableCell } from "#web/ui/Table/TableCell.tsx";
 import { TableRow } from "#web/ui/Table/TableRow.tsx";
+import { KeyValue } from "#web/ui/KeyValue/KeyValue.tsx";
 import { DEVICE_TABLE_COLUMNS } from "../settings.constants.ts";
+import { PERMISSION_LABELS } from "./notifications.constants.ts";
 import { useNotificationsSection, type NotificationsSectionModel } from "./NotificationsSection.hook.ts";
 import type { ThisDevice } from "./readThisDevice.ts";
 
@@ -34,6 +36,7 @@ export const NotificationsSection: FC<NotificationsSectionProps> = ({ workspaceI
       <Card>
         <SectionLabel>This device</SectionLabel>
         <MutedText>{model.stateText}</MutedText>
+        <DeviceChecks thisDevice={model.thisDevice} testReceipt={model.testReceipt} />
         <ErrorNotice message={model.errorMessage} />
         <Stack direction="row" gap="sm">
           {canEnable ? (
@@ -49,6 +52,23 @@ export const NotificationsSection: FC<NotificationsSectionProps> = ({ workspaceI
       {devices.length === 0 ? <EmptyState>No device gets notifications yet.</EmptyState> : <DeviceTable devices={devices} model={model} />}
     </Stack>
   );
+};
+
+type DeviceChecksProps = {
+  readonly thisDevice: ThisDevice | null;
+  readonly testReceipt: string | null;
+};
+
+/** The three things a push needs in this browser: permission, the service worker, and a test that arrived. */
+const DeviceChecks: FC<DeviceChecksProps> = ({ thisDevice, testReceipt }) => {
+  if (thisDevice === null) return null;
+
+  const entries = [
+    { label: "Permission", value: PERMISSION_LABELS[thisDevice.permission] },
+    { label: "Service worker", value: thisDevice.hasServiceWorker ? "Registered" : "Not registered" },
+    { label: "Last test", value: testReceipt ?? "Not sent from here yet" },
+  ];
+  return <KeyValue entries={entries} />;
 };
 
 type DeviceTableProps = {

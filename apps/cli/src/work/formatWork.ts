@@ -18,10 +18,9 @@ const describeState = (state: Schemas["RunState"]): string => {
 /** One line per run: id, status, standard and what it was asked. */
 export const formatRun = (run: Schemas["RunSummary"]): string => `${run.id}  ${describeState(run.state).padEnd(20)} ${run.standardId.padEnd(18)} ${preview(run.prompt)}`;
 
-const describePayload = (payload: Schemas["InboxPayload"]): string => payload.kind;
-
+/** One line per item: id, question or approval (with what exactly), whether it blocks a run, and its title (D72). */
 export const formatInboxItem = (inboxItem: Schemas["InboxItem"]): string =>
-  `${inboxItem.id}  ${describePayload(inboxItem.payload).padEnd(12)} ${inboxItem.isBlocking ? "blocking" : "fyi     "} ${preview(inboxItem.title)}`;
+  `${inboxItem.id}  ${`${inboxItem.kind} (${inboxItem.payload.kind})`.padEnd(22)} ${inboxItem.isBlocking ? "blocking" : "        "} ${preview(inboxItem.title)}`;
 
 const describeNext = (trigger: Schemas["Trigger"]): string => {
   if (!trigger.isEnabled) return "off";

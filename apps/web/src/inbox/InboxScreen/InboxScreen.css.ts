@@ -7,4 +7,14 @@ export const inboxPage = style({ display: "flex", flexDirection: "column", gap: 
 
 export const inboxBody = style({ flex: 1, minHeight: 0 });
 
-export const listTabs = style({ position: "sticky", top: 0, zIndex: 1, background: vars.color.surface, padding: `0 ${vars.space.md}` });
+export const listTabs = style({
+  position: "sticky",
+  top: 0,
+  zIndex: 1,
+  display: "flex",
+  alignItems: "center",
+  justifyContent: "space-between",
+  gap: vars.space.sm,
+  background: vars.color.surface,
+  padding: `0 ${vars.space.md}`,
+});
