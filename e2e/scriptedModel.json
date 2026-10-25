@@ -208,6 +208,69 @@
           "toolCalls": []
         }
       ]
+    },
+    {
+      "match": "Respond to the review request",
+      "responses": [
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "call_capability",
+              "arguments": {
+                "capability": "github.pr.read",
+                "target": "ada/app",
+                "arguments": {
+                  "number": 7
+                }
+              }
+            }
+          ]
+        },
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "call_capability",
+              "arguments": {
+                "capability": "github.pr.comment.create",
+                "target": "ada/app",
+                "arguments": {
+                  "number": 7,
+                  "body": "Thanks, I will review the login page today."
+                }
+              }
+            }
+          ]
+        },
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "complete",
+              "arguments": {
+                "summary": "Replied on ada/app#7."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match": "Scheduled hello",
+      "responses": [
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "complete",
+              "arguments": {
+                "summary": "Said hello on schedule."
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -7,7 +7,7 @@ export type TableCellKind = "text" | "primary" | "mono" | "muted" | "numeric" | 
 export type TableCellProps = {
   readonly children: ReactNode;
   readonly kind?: TableCellKind;
-  readonly title?: string;
+  readonly title?: string | undefined;
 };
 
 export const TableCell: FC<TableCellProps> = ({ children, kind, title }) => (

@@ -3,6 +3,7 @@ import { resolveModelReference } from "@work-os/domain/agents/resolveModelRefere
 import { composeRunSpec } from "@work-os/domain/runs/composeRunSpec";
 import type { RunSpec } from "@work-os/domain/runs/RunSpec";
 import type { RunTrigger } from "@work-os/domain/runs/RunTrigger";
+import type { Autonomy } from "@work-os/domain/standards/Autonomy";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
 import type { WorkspacePackages } from "../catalogue/WorkspacePackages.ts";
@@ -15,6 +16,7 @@ export type ComposeRunSpecInput = {
   readonly standardId: StandardId;
   readonly prompt: string;
   readonly trigger: RunTrigger;
+  readonly autonomy?: Autonomy | undefined;
 };
 
 type ComposeRunSpecForProjectDependencies = {
@@ -47,6 +49,7 @@ export const createComposeRunSpecForProject = (dependencies: ComposeRunSpecForPr
     const model = resolveModelReference(agent.model, aliases);
     if (model instanceof WorkOsError) return model;
 
-    return composeRunSpec({ ...input, project, standard, agent, environment, model, packageRevision });
+    const governedStandard = input.autonomy === undefined ? standard : { ...standard, autonomy: input.autonomy };
+    return composeRunSpec({ ...input, project, standard: governedStandard, agent, environment, model, packageRevision });
   };
 };

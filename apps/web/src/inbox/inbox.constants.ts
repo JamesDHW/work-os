@@ -11,6 +11,7 @@ export const KIND_LABELS = {
   approval: "Approval",
   review: "Review",
   escalation: "Escalation",
+  fyi: "FYI",
 } as const;
 
 export const KIND_TONES = {
@@ -18,6 +19,7 @@ export const KIND_TONES = {
   approval: "warning",
   review: "success",
   escalation: "danger",
+  fyi: "neutral",
 } as const satisfies Readonly<Record<keyof typeof KIND_LABELS, Tone>>;
 
 export const INBOX_FILTERS = [

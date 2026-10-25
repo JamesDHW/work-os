@@ -14,6 +14,8 @@ export type HttpRequest = {
 export type HttpResponse = {
   readonly status: number;
   readonly body: JsonValue | string;
+  /** Lower-case header names. */
+  readonly headers: Readonly<Record<string, string>>;
 };
 
 export type HttpClient = {

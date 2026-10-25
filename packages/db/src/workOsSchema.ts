@@ -13,6 +13,9 @@ import { runners } from "./tables/runners.ts";
 import { runs } from "./tables/runs.ts";
 import { sessions } from "./tables/sessions.ts";
 import { settings } from "./tables/settings.ts";
+import { signals } from "./tables/signals.ts";
+import { triggerFirings } from "./tables/triggerFirings.ts";
+import { triggers } from "./tables/triggers.ts";
 import { users } from "./tables/users.ts";
 import { workspaces } from "./tables/workspaces.ts";
 
@@ -34,4 +37,7 @@ export const workOsSchema = {
   settings,
   modelProviders,
   homeConversations,
+  triggers,
+  triggerFirings,
+  signals,
 };

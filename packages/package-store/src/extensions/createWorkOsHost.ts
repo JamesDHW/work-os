@@ -7,6 +7,9 @@ import { CapabilityError } from "@work-os/sdk/CapabilityError";
 import type { WorkOsCaller, WorkOsHost } from "@work-os/sdk/WorkOsHost";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
+import { createWorkOsTriggerHost } from "./createWorkOsTriggerHost.ts";
+import { resolveProject } from "./resolveProject.ts";
+
 export type WorkOsOperationsSource = () => WorkOsOperations | null;
 
 const toCapabilityError = (error: WorkOsError): CapabilityError => new CapabilityError(error.message, { cause: error });
@@ -26,10 +29,8 @@ export const createWorkOsHost = (source: WorkOsOperationsSource, actor: Capabili
     if (operations === null) return notReady();
     if (actor.userId === null) return new CapabilityError("Only a person can start runs through work-os capabilities.");
 
-    const projects = await operations.projectStore.listProjects(actor.workspaceId);
-    if (projects instanceof WorkOsError) return toCapabilityError(projects);
-    const project = projects.find((candidate) => candidate.id === request.project || candidate.name === request.project);
-    if (project === undefined) return new CapabilityError(`There is no project "${request.project}". Use workos.project.list to see them.`);
+    const project = await resolveProject(operations, actor.workspaceId, request.project);
+    if (project instanceof CapabilityError) return project;
 
     const run = await operations.startRun({
       workspaceId: actor.workspaceId,
@@ -72,7 +73,23 @@ export const createWorkOsHost = (source: WorkOsOperationsSource, actor: Capabili
     if (standards instanceof WorkOsError) return toCapabilityError(standards);
     return standards.map((standard) => ({ id: standard.id, describes: standard.describes, autonomy: standard.autonomy }));
   },
+  ...triggerHostFor(source, actor),
 });
+
+// The trigger methods need the operations at call time, like the rest; until they exist every call says so.
+const triggerHostFor = (source: WorkOsOperationsSource, actor: CapabilityActor): ReturnType<typeof createWorkOsTriggerHost> => ({
+  listTriggers: async () => withOperations(source, (operations) => createWorkOsTriggerHost(operations, actor).listTriggers()),
+  createTrigger: async (request) => withOperations(source, (operations) => createWorkOsTriggerHost(operations, actor).createTrigger(request)),
+  updateTrigger: async (triggerId, change) => withOperations(source, (operations) => createWorkOsTriggerHost(operations, actor).updateTrigger(triggerId, change)),
+  deleteTrigger: async (triggerId) => withOperations(source, (operations) => createWorkOsTriggerHost(operations, actor).deleteTrigger(triggerId)),
+});
+
+const withOperations = async <Result>(source: WorkOsOperationsSource, apply: (operations: WorkOsOperations) => Promise<Result | CapabilityError>): Promise<Result | CapabilityError> => {
+  const operations = source();
+  if (operations === null) return notReady();
+
+  return apply(operations);
+};
 
 const toRunListing = (run: Run) => ({
   id: run.id,

@@ -10,6 +10,7 @@ import type { RunnerHub } from "@work-os/core/runners/RunnerHub";
 import type { Logger } from "@work-os/core/system/Logger";
 import type { RandomSource } from "@work-os/core/system/RandomSource";
 import type { SystemClock } from "@work-os/core/system/SystemClock";
+import type { TriggerSourceRegistry } from "@work-os/core/triggers/TriggerSourceRegistry";
 import type { OpenedModelCatalogue } from "@work-os/harness/models/createModelCatalogue";
 
 import type { Stores } from "./composeStores.ts";
@@ -31,4 +32,5 @@ export type ServerContext = {
   readonly modelCatalogue: OpenedModelCatalogue;
   readonly refreshModelCatalogue: RefreshModelCatalogue;
   readonly workosOperations: WorkOsOperationsSlot;
+  readonly triggerSourceRegistry: TriggerSourceRegistry;
 };

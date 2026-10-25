@@ -6,4 +6,5 @@ export const ANSWERS_BY_ITEM_KIND = {
   approval: ["approve", "reject"],
   review: ["accept", "requestRevision", "reject"],
   escalation: ["acknowledge", "reply"],
+  fyi: ["acknowledge"],
 } as const satisfies Readonly<Record<InboxItemKind, readonly InboxAnswerKind[]>>;

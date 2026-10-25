@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import type { ConfigError } from "./ConfigError.ts";
 import type { ConfigSource } from "./ConfigSource.ts";
-import { DEFAULT_PROFILE, DEFAULT_SERVER_HOST, DEFAULT_SERVER_PORT, PROFILE_NAME_PATTERN, SIGN_IN_CODE_FILE } from "./config.constants.ts";
+import { DEFAULT_PROFILE, DEFAULT_SCHEDULER_TICK_SECONDS, DEFAULT_SERVER_HOST, DEFAULT_SERVER_PORT, PROFILE_NAME_PATTERN, SIGN_IN_CODE_FILE } from "./config.constants.ts";
 import { parseConfigValues } from "./parseConfigValues.ts";
 import { profilePaths } from "./ProfilePaths.ts";
 
@@ -21,6 +21,12 @@ const ServerConfigSchema = z.object({
   scriptedResponses: z.string().min(1).nullable(),
   setupCode: z.string().min(8).nullable(),
   isDevAutoSignIn: z.boolean(),
+  /** How often schedules and trigger sources are checked. */
+  schedulerTickSeconds: z.coerce.number().int().min(1).max(3600),
+  /** Replaces every trigger source's own polling interval when set (tests, impatient people). */
+  triggerPollSeconds: z.coerce.number().int().min(1).max(86_400).nullable(),
+  /** Outbound requests whose URL starts with `from` go to `to` instead: tests point GitHub at a stub. */
+  httpRewrites: z.array(z.object({ from: z.url(), to: z.url() })),
 });
 
 export type ServerConfig = z.infer<typeof ServerConfigSchema>;
@@ -53,5 +59,18 @@ export const parseServerConfig = (source: ServerConfigSource): ServerConfig | Co
     scriptedResponses: environment["WORK_OS_SCRIPTED_RESPONSES"] ?? null,
     setupCode: environment["WORK_OS_SETUP_CODE"] ?? null,
     isDevAutoSignIn: environment["WORK_OS_DEV_AUTO_SIGN_IN"] === "1",
+    schedulerTickSeconds: environment["WORK_OS_SCHEDULER_TICK_SECONDS"] ?? String(DEFAULT_SCHEDULER_TICK_SECONDS),
+    triggerPollSeconds: environment["WORK_OS_TRIGGER_POLL_SECONDS"] ?? null,
+    httpRewrites: parseHttpRewrites(environment["WORK_OS_HTTP_REWRITES"] ?? ""),
   });
 };
+
+// "https://api.github.com=http://localhost:4501,https://example.com=http://localhost:4502"
+const parseHttpRewrites = (text: string): readonly { readonly from: string; readonly to: string }[] =>
+  text
+    .split(",")
+    .filter((pair) => pair.includes("="))
+    .map((pair) => {
+      const [from = "", ...rest] = pair.split("=");
+      return { from: from.trim(), to: rest.join("=").trim() };
+    });

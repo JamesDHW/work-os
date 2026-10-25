@@ -11,6 +11,7 @@ import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
 import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
 import { StatusBadge } from "../../ui/StatusBadge/StatusBadge.tsx";
 import { RECENT_RUNS_SHOWN } from "../projects.constants.ts";
+import { ProjectSettings } from "../ProjectSettings/ProjectSettings.tsx";
 import { projectColumn, projectColumns, projectPage, standardList } from "./ProjectScreen.css.ts";
 
 export type ProjectScreenProps = {
@@ -46,6 +47,7 @@ export const ProjectScreen: FC<ProjectScreenProps> = ({ runners, project, worksp
             <SectionLabel>Project</SectionLabel>
             <KeyValue entries={facts} />
           </Card>
+          <ProjectSettings workspaceId={workspaceId} project={project} />
           <Card>
             <SectionLabel count={standards.length}>Standards</SectionLabel>
             <div className={standardList}>

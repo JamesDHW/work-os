@@ -1,6 +1,6 @@
 import type { IconName } from "../ui/Icon/Icon.tsx";
 
-export const SERVER_EVENT_KINDS = ["runUpdated", "inboxUpdated", "runnersUpdated", "projectsUpdated", "catalogueUpdated", "homeUpdated"] as const;
+export const SERVER_EVENT_KINDS = ["runUpdated", "inboxUpdated", "runnersUpdated", "projectsUpdated", "catalogueUpdated", "homeUpdated", "triggersUpdated"] as const;
 
 /** At most one round of route invalidation per this many milliseconds, however many events arrive. */
 export const SERVER_EVENT_COALESCE_MILLISECONDS = 150;
@@ -19,6 +19,7 @@ export const ROUTES_BY_EVENT = {
   projectsUpdated: [WORKSPACE_ROUTE_ID, "/w/$workspaceId/", "/w/$workspaceId/projects/", "/w/$workspaceId/p/$projectId/", "/w/$workspaceId/runs/"],
   catalogueUpdated: [WORKSPACE_ROUTE_ID, "/w/$workspaceId/standards/", "/w/$workspaceId/standards/$standardId/", "/w/$workspaceId/runs/", "/w/$workspaceId/settings/models/", "/w/$workspaceId/settings/connections/", "/w/$workspaceId/settings/approvals/", RUN_ROUTE_ID],
   homeUpdated: ["/w/$workspaceId/"],
+  triggersUpdated: ["/w/$workspaceId/", "/w/$workspaceId/triggers/"],
 } as const satisfies Readonly<Record<(typeof SERVER_EVENT_KINDS)[number], readonly string[]>>;
 
 export type NavigationTarget =
@@ -27,6 +28,7 @@ export type NavigationTarget =
   | "/w/$workspaceId/runs"
   | "/w/$workspaceId/standards"
   | "/w/$workspaceId/projects"
+  | "/w/$workspaceId/triggers"
   | "/w/$workspaceId/settings";
 
 export type NavigationLink = {
@@ -55,6 +57,7 @@ export const NAVIGATION_GROUPS: readonly NavigationGroup[] = [
     links: [
       { label: "Standards", to: "/w/$workspaceId/standards", icon: "standard", shortcut: "g s" },
       { label: "Projects", to: "/w/$workspaceId/projects", icon: "folder", shortcut: "g p" },
+      { label: "Triggers", to: "/w/$workspaceId/triggers", icon: "trigger", shortcut: "g t" },
     ],
   },
   { label: "System", links: [{ label: "Settings", to: "/w/$workspaceId/settings", icon: "settings", shortcut: "g ," }] },
@@ -67,6 +70,7 @@ export const GO_TO_KEYS: Readonly<Record<string, NavigationTarget>> = {
   r: "/w/$workspaceId/runs",
   s: "/w/$workspaceId/standards",
   p: "/w/$workspaceId/projects",
+  t: "/w/$workspaceId/triggers",
   ",": "/w/$workspaceId/settings",
 };
 

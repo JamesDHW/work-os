@@ -9,6 +9,8 @@ import { composeHomeToolHandlers } from "./composeHomeToolHandlers.ts";
 import { composeRunOperations } from "./composeRunOperations.ts";
 import { composeRunToolHandlers } from "./composeRunToolHandlers.ts";
 import { composeSharedOperations } from "./composeSharedOperations.ts";
+import { composeTriggerOperations } from "./composeTriggerOperations.ts";
+import { startScheduler, type Scheduler } from "./startScheduler.ts";
 import { createRootApp, type RootApp } from "./createRootApp.ts";
 import { openAgentLayer } from "./openAgentLayer.ts";
 import { openServerContext } from "./openServerContext.ts";
@@ -23,6 +25,7 @@ export type RunningServer = {
 
 export type ComposedServer = RootApp & {
   readonly resumeActiveRuns: () => Promise<WorkOsError | undefined>;
+  readonly startBackgroundWork: () => Scheduler;
   readonly close: () => Promise<undefined>;
 };
 
@@ -34,8 +37,10 @@ export const startServer = async (config: ServerConfig, logger: Logger): Promise
   composed.injectWebSocket(server);
   logger.info("work-os server listening.", { url: `http://${config.host}:${config.port}`, publicOrigin: config.publicOrigin });
   await composed.resumeActiveRuns();
+  const scheduler = composed.startBackgroundWork();
 
   const close = async (): Promise<undefined> => {
+    scheduler.stop();
     server.close();
     return composed.close();
   };
@@ -54,8 +59,9 @@ export const composeServer = async (config: ServerConfig, logger: Logger): Promi
 
   const runs = composeRunOperations(context, shared, agent.agentRuntime);
   const home = composeHomeOperations(context, agent.agentRuntime);
+  const triggers = composeTriggerOperations(config, context, shared, runs.startRun);
   const { stores } = context;
-  context.workosOperations.provide({ startRun: runs.startRun, ...stores, workspacePackages: context.workspacePackages });
+  context.workosOperations.provide({ startRun: runs.startRun, ...stores, workspacePackages: context.workspacePackages, triggers });
   const setupCode = await announceSetupCode({ config, context });
   const origin = new URL(config.publicOrigin);
   const settings = {
@@ -66,11 +72,12 @@ export const composeServer = async (config: ServerConfig, logger: Logger): Promi
     serverVersion: SERVER_VERSION,
     isDevAutoSignIn: config.isDevAutoSignIn && isLoopbackHost(config.host),
   };
-  const services = composeApiServices({ context, shared, runs, home, settings, readSetupCode: () => setupCode, signInCodes: createSignInCodes(config.signInCodeFile) });
+  const services = composeApiServices({ context, shared, runs, home, triggers, settings, readSetupCode: () => setupCode, signInCodes: createSignInCodes(config.signInCodeFile) });
   const close = async (): Promise<undefined> => {
     await agent.close();
     opened.close();
     return undefined;
   };
-  return { ...createRootApp(services, config.webDistDirectory), resumeActiveRuns: runs.resumeActiveRuns, close };
+  const startBackgroundWork = (): Scheduler => startScheduler({ triggers, clock: context.clock, logger, tickSeconds: config.schedulerTickSeconds });
+  return { ...createRootApp(services, config.webDistDirectory), resumeActiveRuns: runs.resumeActiveRuns, startBackgroundWork, close };
 };

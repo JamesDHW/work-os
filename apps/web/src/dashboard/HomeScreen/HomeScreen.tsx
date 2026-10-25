@@ -1,14 +1,14 @@
 import type { FC } from "react";
 
-import type { HomeConversation, InboxItem, ModelSummary, Project, Runner, RunSummary } from "../../api/apiTypes.ts";
+import type { HomeConversation, InboxItem, ModelSummary, Project, Runner, RunSummary, Trigger } from "../../api/apiTypes.ts";
 import { isActiveRun } from "../../runs/isActiveRun.ts";
 import { RunList } from "../../runs/RunList/RunList.tsx";
-import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
 import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
 import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
 import { HomeChat } from "../HomeChat/HomeChat.tsx";
 import { NeedsYou } from "../NeedsYou/NeedsYou.tsx";
 import { SetupChecklist } from "../SetupChecklist/SetupChecklist.tsx";
+import { Today } from "../Today/Today.tsx";
 import { homeBody, homePage, sideColumn, sideSection } from "./HomeScreen.css.ts";
 
 export type HomeScreenProps = {
@@ -19,9 +19,10 @@ export type HomeScreenProps = {
   readonly projects: readonly Project[];
   readonly runners: readonly Runner[];
   readonly models: readonly ModelSummary[];
+  readonly triggers: readonly Trigger[];
 };
 
-export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems, runs, projects, runners, models }) => {
+export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems, runs, projects, runners, models, triggers }) => {
   const openItems = inboxItems.filter((inboxItem) => inboxItem.status === "open");
   const activeRuns = runs.filter(isActiveRun);
   const isWaitingForApproval = openItems.some((inboxItem) => inboxItem.runId === null && inboxItem.payload.kind === "approval");
@@ -43,7 +44,7 @@ export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems,
           </section>
           <section className={sideSection} aria-label="Today">
             <SectionLabel>Today</SectionLabel>
-            <EmptyState>No scheduled triggers today.</EmptyState>
+            <Today workspaceId={workspaceId} triggers={triggers} />
           </section>
         </div>
       </div>

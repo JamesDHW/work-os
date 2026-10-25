@@ -20,6 +20,7 @@ export const InboxPayloadSchema = z
     }),
     z.object({ kind: z.literal("review"), summary: z.string(), changedFileCount: z.number().int() }),
     z.object({ kind: z.literal("escalation"), reason: z.string() }),
+    z.object({ kind: z.literal("fyi"), text: z.string(), url: z.string().nullable() }),
   ])
   .meta({ id: "InboxPayload" });
 

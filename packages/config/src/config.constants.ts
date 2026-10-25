@@ -11,3 +11,4 @@ export const SERVER_FOLDER = "server";
 export const RUNNER_FOLDER = "runner";
 export const APP_FOLDER = "app";
 export const SIGN_IN_CODE_FILE = "sign-in-code.json";
+export const DEFAULT_SCHEDULER_TICK_SECONDS = 15;

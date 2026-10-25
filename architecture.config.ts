@@ -2,7 +2,7 @@ import { defineArchitecture } from "architecture-rules";
 
 // Proposed architecture for work-os (revision 2). ARCHITECTURE.md explains each layer.
 const TESTS = ["**/*.test.ts", "**/*.test.tsx"];
-const WEB_CONCEPTS = "apps/web/src/{inbox,runs,standards,projects,agents,connections,environments,chiefOfStaff,dashboard,identity,settings}";
+const WEB_CONCEPTS = "apps/web/src/{inbox,runs,standards,projects,agents,connections,environments,chiefOfStaff,dashboard,identity,settings,triggers}";
 const REACT = ["react", "react/jsx-runtime"];
 const VANILLA_EXTRACT = ["@vanilla-extract/css", "@vanilla-extract/recipes"];
 
@@ -258,7 +258,7 @@ export default defineArchitecture({
       },
       dependencies: {
         internal: ["e2e", "apiTypes"],
-        external: ["@playwright/test", "openapi-fetch", "node:child_process", "node:fs/promises", "node:os", "node:path"],
+        external: ["@playwright/test", "openapi-fetch", "node:child_process", "node:fs/promises", "node:os", "node:path", "node:http"],
       },
     },
     tooling: {

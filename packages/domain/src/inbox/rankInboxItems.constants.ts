@@ -5,6 +5,7 @@ export const KIND_PRIORITY = {
   question: 1,
   escalation: 2,
   review: 3,
+  fyi: 4,
 } as const satisfies Readonly<Record<InboxItemKind, number>>;
 
 export const BLOCKING_PRIORITY = 0;

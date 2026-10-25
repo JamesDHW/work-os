@@ -16,6 +16,10 @@ const hostServices: HostServices = {
     listInbox: async () => [],
     listProjects: async () => [],
     listStandards: async () => [],
+    listTriggers: async () => [],
+    createTrigger: async () => new CapabilityError("no triggers in tests"),
+    updateTrigger: async () => new CapabilityError("no triggers in tests"),
+    deleteTrigger: async () => new CapabilityError("no triggers in tests"),
   },
 };
 

@@ -24,6 +24,9 @@ describe("parseServerConfig", () => {
       scriptedResponses: null,
       setupCode: null,
       isDevAutoSignIn: false,
+      schedulerTickSeconds: 15,
+      triggerPollSeconds: null,
+      httpRewrites: [],
     });
   });
 
@@ -44,6 +47,13 @@ describe("parseServerConfig", () => {
     const config = parseServerConfig({ ...source, environment });
 
     expect(config).toMatchObject({ port: 8080, publicOrigin: "https://mini.tailnet.ts.net" });
+  });
+
+  it("reads outbound rewrites for tests", () => {
+    const environment = { WORK_OS_HTTP_REWRITES: "https://api.github.com=http://localhost:4501", WORK_OS_TRIGGER_POLL_SECONDS: "2" };
+    const config = parseServerConfig({ ...source, environment });
+
+    expect(config).toMatchObject({ httpRewrites: [{ from: "https://api.github.com", to: "http://localhost:4501" }], triggerPollSeconds: 2 });
   });
 
   it("rejects a port that is not a number", () => {

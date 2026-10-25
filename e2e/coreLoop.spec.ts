@@ -3,9 +3,12 @@ import { mkdir, mkdtemp, readFile, writeFile } from "fs/promises";
 import { tmpdir } from "os";
 import path from "path";
 
-import { RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS, SETTINGS_SCREENSHOT_SECTIONS } from "./e2e.constants.ts";
+import { GITHUB_STUB_PORT, RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS, SETTINGS_SCREENSHOT_SECTIONS } from "./e2e.constants.ts";
+import { startGithubStub, type GithubStub } from "./githubStub.ts";
 import {
   acceptReview,
+  addGithubConnection,
+  createTrigger,
   addProject,
   createAccount,
   openSection,
@@ -23,10 +26,13 @@ import {
 
 test.describe.configure({ mode: "serial" });
 
-test.afterAll(() => {
+const startedStubs = new Set<GithubStub>();
+
+test.afterAll(async () => {
   for (const child of startedProcesses) {
     child.kill();
   }
+  await Promise.all([...startedStubs].map(async (stub) => stub.close()));
 });
 
 test("a run goes from start to accepted review through the web app", async ({ browser }) => {
@@ -100,6 +106,38 @@ test("the Home agent proposes a run, and approving it starts the run", async () 
     await expect(page.getByText("Started the run in Demo.")).toBeVisible({ timeout: RUN_TIMEOUT_MS });
     await openSection(page, "Runs");
     await expect(page.getByRole("row", { name: /Home agent/u })).toContainText("Demo", { timeout: RUN_TIMEOUT_MS });
+  }));
+
+test("a schedule trigger starts a run on its own", async () =>
+  withSignedInPage(async (page) => {
+    await createTrigger(page, { name: "Every five seconds", standard: "task", autonomy: "Supervised", prompt: "Scheduled hello from {{trigger.name}}", cron: "*/5 * * * * *" });
+    const row = page.getByRole("row", { name: /Every five seconds/u });
+    await expect(row.getByRole("cell", { name: "1", exact: true })).toBeVisible({ timeout: RUN_TIMEOUT_MS });
+    await row.getByRole("switch").click();
+    await expect(row.getByRole("switch")).toHaveAttribute("aria-checked", "false");
+
+    await openSection(page, "Runs");
+    await expect(page.getByRole("row", { name: /Schedule/u }).first()).toBeVisible();
+  }));
+
+test("a GitHub review request starts a draft run whose reply waits for approval", async () =>
+  withSignedInPage(async (page) => {
+    const github = await startGithubStub(GITHUB_STUB_PORT);
+    startedStubs.add(github);
+    await openSection(page, "Projects");
+    await page.getByRole("link", { name: "Demo" }).click();
+    await page.getByLabel("GitHub repository").fill("ada/app");
+    await page.getByRole("button", { name: "Save", exact: true }).click();
+    await createTrigger(page, { name: "Review requests", standard: "respond-to-pr-review", autonomy: "Draft", prompt: "Respond to the review request: {{signal.title}} {{signal.url}}", signalKind: "github.reviewRequested" });
+    await addGithubConnection(page);
+
+    await openSection(page, "Inbox");
+    await page.getByRole("link", { name: /github\.pr\.comment\.create/u }).click({ timeout: RUN_TIMEOUT_MS });
+    await page.getByRole("button", { name: "Approve once" }).click();
+    await expect.poll(() => github.postedComments, { timeout: RUN_TIMEOUT_MS }).toEqual(["Thanks, I will review the login page today."]);
+
+    await openSection(page, "Runs");
+    await expect(page.getByRole("row", { name: /Replied on ada\/app#7/u })).toBeVisible({ timeout: RUN_TIMEOUT_MS });
   }));
 
 // Screenshots of every screen for the build report, only when WORK_OS_SCREENSHOTS names a folder.

@@ -8,6 +8,8 @@ export WORK_OS_DATA_DIR="$scratch/server" WORK_OS_PORT="4399" WORK_OS_SETUP_CODE
 export WORK_OS_WEB_DIST="$PWD/apps/web/dist"
 export WORK_OS_MASTER_KEY="$(node -e 'process.stdout.write(require("crypto").randomBytes(32).toString("base64"))')"
 export WORK_OS_SCRIPTED_RESPONSES="$(cat e2e/scriptedModel.json)"
+# Triggers: tick every second, poll sources every two, and send GitHub requests to the stub the spec starts.
+export WORK_OS_SCHEDULER_TICK_SECONDS="1" WORK_OS_TRIGGER_POLL_SECONDS="2" WORK_OS_HTTP_REWRITES="https://api.github.com=http://127.0.0.1:4501"
 node apps/server/src/main.ts &
 server_pid=$!
 wait "$server_pid"

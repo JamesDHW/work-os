@@ -1,6 +1,6 @@
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
 import type { Project } from "@work-os/domain/projects/Project";
-import { CreateProjectRequestSchema, ProjectParamsSchema, ProjectSchema } from "@work-os/protocol/api/projects.schema";
+import { CreateProjectRequestSchema, ProjectParamsSchema, ProjectSchema, SaveProjectSettingsRequestSchema } from "@work-os/protocol/api/projects.schema";
 import { WorkspaceParamsSchema } from "@work-os/protocol/api/workspaces.schema";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -45,6 +45,19 @@ export const registerProjectRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiSer
     if (project instanceof WorkOsError) return respondWithError(context, project);
     return context.json(toProjectBody(project), 200);
   });
+
+  const settingsRoute = createRoute({
+    method: "patch",
+    path: "/api/w/{workspaceId}/projects/{projectId}/settings",
+    request: { params: WorkspaceParamsSchema.extend(ProjectParamsSchema.shape), ...jsonBody(SaveProjectSettingsRequestSchema) },
+    responses: { 200: jsonResponse(ProjectSchema, "The project with its new settings."), ...errorResponses },
+  });
+  app.openapi(settingsRoute, async (context) => {
+    const input = { workspaceId: context.get("workspace").id, projectId: context.req.valid("param").projectId, settings: context.req.valid("json").settings };
+    const project = await services.projects.saveProjectSettings(input);
+    if (project instanceof WorkOsError) return respondWithError(context, project);
+    return context.json(toProjectBody(project), 200);
+  });
 };
 
-const toProjectBody = (project: Project) => ({ ...project, connectionIds: [...project.connectionIds] });
+const toProjectBody = (project: Project) => ({ ...project, connectionIds: [...project.connectionIds], settings: { ...project.settings } });

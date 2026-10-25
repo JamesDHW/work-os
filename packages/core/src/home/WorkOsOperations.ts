@@ -3,6 +3,10 @@ import type { InboxStore } from "../inbox/InboxStore.ts";
 import type { ProjectStore } from "../projects/ProjectStore.ts";
 import type { RunStore } from "../runs/RunStore.ts";
 import type { StartRun } from "../runs/startRun.ts";
+import type { CreateTrigger } from "../triggers/createTrigger.ts";
+import type { DeleteTrigger } from "../triggers/deleteTrigger.ts";
+import type { ListTriggerViews } from "../triggers/listTriggerViews.ts";
+import type { UpdateTrigger } from "../triggers/updateTrigger.ts";
 
 /** What work-os's own capabilities (`workos.*`) may do. Bound late: runs can only start once the agent layer is open. */
 export type WorkOsOperations = {
@@ -11,4 +15,10 @@ export type WorkOsOperations = {
   readonly inboxStore: Pick<InboxStore, "listInboxItems">;
   readonly projectStore: Pick<ProjectStore, "listProjects">;
   readonly workspacePackages: Pick<WorkspacePackages, "listStandards">;
+  readonly triggers: {
+    readonly listTriggerViews: ListTriggerViews;
+    readonly createTrigger: CreateTrigger;
+    readonly updateTrigger: UpdateTrigger;
+    readonly deleteTrigger: DeleteTrigger;
+  };
 };

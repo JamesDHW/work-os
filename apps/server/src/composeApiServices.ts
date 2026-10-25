@@ -16,6 +16,7 @@ import { createReadDefaultModel } from "@work-os/core/models/readDefaultModel";
 import { createSaveModelProvider } from "@work-os/core/models/saveModelProvider";
 import { createSubscribeToPush } from "@work-os/core/notifications/subscribeToPush";
 import { createCreateProject } from "@work-os/core/projects/createProject";
+import { createSaveProjectSettings } from "@work-os/core/projects/saveProjectSettings";
 import { createAuthenticateRunner } from "@work-os/core/runners/authenticateRunner";
 import { createConnectRunner } from "@work-os/core/runners/connectRunner";
 import { createListRunnerFolders } from "@work-os/core/runners/listRunnerFolders";
@@ -29,6 +30,7 @@ import type { SignInCodes } from "@work-os/core/identity/SignInCodes";
 
 import type { HomeOperations } from "./composeHomeOperations.ts";
 import type { RunOperations } from "./composeRunOperations.ts";
+import type { TriggerOperations } from "./composeTriggerOperations.ts";
 import type { SharedOperations } from "./composeSharedOperations.ts";
 import type { ServerContext } from "./ServerContext.ts";
 
@@ -37,6 +39,7 @@ export type ApiServicesInput = {
   readonly shared: SharedOperations;
   readonly runs: RunOperations;
   readonly home: HomeOperations;
+  readonly triggers: TriggerOperations;
   readonly settings: ApiSettings;
   readonly readSetupCode: () => string;
   readonly signInCodes: SignInCodes;
@@ -78,6 +81,7 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
     projects: {
       projectStore: stores.projectStore,
       createProject: createCreateProject({ ...stores, workspacePackages: context.workspacePackages, eventBus, randomSource, clock }),
+      saveProjectSettings: createSaveProjectSettings({ ...stores, eventBus }),
     },
     catalogue: {
       workspacePackages: context.workspacePackages,
@@ -90,6 +94,12 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
     },
     runs: { runStore: stores.runStore, ...runs },
     home: input.home,
+    triggers: {
+      ...input.triggers,
+      triggerStore: stores.triggerStore,
+      signalStore: stores.signalStore,
+      triggerSourceRegistry: context.triggerSourceRegistry,
+    },
     inbox: { listInbox: createListInbox({ ...stores }), answerInboxItem: runs.answerInboxItem },
     grants: { grantStore: stores.grantStore },
     models: {

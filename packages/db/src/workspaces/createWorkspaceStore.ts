@@ -49,7 +49,14 @@ export const createWorkspaceStore = (database: WorkOsDatabase): WorkspaceStore =
     return rows.map((row) => toUserId(row.userId));
   };
 
-  return { createWorkspace, listWorkspacesForUser, findMemberWorkspace, listMemberIds };
+  const listWorkspaceIds = async (): Promise<readonly WorkspaceId[] | WorkOsError> => {
+    const rows = await tryCatchAsync(() => database.select({ id: workspaces.id }).from(workspaces));
+    if (rows instanceof WorkOsError) return rows;
+
+    return rows.map((row) => toWorkspaceId(row.id));
+  };
+
+  return { createWorkspace, listWorkspacesForUser, findMemberWorkspace, listMemberIds, listWorkspaceIds };
 };
 
 const selectMemberWorkspaces = (database: WorkOsDatabase, condition: ReturnType<typeof eq> | undefined) => {

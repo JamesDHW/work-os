@@ -8,5 +8,6 @@ export const projects = sqliteTable("projects", {
   path: text("path").notNull(),
   environmentId: text("environment_id").notNull(),
   connectionIds: text("connection_ids", { mode: "json" }).$type<readonly string[]>().notNull(),
+  settings: text("settings", { mode: "json" }).$type<Readonly<Record<string, string>>>().notNull().default({}),
   createdAt: text("created_at").notNull(),
 });

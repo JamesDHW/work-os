@@ -1,0 +1,53 @@
+import type { StartRun } from "@work-os/core/runs/startRun";
+import { createCreateTrigger, type CreateTrigger } from "@work-os/core/triggers/createTrigger";
+import { createDeleteTrigger, type DeleteTrigger } from "@work-os/core/triggers/deleteTrigger";
+import { createEvaluateSchedules, type EvaluateSchedules } from "@work-os/core/triggers/evaluateSchedules";
+import { createFireTrigger } from "@work-os/core/triggers/fireTrigger";
+import { createFireTriggerNow, type FireTriggerNow } from "@work-os/core/triggers/fireTriggerNow";
+import { createListTriggerViews, type ListTriggerViews } from "@work-os/core/triggers/listTriggerViews";
+import { createPollTriggerSources, type PollTriggerSources } from "@work-os/core/triggers/pollTriggerSources";
+import { createPreviewTrigger, type PreviewTrigger } from "@work-os/core/triggers/previewTrigger";
+import { createReceiveSignals } from "@work-os/core/triggers/receiveSignals";
+import { createUpdateTrigger, type UpdateTrigger } from "@work-os/core/triggers/updateTrigger";
+import { createValidateTrigger } from "@work-os/core/triggers/validateTrigger";
+import type { ServerConfig } from "@work-os/config/ServerConfig";
+
+import type { SharedOperations } from "./composeSharedOperations.ts";
+import type { ServerContext } from "./ServerContext.ts";
+
+export type TriggerOperations = {
+  readonly listTriggerViews: ListTriggerViews;
+  readonly createTrigger: CreateTrigger;
+  readonly updateTrigger: UpdateTrigger;
+  readonly deleteTrigger: DeleteTrigger;
+  readonly fireTriggerNow: FireTriggerNow;
+  readonly previewTrigger: PreviewTrigger;
+  readonly evaluateSchedules: EvaluateSchedules;
+  readonly pollTriggerSources: PollTriggerSources;
+};
+
+export const composeTriggerOperations = (config: ServerConfig, context: ServerContext, shared: SharedOperations, startRun: StartRun): TriggerOperations => {
+  const { stores, clock, randomSource, logger, eventBus } = context;
+  const triggerSourceRegistry = context.triggerSourceRegistry;
+  const validateTrigger = createValidateTrigger({ ...stores, workspacePackages: context.workspacePackages, triggerSourceRegistry });
+  const fireTrigger = createFireTrigger({ ...stores, startRun, openInboxItem: shared.openInboxItem, eventBus, randomSource });
+  const receiveSignals = createReceiveSignals({ ...stores, fireTrigger, eventBus, randomSource, logger });
+
+  return {
+    listTriggerViews: createListTriggerViews({ ...stores }),
+    createTrigger: createCreateTrigger({ ...stores, validateTrigger, eventBus, randomSource, clock }),
+    updateTrigger: createUpdateTrigger({ ...stores, validateTrigger, eventBus }),
+    deleteTrigger: createDeleteTrigger({ ...stores, eventBus }),
+    fireTriggerNow: createFireTriggerNow({ ...stores, fireTrigger, clock }),
+    previewTrigger: createPreviewTrigger({ ...stores, clock }),
+    evaluateSchedules: createEvaluateSchedules({ ...stores, fireTrigger, logger }),
+    pollTriggerSources: createPollTriggerSources({
+      ...stores,
+      triggerSourceRegistry,
+      secretVault: context.secretVault,
+      receiveSignals,
+      logger,
+      intervalSeconds: config.triggerPollSeconds,
+    }),
+  };
+};

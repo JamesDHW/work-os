@@ -47,7 +47,7 @@ export const RunHeader: FC<RunHeaderProps> = ({ workspaceId, run, projectName, i
         {run.standardId}
       </Chip>
       <Chip icon="folder">{projectName}</Chip>
-      <span>{describeTrigger(run.trigger)}</span>
+      <TriggerLabel workspaceId={workspaceId} trigger={run.trigger} />
       <span className={metaSeparator}>·</span>
       <span>
         Started <RelativeTime time={run.createdAt} />
@@ -57,4 +57,36 @@ export const RunHeader: FC<RunHeaderProps> = ({ workspaceId, run, projectName, i
     </div>
     <RunStateNote state={run.state} />
   </header>
+);
+
+type TriggerLabelProps = {
+  readonly workspaceId: string;
+  readonly trigger: RunSummary["trigger"];
+};
+
+/** What started the run; a trigger links to the Triggers page, where its signal's payload is under Signals. */
+const TriggerLabel: FC<TriggerLabelProps> = ({ workspaceId, trigger }) => {
+  const label = describeTrigger(trigger);
+  switch (trigger.kind) {
+    case "manual":
+    case "homeAgent":
+      return <span>{label}</span>;
+    case "schedule":
+    case "event":
+      return <TriggerLink workspaceId={workspaceId} label={label} name={trigger.name} />;
+    default:
+      return trigger satisfies never;
+  }
+};
+
+type TriggerLinkProps = {
+  readonly workspaceId: string;
+  readonly label: string;
+  readonly name: string;
+};
+
+const TriggerLink: FC<TriggerLinkProps> = ({ workspaceId, label, name }) => (
+  <Link to="/w/$workspaceId/triggers" params={{ workspaceId }} title={`Trigger: ${name}`}>
+    {label}: {name}
+  </Link>
 );

@@ -8,4 +8,6 @@ export type WorkspaceStore = {
   readonly listWorkspacesForUser: (userId: UserId) => Promise<readonly Workspace[] | WorkOsError>;
   readonly findMemberWorkspace: (userId: UserId, workspaceId: WorkspaceId) => Promise<Workspace | NotFoundError | WorkOsError>;
   readonly listMemberIds: (workspaceId: WorkspaceId) => Promise<readonly UserId[] | WorkOsError>;
+  /** Every workspace on this server, for background work such as polling trigger sources. */
+  readonly listWorkspaceIds: () => Promise<readonly WorkspaceId[] | WorkOsError>;
 };

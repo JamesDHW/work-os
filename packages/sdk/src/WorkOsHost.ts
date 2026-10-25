@@ -36,6 +36,32 @@ export type WorkOsStandardListing = {
   readonly autonomy: string;
 };
 
+export type WorkOsTriggerWhen =
+  | { readonly kind: "schedule"; readonly cron: string }
+  | { readonly kind: "event"; readonly source: string; readonly signalKinds: readonly string[] };
+
+export type WorkOsTriggerRequest = {
+  readonly name: string;
+  readonly standardId: string;
+  /** A project id, or a project's exact name. */
+  readonly project: string;
+  readonly autonomy: string;
+  readonly promptTemplate: string;
+  readonly when: WorkOsTriggerWhen;
+};
+
+export type WorkOsTriggerListing = {
+  readonly id: string;
+  readonly name: string;
+  readonly description: string;
+  readonly standardId: string;
+  readonly projectId: string;
+  readonly autonomy: string;
+  readonly isEnabled: boolean;
+  readonly nextFireAt: string | null;
+  readonly lastFiredAt: string | null;
+};
+
 /** Who is calling, for provenance (D57). */
 export type WorkOsCaller =
   | { readonly kind: "run"; readonly id: string }
@@ -51,4 +77,9 @@ export type WorkOsHost = {
   readonly listInbox: () => Promise<readonly WorkOsInboxListing[] | CapabilityError>;
   readonly listProjects: () => Promise<readonly WorkOsProjectListing[] | CapabilityError>;
   readonly listStandards: () => Promise<readonly WorkOsStandardListing[] | CapabilityError>;
+  readonly listTriggers: () => Promise<readonly WorkOsTriggerListing[] | CapabilityError>;
+  /** Creates a trigger that acts for the person the caller acts for, and returns its id. */
+  readonly createTrigger: (request: WorkOsTriggerRequest) => Promise<string | CapabilityError>;
+  readonly updateTrigger: (triggerId: string, change: Partial<WorkOsTriggerRequest> & { readonly isEnabled?: boolean }) => Promise<string | CapabilityError>;
+  readonly deleteTrigger: (triggerId: string) => Promise<string | CapabilityError>;
 };

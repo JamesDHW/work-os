@@ -57,6 +57,7 @@ const project: Project = {
   location: { runnerId: toRunnerId("runner-1"), path: "/work/app" },
   environmentId: toEnvironmentId("default"),
   connectionIds: [],
+  settings: {},
   createdAt: run.createdAt,
 };
 

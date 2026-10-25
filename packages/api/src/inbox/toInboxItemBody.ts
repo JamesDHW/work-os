@@ -30,6 +30,7 @@ const toPayloadBody = (payload: InboxPayload): InboxItemBody["payload"] => {
       };
     case "review":
     case "escalation":
+    case "fyi":
       return payload;
     default:
       return payload satisfies never;

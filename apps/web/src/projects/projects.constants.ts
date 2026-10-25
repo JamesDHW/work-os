@@ -8,3 +8,4 @@ export const PROJECT_TABLE_COLUMNS = [
 ] as const;
 
 export const RECENT_RUNS_SHOWN = 10;
+export const GITHUB_REPOSITORY_SETTING = "github.repository";

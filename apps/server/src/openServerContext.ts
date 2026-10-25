@@ -10,6 +10,7 @@ import { chooseDefaultModel } from "@work-os/domain/models/chooseDefaultModel";
 import { openDatabase } from "@work-os/db/openDatabase";
 import { createWorkspacePackages } from "@work-os/package-store/createWorkspacePackages";
 import { createCapabilityRegistry } from "@work-os/package-store/extensions/createCapabilityRegistry";
+import { createTriggerSourceRegistry } from "@work-os/package-store/extensions/createTriggerSourceRegistry";
 import { createPushSender } from "@work-os/push/createPushSender";
 import { generatePushKeys } from "@work-os/push/generatePushKeys";
 import { createRandomSource } from "@work-os/secrets/createRandomSource";
@@ -76,11 +77,13 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
       bundledDirectory,
       onPackageChanged: (workspaceId) => eventBus.publish({ kind: "catalogueUpdated", workspaceId }),
       workosOperations: workosOperations.read,
+      httpRewrites: config.httpRewrites,
     }),
     secretVault,
     pushSender: createPushSender({ keys: pushKeys, subject: pushSubject(config.publicOrigin) }),
     ...modelLayer,
     workosOperations,
+    triggerSourceRegistry: createTriggerSourceRegistry({ workspacesDirectory, bundledDirectory, httpRewrites: config.httpRewrites }),
   };
   return { context, close: opened.close };
 };

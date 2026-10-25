@@ -45,6 +45,7 @@ export const InboxItemActions: FC<InboxItemActionsProps> = ({ model, payload }) 
         </div>
       );
     case "escalation":
+    case "fyi":
       return (
         <div className={panelActions}>
           <Button tone="primary" isBusy={model.isBusy} onClick={model.handleAcknowledgeClick}>

@@ -12,20 +12,21 @@ const HomeRoute: FC = () => {
   const { workspaceId } = Route.useParams();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
-  const { home, inboxItems, runs, projects, runners, models } = loaded.value;
-  return <HomeScreen workspaceId={workspaceId} home={home} inboxItems={inboxItems} runs={runs} projects={projects} runners={runners} models={models} />;
+  const { home, inboxItems, runs, projects, runners, models, triggers } = loaded.value;
+  return <HomeScreen workspaceId={workspaceId} home={home} inboxItems={inboxItems} runs={runs} projects={projects} runners={runners} models={models} triggers={triggers} />;
 };
 
 export const Route = createFileRoute("/w/$workspaceId/")({
   loader: async ({ params }) => {
     const path = { path: { workspaceId: params.workspaceId } };
-    const [home, inboxItems, runs, projects, runners, models] = await Promise.all([
+    const [home, inboxItems, runs, projects, runners, models, triggers] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/home", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/inbox", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/runs", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/projects", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/runners", { params: path }),
       apiClient.GET("/api/models"),
+      apiClient.GET("/api/w/{workspaceId}/triggers", { params: path }),
     ]);
     if (home.data === undefined) return toFailure(home);
     if (inboxItems.data === undefined) return toFailure(inboxItems);
@@ -33,7 +34,9 @@ export const Route = createFileRoute("/w/$workspaceId/")({
     if (projects.data === undefined) return toFailure(projects);
     if (runners.data === undefined) return toFailure(runners);
     if (models.data === undefined) return toFailure(models);
-    return toReady({ home: home.data, inboxItems: inboxItems.data, runs: runs.data, projects: projects.data, runners: runners.data, models: models.data.models });
+    if (triggers.data === undefined) return toFailure(triggers);
+    const loaded = { home: home.data, inboxItems: inboxItems.data, runs: runs.data, projects: projects.data, runners: runners.data, models: models.data.models };
+    return toReady({ ...loaded, triggers: triggers.data });
   },
   component: HomeRoute,
 });

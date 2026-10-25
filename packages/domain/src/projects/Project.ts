@@ -12,5 +12,7 @@ export type Project = {
   readonly location: ProjectLocation;
   readonly environmentId: EnvironmentId;
   readonly connectionIds: readonly ConnectionId[];
+  /** What outside resources the project maps to, such as `github.repository: owner/name`. Trigger sources read them. */
+  readonly settings: Readonly<Record<string, string>>;
   readonly createdAt: string;
 };

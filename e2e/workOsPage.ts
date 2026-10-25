@@ -83,3 +83,42 @@ export const acceptReview = async (page: Page): Promise<void> => {
   await page.getByRole("link", { name: "Open the run" }).click();
   await expect(page.getByText("Done", { exact: true })).toBeVisible();
 };
+
+export type TriggerFields = {
+  readonly name: string;
+  readonly standard: string;
+  readonly autonomy: string;
+  readonly prompt: string;
+  readonly cron?: string;
+  readonly signalKind?: string;
+};
+
+export const createTrigger = async (page: Page, fields: TriggerFields): Promise<void> => {
+  await openSection(page, "Triggers");
+  await page.getByRole("button", { name: "New trigger" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Name", { exact: true }).fill(fields.name);
+  if (fields.cron !== undefined) {
+    await dialog.getByRole("textbox", { name: /^Schedule/u }).fill(fields.cron);
+  }
+  if (fields.signalKind !== undefined) {
+    await dialog.getByRole("radio", { name: "Event" }).click();
+    await dialog.getByRole("button", { name: fields.signalKind }).click();
+  }
+  await dialog.getByLabel("Standard").selectOption(fields.standard);
+  await dialog.getByRole("radiogroup", { name: "Autonomy" }).getByRole("radio", { name: fields.autonomy, exact: true }).click();
+  await dialog.getByRole("textbox", { name: /^Prompt/u }).fill(fields.prompt);
+  await expect(dialog.getByLabel("Preview")).toBeVisible();
+  await dialog.getByRole("button", { name: "Create trigger" }).click();
+  await expect(page.getByRole("row", { name: new RegExp(fields.name, "u") })).toBeVisible();
+};
+
+export const addGithubConnection = async (page: Page): Promise<void> => {
+  await openSection(page, "Settings");
+  await page.getByRole("navigation", { name: "Settings" }).getByRole("link", { name: "Connections" }).click();
+  await page.getByLabel("Kind").selectOption("github");
+  await page.getByLabel("Label").fill("Ada's GitHub");
+  await page.getByLabel("Token").fill("ghp_e2e_token");
+  await page.getByRole("button", { name: "Add connection" }).click();
+  await expect(page.getByText("Ada's GitHub")).toBeVisible();
+};

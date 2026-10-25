@@ -26,6 +26,7 @@ import type { SaveModelProvider } from "@work-os/core/models/saveModelProvider";
 import type { PushSubscriptionStore } from "@work-os/core/notifications/PushSubscriptionStore";
 import type { SubscribeToPush } from "@work-os/core/notifications/subscribeToPush";
 import type { CreateProject } from "@work-os/core/projects/createProject";
+import type { SaveProjectSettings } from "@work-os/core/projects/saveProjectSettings";
 import type { ProjectStore } from "@work-os/core/projects/ProjectStore";
 import type { AuthenticateRunner } from "@work-os/core/runners/authenticateRunner";
 import type { ConnectRunner } from "@work-os/core/runners/connectRunner";
@@ -42,6 +43,15 @@ import type { SendRunMessage } from "@work-os/core/runs/sendRunMessage";
 import type { StartRun } from "@work-os/core/runs/startRun";
 import type { StopRun } from "@work-os/core/runs/stopRun";
 import type { Logger } from "@work-os/core/system/Logger";
+import type { CreateTrigger } from "@work-os/core/triggers/createTrigger";
+import type { DeleteTrigger } from "@work-os/core/triggers/deleteTrigger";
+import type { FireTriggerNow } from "@work-os/core/triggers/fireTriggerNow";
+import type { ListTriggerViews } from "@work-os/core/triggers/listTriggerViews";
+import type { PreviewTrigger } from "@work-os/core/triggers/previewTrigger";
+import type { SignalStore } from "@work-os/core/triggers/SignalStore";
+import type { TriggerSourceRegistry } from "@work-os/core/triggers/TriggerSourceRegistry";
+import type { TriggerStore } from "@work-os/core/triggers/TriggerStore";
+import type { UpdateTrigger } from "@work-os/core/triggers/updateTrigger";
 import type { SystemClock } from "@work-os/core/system/SystemClock";
 import type { RequireMembership } from "@work-os/core/workspaces/requireMembership";
 import type { WorkspaceStore } from "@work-os/core/workspaces/WorkspaceStore";
@@ -87,6 +97,7 @@ export type ApiServices = {
   readonly projects: {
     readonly projectStore: Pick<ProjectStore, "listProjects" | "findProject">;
     readonly createProject: CreateProject;
+    readonly saveProjectSettings: SaveProjectSettings;
   };
   readonly catalogue: {
     readonly workspacePackages: Pick<WorkspacePackages, "listStandards" | "readStandard" | "listAgents" | "listEnvironments" | "readStandardSettings">;
@@ -104,6 +115,17 @@ export type ApiServices = {
     readonly sendRunMessage: SendRunMessage;
     readonly stopRun: StopRun;
     readonly addRunCapability: AddRunCapability;
+  };
+  readonly triggers: {
+    readonly listTriggerViews: ListTriggerViews;
+    readonly createTrigger: CreateTrigger;
+    readonly updateTrigger: UpdateTrigger;
+    readonly deleteTrigger: DeleteTrigger;
+    readonly fireTriggerNow: FireTriggerNow;
+    readonly previewTrigger: PreviewTrigger;
+    readonly triggerStore: Pick<TriggerStore, "findTrigger" | "listFirings">;
+    readonly signalStore: Pick<SignalStore, "listSignals">;
+    readonly triggerSourceRegistry: TriggerSourceRegistry;
   };
   readonly home: {
     readonly sendHomeMessage: SendHomeMessage;

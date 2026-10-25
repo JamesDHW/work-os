@@ -2,6 +2,7 @@ import type { ProjectId, StandardId, UserId, WorkspaceId } from "@work-os/domain
 import { toRunId } from "@work-os/domain/identifiers/Identifiers";
 import type { Run } from "@work-os/domain/runs/Run";
 import type { RunTrigger } from "@work-os/domain/runs/RunTrigger";
+import type { Autonomy } from "@work-os/domain/standards/Autonomy";
 import { MANUAL_TRIGGER } from "@work-os/domain/runs/RunTrigger.constants";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -20,6 +21,8 @@ export type StartRunInput = {
   readonly prompt: string;
   /** Omitted when a person pressed Play. */
   readonly trigger?: RunTrigger;
+  /** A trigger's autonomy, which replaces the standard's for this run (D55). */
+  readonly autonomy?: Autonomy;
 };
 
 type StartRunDependencies = {

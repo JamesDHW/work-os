@@ -12,6 +12,7 @@ export const SCREENSHOT_SECTIONS = [
   { link: "Runs", file: "runs" },
   { link: "Standards", file: "standards" },
   { link: "Projects", file: "projects" },
+  { link: "Triggers", file: "triggers" },
   { link: "Settings", file: "settings" },
 ] as const;
 
@@ -19,3 +20,7 @@ export const SETTINGS_SCREENSHOT_SECTIONS = [
   { link: "Models", file: "settings-models" },
   { link: "Machines", file: "settings-machines" },
 ] as const;
+
+export const GITHUB_STUB_PORT = 4501;
+
+export const GITHUB_STUB_COMMENT_ROUTE = "POST /repos/ada/app/issues/7/comments";

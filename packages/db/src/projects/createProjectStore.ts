@@ -40,7 +40,15 @@ export const createProjectStore = (database: WorkOsDatabase): ProjectStore => {
     return toProject(row);
   };
 
-  return { createProject, listProjects, findProject };
+  const saveProjectSettings = async (workspaceId: WorkspaceId, projectId: ProjectId, settings: Readonly<Record<string, string>>): Promise<Project | WorkOsError> => {
+    const condition = and(eq(projects.workspaceId, workspaceId), eq(projects.id, projectId));
+    const updated = await tryCatchAsync(() => database.update(projects).set({ settings }).where(condition));
+    if (updated instanceof WorkOsError) return updated;
+
+    return findProject(workspaceId, projectId);
+  };
+
+  return { createProject, listProjects, findProject, saveProjectSettings };
 };
 
 const toProject = (row: ProjectRow): Project => ({
@@ -50,5 +58,6 @@ const toProject = (row: ProjectRow): Project => ({
   location: { runnerId: toRunnerId(row.runnerId), path: row.path },
   environmentId: toEnvironmentId(row.environmentId),
   connectionIds: row.connectionIds.map(toConnectionId),
+  settings: row.settings,
   createdAt: row.createdAt,
 });

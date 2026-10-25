@@ -21,6 +21,7 @@ import { registerRunnerLinkRoute } from "./runners/runnerLinkRoute.ts";
 import { registerRunnerRoutes } from "./runners/runnerRoutes.ts";
 import { registerModelRoutes } from "./models/modelRoutes.ts";
 import { registerRunRoutes } from "./runs/runRoutes.ts";
+import { registerTriggerRoutes } from "./triggers/triggerRoutes.ts";
 
 export type ApiApp = OpenAPIHono<ApiEnv>;
 
@@ -42,6 +43,7 @@ export const createApiApp = (services: ApiServices, upgradeWebSocket: UpgradeWeb
   registerConnectionRoutes(app, services);
   registerRunRoutes(app, services);
   registerHomeRoutes(app, services);
+  registerTriggerRoutes(app, services);
   registerInboxRoutes(app, services);
   registerGrantRoutes(app, services);
   registerModelRoutes(app, services);

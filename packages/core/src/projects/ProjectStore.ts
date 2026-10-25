@@ -7,4 +7,9 @@ export type ProjectStore = {
   readonly createProject: (project: Project) => Promise<Project | WorkOsError>;
   readonly listProjects: (workspaceId: WorkspaceId) => Promise<readonly Project[] | WorkOsError>;
   readonly findProject: (workspaceId: WorkspaceId, projectId: ProjectId) => Promise<Project | NotFoundError | WorkOsError>;
+  readonly saveProjectSettings: (
+    workspaceId: WorkspaceId,
+    projectId: ProjectId,
+    settings: Readonly<Record<string, string>>,
+  ) => Promise<Project | NotFoundError | WorkOsError>;
 };

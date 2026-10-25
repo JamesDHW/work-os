@@ -21,7 +21,9 @@ export type InboxPayload =
       readonly durations: readonly GrantDuration[];
     }
   | { readonly kind: "review"; readonly summary: string; readonly changedFileCount: number }
-  | { readonly kind: "escalation"; readonly reason: string };
+  | { readonly kind: "escalation"; readonly reason: string }
+  /** Something a trigger saw under `observe` autonomy (D55): no run, nothing waits on it. */
+  | { readonly kind: "fyi"; readonly text: string; readonly url: string | null };
 
 export type InboxItemKind = InboxPayload["kind"];
 
@@ -29,7 +31,8 @@ export type InboxOrigin =
   | { readonly kind: "agentQuestion"; readonly taskId: string }
   | { readonly kind: "runInput" }
   | { readonly kind: "capabilityApproval"; readonly taskId: string }
-  | { readonly kind: "runReview" };
+  | { readonly kind: "runReview" }
+  | { readonly kind: "triggerObserved"; readonly triggerId: string };
 
 export type InboxItemState =
   | { readonly status: "open" }

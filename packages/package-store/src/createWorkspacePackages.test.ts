@@ -32,7 +32,7 @@ describe("createWorkspacePackages", () => {
     expect(revision).toMatch(/^[0-9a-f]{40}$/u);
     const standards = await packages.listStandards(workspace.id);
     if (standards instanceof WorkOsError) return expect.unreachable(standards.message);
-    expect(standards.map((standard) => standard.id)).toEqual(["author-standard", "improve-standard", "task"]);
+    expect(standards.map((standard) => standard.id)).toEqual(["author-standard", "improve-standard", "respond-to-pr-review", "task"]);
     expect(await packages.readAgent(workspace.id, toAgentId("default"))).toMatchObject({ model: "default", thinkingLevel: "medium" });
     expect(await packages.readEnvironment(workspace.id, toEnvironmentId("default"))).toMatchObject({ egress: [] });
     expect(await packages.readModelAliases(workspace.id)).toEqual({ default: "faux/scripted" });
@@ -54,7 +54,7 @@ describe("createWorkspacePackages", () => {
 describe("createCapabilityRegistry", () => {
   it("lists capabilities from the bundled extensions the workspace extends", async () => {
     await createPackages().ensurePackage(workspace);
-    const registry = createCapabilityRegistry({ workspacesDirectory: folder.path, bundledDirectory, onPackageChanged: () => undefined, workosOperations: () => null });
+    const registry = createCapabilityRegistry({ workspacesDirectory: folder.path, bundledDirectory, onPackageChanged: () => undefined, workosOperations: () => null, httpRewrites: [] });
 
     const capabilities = await registry.listCapabilities(workspace.id);
     if (capabilities instanceof WorkOsError) return expect.unreachable(capabilities.message);
@@ -68,17 +68,24 @@ describe("createCapabilityRegistry", () => {
       "workos.inbox.list",
       "workos.project.list",
       "workos.standard.list",
+      "workos.trigger.list",
+      "workos.trigger.create",
+      "workos.trigger.update",
+      "workos.trigger.delete",
       "workos.standard.read",
       "workos.standard.save",
       "github.repository.read",
+      "github.pr.read",
       "github.pr.create",
+      "github.pr.comment.create",
+      "github.pr.review.create",
       "git.push",
     ]);
   });
 
   it("refuses to save a standard whose frontmatter does not parse", async () => {
     await createPackages().ensurePackage(workspace);
-    const registry = createCapabilityRegistry({ workspacesDirectory: folder.path, bundledDirectory, onPackageChanged: () => undefined, workosOperations: () => null });
+    const registry = createCapabilityRegistry({ workspacesDirectory: folder.path, bundledDirectory, onPackageChanged: () => undefined, workosOperations: () => null, httpRewrites: [] });
     const saveStandard = await registry.findCapability(workspace.id, toCapabilityId("workos.standard.save"));
     if (saveStandard instanceof WorkOsError) return expect.unreachable(saveStandard.message);
 
@@ -95,7 +102,7 @@ describe("createCapabilityRegistry", () => {
 
   it("saves memory notes with the caller as their first source", async () => {
     await createPackages().ensurePackage(workspace);
-    const registry = createCapabilityRegistry({ workspacesDirectory: folder.path, bundledDirectory, onPackageChanged: () => undefined, workosOperations: () => null });
+    const registry = createCapabilityRegistry({ workspacesDirectory: folder.path, bundledDirectory, onPackageChanged: () => undefined, workosOperations: () => null, httpRewrites: [] });
     const saveMemory = await registry.findCapability(workspace.id, toCapabilityId("workos.memory.save"));
     const searchMemory = await registry.findCapability(workspace.id, toCapabilityId("workos.memory.search"));
     if (saveMemory instanceof WorkOsError) return expect.unreachable(saveMemory.message);

@@ -18,9 +18,15 @@ export const ProjectSchema = z
     location: z.object({ runnerId: RunnerIdSchema, path: z.string() }),
     environmentId: EnvironmentIdSchema,
     connectionIds: z.array(ConnectionIdSchema),
+    settings: z.record(z.string(), z.string()),
     createdAt: z.string(),
   })
   .meta({ id: "Project" }) satisfies z.ZodType<Project>;
+
+/** Settings keys are dotted lowercase names such as `github.repository`; an empty value removes the key. */
+export const SaveProjectSettingsRequestSchema = z
+  .object({ settings: z.record(z.string().regex(/^[a-z][a-z0-9]*(?:\.[a-z][a-zA-Z0-9]*)+$/u), z.string().max(500)) })
+  .meta({ id: "SaveProjectSettingsRequest" });
 
 export const CreateProjectRequestSchema = z
   .object({

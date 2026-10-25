@@ -8,7 +8,7 @@ import { join } from "path";
 
 import { resolvePackageChain } from "../manifest/resolvePackageChain.ts";
 import { adaptCapability } from "./adaptCapability.ts";
-import { createHttpClient } from "./createHttpClient.ts";
+import { createHttpClient, type HttpRewrite } from "./createHttpClient.ts";
 import type { WorkOsOperationsSource } from "./createWorkOsHost.ts";
 import { createWorkspaceFiles } from "./createWorkspaceFiles.ts";
 import { loadExtension } from "./loadExtension.ts";
@@ -18,10 +18,11 @@ export type CapabilityRegistryOptions = {
   readonly bundledDirectory: string;
   readonly onPackageChanged: (workspaceId: WorkspaceId) => void;
   readonly workosOperations: WorkOsOperationsSource;
+  readonly httpRewrites: readonly HttpRewrite[];
 };
 
 export const createCapabilityRegistry = (options: CapabilityRegistryOptions): CapabilityRegistry => {
-  const http = createHttpClient();
+  const http = createHttpClient(options.httpRewrites);
 
   const listExtensionCapabilities = async (workspaceId: WorkspaceId): Promise<readonly ExtensionCapability[] | WorkOsError> => {
     const workspaceDirectory = join(options.workspacesDirectory, workspaceId);

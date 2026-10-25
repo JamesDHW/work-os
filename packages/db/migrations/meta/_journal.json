@@ -22,6 +22,20 @@
       "when": 1792889624290,
       "tag": "0002_home",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1792890806423,
+      "tag": "0003_project_settings",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1792890965515,
+      "tag": "0004_triggers",
+      "breakpoints": true
     }
   ]
 }

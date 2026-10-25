@@ -5,17 +5,28 @@ import type { HttpClient, HttpRequest, HttpResponse } from "@work-os/sdk/HostSer
 import { tryCatch, tryCatchAsync } from "@work-os/shared/tryCatch";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
-export const createHttpClient = (): HttpClient => ({
+export type HttpRewrite = {
+  readonly from: string;
+  readonly to: string;
+};
+
+export const createHttpClient = (rewrites: readonly HttpRewrite[]): HttpClient => ({
   send: async (request) => {
-    const response = await tryCatchAsync(() => fetch(request.url, toFetchInit(request)));
+    const url = rewriteUrl(request.url, rewrites);
+    const response = await tryCatchAsync(() => fetch(url, toFetchInit(request)));
     if (response instanceof WorkOsError) return new CapabilityError(`Request to ${request.url} failed: ${response.message}`);
 
     const text = await tryCatchAsync(() => response.text());
     if (text instanceof WorkOsError) return new CapabilityError(`Could not read the response from ${request.url}.`);
 
-    return { status: response.status, body: parseBody(text) } satisfies HttpResponse;
+    return { status: response.status, body: parseBody(text), headers: Object.fromEntries(response.headers.entries()) } satisfies HttpResponse;
   },
 });
+
+const rewriteUrl = (url: string, rewrites: readonly HttpRewrite[]): string => {
+  const rewrite = rewrites.find((candidate) => url.startsWith(candidate.from));
+  return rewrite === undefined ? url : `${rewrite.to}${url.slice(rewrite.from.length)}`;
+};
 
 const toFetchInit = (request: HttpRequest): RequestInit => {
   if (request.body === undefined) return { method: request.method, headers: request.headers };

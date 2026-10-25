@@ -1,7 +1,7 @@
 import type { FC } from "react";
 
 import { Card } from "../../ui/Card/Card.tsx";
-import { Field } from "../../ui/Field/Field.tsx";
+import { FieldGroup } from "../../ui/Field/FieldGroup.tsx";
 import { KeyValue } from "../../ui/KeyValue/KeyValue.tsx";
 import { SegmentedControl } from "../../ui/SegmentedControl/SegmentedControl.tsx";
 import { THEME_SEGMENTS } from "../settings.constants.ts";
@@ -28,9 +28,9 @@ export const GeneralSection: FC<GeneralSectionProps> = ({ workspaceId, workspace
           ]}
         />
       </Card>
-      <Field label="Appearance" hint="Kept on this device; the moon and sun in the top bar switch it too.">
+      <FieldGroup label="Appearance" hint="Kept on this device; the moon and sun in the top bar switch it too.">
         <SegmentedControl label="Appearance" segments={THEME_SEGMENTS} value={model.themeMode} onSelect={model.handleThemeSelect} />
-      </Field>
+      </FieldGroup>
     </SettingsSection>
   );
 };
