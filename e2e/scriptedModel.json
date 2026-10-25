@@ -175,7 +175,7 @@
                 "options": [
                   "notes.md",
                   "todo.md",
-                  "Something else — tell me what output and who consumes it"
+                  "Something else \u2014 tell me what output and who consumes it"
                 ]
               }
             }
@@ -532,6 +532,31 @@
               "name": "complete",
               "arguments": {
                 "summary": "Wrote release-notes and bound it to Demo only."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match": "Check the effort",
+      "responses": [
+        {
+          "toolCalls": [
+            {
+              "name": "ask_user",
+              "arguments": {
+                "question": "Shall I think harder?"
+              }
+            }
+          ]
+        },
+        {
+          "toolCalls": [
+            {
+              "name": "complete",
+              "arguments": {
+                "summary": "Thought harder."
               }
             }
           ]

@@ -6,7 +6,7 @@ import path from "path";
 import { GITHUB_STUB_PORT, RUN_TIMEOUT_MS } from "./e2e.constants.ts";
 import { showCalendarToday } from "./flows/calendarToday.ts";
 import { useCli } from "./flows/cli.ts";
-import { chooseModelAndEffort } from "./flows/composerSettings.ts";
+import { chooseModelAndEffort, recordEffortInUsage } from "./flows/composerSettings.ts";
 import { dictateAMessage } from "./flows/voiceInput.ts";
 import { addStandardSkillAndSchedule, editAgentAndSkills } from "./flows/definitions.ts";
 import { replyToEmail } from "./flows/emailReply.ts";
@@ -128,6 +128,8 @@ test("the Home agent proposes a run, and approving it starts the run", async () 
   }));
 
 test("the Home composer's model and effort apply to the conversation", async () => withSignedInPage(chooseModelAndEffort));
+
+test("an effort chosen on a run is recorded in its usage", async () => withSignedInPage(recordEffortInUsage));
 
 test("the composer's microphone dictates through the server's transcriber", async () => withSignedInPage(dictateAMessage));
 

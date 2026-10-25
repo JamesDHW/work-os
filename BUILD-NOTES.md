@@ -450,7 +450,8 @@ Work from `docs/plans/2026-10-25-phase-3.md`. Decisions are D71–D79.
 - **Shown:** `GET /home` and `GET /runs/{id}` carry `settings` (the latest choice, and the agent's own model and thinking level that "Agent's model (…)" and "Agent's effort (…)" name). The transcript has a new entry role, `setting`, rendered as chips where the change happened.
 - **Usage rows (D60)** gain `thinking_level` (migration 0008; null for phase 2 rows, tested against the fixture). Each call is recorded with the level in effect when it ran: after a change, what it set; before the first change, what that change replaced; with no change, the agent's current level. Text-model calls (summaries) record `off`, since `completeSimple` asks for no reasoning. The run's Usage tab has an Effort column.
 - **On a run page** the change applies to the run's next turns; the run's spec keeps the model and level it started with (D03), and the transcript chip shows when that stopped being true.
-- e2e: choosing High effort and the scripted model on Home leaves both chips and survives a reload.
+- e2e: choosing High effort and the scripted model on Home leaves both chips and survives a reload; choosing High on a run waiting for an answer, then answering, records `high` on the next call in the Usage tab.
+- The change is one pi-durable commit (`configure` and `appendEntry` together), not a submitted write: a write submitted while the run waits on a tool sits in the conversation's inbox until the turn ends, after the very call it should precede.
 
 ### §7.2 Speech (D78)
 
