@@ -27,6 +27,10 @@ export const describeObservation = (observation: Observation): string => {
       return text(observation, "host");
     case "egressMasked":
       return `${text(observation, "origin")} → ${text(observation, "host")}`;
+    case "autonomyChanged":
+      return `${orElse(text(observation, "from"), "?")} → ${orElse(text(observation, "to"), "?")}`;
+    case "methodDeviation":
+      return orElse(text(observation, "deviation"), JSON.stringify(observation.detail));
     default:
       return JSON.stringify(observation.detail);
   }
