@@ -49,13 +49,17 @@ export const useSignInScreen = (isSetUp: boolean, publicOrigin: string): SignInS
       await onSuccess();
     }
   };
-  const goHome = async (): Promise<void> => navigate({ to: "/" });
+  const [isNewAccount, setIsNewAccount] = useState(false);
+  const goHome = async (): Promise<void> => navigate({ to: isNewAccount ? "/setup" : "/" });
   const goToCreatePasskey = async (): Promise<void> => setStep("createPasskey");
 
   const submitSetup = async (event: FormEvent): Promise<void> => {
     event.preventDefault();
     const completeSetup = async () => describeFailure(await apiClient.POST("/api/setup", { body: { setupCode, displayName } }));
-    await runStep(completeSetup, goToCreatePasskey);
+    await runStep(completeSetup, async () => {
+      setIsNewAccount(true);
+      return goToCreatePasskey();
+    });
   };
 
   const submitSignInCode = async (event: FormEvent): Promise<void> => {

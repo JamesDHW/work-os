@@ -42,12 +42,11 @@ export const createAccount = async (page: Page): Promise<void> => {
   await page.getByLabel("Your name").fill("Ada");
   await page.getByRole("button", { name: "Create account" }).click();
   await page.getByRole("button", { name: "Later" }).click();
-  await expect(page.getByRole("heading", { name: "Home" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Set up work-os" })).toBeVisible();
 };
 
+/** On a page that shows the Machines section: the setup wizard's machine step or Settings → Machines. */
 export const pairMachine = async (page: Page, dataDirectory: string): Promise<void> => {
-  await openSection(page, "Settings");
-  await page.getByRole("navigation", { name: "Settings" }).getByRole("link", { name: "Machines" }).click();
   await page.getByRole("button", { name: "Pair a machine" }).click();
   const command = await page.getByText("work-os pair").textContent();
   const code = /pair \S+ (\S+)/u.exec(command ?? "")?.[1] ?? "";
@@ -57,13 +56,28 @@ export const pairMachine = async (page: Page, dataDirectory: string): Promise<vo
   await expect(page.getByText("Online", { exact: true })).toBeVisible({ timeout: 20_000 });
 };
 
+/** On a page with the Add a project button: the setup wizard's project step or Projects. */
 export const addProject = async (page: Page, projectPath: string): Promise<void> => {
-  await openSection(page, "Projects");
-  await page.getByRole("button", { name: "Add a project" }).click();
+  await page.getByRole("button", { name: "Add a project" }).last().click();
   await page.getByLabel("Folder").fill(projectPath);
   await page.getByLabel("Name", { exact: true }).fill("Demo");
   await page.getByRole("button", { name: "Add project" }).click();
-  await expect(page.getByRole("link", { name: "Demo" })).toBeVisible();
+  await expect(page.getByText(/Demo/u).first()).toBeVisible();
+};
+
+/** The setup wizard after a new account: the scripted model is there already, so it opens on the machine step. */
+export const setUpThroughWizard = async (page: Page, dataDirectory: string, projectPath: string): Promise<void> => {
+  const steps = page.getByRole("list", { name: "Setup steps" });
+  await expect(page.getByRole("region", { name: "Pair this machine" })).toBeVisible();
+  await pairMachine(page, dataDirectory);
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("region", { name: "Add a project" })).toBeVisible();
+  await addProject(page, projectPath);
+  await page.getByRole("button", { name: "Continue" }).click();
+  await expect(page.getByRole("region", { name: "Start with a standard" })).toBeVisible();
+  await expect(steps.getByRole("button", { name: "Add a project" })).toBeVisible();
+  await page.getByRole("button", { name: "Go to Home" }).click();
+  await expect(page.getByRole("heading", { name: "Home" })).toBeVisible();
 };
 
 export const startRun = async (page: Page, prompt: string): Promise<void> => {

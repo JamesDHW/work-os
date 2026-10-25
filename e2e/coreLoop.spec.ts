@@ -9,18 +9,17 @@ import {
   acceptReview,
   addGithubConnection,
   createTrigger,
-  addProject,
   createAccount,
   openSection,
-  pairMachine,
   readTranscript,
+  setUpThroughWizard,
   sharedPages,
   startedProcesses,
   startRun,
   withSignedInPage,
 } from "./workOsPage.ts";
 
-// The core loop through the browser: first-run setup, pairing a machine, adding a project, a run that changes a file,
+// The core loop through the browser: first-run setup through the wizard (pairing a machine, adding a project), a run that changes a file,
 // and accepting its review from the inbox. The server runs a scripted model; the runner uses the host driver.
 // Later tests in this file reuse the signed-in page, the paired machine and the project.
 
@@ -44,8 +43,7 @@ test("a run goes from start to accepted review through the web app", async ({ br
   await writeFile(path.join(projectPath, "README.md"), "# Demo\n");
 
   await createAccount(page);
-  await pairMachine(page, path.join(scratch, "runner"));
-  await addProject(page, projectPath);
+  await setUpThroughWizard(page, path.join(scratch, "runner"), projectPath);
   await startRun(page, "Write hello.txt");
   await expect(page.getByText("In review", { exact: true })).toBeVisible({ timeout: RUN_TIMEOUT_MS });
   await expect(page.getByText("hello.txt").first()).toBeVisible();

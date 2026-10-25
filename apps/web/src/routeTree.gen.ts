@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SetupIndexRouteImport } from './routes/setup/index'
 import { Route as SignInIndexRouteImport } from './routes/signIn/index'
 import { Route as WWorkspaceIdRouteRouteImport } from './routes/w/$workspaceId/route'
 import { Route as WWorkspaceIdIndexRouteImport } from './routes/w/$workspaceId/index'
@@ -18,6 +19,7 @@ import { Route as WWorkspaceIdInboxIndexRouteImport } from './routes/w/$workspac
 import { Route as WWorkspaceIdProjectsIndexRouteImport } from './routes/w/$workspaceId/projects/index'
 import { Route as WWorkspaceIdRunsIndexRouteImport } from './routes/w/$workspaceId/runs/index'
 import { Route as WWorkspaceIdSettingsIndexRouteImport } from './routes/w/$workspaceId/settings/index'
+import { Route as WWorkspaceIdSetupIndexRouteImport } from './routes/w/$workspaceId/setup/index'
 import { Route as WWorkspaceIdStandardsIndexRouteImport } from './routes/w/$workspaceId/standards/index'
 import { Route as WWorkspaceIdTriggersIndexRouteImport } from './routes/w/$workspaceId/triggers/index'
 import { Route as WWorkspaceIdInboxItemIdIndexRouteImport } from './routes/w/$workspaceId/inbox/$itemId/index'
@@ -35,6 +37,11 @@ import { Route as WWorkspaceIdStandardsStandardIdIndexRouteImport } from './rout
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SetupIndexRoute = SetupIndexRouteImport.update({
+  id: '/setup/',
+  path: '/setup/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignInIndexRoute = SignInIndexRouteImport.update({
@@ -80,6 +87,11 @@ const WWorkspaceIdSettingsIndexRoute =
     path: '/',
     getParentRoute: () => WWorkspaceIdSettingsRouteRoute,
   } as any)
+const WWorkspaceIdSetupIndexRoute = WWorkspaceIdSetupIndexRouteImport.update({
+  id: '/setup/',
+  path: '/setup/',
+  getParentRoute: () => WWorkspaceIdRouteRoute,
+} as any)
 const WWorkspaceIdStandardsIndexRoute =
   WWorkspaceIdStandardsIndexRouteImport.update({
     id: '/standards/',
@@ -162,6 +174,7 @@ const WWorkspaceIdStandardsStandardIdIndexRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/w/$workspaceId': typeof WWorkspaceIdRouteRouteWithChildren
+  '/setup/': typeof SetupIndexRoute
   '/signIn/': typeof SignInIndexRoute
   '/w/$workspaceId/settings': typeof WWorkspaceIdSettingsRouteRouteWithChildren
   '/w/$workspaceId/': typeof WWorkspaceIdIndexRoute
@@ -169,6 +182,7 @@ export interface FileRoutesByFullPath {
   '/w/$workspaceId/projects/': typeof WWorkspaceIdProjectsIndexRoute
   '/w/$workspaceId/runs/': typeof WWorkspaceIdRunsIndexRoute
   '/w/$workspaceId/settings/': typeof WWorkspaceIdSettingsIndexRoute
+  '/w/$workspaceId/setup/': typeof WWorkspaceIdSetupIndexRoute
   '/w/$workspaceId/standards/': typeof WWorkspaceIdStandardsIndexRoute
   '/w/$workspaceId/triggers/': typeof WWorkspaceIdTriggersIndexRoute
   '/w/$workspaceId/inbox/$itemId/': typeof WWorkspaceIdInboxItemIdIndexRoute
@@ -185,12 +199,14 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/setup': typeof SetupIndexRoute
   '/signIn': typeof SignInIndexRoute
   '/w/$workspaceId': typeof WWorkspaceIdIndexRoute
   '/w/$workspaceId/inbox': typeof WWorkspaceIdInboxIndexRoute
   '/w/$workspaceId/projects': typeof WWorkspaceIdProjectsIndexRoute
   '/w/$workspaceId/runs': typeof WWorkspaceIdRunsIndexRoute
   '/w/$workspaceId/settings': typeof WWorkspaceIdSettingsIndexRoute
+  '/w/$workspaceId/setup': typeof WWorkspaceIdSetupIndexRoute
   '/w/$workspaceId/standards': typeof WWorkspaceIdStandardsIndexRoute
   '/w/$workspaceId/triggers': typeof WWorkspaceIdTriggersIndexRoute
   '/w/$workspaceId/inbox/$itemId': typeof WWorkspaceIdInboxItemIdIndexRoute
@@ -209,6 +225,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/w/$workspaceId': typeof WWorkspaceIdRouteRouteWithChildren
+  '/setup/': typeof SetupIndexRoute
   '/signIn/': typeof SignInIndexRoute
   '/w/$workspaceId/settings': typeof WWorkspaceIdSettingsRouteRouteWithChildren
   '/w/$workspaceId/': typeof WWorkspaceIdIndexRoute
@@ -216,6 +233,7 @@ export interface FileRoutesById {
   '/w/$workspaceId/projects/': typeof WWorkspaceIdProjectsIndexRoute
   '/w/$workspaceId/runs/': typeof WWorkspaceIdRunsIndexRoute
   '/w/$workspaceId/settings/': typeof WWorkspaceIdSettingsIndexRoute
+  '/w/$workspaceId/setup/': typeof WWorkspaceIdSetupIndexRoute
   '/w/$workspaceId/standards/': typeof WWorkspaceIdStandardsIndexRoute
   '/w/$workspaceId/triggers/': typeof WWorkspaceIdTriggersIndexRoute
   '/w/$workspaceId/inbox/$itemId/': typeof WWorkspaceIdInboxItemIdIndexRoute
@@ -235,6 +253,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/w/$workspaceId'
+    | '/setup/'
     | '/signIn/'
     | '/w/$workspaceId/settings'
     | '/w/$workspaceId/'
@@ -242,6 +261,7 @@ export interface FileRouteTypes {
     | '/w/$workspaceId/projects/'
     | '/w/$workspaceId/runs/'
     | '/w/$workspaceId/settings/'
+    | '/w/$workspaceId/setup/'
     | '/w/$workspaceId/standards/'
     | '/w/$workspaceId/triggers/'
     | '/w/$workspaceId/inbox/$itemId/'
@@ -258,12 +278,14 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/setup'
     | '/signIn'
     | '/w/$workspaceId'
     | '/w/$workspaceId/inbox'
     | '/w/$workspaceId/projects'
     | '/w/$workspaceId/runs'
     | '/w/$workspaceId/settings'
+    | '/w/$workspaceId/setup'
     | '/w/$workspaceId/standards'
     | '/w/$workspaceId/triggers'
     | '/w/$workspaceId/inbox/$itemId'
@@ -281,6 +303,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/w/$workspaceId'
+    | '/setup/'
     | '/signIn/'
     | '/w/$workspaceId/settings'
     | '/w/$workspaceId/'
@@ -288,6 +311,7 @@ export interface FileRouteTypes {
     | '/w/$workspaceId/projects/'
     | '/w/$workspaceId/runs/'
     | '/w/$workspaceId/settings/'
+    | '/w/$workspaceId/setup/'
     | '/w/$workspaceId/standards/'
     | '/w/$workspaceId/triggers/'
     | '/w/$workspaceId/inbox/$itemId/'
@@ -306,6 +330,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   WWorkspaceIdRouteRoute: typeof WWorkspaceIdRouteRouteWithChildren
+  SetupIndexRoute: typeof SetupIndexRoute
   SignInIndexRoute: typeof SignInIndexRoute
 }
 
@@ -316,6 +341,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/setup/': {
+      id: '/setup/'
+      path: '/setup'
+      fullPath: '/setup/'
+      preLoaderRoute: typeof SetupIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/signIn/': {
@@ -373,6 +405,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/w/$workspaceId/settings/'
       preLoaderRoute: typeof WWorkspaceIdSettingsIndexRouteImport
       parentRoute: typeof WWorkspaceIdSettingsRouteRoute
+    }
+    '/w/$workspaceId/setup/': {
+      id: '/w/$workspaceId/setup/'
+      path: '/setup'
+      fullPath: '/w/$workspaceId/setup/'
+      preLoaderRoute: typeof WWorkspaceIdSetupIndexRouteImport
+      parentRoute: typeof WWorkspaceIdRouteRoute
     }
     '/w/$workspaceId/standards/': {
       id: '/w/$workspaceId/standards/'
@@ -508,6 +547,7 @@ interface WWorkspaceIdRouteRouteChildren {
   WWorkspaceIdInboxIndexRoute: typeof WWorkspaceIdInboxIndexRoute
   WWorkspaceIdProjectsIndexRoute: typeof WWorkspaceIdProjectsIndexRoute
   WWorkspaceIdRunsIndexRoute: typeof WWorkspaceIdRunsIndexRoute
+  WWorkspaceIdSetupIndexRoute: typeof WWorkspaceIdSetupIndexRoute
   WWorkspaceIdStandardsIndexRoute: typeof WWorkspaceIdStandardsIndexRoute
   WWorkspaceIdTriggersIndexRoute: typeof WWorkspaceIdTriggersIndexRoute
   WWorkspaceIdInboxItemIdIndexRoute: typeof WWorkspaceIdInboxItemIdIndexRoute
@@ -522,6 +562,7 @@ const WWorkspaceIdRouteRouteChildren: WWorkspaceIdRouteRouteChildren = {
   WWorkspaceIdInboxIndexRoute: WWorkspaceIdInboxIndexRoute,
   WWorkspaceIdProjectsIndexRoute: WWorkspaceIdProjectsIndexRoute,
   WWorkspaceIdRunsIndexRoute: WWorkspaceIdRunsIndexRoute,
+  WWorkspaceIdSetupIndexRoute: WWorkspaceIdSetupIndexRoute,
   WWorkspaceIdStandardsIndexRoute: WWorkspaceIdStandardsIndexRoute,
   WWorkspaceIdTriggersIndexRoute: WWorkspaceIdTriggersIndexRoute,
   WWorkspaceIdInboxItemIdIndexRoute: WWorkspaceIdInboxItemIdIndexRoute,
@@ -537,6 +578,7 @@ const WWorkspaceIdRouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   WWorkspaceIdRouteRoute: WWorkspaceIdRouteRouteWithChildren,
+  SetupIndexRoute: SetupIndexRoute,
   SignInIndexRoute: SignInIndexRoute,
 }
 export const routeTree = rootRouteImport

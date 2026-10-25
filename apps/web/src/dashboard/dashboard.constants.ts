@@ -19,3 +19,25 @@ export const SETUP_STEPS: readonly SetupStep[] = [
   { id: "project", label: "Add a project", hint: "Projects" },
   { id: "run", label: "Start a first run", hint: "Run the task standard on your project" },
 ];
+
+export type WizardStepId = "account" | SetupStepId;
+
+export const WIZARD_STEPS: readonly { readonly id: WizardStepId; readonly label: string; readonly description: string }[] = [
+  { id: "account", label: "Create your account", description: "Done: you are signed in." },
+  { id: "model", label: "Add a model", description: "Where runs get their model. Add a provider; saving it lists the models it serves." },
+  { id: "machine", label: "Pair this machine", description: "A machine runs the work-os runner; runs execute in containers there." },
+  { id: "project", label: "Add a project", description: "A folder on a paired machine. Runs work in it." },
+  { id: "run", label: "Start with a standard", description: "Each run follows a standard. Start one, or let a trigger start them for you." },
+];
+
+export const STARTER_STANDARDS: readonly { readonly id: string; readonly label: string }[] = [
+  { id: "task", label: "Do a task in the project folder" },
+  { id: "author-standard", label: "Write a standard of your own, through an interview" },
+];
+
+export const PR_REVIEW_TRIGGER = {
+  name: "Reply to PR review requests",
+  standardId: "respond-to-pr-review",
+  promptTemplate: "Respond to the review request: {{signal.title}} {{signal.url}}",
+  signalKind: "github.reviewRequested",
+} as const;

@@ -27,7 +27,7 @@ export const SetupChecklist: FC<SetupChecklistProps> = ({ workspaceId, models, r
       <SectionLabel
         count={SETUP_STEPS.length - doneSteps.size}
         action={
-          <Link to="/w/$workspaceId/settings/models" params={{ workspaceId }}>
+          <Link to="/w/$workspaceId/setup" params={{ workspaceId }}>
             Open setup
           </Link>
         }
