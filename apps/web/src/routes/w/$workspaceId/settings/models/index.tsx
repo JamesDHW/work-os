@@ -12,19 +12,24 @@ const ModelsRoute: FC = () => {
   const { workspaceId } = Route.useParams();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
-  return <ModelsSection workspaceId={workspaceId} providers={loaded.value.providers} models={loaded.value.models} defaultModel={loaded.value.defaultModel} />;
+  const { providers, models, tiers, providerUsage } = loaded.value;
+  return <ModelsSection workspaceId={workspaceId} providers={providers} models={models} tiers={tiers} providerUsage={providerUsage} />;
 };
 
 export const Route = createFileRoute("/w/$workspaceId/settings/models/")({
   loader: async ({ params }) => {
-    const [providers, models, defaultModel] = await Promise.all([
+    const path = { path: { workspaceId: params.workspaceId } };
+    const [providers, models, tiers, providerUsage] = await Promise.all([
       apiClient.GET("/api/models/providers"),
       apiClient.GET("/api/models"),
-      apiClient.GET("/api/w/{workspaceId}/models/default", { params: { path: { workspaceId: params.workspaceId } } }),
+      apiClient.GET("/api/w/{workspaceId}/models/tiers", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/usage/providers", { params: { ...path, query: { days: 30 } } }),
     ]);
     if (providers.data === undefined) return toFailure(providers);
     if (models.data === undefined) return toFailure(models);
-    return toReady({ providers: providers.data, models: models.data.models, defaultModel: defaultModel.data?.model ?? null });
+    if (tiers.data === undefined) return toFailure(tiers);
+    if (providerUsage.data === undefined) return toFailure(providerUsage);
+    return toReady({ providers: providers.data, models: models.data.models, tiers: tiers.data, providerUsage: providerUsage.data });
   },
   component: ModelsRoute,
 });

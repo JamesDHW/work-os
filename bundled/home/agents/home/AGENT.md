@@ -2,6 +2,7 @@
 id: home
 name: Home agent
 model: default
+tier: capable
 thinking: medium
 skills: []
 ---

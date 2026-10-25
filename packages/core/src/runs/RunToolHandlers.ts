@@ -4,6 +4,8 @@ import type { CapabilityId } from "@work-os/domain/identifiers/Identifiers";
 import type { CommandOutcome } from "@work-os/domain/runners/RunnerResult";
 import type { WorkOsError } from "@work-os/shared/WorkOsError";
 
+import type { RecordModelUsageInput } from "../usage/recordModelUsage.ts";
+
 export type AskUserInput = {
   readonly runId: RunId;
   readonly taskId: string;
@@ -57,4 +59,6 @@ export type RunToolHandlers = {
   readonly loadSkill: (input: LoadSkillInput) => Promise<string | WorkOsError>;
   readonly handleTurnSettled: (input: TurnSettledInput) => Promise<WorkOsError | undefined>;
   readonly reportRunActivity: (runId: RunId) => Promise<undefined>;
+  /** Every conversation's completed model calls, runs and Home alike (D60). */
+  readonly recordModelUsage: (input: RecordModelUsageInput) => Promise<undefined>;
 };

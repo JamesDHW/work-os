@@ -10,6 +10,7 @@ import { RelativeTime } from "../../ui/RelativeTime/RelativeTime.tsx";
 import { Table } from "../../ui/Table/Table.tsx";
 import { TableCell } from "../../ui/Table/TableCell.tsx";
 import { TableRow } from "../../ui/Table/TableRow.tsx";
+import { formatTokens } from "../../runs/formatTokens.ts";
 import { describeAcceptance } from "../describeAcceptance.ts";
 import { STANDARD_TABLE_COLUMNS } from "../standards.constants.ts";
 import { standardCell, standardDescribes, standardLink, standardsPage } from "./StandardsScreen.css.ts";
@@ -52,6 +53,7 @@ export const StandardsScreen: FC<StandardsScreenProps> = ({ standards, stats, wo
                 <TableCell kind="numeric">{standard.capabilities.length}</TableCell>
                 <TableCell kind="muted">{standardStats === undefined ? "Never" : <RelativeTime time={standardStats.lastRunAt} />}</TableCell>
                 <TableCell kind="numeric">{describeAcceptance(standardStats)}</TableCell>
+                <TableCell kind="numeric">{formatTokens(standardStats?.averageTokens ?? 0)}</TableCell>
               </TableRow>
             );
           })}

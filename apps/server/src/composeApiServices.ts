@@ -13,6 +13,7 @@ import { createListInbox } from "@work-os/core/inbox/listInbox";
 import { createDeleteModelProvider } from "@work-os/core/models/deleteModelProvider";
 import { createListModelProviders } from "@work-os/core/models/listModelProviders";
 import { createReadDefaultModel } from "@work-os/core/models/readDefaultModel";
+import { createReadModelTiers } from "@work-os/core/models/readModelTiers";
 import { createSaveModelProvider } from "@work-os/core/models/saveModelProvider";
 import { createSubscribeToPush } from "@work-os/core/notifications/subscribeToPush";
 import { createCreateProject } from "@work-os/core/projects/createProject";
@@ -94,6 +95,7 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
     },
     runs: { runStore: stores.runStore, ...runs },
     home: input.home,
+    usage: { usageStore: stores.usageStore },
     triggers: {
       ...input.triggers,
       triggerStore: stores.triggerStore,
@@ -109,6 +111,8 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
       listAvailableModels: context.modelCatalogue.catalogue.listAvailableModels,
       readDefaultModel: createReadDefaultModel({ workspacePackages: context.workspacePackages }),
       saveDefaultModel: context.workspacePackages.saveDefaultModel,
+      saveModelTier: context.workspacePackages.saveModelTier,
+      readModelTiers: createReadModelTiers({ workspacePackages: context.workspacePackages, modelCatalogue: context.modelCatalogue.catalogue }),
     },
     push: {
       publicKey: context.pushSender.publicKey,

@@ -23,3 +23,24 @@ export const PROVIDER_TABLE_COLUMNS = [
   { id: "credential", label: "Key" },
   { id: "actions", label: "" },
 ] as const;
+
+export const TIER_TABLE_COLUMNS = [
+  { id: "tier", label: "Tier" },
+  { id: "model", label: "Model" },
+  { id: "status", label: "" },
+  { id: "actions", label: "" },
+] as const;
+
+export const TIER_DESCRIPTIONS = {
+  fast: "Cheap, quick steps: project summaries, the daily brief.",
+  default: "Most runs. The other tiers use it until you set them.",
+  capable: "The Home agent and hard work.",
+} as const;
+
+export const PROVIDER_USAGE_COLUMNS = [
+  { id: "provider", label: "Provider" },
+  { id: "calls", label: "Calls" },
+  { id: "input", label: "Input" },
+  { id: "output", label: "Output" },
+  { id: "cost", label: "Estimated cost" },
+] as const;

@@ -3,6 +3,7 @@ import type { GrantStore } from "@work-os/core/capabilities/GrantStore";
 import type { HomeStore } from "@work-os/core/home/HomeStore";
 import type { SignalStore } from "@work-os/core/triggers/SignalStore";
 import type { TriggerStore } from "@work-os/core/triggers/TriggerStore";
+import type { UsageStore } from "@work-os/core/usage/UsageStore";
 import type { ConnectionStore } from "@work-os/core/connections/ConnectionStore";
 import type { PasskeyStore } from "@work-os/core/identity/PasskeyStore";
 import type { SessionStore } from "@work-os/core/identity/SessionStore";
@@ -22,6 +23,7 @@ import { createGrantStore } from "@work-os/db/capabilities/createGrantStore";
 import { createHomeStore } from "@work-os/db/home/createHomeStore";
 import { createSignalStore } from "@work-os/db/triggers/createSignalStore";
 import { createTriggerStore } from "@work-os/db/triggers/createTriggerStore";
+import { createUsageStore } from "@work-os/db/usage/createUsageStore";
 import { createConnectionStore } from "@work-os/db/connections/createConnectionStore";
 import { createPasskeyStore } from "@work-os/db/identity/createPasskeyStore";
 import { createSessionStore } from "@work-os/db/identity/createSessionStore";
@@ -55,6 +57,7 @@ export type Stores = {
   readonly homeStore: HomeStore;
   readonly triggerStore: TriggerStore;
   readonly signalStore: SignalStore;
+  readonly usageStore: UsageStore;
 };
 
 export const composeStores = (database: WorkOsDatabase): Stores => ({
@@ -76,4 +79,5 @@ export const composeStores = (database: WorkOsDatabase): Stores => ({
   homeStore: createHomeStore(database),
   triggerStore: createTriggerStore(database),
   signalStore: createSignalStore(database),
+  usageStore: createUsageStore(database),
 });

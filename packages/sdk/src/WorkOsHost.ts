@@ -62,6 +62,19 @@ export type WorkOsTriggerListing = {
   readonly lastFiredAt: string | null;
 };
 
+export type WorkOsUsageTotals = {
+  readonly calls: number;
+  readonly inputTokens: number;
+  readonly outputTokens: number;
+  readonly cost: number;
+};
+
+export type WorkOsUsage = {
+  readonly days: number;
+  readonly byProvider: readonly (WorkOsUsageTotals & { readonly provider: string })[];
+  readonly byStandard: readonly (WorkOsUsageTotals & { readonly standardId: string; readonly runCount: number })[];
+};
+
 /** Who is calling, for provenance (D57). */
 export type WorkOsCaller =
   | { readonly kind: "run"; readonly id: string }
@@ -82,4 +95,6 @@ export type WorkOsHost = {
   readonly createTrigger: (request: WorkOsTriggerRequest) => Promise<string | CapabilityError>;
   readonly updateTrigger: (triggerId: string, change: Partial<WorkOsTriggerRequest> & { readonly isEnabled?: boolean }) => Promise<string | CapabilityError>;
   readonly deleteTrigger: (triggerId: string) => Promise<string | CapabilityError>;
+  /** Model usage of the last `days` days, per provider and per standard (D60). */
+  readonly readUsage: (days: number) => Promise<WorkOsUsage | CapabilityError>;
 };

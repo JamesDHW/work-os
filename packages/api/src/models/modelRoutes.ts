@@ -1,6 +1,14 @@
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
 import { OkResponseSchema } from "@work-os/protocol/api/identity.schema";
-import { AvailableModelsResponseSchema, DefaultModelSchema, ModelProviderParamsSchema, ModelProviderSchema, SaveModelProviderRequestSchema } from "@work-os/protocol/api/models.schema";
+import {
+  AvailableModelsResponseSchema,
+  DefaultModelSchema,
+  ModelProviderParamsSchema,
+  ModelProviderSchema,
+  ModelTierParamsSchema,
+  ModelTierSettingSchema,
+  SaveModelProviderRequestSchema,
+} from "@work-os/protocol/api/models.schema";
 import { WorkspaceParamsSchema } from "@work-os/protocol/api/workspaces.schema";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -86,6 +94,31 @@ export const registerModelRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiServi
   app.openapi(saveDefaultModelRoute, async (context) => {
     const { model } = context.req.valid("json");
     const saved = await services.models.saveDefaultModel(context.get("workspace").id, model);
+    if (saved instanceof WorkOsError) return respondWithError(context, saved);
+    return context.json({ model }, 200);
+  });
+
+  const tiersRoute = createRoute({
+    method: "get",
+    path: "/api/w/{workspaceId}/models/tiers",
+    request: { params: WorkspaceParamsSchema },
+    responses: { 200: jsonResponse(z.array(ModelTierSettingSchema), "Each tier's model, and whether a provider serves it (D59)."), ...errorResponses },
+  });
+  app.openapi(tiersRoute, async (context) => {
+    const tiers = await services.models.readModelTiers(context.get("workspace").id);
+    if (tiers instanceof WorkOsError) return respondWithError(context, tiers);
+    return context.json([...tiers], 200);
+  });
+
+  const saveTierRoute = createRoute({
+    method: "put",
+    path: "/api/w/{workspaceId}/models/tiers/{tier}",
+    request: { params: WorkspaceParamsSchema.extend(ModelTierParamsSchema.shape), ...jsonBody(DefaultModelSchema) },
+    responses: { 200: jsonResponse(DefaultModelSchema, "The tier's model is saved in the workspace package."), ...errorResponses },
+  });
+  app.openapi(saveTierRoute, async (context) => {
+    const { model } = context.req.valid("json");
+    const saved = await services.models.saveModelTier(context.get("workspace").id, context.req.valid("param").tier, model);
     if (saved instanceof WorkOsError) return respondWithError(context, saved);
     return context.json({ model }, 200);
   });

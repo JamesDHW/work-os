@@ -10,6 +10,7 @@ import { TableCell } from "../../ui/Table/TableCell.tsx";
 import { TableRow } from "../../ui/Table/TableRow.tsx";
 import { describeRun } from "../describeRun.ts";
 import { describeTrigger } from "../describeTrigger.ts";
+import { formatTokens } from "../formatTokens.ts";
 import { isActiveRun } from "../isActiveRun.ts";
 import { runDuration } from "../runDuration.ts";
 import { RUN_TABLE_COLUMNS } from "../runs.constants.ts";
@@ -51,6 +52,7 @@ export const RunTable: FC<RunTableProps> = ({ workspaceId, runs, projects, empty
             <RelativeTime time={run.createdAt} />
           </TableCell>
           <TableCell kind="numeric">{runDuration(run, now)}</TableCell>
+          <TableCell kind="numeric">{formatTokens(run.totalTokens)}</TableCell>
         </TableRow>
       ))}
     </Table>

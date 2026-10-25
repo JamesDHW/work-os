@@ -2,7 +2,7 @@ import { HOME_AGENT_ID } from "@work-os/domain/home/home.constants";
 import { composeHomeInstructions } from "@work-os/domain/home/composeHomeInstructions";
 import type { HomeConversation } from "@work-os/domain/home/HomeConversation";
 import { isHomeCapability } from "@work-os/domain/home/isHomeCapability";
-import { resolveModelReference } from "@work-os/domain/agents/resolveModelReference";
+import { chooseRunModel } from "@work-os/domain/models/chooseRunModel";
 import type { UserId, WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -73,7 +73,7 @@ const startConversation = async (dependencies: SendHomeMessageDependencies, work
   if (aliases instanceof WorkOsError) return aliases;
   if (capabilities instanceof WorkOsError) return capabilities;
 
-  const model = resolveModelReference(agent.model, aliases);
+  const model = chooseRunModel(agent, null, aliases);
   if (model instanceof WorkOsError) return model;
 
   const homeCapabilities = capabilities.filter((capability) => isHomeCapability(capability.id));

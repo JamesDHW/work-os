@@ -33,3 +33,14 @@ export const ModelSummarySchema = z
 export const AvailableModelsResponseSchema = z.object({ models: z.array(ModelSummarySchema) }).meta({ id: "AvailableModelsResponse" });
 
 export const DefaultModelSchema = z.object({ model: z.string().min(3).max(200) }).meta({ id: "DefaultModel" });
+
+export const ModelTierSettingSchema = z
+  .object({
+    tier: z.enum(["fast", "default", "capable"]),
+    model: z.string().nullable(),
+    effectiveModel: z.string().nullable(),
+    isAvailable: z.boolean(),
+  })
+  .meta({ id: "ModelTierSetting" });
+
+export const ModelTierParamsSchema = z.object({ tier: z.enum(["fast", "default", "capable"]) });

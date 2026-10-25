@@ -13,18 +13,19 @@ type SaveDefaultModelOptions = {
   readonly workspaceDirectory: (workspaceId: WorkspaceId) => string;
 };
 
-// The default model is part of the workspace package (workos.yaml), so changing it in the app is a commit like any other edit.
-export const createSaveDefaultModel = (options: SaveDefaultModelOptions) => {
-  return async (workspaceId: WorkspaceId, model: string): Promise<WorkOsError | undefined> => {
+// Model aliases and tiers are part of the workspace package (workos.yaml), so changing one in the app is a commit like
+// any other edit.
+export const createSaveModelAlias = (options: SaveDefaultModelOptions) => {
+  return async (workspaceId: WorkspaceId, alias: string, model: string): Promise<WorkOsError | undefined> => {
     const directory = options.workspaceDirectory(workspaceId);
     const manifest = await readPackageManifest(directory);
     if (manifest instanceof WorkOsError) return manifest;
 
-    const updated = { ...manifest, models: { ...manifest.models, default: model } };
+    const updated = { ...manifest, models: { ...manifest.models, [alias]: model } };
     const written = await tryCatchAsync(() => writeFile(join(directory, MANIFEST_FILE), stringify(updated)));
     if (written instanceof WorkOsError) return written;
 
-    const committed = await commitAll(directory, `Set the default model to ${model}`);
+    const committed = await commitAll(directory, `Set the ${alias} model to ${model}`);
     return committed instanceof WorkOsError ? committed : undefined;
   };
 };

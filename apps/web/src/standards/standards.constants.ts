@@ -14,6 +14,8 @@ export const AUTONOMY_SEGMENTS = [
   { value: "trusted", label: "Trusted", explanation: "Reversible actions go ahead on their own; irreversible ones still ask." },
 ] as const;
 
+export const MODEL_TIERS = ["fast", "default", "capable"] as const;
+
 export const STANDARD_TABLE_COLUMNS = [
   { id: "standard", label: "Standard" },
   { id: "agent", label: "Agent" },
@@ -23,6 +25,7 @@ export const STANDARD_TABLE_COLUMNS = [
   { id: "capabilities", label: "Capabilities" },
   { id: "lastRun", label: "Last run" },
   { id: "runs", label: "Runs (accepted)" },
+  { id: "tokens", label: "Avg tokens / run" },
 ] as const;
 
 export const EDITOR_TABS = [

@@ -61,6 +61,15 @@ export const RUN_PANEL_TABS = [
   { id: "changes", label: "Changes" },
   { id: "capabilities", label: "Capabilities" },
   { id: "spec", label: "Spec" },
+  { id: "usage", label: "Usage" },
+] as const;
+
+export const USAGE_TABLE_COLUMNS = [
+  { id: "model", label: "Model" },
+  { id: "input", label: "In" },
+  { id: "output", label: "Out" },
+  { id: "cache", label: "Cache read" },
+  { id: "cost", label: "Cost" },
 ] as const;
 
 export type RunPanelTab = (typeof RUN_PANEL_TABS)[number]["id"];
@@ -78,6 +87,7 @@ export const RUN_TABLE_COLUMNS = [
   { id: "trigger", label: "Trigger" },
   { id: "started", label: "Started" },
   { id: "duration", label: "Duration" },
+  { id: "tokens", label: "Tokens" },
 ] as const;
 
 export const RUN_STATUS_FILTERS = [

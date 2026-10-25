@@ -1,6 +1,6 @@
 import type { FC } from "react";
 
-import type { Capability, Project, RunDetail } from "../../api/apiTypes.ts";
+import type { Capability, Project, RunDetail, RunUsage } from "../../api/apiTypes.ts";
 import { isActiveRun } from "../isActiveRun.ts";
 import { MessageBox } from "../MessageBox/MessageBox.tsx";
 import { RunHeader } from "../RunHeader/RunHeader.tsx";
@@ -14,9 +14,10 @@ export type RunScreenProps = {
   readonly detail: RunDetail;
   readonly capabilities: readonly Capability[];
   readonly projects: readonly Project[];
+  readonly usage: RunUsage;
 };
 
-export const RunScreen: FC<RunScreenProps> = ({ workspaceId, detail, capabilities, projects }) => {
+export const RunScreen: FC<RunScreenProps> = ({ workspaceId, detail, capabilities, projects, usage }) => {
   const { run } = detail;
   const model = useRunScreen(workspaceId, run.id);
   const isActive = isActiveRun(run);
@@ -30,7 +31,7 @@ export const RunScreen: FC<RunScreenProps> = ({ workspaceId, detail, capabilitie
           <Transcript entries={detail.transcript} streamingText={detail.streamingText} isWorking={run.state.status === "running"} />
           <MessageBox workspaceId={workspaceId} runId={run.id} isAgentWorking={run.state.status === "running"} isFinished={!isActive} />
         </div>
-        <RunSidePanel workspaceId={workspaceId} detail={detail} capabilities={capabilities} />
+        <RunSidePanel workspaceId={workspaceId} detail={detail} capabilities={capabilities} usage={usage} />
       </div>
     </div>
   );

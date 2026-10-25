@@ -72,6 +72,7 @@ describe("createCapabilityRegistry", () => {
       "workos.trigger.create",
       "workos.trigger.update",
       "workos.trigger.delete",
+      "workos.usage.read",
       "workos.standard.read",
       "workos.standard.save",
       "github.repository.read",

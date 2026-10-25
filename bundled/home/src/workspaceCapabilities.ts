@@ -77,3 +77,17 @@ export const listStandardsCapability = defineCapability({
     return standards instanceof CapabilityError ? standards : asJson(standards);
   },
 });
+
+export const readUsageCapability = defineCapability({
+  id: "workos.usage.read",
+  connectionKind: "",
+  description: "Model usage over the last days (default 30): calls, tokens and estimated cost per provider and per standard. Target: empty.",
+  effect: "read",
+  executionSite: "server",
+  editableFields: [],
+  argumentsSchema: z.object({ days: z.coerce.number().int().min(1).max(365).default(30) }),
+  execute: async (context) => {
+    const usage = await context.workos.readUsage(context.arguments.days);
+    return usage instanceof CapabilityError ? usage : asJson(usage);
+  },
+});

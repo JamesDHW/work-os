@@ -26,6 +26,7 @@ export const readAgent = async (agentDirectory: string, folderName: string): Pro
     id: toAgentId(frontmatter.id),
     name: frontmatter.name,
     model: frontmatter.model,
+    tier: frontmatter.tier,
     thinkingLevel: frontmatter.thinking,
     skills: frontmatter.skills,
     instructions: document.body,

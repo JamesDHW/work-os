@@ -12,6 +12,7 @@ import { createLoadSkill } from "@work-os/core/runs/loadSkill";
 import { createReportRunActivity } from "@work-os/core/runs/reportRunActivity";
 import { createRunChecks } from "@work-os/core/runs/runChecks";
 import type { RunToolHandlers } from "@work-os/core/runs/RunToolHandlers";
+import { createRecordModelUsage } from "@work-os/core/usage/recordModelUsage";
 
 import type { SharedOperations } from "./composeSharedOperations.ts";
 import type { ServerContext } from "./ServerContext.ts";
@@ -37,5 +38,6 @@ export const composeRunToolHandlers = (context: ServerContext, shared: SharedOpe
     loadSkill: createLoadSkill({ runStore: stores.runStore, workspacePackages: context.workspacePackages }),
     handleTurnSettled: createHandleTurnSettled({ runStore: stores.runStore, ...shared }),
     reportRunActivity: createReportRunActivity({ runStore: stores.runStore, eventBus }),
+    recordModelUsage: createRecordModelUsage({ ...stores, logger }),
   };
 };

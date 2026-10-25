@@ -9,7 +9,7 @@ import { toOpaqueJson } from "../http/toOpaqueJson.ts";
 export type RunSummaryBody = z.output<typeof RunSummarySchema>;
 export type RunDetailBody = z.output<typeof RunDetailSchema>;
 
-export const toRunSummaryBody = (run: Run): RunSummaryBody => ({
+export const toRunSummaryBody = (run: Run, totalTokens = 0): RunSummaryBody => ({
   id: run.id,
   projectId: run.projectId,
   standardId: run.standardId,
@@ -17,6 +17,7 @@ export const toRunSummaryBody = (run: Run): RunSummaryBody => ({
   trigger: run.spec.trigger ?? MANUAL_TRIGGER,
   state: run.state,
   summary: run.summary,
+  totalTokens,
   createdAt: run.createdAt,
   updatedAt: run.updatedAt,
 });

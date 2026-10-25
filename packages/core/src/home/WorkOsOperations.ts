@@ -7,6 +7,7 @@ import type { CreateTrigger } from "../triggers/createTrigger.ts";
 import type { DeleteTrigger } from "../triggers/deleteTrigger.ts";
 import type { ListTriggerViews } from "../triggers/listTriggerViews.ts";
 import type { UpdateTrigger } from "../triggers/updateTrigger.ts";
+import type { UsageStore } from "../usage/UsageStore.ts";
 
 /** What work-os's own capabilities (`workos.*`) may do. Bound late: runs can only start once the agent layer is open. */
 export type WorkOsOperations = {
@@ -15,6 +16,7 @@ export type WorkOsOperations = {
   readonly inboxStore: Pick<InboxStore, "listInboxItems">;
   readonly projectStore: Pick<ProjectStore, "listProjects">;
   readonly workspacePackages: Pick<WorkspacePackages, "listStandards">;
+  readonly usageStore: Pick<UsageStore, "totalsByProvider" | "totalsByStandard">;
   readonly triggers: {
     readonly listTriggerViews: ListTriggerViews;
     readonly createTrigger: CreateTrigger;

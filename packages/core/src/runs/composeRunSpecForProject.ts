@@ -1,5 +1,5 @@
 import type { ProjectId, RunId, StandardId, WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
-import { resolveModelReference } from "@work-os/domain/agents/resolveModelReference";
+import { chooseRunModel } from "@work-os/domain/models/chooseRunModel";
 import { composeRunSpec } from "@work-os/domain/runs/composeRunSpec";
 import type { RunSpec } from "@work-os/domain/runs/RunSpec";
 import type { RunTrigger } from "@work-os/domain/runs/RunTrigger";
@@ -46,7 +46,7 @@ export const createComposeRunSpecForProject = (dependencies: ComposeRunSpecForPr
     if (aliases instanceof WorkOsError) return aliases;
     if (packageRevision instanceof WorkOsError) return packageRevision;
 
-    const model = resolveModelReference(agent.model, aliases);
+    const model = chooseRunModel(agent, standard, aliases);
     if (model instanceof WorkOsError) return model;
 
     const governedStandard = input.autonomy === undefined ? standard : { ...standard, autonomy: input.autonomy };

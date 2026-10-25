@@ -12,7 +12,6 @@ export type ModelsSectionModel = {
   readonly name: string;
   readonly baseUrl: string;
   readonly apiKey: string;
-  readonly selectedDefault: string;
   readonly errorMessage: string | null;
   readonly isBusy: boolean;
   readonly needsUrl: boolean;
@@ -25,20 +24,17 @@ export type ModelsSectionModel = {
   readonly handleNameChange: (event: ChangeEvent<HTMLInputElement>) => void;
   readonly handleBaseUrlChange: (event: ChangeEvent<HTMLInputElement>) => void;
   readonly handleApiKeyChange: (event: ChangeEvent<HTMLInputElement>) => void;
-  readonly handleDefaultChange: (event: ChangeEvent<HTMLSelectElement>) => void;
   readonly handleSaveProviderClick: () => Promise<void>;
   readonly handleRemoveClick: (providerId: string) => () => Promise<void>;
-  readonly handleSaveDefaultClick: () => Promise<void>;
 };
 
-export const useModelsSection = (workspaceId: string, currentDefault: string): ModelsSectionModel => {
+export const useModelsSection = (): ModelsSectionModel => {
   const router = useRouter();
   const [kind, setKind] = useState<ModelProviderKind>("lmStudio");
   const [providerId, setProviderId] = useState("");
   const [name, setName] = useState("");
   const [baseUrl, setBaseUrl] = useState("");
   const [apiKey, setApiKey] = useState("");
-  const [selectedDefault, setSelectedDefault] = useState(currentDefault);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isBusy, setIsBusy] = useState(false);
   const needsUrl = kind !== "anthropic";
@@ -69,21 +65,12 @@ export const useModelsSection = (workspaceId: string, currentDefault: string): M
     await router.invalidate();
   };
 
-  const saveDefault = async (): Promise<void> => {
-    setIsBusy(true);
-    const result = await apiClient.PUT("/api/w/{workspaceId}/models/default", { params: { path: { workspaceId } }, body: { model: selectedDefault } });
-    setIsBusy(false);
-    setErrorMessage(describeFailure(result));
-    await router.invalidate();
-  };
-
   return {
     kind,
     providerId,
     name,
     baseUrl,
     apiKey,
-    selectedDefault,
     errorMessage,
     isBusy,
     needsUrl,
@@ -96,9 +83,7 @@ export const useModelsSection = (workspaceId: string, currentDefault: string): M
     handleNameChange: (event) => setName(event.target.value),
     handleBaseUrlChange: (event) => setBaseUrl(event.target.value),
     handleApiKeyChange: (event) => setApiKey(event.target.value),
-    handleDefaultChange: (event) => setSelectedDefault(event.target.value),
     handleSaveProviderClick: saveProvider,
     handleRemoveClick: (id) => async () => removeProvider(id),
-    handleSaveDefaultClick: saveDefault,
   };
 };

@@ -1,5 +1,5 @@
 import type { SaveStandardRequest, Standard } from "../api/apiTypes.ts";
-import { AUTONOMY_SEGMENTS, REVIEW_MODES } from "./standards.constants.ts";
+import { AUTONOMY_SEGMENTS, MODEL_TIERS, REVIEW_MODES } from "./standards.constants.ts";
 
 export type ReviewMode = Standard["review"];
 
@@ -15,6 +15,8 @@ export type StandardForm = {
   readonly checks: string;
   readonly review: ReviewMode;
   readonly autonomy: AutonomyLevel;
+  /** "" follows the agent's tier. */
+  readonly tier: string;
   readonly inputHint: string;
   readonly criteria: string;
   readonly method: string;
@@ -49,6 +51,7 @@ export const toStandardForm = (standard: Standard): StandardForm => ({
   checks: standard.checks.map((check) => `${check.name}: ${check.command}`).join("\n"),
   review: standard.review,
   autonomy: standard.autonomy,
+  tier: standard.tier ?? "",
   inputHint: standard.inputHint ?? "",
   criteria: standard.criteria,
   method: standard.method,
@@ -56,11 +59,13 @@ export const toStandardForm = (standard: Standard): StandardForm => ({
 
 export const toSaveStandardRequest = (id: string, form: StandardForm): SaveStandardRequest => {
   const inputHint = form.inputHint.trim();
-  const optionalFields = inputHint.length > 0 ? { inputHint } : {};
-  return { id, ...optionalFields, ...toRequiredFields(form) };
+  const tier = MODEL_TIERS.find((candidate) => candidate === form.tier);
+  const hintField = inputHint.length > 0 ? { inputHint } : {};
+  const tierField = tier === undefined ? {} : { tier };
+  return { id, ...hintField, ...tierField, ...toRequiredFields(form) };
 };
 
-const toRequiredFields = (form: StandardForm): Omit<SaveStandardRequest, "id" | "inputHint"> => ({
+const toRequiredFields = (form: StandardForm): Omit<SaveStandardRequest, "id" | "inputHint" | "tier"> => ({
   describes: form.describes.trim(),
   consumer: form.consumer.trim(),
   agentId: form.agentId,

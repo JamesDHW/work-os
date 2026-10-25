@@ -34,3 +34,6 @@ export type TriggerWhen = Schemas["TriggerWhen"];
 export type TriggerPreview = Schemas["TriggerPreview"];
 export type TriggerSource = Schemas["TriggerSource"];
 export type Signal = Schemas["Signal"];
+export type RunUsage = Schemas["RunUsage"];
+export type ProviderUsage = Schemas["ProviderUsage"];
+export type ModelTierSetting = Schemas["ModelTierSetting"];

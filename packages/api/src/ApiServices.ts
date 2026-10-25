@@ -22,6 +22,7 @@ import type { DeleteModelProvider } from "@work-os/core/models/deleteModelProvid
 import type { ListModelProviders } from "@work-os/core/models/listModelProviders";
 import type { ModelCatalogue } from "@work-os/core/models/ModelCatalogue";
 import type { ReadDefaultModel } from "@work-os/core/models/readDefaultModel";
+import type { ReadModelTiers } from "@work-os/core/models/readModelTiers";
 import type { SaveModelProvider } from "@work-os/core/models/saveModelProvider";
 import type { PushSubscriptionStore } from "@work-os/core/notifications/PushSubscriptionStore";
 import type { SubscribeToPush } from "@work-os/core/notifications/subscribeToPush";
@@ -52,6 +53,7 @@ import type { SignalStore } from "@work-os/core/triggers/SignalStore";
 import type { TriggerSourceRegistry } from "@work-os/core/triggers/TriggerSourceRegistry";
 import type { TriggerStore } from "@work-os/core/triggers/TriggerStore";
 import type { UpdateTrigger } from "@work-os/core/triggers/updateTrigger";
+import type { UsageStore } from "@work-os/core/usage/UsageStore";
 import type { SystemClock } from "@work-os/core/system/SystemClock";
 import type { RequireMembership } from "@work-os/core/workspaces/requireMembership";
 import type { WorkspaceStore } from "@work-os/core/workspaces/WorkspaceStore";
@@ -127,6 +129,9 @@ export type ApiServices = {
     readonly signalStore: Pick<SignalStore, "listSignals">;
     readonly triggerSourceRegistry: TriggerSourceRegistry;
   };
+  readonly usage: {
+    readonly usageStore: UsageStore;
+  };
   readonly home: {
     readonly sendHomeMessage: SendHomeMessage;
     readonly getHomeTranscript: GetHomeTranscript;
@@ -145,6 +150,8 @@ export type ApiServices = {
     readonly listAvailableModels: ModelCatalogue["listAvailableModels"];
     readonly readDefaultModel: ReadDefaultModel;
     readonly saveDefaultModel: WorkspacePackages["saveDefaultModel"];
+    readonly saveModelTier: WorkspacePackages["saveModelTier"];
+    readonly readModelTiers: ReadModelTiers;
   };
   readonly push: {
     readonly publicKey: string;

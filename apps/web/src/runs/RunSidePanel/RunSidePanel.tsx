@@ -1,6 +1,6 @@
 import type { FC } from "react";
 
-import type { Capability, RunDetail } from "../../api/apiTypes.ts";
+import type { Capability, RunDetail, RunUsage } from "../../api/apiTypes.ts";
 import { Chip } from "../../ui/Chip/Chip.tsx";
 import { KeyValue } from "../../ui/KeyValue/KeyValue.tsx";
 import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
@@ -9,6 +9,7 @@ import { Tabs } from "../../ui/Tabs/Tabs.tsx";
 import { AddCapability } from "../AddCapability/AddCapability.tsx";
 import { CapabilityCalls } from "../CapabilityCalls/CapabilityCalls.tsx";
 import { ChangedFiles } from "../ChangedFiles/ChangedFiles.tsx";
+import { RunUsagePanel } from "../RunUsagePanel/RunUsagePanel.tsx";
 import { describeSpec } from "../describeSpec.ts";
 import { isActiveRun } from "../isActiveRun.ts";
 import { RUN_PANEL_TABS, type RunPanelTab } from "../runs.constants.ts";
@@ -19,11 +20,12 @@ export type RunSidePanelProps = {
   readonly workspaceId: string;
   readonly detail: RunDetail;
   readonly capabilities: readonly Capability[];
+  readonly usage: RunUsage;
 };
 
-export const RunSidePanel: FC<RunSidePanelProps> = ({ workspaceId, detail, capabilities }) => {
+export const RunSidePanel: FC<RunSidePanelProps> = ({ workspaceId, detail, capabilities, usage }) => {
   const model = useRunSidePanel();
-  const tabs = RUN_PANEL_TABS.map((tab) => ({ ...tab, count: countFor(tab.id, detail) }));
+  const tabs = RUN_PANEL_TABS.map((tab) => ({ ...tab, count: countFor(tab.id, detail, usage) }));
   const availableCapabilities = capabilities.filter((capability) => !detail.capabilities.includes(capability.id));
 
   return (
@@ -32,7 +34,7 @@ export const RunSidePanel: FC<RunSidePanelProps> = ({ workspaceId, detail, capab
         <Tabs label="Run details" tabs={tabs} activeId={model.activeTab} onSelect={model.handleTabSelect} />
       </div>
       <div className={panelBody}>
-        <PanelContent tab={model.activeTab} workspaceId={workspaceId} detail={detail} availableCapabilities={availableCapabilities} />
+        <PanelContent tab={model.activeTab} workspaceId={workspaceId} detail={detail} availableCapabilities={availableCapabilities} usage={usage} />
       </div>
     </section>
   );
@@ -43,9 +45,10 @@ type PanelContentProps = {
   readonly workspaceId: string;
   readonly detail: RunDetail;
   readonly availableCapabilities: readonly Capability[];
+  readonly usage: RunUsage;
 };
 
-const PanelContent: FC<PanelContentProps> = ({ tab, workspaceId, detail, availableCapabilities }) => {
+const PanelContent: FC<PanelContentProps> = ({ tab, workspaceId, detail, availableCapabilities, usage }) => {
   switch (tab) {
     case "changes":
       return <ChangedFiles changedFiles={detail.changedFiles} diff={detail.diff} />;
@@ -67,12 +70,14 @@ const PanelContent: FC<PanelContentProps> = ({ tab, workspaceId, detail, availab
       );
     case "spec":
       return <KeyValue entries={describeSpec(detail.spec)} />;
+    case "usage":
+      return <RunUsagePanel usage={usage} />;
     default:
       return tab satisfies never;
   }
 };
 
-const countFor = (tabId: RunPanelTab, detail: RunDetail): number | undefined => {
+const countFor = (tabId: RunPanelTab, detail: RunDetail, usage: RunUsage): number | undefined => {
   switch (tabId) {
     case "changes":
       return detail.changedFiles.length;
@@ -80,6 +85,8 @@ const countFor = (tabId: RunPanelTab, detail: RunDetail): number | undefined => 
       return detail.capabilityCalls.length;
     case "spec":
       return undefined;
+    case "usage":
+      return usage.totals.calls;
     default:
       return tabId satisfies never;
   }

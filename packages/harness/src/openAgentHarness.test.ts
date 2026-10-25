@@ -40,6 +40,7 @@ const startScriptedRun = async (responses: readonly ScriptedResponse[], override
     loadSkill: async () => "skill",
     handleTurnSettled: async (input) => (settled.resolve(input), undefined),
     reportRunActivity: async () => undefined,
+    recordModelUsage: async () => undefined,
     ...overrides,
   };
   const { models } = createModelCatalogue({ extraProviders: [createScriptedProvider({ kind: "queue", responses })], environment: {} });
@@ -104,6 +105,7 @@ describe("openAgentHarness", () => {
       loadSkill: async () => "",
       handleTurnSettled: async () => undefined,
       reportRunActivity: async () => undefined,
+      recordModelUsage: async () => undefined,
     };
     const homeHandlers: HomeToolHandlers = { ...idleHomeHandlers, callHomeCapability: async (input) => (calls.push(input), "[]") };
     const { models } = createModelCatalogue({ extraProviders: [createScriptedProvider({ kind: "queue", responses })], environment: {} });

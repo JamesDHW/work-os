@@ -2,6 +2,7 @@ import type { CapabilityActor } from "@work-os/core/capabilities/CapabilityActor
 import type { WorkOsOperations } from "@work-os/core/home/WorkOsOperations";
 import { toStandardId } from "@work-os/domain/identifiers/Identifiers";
 import type { InboxItem } from "@work-os/domain/inbox/InboxItem";
+import type { UsageTotals } from "@work-os/domain/models/ModelCall";
 import type { Run } from "@work-os/domain/runs/Run";
 import { CapabilityError } from "@work-os/sdk/CapabilityError";
 import type { WorkOsCaller, WorkOsHost } from "@work-os/sdk/WorkOsHost";
@@ -9,6 +10,7 @@ import { WorkOsError } from "@work-os/shared/WorkOsError";
 
 import { createWorkOsTriggerHost } from "./createWorkOsTriggerHost.ts";
 import { resolveProject } from "./resolveProject.ts";
+import { DAY_MILLISECONDS } from "./extensions.constants.ts";
 
 export type WorkOsOperationsSource = () => WorkOsOperations | null;
 
@@ -74,6 +76,27 @@ export const createWorkOsHost = (source: WorkOsOperationsSource, actor: Capabili
     return standards.map((standard) => ({ id: standard.id, describes: standard.describes, autonomy: standard.autonomy }));
   },
   ...triggerHostFor(source, actor),
+  readUsage: async (days) => {
+    const operations = source();
+    if (operations === null) return notReady();
+
+    const since = new Date(Date.now() - days * DAY_MILLISECONDS).toISOString();
+    const [byProvider, byStandard] = await Promise.all([operations.usageStore.totalsByProvider(actor.workspaceId, since), operations.usageStore.totalsByStandard(actor.workspaceId)]);
+    if (byProvider instanceof WorkOsError) return toCapabilityError(byProvider);
+    if (byStandard instanceof WorkOsError) return toCapabilityError(byStandard);
+    return {
+      days,
+      byProvider: byProvider.map((entry) => ({ ...toUsageListing(entry), provider: entry.provider })),
+      byStandard: byStandard.map((entry) => ({ ...toUsageListing(entry), standardId: entry.standardId, runCount: entry.runCount })),
+    };
+  },
+});
+
+const toUsageListing = (entry: UsageTotals) => ({
+  calls: entry.calls,
+  inputTokens: entry.inputTokens,
+  outputTokens: entry.outputTokens,
+  cost: entry.cost,
 });
 
 // The trigger methods need the operations at call time, like the rest; until they exist every call says so.

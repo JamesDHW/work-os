@@ -11,6 +11,7 @@ const run = (id: string, overrides: Partial<RunSummary>): RunSummary => ({
   trigger: { kind: "manual" },
   state: { status: "running" },
   summary: null,
+  totalTokens: 0,
   createdAt: "2026-10-25T10:00:00.000Z",
   updatedAt: "2026-10-25T10:00:00.000Z",
   ...overrides,

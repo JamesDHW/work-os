@@ -12,7 +12,7 @@ import {
 } from "../common/identifiers.schema.ts";
 import { OpaqueJsonObjectSchema } from "../common/json.schema.ts";
 import { ThinkingLevelSchema } from "../package/agentFrontmatter.schema.ts";
-import { AutonomySchema, CheckSchema, ReviewPolicySchema } from "../package/standardFrontmatter.schema.ts";
+import { AutonomySchema, CheckSchema, ModelTierSchema, ReviewPolicySchema } from "../package/standardFrontmatter.schema.ts";
 
 export const StandardSchema = z
   .object({
@@ -26,6 +26,7 @@ export const StandardSchema = z
     checks: z.array(CheckSchema),
     review: ReviewPolicySchema,
     autonomy: AutonomySchema.meta({ id: "Autonomy" }),
+    tier: ModelTierSchema.meta({ id: "ModelTier" }).optional(),
     inputHint: z.string().optional(),
     criteria: z.string(),
     method: z.string(),
@@ -39,6 +40,7 @@ export const AgentPresetSchema = z
     id: AgentIdSchema,
     name: z.string(),
     model: z.string(),
+    tier: ModelTierSchema.optional(),
     thinkingLevel: ThinkingLevelSchema,
     skills: z.array(z.string()),
     instructions: z.string(),
@@ -63,7 +65,7 @@ export const CapabilitySchema = z
 export const StandardParamsSchema = z.object({ standardId: StandardIdSchema });
 
 export const StandardStatsSchema = z
-  .object({ standardId: StandardIdSchema, runCount: z.number().int(), acceptedCount: z.number().int(), lastRunAt: z.string() })
+  .object({ standardId: StandardIdSchema, runCount: z.number().int(), acceptedCount: z.number().int(), lastRunAt: z.string(), averageTokens: z.number().int() })
   .meta({ id: "StandardStats" });
 
 export const StandardSettingsSchema = z.object({ criteriaLineBudget: z.number().int() }).meta({ id: "StandardSettings" });

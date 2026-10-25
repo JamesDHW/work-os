@@ -37,10 +37,43 @@ export const RunSummarySchema = z
     trigger: RunTriggerSchema,
     state: RunStateSchema,
     summary: z.string().nullable(),
+    /** Input and output tokens of every model call so far (D60); 0 in single-run responses, which do not count them. */
+    totalTokens: z.number().int(),
     createdAt: z.string(),
     updatedAt: z.string(),
   })
   .meta({ id: "RunSummary" });
+
+export const UsageTotalsSchema = z
+  .object({
+    calls: z.number().int(),
+    inputTokens: z.number().int(),
+    outputTokens: z.number().int(),
+    cacheReadTokens: z.number().int(),
+    cacheWriteTokens: z.number().int(),
+    cost: z.number(),
+  })
+  .meta({ id: "UsageTotals" });
+
+export const ModelCallSchema = z
+  .object({
+    id: z.string(),
+    provider: z.string(),
+    model: z.string(),
+    inputTokens: z.number().int(),
+    outputTokens: z.number().int(),
+    cacheReadTokens: z.number().int(),
+    cacheWriteTokens: z.number().int(),
+    cost: z.number(),
+    calledAt: z.string(),
+  })
+  .meta({ id: "ModelCall" });
+
+export const RunUsageSchema = z.object({ calls: z.array(ModelCallSchema), totals: UsageTotalsSchema }).meta({ id: "RunUsage" });
+
+export const ProviderUsageSchema = UsageTotalsSchema.extend({ provider: z.string() }).meta({ id: "ProviderUsage" });
+
+export const UsageQuerySchema = z.object({ days: z.coerce.number().int().min(1).max(365).default(30) });
 
 export const TranscriptEntrySchema = z
   .object({

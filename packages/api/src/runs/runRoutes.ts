@@ -28,9 +28,11 @@ export const registerRunRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiService
     responses: { 200: jsonResponse(z.array(RunSummarySchema), "Recent runs, newest first."), ...errorResponses },
   });
   app.openapi(listRoute, async (context) => {
-    const runs = await services.runs.runStore.listRuns(context.get("workspace").id, context.req.valid("query"));
+    const workspaceId = context.get("workspace").id;
+    const [runs, usage] = await Promise.all([services.runs.runStore.listRuns(workspaceId, context.req.valid("query")), services.usage.usageStore.totalsByRun(workspaceId)]);
     if (runs instanceof WorkOsError) return respondWithError(context, runs);
-    return context.json(runs.map(toRunSummaryBody), 200);
+    const tokens = new Map(usage instanceof WorkOsError ? [] : usage.map((entry) => [entry.runId, entry.inputTokens + entry.outputTokens]));
+    return context.json(runs.map((run) => toRunSummaryBody(run, tokens.get(run.id) ?? 0)), 200);
   });
 
   const startRoute = createRoute({

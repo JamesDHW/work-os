@@ -13,7 +13,7 @@ import { resolvePackageChain } from "./manifest/resolvePackageChain.ts";
 import { readSkill } from "./skills/readSkill.ts";
 import { readStandard } from "./standards/readStandard.ts";
 import { createEnsurePackage } from "./workspace/ensurePackage.ts";
-import { createSaveDefaultModel } from "./workspace/saveDefaultModel.ts";
+import { createSaveModelAlias } from "./workspace/saveDefaultModel.ts";
 import { createSaveStandardFiles } from "./workspace/saveStandardFiles.ts";
 
 export type WorkspacePackagesOptions = {
@@ -26,6 +26,7 @@ export type WorkspacePackagesOptions = {
 
 export const createWorkspacePackages = (options: WorkspacePackagesOptions): WorkspacePackages => {
   const workspaceDirectory = (workspaceId: WorkspaceId): string => join(options.workspacesDirectory, workspaceId);
+  const saveModelAlias = createSaveModelAlias({ workspaceDirectory });
   const chainFor = (workspaceId: WorkspaceId) =>
     resolvePackageChain({ workspaceDirectory: workspaceDirectory(workspaceId), bundledDirectory: options.bundledDirectory });
 
@@ -57,7 +58,8 @@ export const createWorkspacePackages = (options: WorkspacePackagesOptions): Work
       if (chain instanceof WorkOsError) return chain;
       return readModelAliases(chain);
     },
-    saveDefaultModel: createSaveDefaultModel({ workspaceDirectory }),
+    saveDefaultModel: async (workspaceId, model) => saveModelAlias(workspaceId, "default", model),
+    saveModelTier: async (workspaceId, tier, model) => saveModelAlias(workspaceId, tier, model),
     readStandardSettings: async (workspaceId) => {
       const chain = await chainFor(workspaceId);
       if (chain instanceof WorkOsError) return chain;

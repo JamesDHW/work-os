@@ -11,7 +11,7 @@ import { TextInput } from "../../ui/Field/TextInput.tsx";
 import { Icon } from "../../ui/Icon/Icon.tsx";
 import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
 import { SegmentedControl } from "../../ui/SegmentedControl/SegmentedControl.tsx";
-import { AUTONOMY_SEGMENTS, REVIEW_MODE_LABELS, REVIEW_MODES } from "../standards.constants.ts";
+import { AUTONOMY_SEGMENTS, MODEL_TIERS, REVIEW_MODE_LABELS, REVIEW_MODES } from "../standards.constants.ts";
 import { autonomyExplanation, capabilityRow } from "./StandardEditor.css.ts";
 import type { StandardEditorModel } from "./StandardEditor.hook.ts";
 
@@ -58,6 +58,16 @@ export const StandardSettingsForm: FC<StandardSettingsFormProps> = ({ model, age
         </Field>
         <Field label="Skills" hint="Comma separated skill ids.">
           <TextInput value={form.skills} onChange={model.handleTextChange("skills")} />
+        </Field>
+        <Field label="Model tier" hint="Fast, default or capable; Settings → Models says which model each is.">
+          <SelectInput value={form.tier} onChange={model.handleTextChange("tier")}>
+            <option value="">The agent's tier</option>
+            {MODEL_TIERS.map((tier) => (
+              <option key={tier} value={tier}>
+                {tier}
+              </option>
+            ))}
+          </SelectInput>
         </Field>
         <Field label="Review">
           <SelectInput value={form.review} onChange={model.handleReviewChange}>

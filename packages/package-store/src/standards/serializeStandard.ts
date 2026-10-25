@@ -18,6 +18,7 @@ export const serializeStandard = (standard: Standard): StandardFiles => {
     checks: standard.checks,
     review: standard.review,
     autonomy: standard.autonomy,
+    ...(standard.tier === undefined ? {} : { tier: standard.tier }),
     ...(standard.inputHint === undefined ? {} : { input: standard.inputHint }),
   };
   return {

@@ -8,6 +8,7 @@ export const AgentFrontmatterSchema = z.object({
   id: AgentIdSchema,
   name: z.string().min(1),
   model: z.string().min(1).default("default"),
+  tier: z.enum(["fast", "default", "capable"]).optional(),
   thinking: ThinkingLevelSchema.default("medium"),
   skills: z.array(z.string().min(1)).default([]),
 });

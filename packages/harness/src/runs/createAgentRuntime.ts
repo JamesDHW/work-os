@@ -12,10 +12,12 @@ import { WorkOsError } from "@work-os/shared/WorkOsError";
 import { createConversationWatchers } from "./conversationWatchers.state.ts";
 import { findSettledAnswer } from "./findSettledAnswer.ts";
 import { HomeLinkDoc } from "./HomeLinkDoc.ts";
+import { readHomeWorkspaceId } from "./readHomeWorkspaceId.ts";
 import { readRunId } from "./readRunId.ts";
 import { readStreamingText } from "./readStreamingText.ts";
 import { RunLinkDoc } from "./RunLinkDoc.ts";
 import { toConversationId } from "./toConversationId.ts";
+import { toModelCalls } from "./toModelCalls.ts";
 import { toTranscript } from "./toTranscript.ts";
 
 export type AgentRuntimeOptions = {
@@ -46,7 +48,9 @@ export const createAgentRuntime = (options: AgentRuntimeOptions): ClosableAgentR
     const settled = await tryCatchAsync(async () => {
       await conversation.waitForIdle(BACKGROUND_CONTEXT);
       const runId = await readRunId(harness, conversation.id, BACKGROUND_CONTEXT);
+      const homeWorkspaceId = await readHomeWorkspaceId(harness, conversation.id, BACKGROUND_CONTEXT);
       const view = await conversation.context(BACKGROUND_CONTEXT);
+      await handlers.recordModelUsage({ conversationId: String(conversation.id), runId, workspaceId: homeWorkspaceId, calls: toModelCalls(view.entries) });
       return { runId, answer: findSettledAnswer(view.messages) };
     });
     if (settled instanceof WorkOsError) {
