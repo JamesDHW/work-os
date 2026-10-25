@@ -28,5 +28,7 @@ export const readEnvironment = async (environmentDirectory: string, folderName: 
     egress: devcontainer.customizations?.workos?.egress ?? [],
     secretFiles: devcontainer.customizations?.workos?.secretFiles ?? DEFAULT_SECRET_FILES,
     inspectTls: devcontainer.customizations?.workos?.inspectTls ?? false,
+    groups: devcontainer.customizations?.workos?.groups ?? {},
+    tests: devcontainer.customizations?.workos?.tests ?? [],
   };
 };

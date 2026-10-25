@@ -1,5 +1,6 @@
 import type { AgentPreset } from "../agents/AgentPreset.ts";
 import type { ModelReference } from "../agents/ModelReference.ts";
+import type { HostGroups } from "../egress/HostGroups.ts";
 import type { EnvironmentDefinition } from "../environments/EnvironmentDefinition.ts";
 import type { PackageVersion } from "../packages/PackageSummary.ts";
 import type { RunId } from "../identifiers/Identifiers.ts";
@@ -25,11 +26,12 @@ export type RunSpecIngredients = {
   readonly packages: readonly PackageVersion[];
   /** The project's binding of the standard (D73), or null when the project does not bind it. */
   readonly binding: StandardBinding | null;
+  readonly hostGroups: HostGroups;
 };
 
 export const composeRunSpec = (ingredients: RunSpecIngredients): RunSpec => {
   const { standard, agent, environment, project } = ingredients;
-  const settings = resolveRunSettings(standard, environment, ingredients.binding);
+  const settings = resolveRunSettings({ standard, environment, binding: ingredients.binding, hostGroups: ingredients.hostGroups });
 
   return {
     runId: ingredients.runId,

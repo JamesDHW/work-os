@@ -20,11 +20,12 @@ const standard: Standard = {
   method: "1. Branch.",
 };
 
-const environment: EnvironmentDefinition = { id: toEnvironmentId("default"), devcontainer: {}, egress: ["registry.npmjs.org", "github.com"], secretFiles: [], inspectTls: false };
+const environment: EnvironmentDefinition = { id: toEnvironmentId("default"), devcontainer: {}, egress: ["registry.npmjs.org", "github.com"], secretFiles: [], inspectTls: false, groups: {}, tests: [] };
+const hostGroups = { "node-registries": ["registry.npmjs.org", "registry.yarnpkg.com"] };
 
 describe("resolveRunSettings", () => {
   it("runs an unbound standard as written", () => {
-    const settings = resolveRunSettings(standard, environment, null);
+    const settings = resolveRunSettings({ standard, environment, binding: null, hostGroups });
 
     expect(settings.checks).toEqual(standard.checks);
     expect(settings.criteria).toBe("- Small diffs.");
@@ -41,17 +42,18 @@ describe("resolveRunSettings", () => {
       criteria: "- Update the changelog.",
     };
 
-    const settings = resolveRunSettings(standard, environment, binding);
+    const settings = resolveRunSettings({ standard, environment, binding, hostGroups });
 
     expect(settings.checks).toEqual([{ name: "pnpm test", command: "pnpm test" }]);
     expect(settings.criteria).toBe("- Small diffs.\n\nIn this project:\n- Update the changelog.");
-    expect(settings.egress).toEqual(["github.com", "group:node-registries", "registry.npmjs.org"]);
+    expect(settings.egress).toEqual(["github.com", "registry.npmjs.org", "registry.yarnpkg.com"]);
     expect(settings.resolution).toEqual({
       isBound: true,
       checks: "binding",
       environment: "binding",
       criteria: "standardAndBinding",
       egress: { "github.com": "environment", "registry.npmjs.org": "environment", "group:node-registries": "binding" },
+      unknownGroups: [],
     });
   });
 });

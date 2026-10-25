@@ -5,6 +5,7 @@ import type { ApiEnv } from "./ApiEnv.ts";
 import type { ApiServices } from "./ApiServices.ts";
 import { registerCatalogueRoutes } from "./catalogue/catalogueRoutes.ts";
 import { registerDefinitionRoutes } from "./catalogue/definitionRoutes.ts";
+import { registerNetworkRoutes } from "./catalogue/networkRoutes.ts";
 import { registerPackageRoutes } from "./catalogue/packageRoutes.ts";
 import { registerStandardInsightRoutes } from "./catalogue/standardInsightRoutes.ts";
 import { registerConnectionRoutes } from "./connections/connectionRoutes.ts";
@@ -51,6 +52,7 @@ export const createApiApp = (services: ApiServices, upgradeWebSocket: UpgradeWeb
   registerStandardInsightRoutes(app, services);
   registerDefinitionRoutes(app, services);
   registerPackageRoutes(app, services);
+  registerNetworkRoutes(app, services);
   registerConnectionRoutes(app, services);
   registerRunRoutes(app, services);
   registerHomeRoutes(app, services);

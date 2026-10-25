@@ -12,6 +12,7 @@ import { createSignInForDevelopment } from "@work-os/core/identity/signInForDeve
 import { createSignInWithCode } from "@work-os/core/identity/signInWithCode";
 import { createSignInWithPasskey } from "@work-os/core/identity/signInWithPasskey";
 import { createSignOut } from "@work-os/core/identity/signOut";
+import { createListEnvironmentRequests } from "@work-os/core/egress/listEnvironmentRequests";
 import { createDismissInboxItem } from "@work-os/core/inbox/dismissInboxItem";
 import { createListInbox } from "@work-os/core/inbox/listInbox";
 import { createReadItemRuns } from "@work-os/core/inbox/readItemRuns";
@@ -110,6 +111,7 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
       workspacePackages: context.workspacePackages,
       capabilityRegistry: context.capabilityRegistry,
       saveStandard: createSaveStandard({ workspacePackages: context.workspacePackages, recordObservation: shared.recordObservation, eventBus }),
+      listEnvironmentRequests: createListEnvironmentRequests({ ...stores }),
     },
     connections: {
       connectionStore: stores.connectionStore,

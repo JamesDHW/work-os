@@ -53,8 +53,11 @@ export const registerDefinitionRoutes = (app: OpenAPIHono<ApiEnv>, services: Api
     const devcontainer = toJsonObject(context.req.valid("json").devcontainer);
     if (devcontainer === null) return respondWithError(context, new InvalidRequestError("devcontainer must be a JSON object."));
 
-    const saved = await packages.saveEnvironment(context.get("workspace").id, context.req.valid("param").environmentId, devcontainer);
+    const workspaceId = context.get("workspace").id;
+    const saved = await packages.saveEnvironment(workspaceId, context.req.valid("param").environmentId, devcontainer);
     if (saved instanceof WorkOsError) return respondWithError(context, saved);
-    return context.json(toEnvironmentBody(saved), 200);
+    const hostGroups = await packages.readHostGroups(workspaceId);
+    if (hostGroups instanceof WorkOsError) return respondWithError(context, hostGroups);
+    return context.json(toEnvironmentBody(saved, hostGroups), 200);
   });
 };

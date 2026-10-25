@@ -1,6 +1,7 @@
 import type { JsonObject } from "@work-os/domain/json/Json";
 import type { StandardChange } from "@work-os/domain/standards/StandardChange";
 import type { AgentPreset } from "@work-os/domain/agents/AgentPreset";
+import type { HostGroups } from "@work-os/domain/egress/HostGroups";
 import type { EnvironmentDefinition } from "@work-os/domain/environments/EnvironmentDefinition";
 import type { AgentId, EnvironmentId, StandardId, WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import type { ModelTier } from "@work-os/domain/models/ModelTier";
@@ -35,6 +36,8 @@ export type WorkspacePackages = {
   readonly saveAgent: (workspaceId: WorkspaceId, agent: AgentPreset) => Promise<AgentPreset | WorkOsError>;
   readonly saveEnvironment: (workspaceId: WorkspaceId, environmentId: EnvironmentId, devcontainer: JsonObject) => Promise<EnvironmentDefinition | WorkOsError>;
   readonly readModelAliases: (workspaceId: WorkspaceId) => Promise<ModelAliases | WorkOsError>;
+  /** `network.groups` across the chain (D77); an environment's own groups are on its definition. */
+  readonly readHostGroups: (workspaceId: WorkspaceId) => Promise<HostGroups | WorkOsError>;
   readonly saveDefaultModel: (workspaceId: WorkspaceId, model: string) => Promise<WorkOsError | undefined>;
   readonly saveModelTier: (workspaceId: WorkspaceId, tier: ModelTier, model: string) => Promise<WorkOsError | undefined>;
   readonly readStandardSettings: (workspaceId: WorkspaceId) => Promise<StandardSettings | WorkOsError>;

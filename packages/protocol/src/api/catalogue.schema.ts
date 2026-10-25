@@ -47,9 +47,38 @@ export const AgentPresetSchema = z
   })
   .meta({ id: "AgentPreset" }) satisfies z.ZodType<AgentPreset>;
 
+const PolicyTestSchema = z.object({ host: z.string(), expect: z.enum(["allow", "block"]) });
+
 export const EnvironmentSchema = z
-  .object({ id: EnvironmentIdSchema, devcontainer: OpaqueJsonObjectSchema, egress: z.array(z.string()), secretFiles: z.array(z.string()), inspectTls: z.boolean() })
+  .object({
+    id: EnvironmentIdSchema,
+    devcontainer: OpaqueJsonObjectSchema,
+    egress: z.array(z.string()),
+    secretFiles: z.array(z.string()),
+    inspectTls: z.boolean(),
+    /** D77: the environment's own host groups. */
+    groups: z.record(z.string(), z.array(z.string())),
+    tests: z.array(PolicyTestSchema),
+    /** The allowlist with every group expanded (the workspace's groups, then the environment's). */
+    allowedHosts: z.array(z.string()),
+    unknownGroups: z.array(z.string()),
+    testResults: z.array(PolicyTestSchema.extend({ actual: z.enum(["allow", "block"]), isPassing: z.boolean() })),
+  })
   .meta({ id: "Environment" });
+
+export const HostGroupsSchema = z.record(z.string(), z.array(z.string())).meta({ id: "HostGroups" });
+
+/** What the egress gateway reported for an environment's runs (D77), one row per host and outcome. */
+export const EnvironmentRequestSchema = z
+  .object({
+    host: z.string(),
+    outcome: z.enum(["blocked", "masked"]),
+    count: z.number().int(),
+    lastAt: z.string(),
+    lastRunId: z.string(),
+    standardId: z.string().nullable(),
+  })
+  .meta({ id: "EnvironmentRequest" });
 
 export const CapabilitySchema = z
   .object({

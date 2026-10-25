@@ -79,9 +79,11 @@ export const registerCatalogueRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiS
     responses: { 200: jsonResponse(z.array(EnvironmentSchema), "Environment definitions."), ...errorResponses },
   });
   app.openapi(listEnvironmentsRoute, async (context) => {
-    const environments = await packages.listEnvironments(context.get("workspace").id);
+    const workspaceId = context.get("workspace").id;
+    const [environments, hostGroups] = await Promise.all([packages.listEnvironments(workspaceId), packages.readHostGroups(workspaceId)]);
     if (environments instanceof WorkOsError) return respondWithError(context, environments);
-    return context.json(environments.map(toEnvironmentBody), 200);
+    if (hostGroups instanceof WorkOsError) return respondWithError(context, hostGroups);
+    return context.json(environments.map((environment) => toEnvironmentBody(environment, hostGroups)), 200);
   });
 
   const listCapabilitiesRoute = createRoute({

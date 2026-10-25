@@ -22,7 +22,7 @@ export const bindAndRunWithTheBinding = async (page: Page): Promise<void> => {
   await expect(page.getByLabel("PROJECT.md")).toHaveValue(/- id: task\n\s+checks:\n\s+- test -f README\.md/u);
 
   await startRun(page, "Write hello.txt");
-  await expect(page.getByText("In review", { exact: true })).toBeVisible({ timeout: RUN_TIMEOUT_MS });
+  await expect(page.getByText("In review", { exact: true }).first()).toBeVisible({ timeout: RUN_TIMEOUT_MS });
   await page.getByRole("tab", { name: "Spec" }).click();
   await expect(page.getByText("Bound by the project: checks from the binding, environment from the project")).toBeVisible();
   await expect(page.getByText("test -f README.md: test -f README.md")).toBeVisible();

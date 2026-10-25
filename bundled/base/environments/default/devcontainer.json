@@ -3,7 +3,10 @@
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "customizations": {
     "workos": {
-      "egress": []
+      "egress": [],
+      "tests": [
+        { "host": "example.com", "expect": "block" }
+      ]
     }
   }
 }

@@ -10,6 +10,7 @@ import { AGENTS_FOLDER, ENVIRONMENTS_FOLDER, SKILLS_FOLDER, STANDARDS_FOLDER } f
 import { runGit } from "./git/runGit.ts";
 import { listFromChain, readFromChain, type EntryReader } from "./manifest/chainLookup.ts";
 import { readModelAliases } from "./manifest/readModelAliases.ts";
+import { readHostGroups } from "./manifest/readHostGroups.ts";
 import { resolvePackageChain } from "./manifest/resolvePackageChain.ts";
 import { readSkill } from "./skills/readSkill.ts";
 import { readStandard } from "./standards/readStandard.ts";
@@ -66,6 +67,11 @@ export const createWorkspacePackages = (options: WorkspacePackagesOptions): Work
     listSkills: async (workspaceId) => listEntries(workspaceId, SKILLS_FOLDER, readSkill),
     saveAgent: createSaveAgentFile({ workspaceDirectory }),
     saveEnvironment: createSaveEnvironmentFile({ workspaceDirectory }),
+    readHostGroups: async (workspaceId) => {
+      const chain = await chainFor(workspaceId);
+      if (chain instanceof WorkOsError) return chain;
+      return readHostGroups(chain);
+    },
     readModelAliases: async (workspaceId) => {
       const chain = await chainFor(workspaceId);
       if (chain instanceof WorkOsError) return chain;

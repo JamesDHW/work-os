@@ -1,3 +1,26 @@
 name: base
 extends: []
 models: {}
+# D77: host groups every environment can allow as group:<name>. A workspace's own workos.yaml can add groups or
+# replace one of these by name; an environment can define its own under customizations.workos.groups.
+network:
+  groups:
+    node-registries:
+      - registry.npmjs.org
+      - registry.yarnpkg.com
+      - npm.pkg.github.com
+    python-registries:
+      - pypi.org
+      - files.pythonhosted.org
+    git-hosts:
+      - github.com
+      - "*.github.com"
+      - "*.githubusercontent.com"
+      - gitlab.com
+      - bitbucket.org
+    apt-mirrors:
+      - archive.ubuntu.com
+      - security.ubuntu.com
+      - ports.ubuntu.com
+      - deb.debian.org
+      - security.debian.org

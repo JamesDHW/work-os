@@ -50,3 +50,5 @@ export type StandardSignals = Schemas["StandardSignals"];
 export type Skill = Schemas["Skill"];
 export type PackageSummary = Schemas["PackageSummary"];
 export type PushDevice = Schemas["PushDevice"];
+export type HostGroups = Schemas["HostGroups"];
+export type EnvironmentRequest = Schemas["EnvironmentRequest"];

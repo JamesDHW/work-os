@@ -7,4 +7,6 @@ export type RunResolution = {
   readonly criteria: "standard" | "standardAndBinding";
   /** Each allowed host or group, by the first place that allows it. */
   readonly egress: Readonly<Record<string, "environment" | "standard" | "binding">>;
+  /** `group:<name>` entries no group defines (D77); a run is not started with any. */
+  readonly unknownGroups: readonly string[];
 };

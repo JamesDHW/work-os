@@ -1,4 +1,5 @@
 import { parseJson } from "#web/api/parseJson.ts";
+import type { PolicyTest } from "./networkPolicy.ts";
 
 export type DevcontainerJson = Readonly<Record<string, unknown>>;
 
@@ -27,6 +28,23 @@ export const readEgress = (devcontainer: DevcontainerJson): readonly string[] =>
   if (!Array.isArray(egress)) return [];
   return egress.filter(isString);
 };
+
+/** `customizations.workos.tests` (D77): hosts that must be allowed or blocked. */
+export const readTests = (devcontainer: DevcontainerJson): readonly PolicyTest[] => {
+  const tests = readWorkOs(devcontainer)["tests"];
+  if (!Array.isArray(tests)) return [];
+  return tests.filter(isPolicyTest);
+};
+
+/** `customizations.workos.groups` (D77): this environment's own host groups. */
+export const readGroups = (devcontainer: DevcontainerJson): Readonly<Record<string, readonly string[]>> => {
+  const groups = readWorkOs(devcontainer)["groups"];
+  if (!isJsonObject(groups)) return {};
+  return Object.fromEntries(Object.entries(groups).map(([name, hosts]) => [name, Array.isArray(hosts) ? hosts.filter(isString) : []]));
+};
+
+const isPolicyTest = (value: unknown): value is PolicyTest =>
+  isJsonObject(value) && typeof value["host"] === "string" && (value["expect"] === "allow" || value["expect"] === "block");
 
 /** `customizations.workos.inspectTls` (D69). */
 export const readInspectTls = (devcontainer: DevcontainerJson): boolean => readWorkOs(devcontainer)["inspectTls"] === true;

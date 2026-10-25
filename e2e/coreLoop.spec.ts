@@ -12,6 +12,7 @@ import { captureScreenshots } from "./flows/screenshots.ts";
 import { addFolderPackage, editEnvironment, showNotificationState, showRunSpec } from "./flows/settingsLibrary.ts";
 import { improveStandard, raiseAutonomy } from "./flows/improveStandard.ts";
 import { closeItemsWithTheirRun } from "./flows/inboxKinds.ts";
+import { testNetworkRules } from "./flows/networkRules.ts";
 import { createAWorkspace } from "./flows/newWorkspace.ts";
 import { authorAStandardOnlyHere, bindAndRunWithTheBinding, scopeTheApp } from "./flows/projectScope.ts";
 import { replyToSlackMention } from "./flows/slackReply.ts";
@@ -173,6 +174,8 @@ test("skills and agents are listed and an agent preset saves", async () => withS
 test("the standards editor adds a skill chip and a schedule", async () => withSignedInPage(addStandardSkillAndSchedule));
 
 test("an environment's allowlist saves to its devcontainer.json", async () => withSignedInPage(editEnvironment));
+
+test("host groups expand inline and policy tests follow the rules as they change", async () => withSignedInPage(testNetworkRules));
 
 test("a folder added as a package joins the chain with its problems listed", async () => withSignedInPage(addFolderPackage));
 
