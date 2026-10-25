@@ -22,3 +22,10 @@ export type PackageSummary = {
 
 /** A package to add: a folder on the server's machine (linked, so edits show at once) or a Git URL (cloned). */
 export type PackageInstallSource = { readonly kind: "path"; readonly path: string } | { readonly kind: "git"; readonly url: string };
+
+/** A package as a run used it: bundled packages by their release version, the others by Git revision. */
+export type PackageVersion = {
+  readonly name: string;
+  readonly origin: PackageOrigin;
+  readonly version: string;
+};

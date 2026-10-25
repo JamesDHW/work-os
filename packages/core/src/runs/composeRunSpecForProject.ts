@@ -21,7 +21,7 @@ export type ComposeRunSpecInput = {
 
 type ComposeRunSpecForProjectDependencies = {
   readonly projectStore: Pick<ProjectStore, "findProject">;
-  readonly workspacePackages: Pick<WorkspacePackages, "readStandard" | "readAgent" | "readEnvironment" | "readModelAliases" | "readRevision" | "listSkills">;
+  readonly workspacePackages: Pick<WorkspacePackages, "readStandard" | "readAgent" | "readEnvironment" | "readModelAliases" | "readRevision" | "listSkills" | "readPackageVersions">;
 };
 
 export type ComposeRunSpecForProject = (input: ComposeRunSpecInput) => Promise<RunSpec | WorkOsError>;
@@ -35,23 +35,25 @@ export const createComposeRunSpecForProject = (dependencies: ComposeRunSpecForPr
     const standard = await packages.readStandard(input.workspaceId, input.standardId);
     if (standard instanceof WorkOsError) return standard;
 
-    const [agent, environment, aliases, packageRevision, skills] = await Promise.all([
+    const [agent, environment, aliases, packageRevision, skills, packageVersions] = await Promise.all([
       packages.readAgent(input.workspaceId, standard.agentId),
       packages.readEnvironment(input.workspaceId, project.environmentId),
       packages.readModelAliases(input.workspaceId),
       packages.readRevision(input.workspaceId),
       packages.listSkills(input.workspaceId),
+      packages.readPackageVersions(input.workspaceId),
     ]);
     if (agent instanceof WorkOsError) return agent;
     if (environment instanceof WorkOsError) return environment;
     if (aliases instanceof WorkOsError) return aliases;
     if (packageRevision instanceof WorkOsError) return packageRevision;
+    if (packageVersions instanceof WorkOsError) return packageVersions;
 
     const model = chooseRunModel(agent, standard, aliases);
     if (model instanceof WorkOsError) return model;
 
     const governedStandard = input.autonomy === undefined ? standard : { ...standard, autonomy: input.autonomy };
     const skillDescriptions = Object.fromEntries(skills instanceof WorkOsError ? [] : skills.map((skill) => [skill.name, skill.description]));
-    return composeRunSpec({ ...input, project, standard: governedStandard, agent, environment, model, packageRevision, skillDescriptions });
+    return composeRunSpec({ ...input, project, standard: governedStandard, agent, environment, model, packageRevision, skillDescriptions, packages: packageVersions });
   };
 };

@@ -20,6 +20,7 @@ import { createSaveEnvironmentFile } from "./workspace/saveEnvironmentFile.ts";
 import { createSaveStandardFiles } from "./workspace/saveStandardFiles.ts";
 import { createAddPackage } from "./packages/addPackage.ts";
 import { describePackage } from "./packages/describePackage.ts";
+import { readPackageVersion } from "./packages/readPackageVersion.ts";
 
 export type WorkspacePackagesOptions = {
   readonly workspacesDirectory: string;
@@ -73,6 +74,11 @@ export const createWorkspacePackages = (options: WorkspacePackagesOptions): Work
       const chain = await chainFor(workspaceId);
       if (chain instanceof WorkOsError) return chain;
       return Promise.all(chain.sources.map(describePackage));
+    },
+    readPackageVersions: async (workspaceId) => {
+      const chain = await chainFor(workspaceId);
+      if (chain instanceof WorkOsError) return chain;
+      return Promise.all(chain.sources.map(readPackageVersion));
     },
     addPackage: createAddPackage({ workspaceDirectory, ...options }),
     readStandardHistory: async (workspaceId, standardId, limit) => readStandardHistory(workspaceDirectory(workspaceId), standardId, limit),

@@ -41,3 +41,9 @@ export const GRANT_TABLE_COLUMNS = [
   { id: "given", label: "Given" },
   { id: "actions", label: "" },
 ] as const;
+
+export const DEVICE_TABLE_COLUMNS = [
+  { id: "device", label: "Push service" },
+  { id: "since", label: "Since" },
+  { id: "actions", label: "" },
+] as const;

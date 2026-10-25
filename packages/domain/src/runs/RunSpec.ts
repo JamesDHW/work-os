@@ -2,6 +2,7 @@ import type { AgentId, CapabilityId, EnvironmentId, ProjectId, RunId, RunnerId, 
 import type { ModelReference } from "../agents/ModelReference.ts";
 import type { ThinkingLevel } from "../agents/AgentPreset.ts";
 import type { JsonObject } from "../json/Json.ts";
+import type { PackageVersion } from "../packages/PackageSummary.ts";
 import type { Autonomy } from "../standards/Autonomy.ts";
 import type { Check, ReviewPolicy } from "../standards/Standard.ts";
 import type { RunTrigger } from "./RunTrigger.ts";
@@ -44,4 +45,6 @@ export type RunSpec = {
   };
   /** Absent in runs recorded before 2026-10-25, which were all started by hand. */
   readonly trigger?: RunTrigger;
+  /** The package chain the run's definitions came from, lowest precedence first; absent before phase 2 §7. */
+  readonly packages?: readonly PackageVersion[];
 };

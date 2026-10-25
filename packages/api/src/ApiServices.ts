@@ -2,6 +2,7 @@ import type { CapabilityRegistry } from "@work-os/core/capabilities/CapabilityRe
 import type { GrantStore } from "@work-os/core/capabilities/GrantStore";
 import type { SaveStandard } from "@work-os/core/catalogue/saveStandard";
 import type { WorkspacePackages } from "@work-os/core/catalogue/WorkspacePackages";
+import type { SendTestPush } from "@work-os/core/notifications/sendTestPush";
 import type { ConnectionStore } from "@work-os/core/connections/ConnectionStore";
 import type { CreateConnection } from "@work-os/core/connections/createConnection";
 import type { EventBus } from "@work-os/core/events/EventBus";
@@ -186,7 +187,8 @@ export type ApiServices = {
   readonly push: {
     readonly publicKey: string;
     readonly subscribeToPush: SubscribeToPush;
-    readonly pushSubscriptionStore: Pick<PushSubscriptionStore, "deletePushSubscription">;
+    readonly pushSubscriptionStore: Pick<PushSubscriptionStore, "deletePushSubscription" | "listPushSubscriptions">;
+    readonly sendTestPush: SendTestPush;
   };
   readonly events: Pick<EventBus, "subscribe">;
 };

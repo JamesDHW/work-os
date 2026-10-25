@@ -11,6 +11,27 @@ const describeChecks = (spec: unknown): string => {
   return checks.map((check) => `${readSpecText(check, ["name"])}: ${readSpecText(check, ["command"])}`).join("\n");
 };
 
+const describePackages = (spec: unknown): string => {
+  const packages = readSpecValue(spec, ["packages"]);
+  if (!Array.isArray(packages)) return "Not recorded for this run";
+
+  return packages.map((entry) => `${readSpecText(entry, ["name"])} ${readSpecText(entry, ["version"])} (${readSpecText(entry, ["origin"])})`).join("\n");
+};
+
+const describeStart = (spec: unknown): string => {
+  const kind = readSpecText(spec, ["trigger", "kind"]);
+  switch (kind) {
+    case "schedule":
+      return `Schedule "${readSpecText(spec, ["trigger", "name"])}"`;
+    case "event":
+      return `Trigger "${readSpecText(spec, ["trigger", "name"])}" on ${readSpecText(spec, ["trigger", "source"])}, signal ${readSpecText(spec, ["trigger", "signalId"])}`;
+    case "homeAgent":
+      return `Home agent, conversation ${readSpecText(spec, ["trigger", "conversationId"])}`;
+    default:
+      return "By hand";
+  }
+};
+
 /** The run spec as a list of the things that composed it (D03: everything that configured a run is in its spec). */
 export const describeSpec = (spec: unknown): readonly KeyValueEntry[] => [
   { label: "Standard", value: `${readSpecText(spec, ["standard", "id"])} @ ${readSpecText(spec, ["standard", "packageRevision"]).slice(0, 10)}`, isMono: true },
@@ -25,4 +46,6 @@ export const describeSpec = (spec: unknown): readonly KeyValueEntry[] => [
   { label: "Capabilities", value: joined(readSpecList(spec, ["capabilities"])), isMono: true },
   { label: "Skills", value: joined(readSpecList(spec, ["skills"])), isMono: true },
   { label: "Checks", value: describeChecks(spec), isMono: true },
+  { label: "Started", value: describeStart(spec) },
+  { label: "Packages", value: describePackages(spec), isMono: true },
 ];

@@ -1,9 +1,12 @@
-import { createRoute, type OpenAPIHono } from "@hono/zod-openapi";
+import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
 import { OkResponseSchema } from "@work-os/protocol/api/identity.schema";
 import {
   DeletePushSubscriptionRequestSchema,
+  PushDeviceSchema,
   PushPublicKeyResponseSchema,
   PushSubscriptionSchema,
+  TestPushRequestSchema,
+  TestPushResultSchema,
 } from "@work-os/protocol/api/push.schema";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -36,6 +39,31 @@ export const registerPushRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiServic
     return context.json({ ok: true } as const, 200);
   });
 
+  const listDevicesRoute = createRoute({
+    method: "get",
+    path: "/api/push/subscriptions",
+    middleware: [requireUser] as const,
+    responses: { 200: jsonResponse(z.array(PushDeviceSchema), "The signed-in person's subscribed devices."), ...errorResponses },
+  });
+  app.openapi(listDevicesRoute, async (context) => {
+    const subscriptions = await services.push.pushSubscriptionStore.listPushSubscriptions([context.get("user").id]);
+    if (subscriptions instanceof WorkOsError) return respondWithError(context, subscriptions);
+    return context.json(subscriptions.map(toPushDevice), 200);
+  });
+
+  const testRoute = createRoute({
+    method: "post",
+    path: "/api/push/test",
+    middleware: [requireUser] as const,
+    request: jsonBody(TestPushRequestSchema),
+    responses: { 200: jsonResponse(TestPushResultSchema, "What happened on each device."), ...errorResponses },
+  });
+  app.openapi(testRoute, async (context) => {
+    const result = await services.push.sendTestPush(context.get("user").id, context.req.valid("json").url);
+    if (result instanceof WorkOsError) return respondWithError(context, result);
+    return context.json({ ...result, failures: [...result.failures] }, 200);
+  });
+
   const unsubscribeRoute = createRoute({
     method: "delete",
     path: "/api/push/subscriptions",
@@ -49,3 +77,9 @@ export const registerPushRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiServic
     return context.json({ ok: true } as const, 200);
   });
 };
+
+const toPushDevice = (subscription: { readonly endpoint: string; readonly createdAt: string }) => ({
+  endpoint: subscription.endpoint,
+  host: URL.parse(subscription.endpoint)?.host ?? "",
+  createdAt: subscription.createdAt,
+});

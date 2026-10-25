@@ -18,6 +18,7 @@ import { createListModelProviders } from "@work-os/core/models/listModelProvider
 import { createReadDefaultModel } from "@work-os/core/models/readDefaultModel";
 import { createReadModelTiers } from "@work-os/core/models/readModelTiers";
 import { createSaveModelProvider } from "@work-os/core/models/saveModelProvider";
+import { createSendTestPush } from "@work-os/core/notifications/sendTestPush";
 import { createSubscribeToPush } from "@work-os/core/notifications/subscribeToPush";
 import { createCreateProject } from "@work-os/core/projects/createProject";
 import { createUpdateProject } from "@work-os/core/projects/updateProject";
@@ -134,6 +135,7 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
       publicKey: context.pushSender.publicKey,
       subscribeToPush: createSubscribeToPush({ ...stores, clock }),
       pushSubscriptionStore: stores.pushSubscriptionStore,
+      sendTestPush: createSendTestPush({ ...stores, pushSender: context.pushSender }),
     },
     events: eventBus,
   };

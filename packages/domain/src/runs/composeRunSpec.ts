@@ -1,6 +1,7 @@
 import type { AgentPreset } from "../agents/AgentPreset.ts";
 import type { ModelReference } from "../agents/ModelReference.ts";
 import type { EnvironmentDefinition } from "../environments/EnvironmentDefinition.ts";
+import type { PackageVersion } from "../packages/PackageSummary.ts";
 import type { RunId } from "../identifiers/Identifiers.ts";
 import type { Project } from "../projects/Project.ts";
 import type { Standard } from "../standards/Standard.ts";
@@ -19,6 +20,7 @@ export type RunSpecIngredients = {
   readonly trigger: RunTrigger;
   /** Descriptions of the skills the workspace has; the run gets those of its own skills. */
   readonly skillDescriptions: Readonly<Record<string, string>>;
+  readonly packages: readonly PackageVersion[];
 };
 
 export const composeRunSpec = (ingredients: RunSpecIngredients): RunSpec => {
@@ -49,6 +51,7 @@ export const composeRunSpec = (ingredients: RunSpecIngredients): RunSpec => {
       inspectTls: environment.inspectTls,
     },
     trigger: ingredients.trigger,
+    packages: ingredients.packages,
   };
 };
 

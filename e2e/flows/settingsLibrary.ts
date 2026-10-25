@@ -49,3 +49,21 @@ export const addFolderPackage = async (page: Page): Promise<void> => {
   await expect(card).toContainText("1 skills");
   await expect(card.getByRole("list", { name: "Problems in e2e-extras" })).toContainText("standards/broken/STANDARD.md");
 };
+
+/** Settings → Notifications says whether this browser gets notifications and lists subscribed devices. */
+export const showNotificationState = async (page: Page): Promise<void> => {
+  await openSettings(page, "Notifications");
+  await expect(page.getByText(/Notifications are off on this device|Notifications are blocked|cannot receive push notifications/u)).toBeVisible();
+  await expect(page.getByText("No device gets notifications yet.")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Send a test notification" })).toBeDisabled();
+};
+
+/** A run's Spec tab names the package chain it was composed from and shows the spec itself. */
+export const showRunSpec = async (page: Page): Promise<void> => {
+  await openSection(page, "Runs");
+  await page.getByRole("link", { name: "Stream a long answer" }).click();
+  await page.getByRole("tab", { name: "Spec" }).click();
+  await expect(page.getByText(/^home .+ \(bundled\)/mu)).toBeVisible();
+  await page.getByText("Composed spec (JSON)").click();
+  await expect(page.getByText('"packageRevision"', { exact: false })).toBeVisible();
+};

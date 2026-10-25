@@ -2,7 +2,6 @@ import type { FC } from "react";
 
 import type { Capability, Observation, RunDetail, RunUsage } from "../../api/apiTypes.ts";
 import { Chip } from "../../ui/Chip/Chip.tsx";
-import { KeyValue } from "../../ui/KeyValue/KeyValue.tsx";
 import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
 import { Stack } from "../../ui/Stack/Stack.tsx";
 import { Tabs } from "../../ui/Tabs/Tabs.tsx";
@@ -10,8 +9,8 @@ import { AddCapability } from "../AddCapability/AddCapability.tsx";
 import { CapabilityCalls } from "../CapabilityCalls/CapabilityCalls.tsx";
 import { ChangedFiles } from "../ChangedFiles/ChangedFiles.tsx";
 import { RunBoundaryPanel } from "../RunBoundaryPanel/RunBoundaryPanel.tsx";
+import { RunSpecPanel } from "./RunSpecPanel.tsx";
 import { RunUsagePanel } from "../RunUsagePanel/RunUsagePanel.tsx";
-import { describeSpec } from "../describeSpec.ts";
 import { isActiveRun } from "../isActiveRun.ts";
 import { BOUNDARY_KINDS, RUN_PANEL_TABS, type RunPanelTab } from "../runs.constants.ts";
 import { panelBody, panelTabs, sidePanel } from "./RunSidePanel.css.ts";
@@ -73,7 +72,7 @@ const PanelContent: FC<PanelContentProps> = ({ tab, workspaceId, detail, availab
         </Stack>
       );
     case "spec":
-      return <KeyValue entries={describeSpec(detail.spec)} />;
+      return <RunSpecPanel spec={detail.spec} />;
     case "usage":
       return <RunUsagePanel usage={usage} />;
     case "boundary":

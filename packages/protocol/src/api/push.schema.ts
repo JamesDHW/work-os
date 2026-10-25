@@ -14,3 +14,11 @@ export const DeletePushSubscriptionRequestSchema = z
   .meta({ id: "DeletePushSubscriptionRequest" });
 
 export const PushKeysSchema = z.object({ publicKey: z.string().min(1), privateKey: z.string().min(1) });
+
+export const PushDeviceSchema = z.object({ endpoint: z.string(), host: z.string(), createdAt: z.string() }).meta({ id: "PushDevice" });
+
+export const TestPushRequestSchema = z.object({ url: z.string().startsWith("/") }).meta({ id: "TestPushRequest" });
+
+export const TestPushResultSchema = z
+  .object({ sentCount: z.number().int(), expiredCount: z.number().int(), failures: z.array(z.string()) })
+  .meta({ id: "TestPushResult" });
