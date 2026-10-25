@@ -3,6 +3,8 @@ export const MINIMUM_NODE_MAJOR = 24;
 export const RUNNER_CREDENTIALS_FILE = "credentials.json";
 
 export const EGRESS_GATEWAY_IMAGE = "work-os/egress-gateway:local";
+/** The container the runner starts the gateway as (packages/sandbox). */
+export const EGRESS_GATEWAY_CONTAINER = "work-os-egress-gateway";
 
 export const LAUNCH_AGENT_PREFIX = "com.work-os";
 

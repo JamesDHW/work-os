@@ -1,4 +1,5 @@
-import { BlockedEgressReportSchema } from "@work-os/protocol/egress/egressControl.schema";
+import type { MaskedEgress } from "@work-os/domain/egress/SecretProtection";
+import { BlockedEgressReportSchema, MaskedEgressReportSchema } from "@work-os/protocol/egress/egressControl.schema";
 import { tryCatchAsync } from "@work-os/shared/tryCatch";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -9,6 +10,8 @@ export type GatewayClient = {
   readonly putAllowlist: (body: object) => Promise<WorkOsError | undefined>;
   readonly deleteAllowlist: (sourceIp: string) => Promise<WorkOsError | undefined>;
   readonly drainBlocked: () => Promise<readonly BlockedEgress[] | WorkOsError>;
+  readonly drainMasked: () => Promise<readonly MaskedEgress[] | WorkOsError>;
+  readonly readCaCertificate: () => Promise<string | null | WorkOsError>;
 };
 
 export class GatewayRequestError extends WorkOsError {}
@@ -34,6 +37,21 @@ export const createGatewayClient = (baseUrl: string, token: string): GatewayClie
       const report = BlockedEgressReportSchema.safeParse(await tryCatchAsync((): Promise<unknown> => response.json()));
       if (!report.success) return new GatewayRequestError("The egress gateway sent an invalid report.");
       return report.data.blocked;
+    },
+    drainMasked: async () => {
+      const response = await send("POST", "/masked/drain");
+      if (response instanceof WorkOsError) return response;
+
+      const report = MaskedEgressReportSchema.safeParse(await tryCatchAsync((): Promise<unknown> => response.json()));
+      if (!report.success) return new GatewayRequestError("The egress gateway sent an invalid masking report.");
+      return report.data.masked;
+    },
+    readCaCertificate: async () => {
+      const response = await send("GET", "/ca");
+      if (response instanceof GatewayRequestError) return null;
+      if (response instanceof WorkOsError) return response;
+
+      return tryCatchAsync(() => response.text());
     },
   };
 };

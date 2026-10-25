@@ -28,6 +28,11 @@ export const SaveProjectSettingsRequestSchema = z
   .object({ settings: z.record(z.string().regex(/^[a-z][a-z0-9]*(?:\.[a-z][a-zA-Z0-9]*)+$/u), z.string().max(500)) })
   .meta({ id: "SaveProjectSettingsRequest" });
 
+/** Which connections (per kind, the one its runs use) and which environment the project's runs get. */
+export const UpdateProjectRequestSchema = z
+  .object({ connectionIds: z.array(ConnectionIdSchema).max(50).optional(), environmentId: EnvironmentIdSchema.optional() })
+  .meta({ id: "UpdateProjectRequest" });
+
 export const CreateProjectRequestSchema = z
   .object({
     name: z.string().min(1).max(100),

@@ -139,7 +139,7 @@ export default defineArchitecture({
       exclude: TESTS,
       dependencies: {
         internal: ["egressGateway", "protocol", "domain", "shared"],
-        external: ["node:http", "node:net", "node:process", "node:stream/consumers"],
+        external: ["node:http", "node:https", "node:net", "node:tls", "node:crypto", "node:child_process", "node:fs/promises", "node:os", "node:path", "node:process", "node:stream/consumers"],
       },
     },
     cli: {
@@ -246,7 +246,7 @@ export default defineArchitecture({
           "shared", "domain", "protocol", "config", "core", "api", "db", "harness", "secrets", "push", "packageStore",
           "sandbox", "egressGateway", "cli", "sdk", "extension", "webApi", "webShell", "webScreen", "webUi", "test",
         ],
-        external: ["vitest", "@testing-library/react", "zod", "node:fs/promises", "node:path", "node:os"],
+        external: ["vitest", "@testing-library/react", "zod", "node:fs/promises", "node:path", "node:os", "node:http", "node:https", "node:tls"],
       },
     },
     e2e: {

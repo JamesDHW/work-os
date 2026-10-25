@@ -62,6 +62,7 @@ export const RUN_PANEL_TABS = [
   { id: "capabilities", label: "Capabilities" },
   { id: "spec", label: "Spec" },
   { id: "usage", label: "Usage" },
+  { id: "boundary", label: "Boundary" },
 ] as const;
 
 export const USAGE_TABLE_COLUMNS = [
@@ -111,3 +112,6 @@ export const TRIGGER_FILTERS = [
 export type TriggerFilter = (typeof TRIGGER_FILTERS)[number]["value"];
 
 export const NO_RUN_FILTERS = { query: "", status: "all", standardId: "", projectId: "", trigger: "all" } as const;
+
+/** Observations the Boundary tab shows: what the egress gateway did (D67). */
+export const BOUNDARY_KINDS: readonly string[] = ["egressBlocked", "egressMasked"];

@@ -1,6 +1,6 @@
 import { DOCTOR_MARKS } from "../cli.constants.ts";
 import { writeLine } from "../writeLine.ts";
-import { checkDocker, checkEgressImage } from "./checkDocker.ts";
+import { checkDocker, checkEgressImage, checkSecretMasking } from "./checkDocker.ts";
 import { checkNodeVersion } from "./checkNodeVersion.ts";
 import { checkRunnerPairing } from "./checkRunnerPairing.ts";
 import { checkServer } from "./checkServer.ts";
@@ -22,6 +22,7 @@ export const runDoctor = async (input: DoctorInput): Promise<boolean> => {
     checkNodeVersion(input.nodeVersion),
     await checkDocker(),
     await checkEgressImage(),
+    await checkSecretMasking(),
     await checkRunnerPairing(input.runnerDataDirectory),
     await checkServer(input.serverUrl),
   ];

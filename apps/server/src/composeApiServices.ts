@@ -18,13 +18,14 @@ import { createReadModelTiers } from "@work-os/core/models/readModelTiers";
 import { createSaveModelProvider } from "@work-os/core/models/saveModelProvider";
 import { createSubscribeToPush } from "@work-os/core/notifications/subscribeToPush";
 import { createCreateProject } from "@work-os/core/projects/createProject";
+import { createUpdateProject } from "@work-os/core/projects/updateProject";
 import { createSaveProjectSettings } from "@work-os/core/projects/saveProjectSettings";
 import { createAuthenticateRunner } from "@work-os/core/runners/authenticateRunner";
 import { createConnectRunner } from "@work-os/core/runners/connectRunner";
 import { createListRunnerFolders } from "@work-os/core/runners/listRunnerFolders";
 import { createListRunners } from "@work-os/core/runners/listRunners";
 import { createPairRunner } from "@work-os/core/runners/pairRunner";
-import { createRecordEgressBlocked } from "@work-os/core/runners/recordEgressBlocked";
+import { createRecordEgressBlocked, createRecordEgressMasked } from "@work-os/core/runners/recordEgressBlocked";
 import { createCreatePersonalWorkspace } from "@work-os/core/workspaces/createPersonalWorkspace";
 import { createRequireMembership } from "@work-os/core/workspaces/requireMembership";
 
@@ -79,11 +80,13 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
       listRunners: createListRunners({ ...stores, runnerGateway }),
       listRunnerFolders: createListRunnerFolders({ ...stores, runnerGateway }),
       recordEgressBlocked: createRecordEgressBlocked({ ...stores, ...shared }),
+      recordEgressMasked: createRecordEgressMasked({ ...stores, ...shared }),
     },
     projects: {
       projectStore: stores.projectStore,
       createProject: createCreateProject({ ...stores, workspacePackages: context.workspacePackages, eventBus, randomSource, clock }),
       saveProjectSettings: createSaveProjectSettings({ ...stores, eventBus }),
+      updateProject: createUpdateProject({ ...stores, workspacePackages: context.workspacePackages, eventBus }),
       projectKnowledgeStore: context.projectKnowledgeStore,
     },
     observations: {

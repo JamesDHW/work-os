@@ -12,24 +12,26 @@ const RunRoute: FC = () => {
   const { workspaceId } = Route.useParams();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
-  const { detail, capabilities, projects, usage } = loaded.value;
-  return <RunScreen workspaceId={workspaceId} detail={detail} capabilities={capabilities} projects={projects} usage={usage} />;
+  const { detail, capabilities, projects, usage, observations } = loaded.value;
+  return <RunScreen workspaceId={workspaceId} detail={detail} capabilities={capabilities} projects={projects} usage={usage} observations={observations} />;
 };
 
 export const Route = createFileRoute("/w/$workspaceId/runs/$runId/")({
   loader: async ({ params }) => {
     const { workspaceId, runId } = params;
-    const [detail, capabilities, projects, usage] = await Promise.all([
+    const [detail, capabilities, projects, usage, observations] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/runs/{runId}", { params: { path: { workspaceId, runId } } }),
       apiClient.GET("/api/w/{workspaceId}/capabilities", { params: { path: { workspaceId } } }),
       apiClient.GET("/api/w/{workspaceId}/projects", { params: { path: { workspaceId } } }),
       apiClient.GET("/api/w/{workspaceId}/runs/{runId}/usage", { params: { path: { workspaceId, runId } } }),
+      apiClient.GET("/api/w/{workspaceId}/observations", { params: { path: { workspaceId }, query: { runId, limit: 200 } } }),
     ]);
     if (detail.data === undefined) return toFailure(detail);
     if (capabilities.data === undefined) return toFailure(capabilities);
     if (projects.data === undefined) return toFailure(projects);
     if (usage.data === undefined) return toFailure(usage);
-    return toReady({ detail: detail.data, capabilities: capabilities.data, projects: projects.data, usage: usage.data });
+    if (observations.data === undefined) return toFailure(observations);
+    return toReady({ detail: detail.data, capabilities: capabilities.data, projects: projects.data, usage: usage.data, observations: observations.data });
   },
   component: RunRoute,
 });

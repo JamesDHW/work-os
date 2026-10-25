@@ -1,3 +1,4 @@
+import type { SecretProtection } from "@work-os/domain/egress/SecretProtection";
 import type { RunId } from "@work-os/domain/identifiers/Identifiers";
 import type { JsonObject } from "@work-os/domain/json/Json";
 import type { CommandOutcome } from "@work-os/domain/runners/RunnerResult";
@@ -8,6 +9,7 @@ export type PrepareEnvironmentInput = {
   readonly projectPath: string;
   readonly devcontainer: JsonObject;
   readonly egress: readonly string[];
+  readonly secretProtection?: SecretProtection | undefined;
 };
 
 export type ExecInput = {

@@ -2,6 +2,7 @@ import { composeRunInstructions } from "@work-os/domain/runs/composeRunInstructi
 import type { Run } from "@work-os/domain/runs/Run";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
+import type { ProtectRunSecrets } from "../egress/protectRunSecrets.ts";
 import type { RunnerGateway } from "../runners/RunnerGateway.ts";
 import type { Logger } from "../system/Logger.ts";
 import type { AgentRuntime } from "./AgentRuntime.ts";
@@ -17,6 +18,7 @@ type PrepareRunDependencies = {
   readonly agentRuntime: Pick<AgentRuntime, "startConversation" | "watchConversation" | "submitMessage">;
   readonly transitionRun: TransitionRun;
   readonly logger: Logger;
+  readonly protectRunSecrets: ProtectRunSecrets;
 };
 
 export type PrepareRun = (run: Run, message: RunMessage) => Promise<undefined>;
@@ -33,12 +35,16 @@ export const createPrepareRun = (dependencies: PrepareRunDependencies): PrepareR
 };
 
 const startEnvironmentAndAgent = async (dependencies: PrepareRunDependencies, run: Run, message: RunMessage) => {
+  const secretProtection = await dependencies.protectRunSecrets(run);
+  if (secretProtection instanceof WorkOsError) return secretProtection;
+
   const environment = await dependencies.runnerGateway.request(run.spec.project.runnerId, {
     kind: "prepareEnvironment",
     runId: run.id,
     projectPath: run.spec.project.path,
     devcontainer: run.spec.environment.devcontainer,
     egress: run.spec.environment.egress,
+    secretProtection,
   });
   if (environment instanceof WorkOsError) return environment;
 

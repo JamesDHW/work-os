@@ -97,6 +97,7 @@
 | D66 | Routing signals to projects | The Home agent proposes a routing rule (`routing/*.md`) for a new source; approved rules apply mechanically |
 | D67 | A second secret boundary | The egress gateway masks known secret values in outgoing requests and records each block or mask |
 | D68 | The Home package is always installed | `home` is an implicit bundled package in every workspace's chain |
+| D69 | HTTPS inspection is opt-in per environment | The gateway always masks plain HTTP; it decrypts HTTPS only for environments with `inspectTls`, until verified with Docker |
 
 ---
 
@@ -792,3 +793,16 @@ Taken with `docs/plans/2026-10-25-phase-2.md`. The implicit Home package, record
 **Consequences.** `IMPLICIT_PACKAGES = ["home"]` in the package store. The `home` agent preset appears in agent lists. A workspace can still override the preset with its own `agents/home/AGENT.md`.
 
 **Status:** Accepted, 2026-10-25.
+
+### D69 — HTTPS inspection is opt-in per environment
+
+**Context.** D67 asks the gateway to mask secrets in request bodies, but almost all egress is HTTPS, which the gateway only sees as a CONNECT tunnel. Masking inside it means ending TLS at the gateway: minting a certificate per host from a gateway authority that every run container trusts. That changes how every tool in the container verifies servers, and could not be tried with Docker in the session that built it.
+
+**Options.** A: inspect HTTPS for every run. **B: always mask plain HTTP; inspect HTTPS only where the environment asks** (`customizations.workos.inspectTls: true`). C: mask plain HTTP only.
+
+**Decision: B.** The gateway makes its authority with `openssl` at start (the image now installs it), mints a certificate per host on first use (one leaf key for all hosts), and for runs whose environment allows it decrypts each request, masks its path, headers and body, and sends it on over a new TLS connection that verifies the real server. Run containers of such environments get the authority certificate mounted, `NODE_EXTRA_CA_CERTS` set, and the certificate appended to the system bundle as root. Without `openssl`, or without `inspectTls`, HTTPS passes through as before and the Boundary tab says so.
+
+**Consequences.** Tools that pin certificates break in an inspecting environment, which is why it is opt-in. Bodies over 10 MB from a protected run are refused rather than sent unchecked. When it has run on the Mac with real tools (git, npm, curl, pip), the default may change.
+
+**Status:** Accepted, 2026-10-25.
+

@@ -27,6 +27,7 @@ import type { SaveModelProvider } from "@work-os/core/models/saveModelProvider";
 import type { PushSubscriptionStore } from "@work-os/core/notifications/PushSubscriptionStore";
 import type { SubscribeToPush } from "@work-os/core/notifications/subscribeToPush";
 import type { CreateProject } from "@work-os/core/projects/createProject";
+import type { UpdateProject } from "@work-os/core/projects/updateProject";
 import type { SaveProjectSettings } from "@work-os/core/projects/saveProjectSettings";
 import type { ProjectKnowledgeStore } from "@work-os/core/projects/ProjectKnowledgeStore";
 import type { ObservationStore } from "@work-os/core/observations/ObservationStore";
@@ -37,7 +38,7 @@ import type { ListRunnerFolders } from "@work-os/core/runners/listRunnerFolders"
 import type { ListRunners } from "@work-os/core/runners/listRunners";
 import type { PairingCodes } from "@work-os/core/runners/PairingCodes";
 import type { PairRunner } from "@work-os/core/runners/pairRunner";
-import type { RecordEgressBlocked } from "@work-os/core/runners/recordEgressBlocked";
+import type { RecordEgressBlocked, RecordEgressMasked } from "@work-os/core/runners/recordEgressBlocked";
 import type { RunnerHub } from "@work-os/core/runners/RunnerHub";
 import type { AddRunCapability } from "@work-os/core/runs/addRunCapability";
 import type { GetRunDetail } from "@work-os/core/runs/getRunDetail";
@@ -103,11 +104,13 @@ export type ApiServices = {
     readonly listRunners: ListRunners;
     readonly listRunnerFolders: ListRunnerFolders;
     readonly recordEgressBlocked: RecordEgressBlocked;
+    readonly recordEgressMasked: RecordEgressMasked;
   };
   readonly projects: {
     readonly projectStore: Pick<ProjectStore, "listProjects" | "findProject">;
     readonly createProject: CreateProject;
     readonly saveProjectSettings: SaveProjectSettings;
+    readonly updateProject: UpdateProject;
     readonly projectKnowledgeStore: Pick<ProjectKnowledgeStore, "readProjectKnowledge">;
   };
   readonly observations: {

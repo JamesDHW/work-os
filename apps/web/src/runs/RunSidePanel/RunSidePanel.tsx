@@ -1,6 +1,6 @@
 import type { FC } from "react";
 
-import type { Capability, RunDetail, RunUsage } from "../../api/apiTypes.ts";
+import type { Capability, Observation, RunDetail, RunUsage } from "../../api/apiTypes.ts";
 import { Chip } from "../../ui/Chip/Chip.tsx";
 import { KeyValue } from "../../ui/KeyValue/KeyValue.tsx";
 import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
@@ -9,10 +9,11 @@ import { Tabs } from "../../ui/Tabs/Tabs.tsx";
 import { AddCapability } from "../AddCapability/AddCapability.tsx";
 import { CapabilityCalls } from "../CapabilityCalls/CapabilityCalls.tsx";
 import { ChangedFiles } from "../ChangedFiles/ChangedFiles.tsx";
+import { RunBoundaryPanel } from "../RunBoundaryPanel/RunBoundaryPanel.tsx";
 import { RunUsagePanel } from "../RunUsagePanel/RunUsagePanel.tsx";
 import { describeSpec } from "../describeSpec.ts";
 import { isActiveRun } from "../isActiveRun.ts";
-import { RUN_PANEL_TABS, type RunPanelTab } from "../runs.constants.ts";
+import { BOUNDARY_KINDS, RUN_PANEL_TABS, type RunPanelTab } from "../runs.constants.ts";
 import { panelBody, panelTabs, sidePanel } from "./RunSidePanel.css.ts";
 import { useRunSidePanel } from "./RunSidePanel.hook.ts";
 
@@ -21,11 +22,13 @@ export type RunSidePanelProps = {
   readonly detail: RunDetail;
   readonly capabilities: readonly Capability[];
   readonly usage: RunUsage;
+  readonly observations: readonly Observation[];
 };
 
-export const RunSidePanel: FC<RunSidePanelProps> = ({ workspaceId, detail, capabilities, usage }) => {
+export const RunSidePanel: FC<RunSidePanelProps> = ({ workspaceId, detail, capabilities, usage, observations }) => {
   const model = useRunSidePanel();
-  const tabs = RUN_PANEL_TABS.map((tab) => ({ ...tab, count: countFor(tab.id, detail, usage) }));
+  const boundaryObservations = observations.filter((observation) => BOUNDARY_KINDS.includes(observation.kind));
+  const tabs = RUN_PANEL_TABS.map((tab) => ({ ...tab, count: countFor(tab.id, detail, usage, boundaryObservations) }));
   const availableCapabilities = capabilities.filter((capability) => !detail.capabilities.includes(capability.id));
 
   return (
@@ -34,7 +37,7 @@ export const RunSidePanel: FC<RunSidePanelProps> = ({ workspaceId, detail, capab
         <Tabs label="Run details" tabs={tabs} activeId={model.activeTab} onSelect={model.handleTabSelect} />
       </div>
       <div className={panelBody}>
-        <PanelContent tab={model.activeTab} workspaceId={workspaceId} detail={detail} availableCapabilities={availableCapabilities} usage={usage} />
+        <PanelContent tab={model.activeTab} workspaceId={workspaceId} detail={detail} availableCapabilities={availableCapabilities} usage={usage} observations={boundaryObservations} />
       </div>
     </section>
   );
@@ -46,9 +49,10 @@ type PanelContentProps = {
   readonly detail: RunDetail;
   readonly availableCapabilities: readonly Capability[];
   readonly usage: RunUsage;
+  readonly observations: readonly Observation[];
 };
 
-const PanelContent: FC<PanelContentProps> = ({ tab, workspaceId, detail, availableCapabilities, usage }) => {
+const PanelContent: FC<PanelContentProps> = ({ tab, workspaceId, detail, availableCapabilities, usage, observations }) => {
   switch (tab) {
     case "changes":
       return <ChangedFiles changedFiles={detail.changedFiles} diff={detail.diff} />;
@@ -72,12 +76,14 @@ const PanelContent: FC<PanelContentProps> = ({ tab, workspaceId, detail, availab
       return <KeyValue entries={describeSpec(detail.spec)} />;
     case "usage":
       return <RunUsagePanel usage={usage} />;
+    case "boundary":
+      return <RunBoundaryPanel workspaceId={workspaceId} detail={detail} observations={observations} />;
     default:
       return tab satisfies never;
   }
 };
 
-const countFor = (tabId: RunPanelTab, detail: RunDetail, usage: RunUsage): number | undefined => {
+const countFor = (tabId: RunPanelTab, detail: RunDetail, usage: RunUsage, observations: readonly Observation[]): number | undefined => {
   switch (tabId) {
     case "changes":
       return detail.changedFiles.length;
@@ -87,6 +93,8 @@ const countFor = (tabId: RunPanelTab, detail: RunDetail, usage: RunUsage): numbe
       return undefined;
     case "usage":
       return usage.totals.calls;
+    case "boundary":
+      return observations.length;
     default:
       return tabId satisfies never;
   }

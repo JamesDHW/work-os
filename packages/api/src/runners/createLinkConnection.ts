@@ -68,6 +68,8 @@ const handleMessage = async (services: ApiServices, runner: Runner, message: Run
       return undefined;
     case "egressBlocked":
       return services.runners.recordEgressBlocked({ runnerId: runner.id, runId: message.runId, host: message.host });
+    case "egressMasked":
+      return services.runners.recordEgressMasked({ runnerId: runner.id, runId: message.runId, host: message.host, origin: message.origin });
     default:
       return message satisfies never;
   }

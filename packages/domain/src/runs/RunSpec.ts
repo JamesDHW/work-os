@@ -36,6 +36,9 @@ export type RunSpec = {
     readonly id: EnvironmentId;
     readonly devcontainer: JsonObject;
     readonly egress: readonly string[];
+    /** Absent in runs recorded before phase 2 §4; the defaults then apply. */
+    readonly secretFiles?: readonly string[];
+    readonly inspectTls?: boolean;
   };
   /** Absent in runs recorded before 2026-10-25, which were all started by hand. */
   readonly trigger?: RunTrigger;

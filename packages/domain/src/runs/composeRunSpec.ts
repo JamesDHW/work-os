@@ -42,6 +42,8 @@ export const composeRunSpec = (ingredients: RunSpecIngredients): RunSpec => {
       id: environment.id,
       devcontainer: environment.devcontainer,
       egress: sortedUnique([...environment.egress, ...standard.egress]),
+      secretFiles: environment.secretFiles,
+      inspectTls: environment.inspectTls,
     },
     trigger: ingredients.trigger,
   };

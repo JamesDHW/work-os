@@ -1,4 +1,5 @@
 import type { EnvironmentDefinition } from "@work-os/domain/environments/EnvironmentDefinition";
+import { DEFAULT_SECRET_FILES } from "@work-os/domain/egress/secretBoundary.constants";
 import { toEnvironmentId } from "@work-os/domain/identifiers/Identifiers";
 import { DevcontainerSchema } from "@work-os/protocol/package/devcontainer.schema";
 import { InvalidRequestError } from "@work-os/shared/InvalidRequestError";
@@ -25,5 +26,7 @@ export const readEnvironment = async (environmentDirectory: string, folderName: 
     id: toEnvironmentId(folderName),
     devcontainer,
     egress: devcontainer.customizations?.workos?.egress ?? [],
+    secretFiles: devcontainer.customizations?.workos?.secretFiles ?? DEFAULT_SECRET_FILES,
+    inspectTls: devcontainer.customizations?.workos?.inspectTls ?? false,
   };
 };

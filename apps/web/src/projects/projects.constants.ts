@@ -9,3 +9,6 @@ export const PROJECT_TABLE_COLUMNS = [
 
 export const RECENT_RUNS_SHOWN = 10;
 export const GITHUB_REPOSITORY_SETTING = "github.repository";
+export const SLACK_CHANNEL_SETTING = "slack.channel";
+/** The connection picker's value for "use the workspace's first connection of this kind". */
+export const WORKSPACE_DEFAULT_CONNECTION = "";

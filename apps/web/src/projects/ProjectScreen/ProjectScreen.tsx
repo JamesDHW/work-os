@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { Project, ProjectKnowledge, Runner, RunSummary, Standard } from "../../api/apiTypes.ts";
+import type { Connection, Environment, Project, ProjectKnowledge, Runner, RunSummary, Standard } from "../../api/apiTypes.ts";
 import { RunTable } from "../../runs/RunTable/RunTable.tsx";
 import { StartRunDialog } from "../../runs/StartRunDialog/StartRunDialog.tsx";
 import { Card } from "../../ui/Card/Card.tsx";
@@ -22,16 +22,18 @@ export type ProjectScreenProps = {
   readonly runs: readonly RunSummary[];
   readonly standards: readonly Standard[];
   readonly knowledge: ProjectKnowledge;
+  readonly connections: readonly Connection[];
+  readonly environments: readonly Environment[];
 };
 
-export const ProjectScreen: FC<ProjectScreenProps> = ({ runners, project, workspaceId, standards, runs, knowledge }) => {
+export const ProjectScreen: FC<ProjectScreenProps> = ({ runners, project, workspaceId, standards, runs, knowledge, connections, environments }) => {
   const runner = runners.find((candidate) => candidate.id === project.location.runnerId);
   const actions = <StartRunDialog workspaceId={workspaceId} projects={[project]} standards={standards} projectId={project.id} />;
   const facts = [
     { label: "Machine", value: <StatusBadge tone={runner?.isOnline === true ? "success" : "neutral"} label={runner?.name ?? "Unknown machine"} /> },
     { label: "Folder", value: project.location.path, isMono: true },
     { label: "Environment", value: project.environmentId, isMono: true },
-    { label: "Connections", value: project.connectionIds.length === 0 ? "None" : `${project.connectionIds.length}` },
+    { label: "Connections", value: project.connectionIds.length === 0 ? "Workspace defaults" : `${String(project.connectionIds.length)} chosen` },
   ];
 
   return (
@@ -50,7 +52,7 @@ export const ProjectScreen: FC<ProjectScreenProps> = ({ runners, project, worksp
             <SectionLabel>Project</SectionLabel>
             <KeyValue entries={facts} />
           </Card>
-          <ProjectSettings workspaceId={workspaceId} project={project} />
+          <ProjectSettings workspaceId={workspaceId} project={project} connections={connections} environments={environments} />
           <Card>
             <SectionLabel count={standards.length}>Standards</SectionLabel>
             <div className={standardList}>

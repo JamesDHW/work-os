@@ -29,6 +29,7 @@ export const createObservationStore = (database: WorkOsDatabase): ObservationSto
       eq(observations.workspaceId, workspaceId),
       ...(filter.standardId === undefined ? [] : [eq(observations.standardId, filter.standardId)]),
       ...(filter.since === undefined ? [] : [gte(observations.createdAt, filter.since)]),
+      ...(filter.runId === undefined ? [] : [eq(observations.runId, filter.runId)]),
     ];
     const rows = await tryCatchAsync(() => database.select().from(observations).where(and(...conditions)).orderBy(desc(observations.createdAt)).limit(filter.limit));
     if (rows instanceof WorkOsError) return rows;

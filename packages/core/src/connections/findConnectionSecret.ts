@@ -25,6 +25,8 @@ export const createFindConnectionSecret = (dependencies: FindConnectionSecretDep
   };
 };
 
+// D18 and phase 2 §4: a project that lists a connection of a kind uses only that one for the kind; for a kind it lists
+// none of, its runs use the workspace's first. So adding a new kind of connection never breaks an older project.
 const chooseConnection = (
   connections: readonly StoredConnection[],
   project: Project,

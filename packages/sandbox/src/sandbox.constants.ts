@@ -16,3 +16,10 @@ export const MILLISECONDS_PER_SECOND = 1000;
 export const GATEWAY_HEALTH_ATTEMPTS = 40;
 export const GATEWAY_HEALTH_INTERVAL_MILLISECONDS = 250;
 export const GATEWAY_IMAGE_LABEL = "work-os.egress-gateway";
+/** Secret files larger than this are not read for values (D67): keys and .env files are small. */
+export const SECRET_FILE_SIZE_LIMIT = 65_536;
+export const SECRET_FILE_COUNT_LIMIT = 100;
+/** Where a run container finds the gateway's certificate when the gateway inspects HTTPS (D67, D69). */
+export const EGRESS_CA_CONTAINER_PATH = "/etc/work-os/egress-ca.pem";
+/** System certificate bundles the certificate is appended to, as root, after the container starts. */
+export const SYSTEM_CA_BUNDLES: readonly string[] = ["/etc/ssl/certs/ca-certificates.crt", "/etc/pki/tls/certs/ca-bundle.crt", "/etc/ssl/cert.pem"];

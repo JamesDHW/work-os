@@ -48,7 +48,17 @@ export const createProjectStore = (database: WorkOsDatabase): ProjectStore => {
     return findProject(workspaceId, projectId);
   };
 
-  return { createProject, listProjects, findProject, saveProjectSettings };
+  const updateProject: ProjectStore["updateProject"] = async (workspaceId, projectId, change) => {
+    const condition = and(eq(projects.workspaceId, workspaceId), eq(projects.id, projectId));
+    const values = Object.fromEntries(Object.entries(change).filter(([, value]) => value !== undefined));
+    if (Object.keys(values).length === 0) return findProject(workspaceId, projectId);
+
+    const updated = await tryCatchAsync(() => database.update(projects).set(values).where(condition));
+    if (updated instanceof WorkOsError) return updated;
+    return findProject(workspaceId, projectId);
+  };
+
+  return { createProject, listProjects, findProject, saveProjectSettings, updateProject };
 };
 
 const toProject = (row: ProjectRow): Project => ({

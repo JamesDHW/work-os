@@ -16,4 +16,4 @@ export const ObservationSchema = z
   })
   .meta({ id: "Observation" });
 
-export const ObservationListQuerySchema = z.object({ standardId: StandardIdSchema.optional(), limit: z.coerce.number().int().min(1).max(500).default(100) });
+export const ObservationListQuerySchema = z.object({ standardId: StandardIdSchema.optional(), runId: RunIdSchema.optional(), limit: z.coerce.number().int().min(1).max(500).default(100) });

@@ -4,6 +4,7 @@ import type { WorkOsError } from "@work-os/shared/WorkOsError";
 
 export type ObservationFilter = {
   readonly standardId?: StandardId | undefined;
+  readonly runId?: RunId | undefined;
   /** Only observations at or after this time. */
   readonly since?: string | undefined;
   readonly limit: number;

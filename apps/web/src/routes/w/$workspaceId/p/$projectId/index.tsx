@@ -20,6 +20,8 @@ const ProjectRoute: FC = () => {
       runs={loaded.value.runs}
       standards={loaded.value.standards}
       knowledge={loaded.value.knowledge}
+      connections={loaded.value.connections}
+      environments={loaded.value.environments}
     />
   );
 };
@@ -28,19 +30,24 @@ export const Route = createFileRoute("/w/$workspaceId/p/$projectId/")({
   loader: async ({ params }) => {
     const { workspaceId, projectId } = params;
     const path = { path: { workspaceId } };
-    const [project, runners, runs, standards, knowledge] = await Promise.all([
+    const [project, runners, runs, standards, knowledge, connections, environments] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/projects/{projectId}", { params: { path: { workspaceId, projectId } } }),
       apiClient.GET("/api/w/{workspaceId}/runners", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/runs", { params: { ...path, query: { projectId } } }),
       apiClient.GET("/api/w/{workspaceId}/standards", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/projects/{projectId}/knowledge", { params: { path: { workspaceId, projectId } } }),
+      apiClient.GET("/api/w/{workspaceId}/connections", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/environments", { params: path }),
     ]);
     if (project.data === undefined) return toFailure(project);
     if (runners.data === undefined) return toFailure(runners);
     if (runs.data === undefined) return toFailure(runs);
     if (standards.data === undefined) return toFailure(standards);
     if (knowledge.data === undefined) return toFailure(knowledge);
-    return toReady({ project: project.data, runners: runners.data, runs: runs.data, standards: standards.data, knowledge: knowledge.data });
+    if (connections.data === undefined) return toFailure(connections);
+    if (environments.data === undefined) return toFailure(environments);
+    const loaded = { project: project.data, runners: runners.data, runs: runs.data, standards: standards.data, knowledge: knowledge.data };
+    return toReady({ ...loaded, connections: connections.data, environments: environments.data });
   },
   component: ProjectRoute,
 });

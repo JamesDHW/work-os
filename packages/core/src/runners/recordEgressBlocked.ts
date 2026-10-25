@@ -17,6 +17,24 @@ type RecordEgressBlockedDependencies = {
 
 export type RecordEgressBlocked = (report: EgressBlockedReport) => Promise<undefined>;
 
+export type EgressMaskedReport = EgressBlockedReport & {
+  /** The secret's origin ("./.env", "connection:github"), never its value. */
+  readonly origin: string;
+};
+
+export type RecordEgressMasked = (report: EgressMaskedReport) => Promise<undefined>;
+
+/** The gateway replaced a secret in a request from this run with [masked] (D67). */
+export const createRecordEgressMasked = (dependencies: RecordEgressBlockedDependencies): RecordEgressMasked => {
+  return async (report) => {
+    const run = await dependencies.runStore.findRun(report.runId);
+    const isRunOnRunner = !(run instanceof WorkOsError) && run.spec.project.runnerId === report.runnerId;
+    if (!isRunOnRunner) return undefined;
+
+    return dependencies.recordObservation({ workspaceId: run.workspaceId, runId: run.id, kind: "egressMasked", detail: { host: report.host, origin: report.origin } });
+  };
+};
+
 export const createRecordEgressBlocked = (dependencies: RecordEgressBlockedDependencies): RecordEgressBlocked => {
   return async (report) => {
     const run = await dependencies.runStore.findRun(report.runId);

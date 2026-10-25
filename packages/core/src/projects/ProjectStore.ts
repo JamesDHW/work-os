@@ -1,4 +1,4 @@
-import type { ProjectId, WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
+import type { ConnectionId, EnvironmentId, ProjectId, WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import type { Project } from "@work-os/domain/projects/Project";
 import type { NotFoundError } from "@work-os/shared/NotFoundError";
 import type { WorkOsError } from "@work-os/shared/WorkOsError";
@@ -12,4 +12,10 @@ export type ProjectStore = {
     projectId: ProjectId,
     settings: Readonly<Record<string, string>>,
   ) => Promise<Project | NotFoundError | WorkOsError>;
+  readonly updateProject: (workspaceId: WorkspaceId, projectId: ProjectId, change: ProjectChange) => Promise<Project | NotFoundError | WorkOsError>;
+};
+
+export type ProjectChange = {
+  readonly connectionIds?: readonly ConnectionId[] | undefined;
+  readonly environmentId?: EnvironmentId | undefined;
 };

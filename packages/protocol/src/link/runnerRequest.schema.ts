@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { SecretProtectionSchema } from "../egress/secretProtection.schema.ts";
 
 import type { RunnerRequest } from "@work-os/domain/runners/RunnerRequest";
 
@@ -14,6 +15,7 @@ export const RunnerRequestSchema = z.discriminatedUnion("kind", [
     projectPath: z.string().min(1),
     devcontainer: JsonObjectSchema,
     egress: z.array(z.string()),
+    secretProtection: SecretProtectionSchema.optional(),
   }),
   z.object({ kind: z.literal("stopEnvironment"), runId: RunIdSchema }),
   z.object({

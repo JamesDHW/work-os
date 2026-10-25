@@ -28,7 +28,8 @@ export const createEgressController = (options: EgressControllerOptions): Egress
       if (sourceIp instanceof WorkOsError) return sourceIp;
 
       containerAddresses.remember(grant.containerId, sourceIp);
-      return gateway.putAllowlist({ sourceIp, runId: grant.runId, hosts: grant.hosts });
+      const secrets = grant.secrets === null ? {} : { secrets: grant.secrets };
+      return gateway.putAllowlist({ sourceIp, runId: grant.runId, hosts: grant.hosts, ...secrets });
     },
     revoke: async (containerId) => {
       const sourceIp = containerAddresses.forget(containerId);
@@ -36,6 +37,8 @@ export const createEgressController = (options: EgressControllerOptions): Egress
       return gateway.deleteAllowlist(sourceIp);
     },
     drainBlocked: async () => gateway.drainBlocked(),
+    drainMasked: async () => gateway.drainMasked(),
+    readCaCertificate: async () => gateway.readCaCertificate(),
   };
 };
 

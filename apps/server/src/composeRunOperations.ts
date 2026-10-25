@@ -1,3 +1,4 @@
+import { createProtectRunSecrets } from "@work-os/core/egress/protectRunSecrets";
 import { createAnswerInboxItem, type AnswerInboxItem } from "@work-os/core/inbox/answerInboxItem";
 import { createAddRunCapability, type AddRunCapability } from "@work-os/core/runs/addRunCapability";
 import type { AgentRuntime } from "@work-os/core/runs/AgentRuntime";
@@ -29,7 +30,8 @@ export type RunOperations = {
 export const composeRunOperations = (context: ServerContext, shared: SharedOperations, agentRuntime: AgentRuntime): RunOperations => {
   const { stores, clock, randomSource, logger, eventBus, inboxWaiters } = context;
   const runnerGateway = context.runnerHub;
-  const prepareRun = createPrepareRun({ runnerGateway, agentRuntime, transitionRun: shared.transitionRun, logger });
+  const protectRunSecrets = createProtectRunSecrets({ ...stores, capabilityRegistry: context.capabilityRegistry, secretVault: context.secretVault, randomSource });
+  const prepareRun = createPrepareRun({ runnerGateway, agentRuntime, transitionRun: shared.transitionRun, logger, protectRunSecrets });
   const composeRunSpecForProject = createComposeRunSpecForProject({ ...stores, workspacePackages: context.workspacePackages });
   const routeInboxAnswer = createRouteRunInboxAnswer({
     replyToWaitingRun: createReplyToWaitingRun({ ...stores, ...shared, agentRuntime }),

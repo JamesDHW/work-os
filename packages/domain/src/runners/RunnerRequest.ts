@@ -1,3 +1,4 @@
+import type { SecretProtection } from "../egress/SecretProtection.ts";
 import type { RunId } from "../identifiers/Identifiers.ts";
 import type { JsonObject } from "../json/Json.ts";
 
@@ -13,6 +14,8 @@ export type RunnerRequest =
       readonly projectPath: string;
       readonly devcontainer: JsonObject;
       readonly egress: readonly string[];
+      /** Absent from servers older than phase 2 §4: then nothing is masked. */
+      readonly secretProtection?: SecretProtection | undefined;
     }
   | { readonly kind: "stopEnvironment"; readonly runId: RunId }
   | {
