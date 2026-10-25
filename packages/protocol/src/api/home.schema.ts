@@ -10,4 +10,5 @@ export const HomeConversationSchema = z
   })
   .meta({ id: "HomeConversation" });
 
-export const SendHomeMessageRequestSchema = z.object({ text: z.string().min(1).max(20_000) }).meta({ id: "SendHomeMessageRequest" });
+/** `projectId`: the project the person has scoped the app to (D75); its PROJECT.md and notes go with the message. */
+export const SendHomeMessageRequestSchema = z.object({ text: z.string().min(1).max(20_000), projectId: z.string().optional() }).meta({ id: "SendHomeMessageRequest" });

@@ -8,6 +8,7 @@ skills:
 capabilities:
   - workos.standard.read
   - workos.standard.save
+  - workos.project.standard.bind
 review: required
 input: Describe the kind of output, who receives it, and what good looks like.
 ---
@@ -17,3 +18,4 @@ input: Describe the kind of output, who receives it, and what good looks like.
 - Capabilities and egress are the smallest set the work needs.
 - The method is a short sequence of steps an agent can follow; it is separate from the criteria.
 - The standard was saved with workos.standard.save and the user approved the text.
+- It is bound to this run's project only when the user said it is only for this project; otherwise it is bound nowhere.

@@ -18,6 +18,7 @@ import { registerInboxRoutes } from "./inbox/inboxRoutes.ts";
 import { createRequireUser } from "./middleware/requireUser.ts";
 import { createRequireWorkspace } from "./middleware/requireWorkspace.ts";
 import { registerKnowledgeRoutes } from "./projects/knowledgeRoutes.ts";
+import { registerProjectFileRoutes } from "./projects/projectFileRoutes.ts";
 import { registerProjectRoutes } from "./projects/projectRoutes.ts";
 import { registerPushRoutes } from "./push/pushRoutes.ts";
 import { registerRunnerLinkRoute } from "./runners/runnerLinkRoute.ts";
@@ -42,6 +43,7 @@ export const createApiApp = (services: ApiServices, upgradeWebSocket: UpgradeWeb
   registerRunnerRoutes(app, services);
   registerRunnerLinkRoute(app, services, upgradeWebSocket);
   registerProjectRoutes(app, services);
+  registerProjectFileRoutes(app, services);
   registerKnowledgeRoutes(app, services);
   registerCatalogueRoutes(app, services);
   registerStandardInsightRoutes(app, services);

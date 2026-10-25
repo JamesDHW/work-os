@@ -11,6 +11,7 @@ import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
 const HomeRoute: FC = () => {
   const loaded = Route.useLoaderData();
   const { workspaceId } = Route.useParams();
+  const { project } = Route.useSearch();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
   const { home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins, agenda, signals } = loaded.value;
@@ -27,6 +28,7 @@ const HomeRoute: FC = () => {
       unroutedOrigins={unroutedOrigins}
       agenda={agenda}
       signals={signals}
+      scopeProjectId={project ?? null}
     />
   );
 };

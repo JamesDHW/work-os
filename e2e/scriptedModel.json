@@ -484,6 +484,59 @@
           ]
         }
       ]
+    },
+    {
+      "match": "Write a standard for release notes",
+      "responses": [
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "call_capability",
+              "arguments": {
+                "capability": "workos.standard.save",
+                "target": "release-notes",
+                "arguments": {
+                  "standardMarkdown": "---\nid: release-notes\ndescribes: Release notes for one product\nconsumer: The product's users\nagent: default\nreview: required\n---\n- Each change is one line a user understands.\n",
+                  "methodMarkdown": "1. Read the merged pull requests.\n",
+                  "summary": "A new standard for release notes",
+                  "hypothesis": "Release notes get written the same way each time.",
+                  "citedObservations": []
+                }
+              }
+            }
+          ]
+        },
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "call_capability",
+              "arguments": {
+                "capability": "workos.project.standard.bind",
+                "target": "Demo",
+                "arguments": {
+                  "standardId": "release-notes",
+                  "checks": [
+                    "test -f README.md"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "complete",
+              "arguments": {
+                "summary": "Wrote release-notes and bound it to Demo only."
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

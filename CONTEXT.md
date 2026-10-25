@@ -174,7 +174,7 @@ In v1 a project is **a folder on the machine that runs it**. A project has:
 - a **location**: the runner and the folder path. Recording the runner keeps the door open to other locations later (a Git clone on a remote runner, for example);
 - an **environment definition** (`devcontainer.json`), always chosen and edited in the app from the workspace's library of environment definitions (**Accepted (D35)**);
 - the **connections** it may use, chosen from those set up once at workspace level (**Accepted (D18)**);
-- project-specific **standards**, in addition to the workspace's.
+- the workspace **standards it binds**, each with the project's own checks, egress and criteria. **Since D73 (phase 3)** standards and skills are always workspace-level; a "project-specific" standard is one bound to a single project. Since D74 all of this is one file, `projects/<id>/PROJECT.md` in the workspace package: configuration in its frontmatter, the maintained summary as its body, `notes/*.md` beside it.
 
 A "LinkedIn" project is a folder of markdown: a voice guide, past posts and an ideas inbox. A code project is a folder that happens to be a Git repository. **Accepted (D06).**
 

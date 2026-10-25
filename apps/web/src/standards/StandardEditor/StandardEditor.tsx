@@ -10,6 +10,7 @@ import { AutonomyRaiseDialog } from "./AutonomyRaiseDialog.tsx";
 import { editorColumns, editorPage, formColumn } from "./StandardEditor.css.ts";
 import { useStandardEditor } from "./StandardEditor.hook.ts";
 import { StandardDocuments } from "./StandardDocuments.tsx";
+import { StandardBindings } from "./StandardBindings.tsx";
 import { StandardSchedules } from "./StandardSchedules.tsx";
 import { StandardSettingsForm } from "./StandardSettingsForm.tsx";
 
@@ -47,6 +48,7 @@ export const StandardEditor: FC<StandardEditorProps> = ({ workspaceId, standard,
       <div className={editorColumns}>
         <div className={formColumn}>
           <StandardSettingsForm model={model} agents={agents} capabilities={capabilities} skills={skills} />
+          <StandardBindings workspaceId={workspaceId} standard={standard} projects={projects} />
           <StandardSchedules workspaceId={workspaceId} standard={standard} triggers={triggers} projects={projects} sources={sources} />
         </div>
         <StandardDocuments workspaceId={workspaceId} model={model} criteriaLineBudget={criteriaLineBudget} insight={insight} observations={observations} />

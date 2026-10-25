@@ -15,6 +15,8 @@ import { createSettingsAgendaStore } from "@work-os/core/agenda/createSettingsAg
 import { createConnectionKindRegistry } from "@work-os/package-store/extensions/createConnectionKindRegistry";
 import { createTriggerSourceRegistry } from "@work-os/package-store/extensions/createTriggerSourceRegistry";
 import { createProjectKnowledge } from "@work-os/package-store/projects/createProjectKnowledge";
+import { createProjectFiles } from "@work-os/package-store/projects/createProjectFiles";
+import { createFileBackedProjectStore } from "@work-os/core/projects/createFileBackedProjectStore";
 import { createRoutingRules } from "@work-os/package-store/routing/createRoutingRules";
 import { createTextModel } from "@work-os/harness/models/createTextModel";
 import { createPushSender } from "@work-os/push/createPushSender";
@@ -49,7 +51,12 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
   const masterKey = readMasterKey(config.masterKey === null ? { kind: "keychain" } : { kind: "environment", encodedKey: config.masterKey });
   if (masterKey instanceof WorkOsError) return masterKey;
 
-  const stores = composeStores(opened.database);
+  const eventBus = createEventBus();
+  const rowStores = composeStores(opened.database);
+  const onProjectFileChanged = (workspaceId: string): void => eventBus.publish({ kind: "projectsUpdated", workspaceId: toWorkspaceId(workspaceId) });
+  const projectFileStore = createProjectFiles({ workspacesDirectory, onPackageChanged: onProjectFileChanged });
+  // D74: everything that reads projects sees PROJECT.md overlaid on the row.
+  const stores = { ...rowStores, projectStore: createFileBackedProjectStore({ projectRows: rowStores.projectStore, projectFiles: projectFileStore, connectionStore: rowStores.connectionStore }) };
   const secretVault = createSecretVault(masterKey);
   const pushKeys = await createEnsurePushKeys({ settingsStore: stores.settingsStore, secretVault, generatePushKeys, parsePushKeys })();
   if (pushKeys instanceof WorkOsError) return pushKeys;
@@ -65,7 +72,6 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
     const available = await modelLayer.modelCatalogue.catalogue.listAvailableModels();
     return chooseDefaultModel(available instanceof WorkOsError ? [] : available, DEFAULT_MODEL);
   };
-  const eventBus = createEventBus();
   const bundledDirectory = config.bundledPackagesDirectory;
   // Packages the person added (§5.14), shared by the workspaces on this server.
   const installedDirectory = `${config.dataDirectory}/packages`;
@@ -95,6 +101,8 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
     triggerSourceRegistry: createTriggerSourceRegistry({ workspacesDirectory, bundledDirectory, installedDirectory, httpRewrites: config.httpRewrites }),
     projectKnowledgeStore: createProjectKnowledge({ workspacesDirectory, onPackageChanged: (workspaceId) => eventBus.publish({ kind: "projectsUpdated", workspaceId: toWorkspaceId(workspaceId) }) }),
     textModel: createTextModel(modelLayer.modelCatalogue.models),
+    projectFileStore,
+    projectRows: rowStores.projectStore,
     routingRuleStore: createRoutingRules({ workspacesDirectory }),
     agendaStore: createSettingsAgendaStore(stores.settingsStore),
     connectionKindRegistry: createConnectionKindRegistry({ workspacesDirectory, bundledDirectory, installedDirectory, httpRewrites: config.httpRewrites }),

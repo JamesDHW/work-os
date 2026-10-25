@@ -170,4 +170,16 @@ export type WorkOsHost = {
   readonly listAgenda: (range: { readonly from: string; readonly to: string }) => Promise<readonly WorkOsAgendaEntry[] | CapabilityError>;
   readonly listUnroutedOrigins: () => Promise<readonly WorkOsUnroutedOrigin[] | CapabilityError>;
   readonly listObservations: (filter: { readonly standardId?: string | undefined; readonly limit: number }) => Promise<readonly WorkOsObservationListing[] | CapabilityError>;
+  /** Binds a standard to a project with the project's own parameters, replacing an earlier binding of it (D73). */
+  readonly bindStandard: (request: WorkOsBindingRequest) => Promise<string | CapabilityError>;
+};
+
+export type WorkOsBindingRequest = {
+  /** The project's id or name. */
+  readonly project: string;
+  readonly standardId: string;
+  /** Commands that replace the standard's checks in this project. */
+  readonly checks?: readonly string[] | undefined;
+  readonly egress?: readonly string[] | undefined;
+  readonly criteria?: string | undefined;
 };

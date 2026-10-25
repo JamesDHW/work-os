@@ -13,3 +13,8 @@ export const HOME_CAPABILITY_PREFIX = "workos.";
 export const CONTEXT_TAG = "workos-context";
 
 export const CONTEXT_BLOCK_PATTERN = /\n*<workos-context>[\s\S]*?<\/workos-context>\s*$/u;
+
+/** How much of a scoped project's notes goes with a Home message (D75). */
+export const PROJECT_CONTEXT_NOTES = 10;
+
+export const PROJECT_CONTEXT_NOTE_CHARACTERS = 2_000;

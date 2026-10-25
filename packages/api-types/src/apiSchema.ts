@@ -1675,7 +1675,7 @@ export interface paths {
                 };
             };
             responses: {
-                /** @description The project with its new connections or environment. */
+                /** @description The project with its new connections, environment or standard bindings. */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -1854,6 +1854,196 @@ export interface paths {
                 };
             };
         };
+        trace?: never;
+    };
+    "/api/w/{workspaceId}/projects/{projectId}/file": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    workspaceId: string;
+                    projectId: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The project's PROJECT.md as written. */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectFileText"];
+                    };
+                };
+                /** @description The request is invalid. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Sign in first. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not allowed. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description The request conflicts with the current state. */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Unexpected server error. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description A machine or service is unavailable. */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    workspaceId: string;
+                    projectId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ProjectFileText"];
+                };
+            };
+            responses: {
+                /** @description The saved file; refused when its frontmatter does not validate. */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProjectFileText"];
+                    };
+                };
+                /** @description The request is invalid. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Sign in first. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not allowed. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description The request conflicts with the current state. */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Unexpected server error. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description A machine or service is unavailable. */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
         trace?: never;
     };
     "/api/w/{workspaceId}/projects/{projectId}/knowledge": {
@@ -8407,7 +8597,18 @@ export interface components {
             settings: {
                 [key: string]: string;
             };
+            standards: components["schemas"]["StandardBinding"][];
             createdAt: string;
+        };
+        StandardBinding: {
+            standardId: string;
+            checks: {
+                name: string;
+                command: string;
+            }[] | null;
+            egress: string[];
+            environmentId: string | null;
+            criteria: string | null;
         };
         CreateProjectRequest: {
             name: string;
@@ -8420,11 +8621,15 @@ export interface components {
         UpdateProjectRequest: {
             connectionIds?: string[];
             environmentId?: string;
+            standards?: components["schemas"]["StandardBinding"][];
         };
         SaveProjectSettingsRequest: {
             settings: {
                 [key: string]: string;
             };
+        };
+        ProjectFileText: {
+            text: string;
         };
         ProjectKnowledge: {
             summary: components["schemas"]["KnowledgeNote"] | null;
@@ -8765,6 +8970,7 @@ export interface components {
         };
         SendHomeMessageRequest: {
             text: string;
+            projectId?: string;
         };
         Trigger: {
             id: string;
@@ -8926,6 +9132,7 @@ export interface components {
         InboxItem: {
             id: string;
             runId: string | null;
+            projectId: string | null;
             /** @enum {string} */
             kind: "question" | "approval";
             title: string;

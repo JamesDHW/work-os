@@ -2,9 +2,11 @@ import { describe, expect, it } from "vitest";
 
 import { toInboxItemId, toRunId, toWorkspaceId, type RunId } from "@work-os/domain/identifiers/Identifiers";
 import type { InboxItem } from "@work-os/domain/inbox/InboxItem";
+import type { Run } from "@work-os/domain/runs/Run";
 import type { RunState } from "@work-os/domain/runs/RunState";
 import { ConflictError } from "@work-os/shared/ConflictError";
 
+import { startedRun } from "../triggers/triggerFixtures.test.ts";
 import { createDismissInboxItem } from "./dismissInboxItem.ts";
 
 const approval: InboxItem = {
@@ -25,7 +27,7 @@ const setUp = (runState: RunState | undefined) =>
     inboxWaiters: { settle: () => undefined },
     eventBus: { publish: () => undefined },
     clock: { now: () => "2026-10-25T10:00:00.000Z" },
-    readRunStates: async () => new Map<RunId, RunState>(runState === undefined ? [] : [[toRunId("run-1"), runState]]),
+    readItemRuns: async () => new Map<RunId, Run>(runState === undefined ? [] : [[toRunId("run-1"), { ...startedRun, state: runState }]]),
   });
 
 describe("dismissInboxItem", () => {

@@ -10,10 +10,11 @@ import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
 const TriggersRoute: FC = () => {
   const loaded = Route.useLoaderData();
   const { workspaceId } = Route.useParams();
+  const { project } = Route.useSearch();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
   const { triggers, signals, sources, standards, projects } = loaded.value;
-  return <TriggersScreen workspaceId={workspaceId} triggers={triggers} signals={signals} sources={sources} standards={standards} projects={projects} />;
+  return <TriggersScreen workspaceId={workspaceId} triggers={triggers} signals={project === undefined ? signals : signals.filter((signal) => signal.projectId === project)} sources={sources} standards={standards} projects={projects} />;
 };
 
 export const Route = createFileRoute("/w/$workspaceId/triggers/")({

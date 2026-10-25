@@ -26,6 +26,7 @@ import type { SubscribeToPush } from "@work-os/core/notifications/subscribeToPus
 import type { CreateProject } from "@work-os/core/projects/createProject";
 import type { UpdateProject } from "@work-os/core/projects/updateProject";
 import type { SaveProjectSettings } from "@work-os/core/projects/saveProjectSettings";
+import type { ProjectFileStore } from "@work-os/core/projects/ProjectFileStore";
 import type { ProjectKnowledgeStore } from "@work-os/core/projects/ProjectKnowledgeStore";
 import type { ObservationStore } from "@work-os/core/observations/ObservationStore";
 import type { ProjectStore } from "@work-os/core/projects/ProjectStore";
@@ -97,6 +98,7 @@ export type ApiServices = {
     readonly saveProjectSettings: SaveProjectSettings;
     readonly updateProject: UpdateProject;
     readonly projectKnowledgeStore: Pick<ProjectKnowledgeStore, "readProjectKnowledge">;
+    readonly projectFileStore: Pick<ProjectFileStore, "readProjectFileText" | "saveProjectFileText">;
   };
   readonly observations: {
     readonly observationStore: Pick<ObservationStore, "listObservations">;

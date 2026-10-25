@@ -32,6 +32,17 @@ const describeStart = (spec: unknown): string => {
   }
 };
 
+// D73: where the checks, environment and criteria came from; runs before phase 3 recorded none.
+const describeResolution = (spec: unknown): string => {
+  const isBound = readSpecValue(spec, ["resolution", "isBound"]);
+  if (isBound === undefined) return "Not recorded for this run";
+  if (isBound !== true) return "Not bound by the project: the standard as written";
+
+  const parts = [`checks from the ${readSpecText(spec, ["resolution", "checks"])}`, `environment from the ${readSpecText(spec, ["resolution", "environment"])}`];
+  const hasLocalCriteria = readSpecText(spec, ["resolution", "criteria"]) === "standardAndBinding";
+  return `Bound by the project: ${[...parts, ...(hasLocalCriteria ? ["criteria added by the binding"] : [])].join(", ")}`;
+};
+
 /** The run spec as a list of the things that composed it (D03: everything that configured a run is in its spec). */
 export const describeSpec = (spec: unknown): readonly KeyValueEntry[] => [
   { label: "Standard", value: `${readSpecText(spec, ["standard", "id"])} @ ${readSpecText(spec, ["standard", "packageRevision"]).slice(0, 10)}`, isMono: true },
@@ -46,6 +57,7 @@ export const describeSpec = (spec: unknown): readonly KeyValueEntry[] => [
   { label: "Capabilities", value: joined(readSpecList(spec, ["capabilities"])), isMono: true },
   { label: "Skills", value: joined(readSpecList(spec, ["skills"])), isMono: true },
   { label: "Checks", value: describeChecks(spec), isMono: true },
+  { label: "Binding", value: describeResolution(spec) },
   { label: "Started", value: describeStart(spec) },
   { label: "Packages", value: describePackages(spec), isMono: true },
 ];

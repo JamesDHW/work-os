@@ -2,6 +2,7 @@ import { createRoute, type OpenAPIHono } from "@hono/zod-openapi";
 import type { HomeTranscript } from "@work-os/core/home/getHomeTranscript";
 import { HomeConversationSchema, SendHomeMessageRequestSchema } from "@work-os/protocol/api/home.schema";
 import { WorkspaceParamsSchema } from "@work-os/protocol/api/workspaces.schema";
+import { toProjectId } from "@work-os/domain/identifiers/Identifiers";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
 import type { ApiEnv } from "../ApiEnv.ts";
@@ -38,7 +39,8 @@ export const registerHomeRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiServic
   });
   app.openapi(messageRoute, async (context) => {
     const workspaceId = context.get("workspace").id;
-    const sent = await services.home.sendHomeMessage({ workspaceId, userId: context.get("user").id, text: context.req.valid("json").text });
+    const { text, projectId } = context.req.valid("json");
+    const sent = await services.home.sendHomeMessage({ workspaceId, userId: context.get("user").id, text, projectId: projectId === undefined ? undefined : toProjectId(projectId) });
     if (sent instanceof WorkOsError) return respondWithError(context, sent);
 
     const transcript = await services.home.getHomeTranscript(workspaceId);

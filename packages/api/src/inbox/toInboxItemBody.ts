@@ -11,9 +11,15 @@ import { toOpaqueJson } from "../http/toOpaqueJson.ts";
 
 export type InboxItemBody = z.output<typeof InboxItemSchema>;
 
-export const toInboxItemBody = (inboxItem: InboxItem, canDismiss = false): InboxItemBody => ({
+export type InboxItemExtras = {
+  readonly canDismiss: boolean;
+  readonly projectId: string | null;
+};
+
+export const toInboxItemBody = (inboxItem: InboxItem, extras: InboxItemExtras = { canDismiss: false, projectId: null }): InboxItemBody => ({
   id: inboxItem.id,
   runId: inboxItem.runId,
+  projectId: extras.projectId,
   kind: inboxItemKind(inboxItem.payload),
   title: inboxItem.title,
   isBlocking: inboxItem.isBlocking,
@@ -23,7 +29,7 @@ export const toInboxItemBody = (inboxItem: InboxItem, canDismiss = false): Inbox
   closedAt: closedAtOf(inboxItem.state),
   answer: inboxItem.state.status === "answered" ? toAnswerBody(inboxItem.state.answer) : null,
   answeredBy: inboxItem.state.status === "answered" ? inboxItem.state.answeredBy : null,
-  canDismiss,
+  canDismiss: extras.canDismiss,
   createdAt: inboxItem.createdAt,
 });
 

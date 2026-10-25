@@ -18,11 +18,15 @@ export type RunsScreenProps = {
   readonly standards: readonly Standard[];
   /** A standard to start straight away (from the command palette). */
   readonly startStandardId: string | undefined;
+  /** The project scope (D75); null for All projects. */
+  readonly scopeProjectId: string | null;
 };
 
-export const RunsScreen: FC<RunsScreenProps> = ({ runs, workspaceId, projects, standards, startStandardId }) => {
-  const model = useRunsScreen(runs);
-  const actions = <StartRunDialog key={startStandardId ?? "none"} workspaceId={workspaceId} projects={projects} standards={standards} startStandardId={startStandardId} />;
+export const RunsScreen: FC<RunsScreenProps> = ({ runs, workspaceId, projects, standards, startStandardId, scopeProjectId }) => {
+  const model = useRunsScreen(runs, scopeProjectId);
+  const actions = (
+    <StartRunDialog key={startStandardId ?? "none"} workspaceId={workspaceId} projects={projects} standards={standards} startStandardId={startStandardId} scopeProjectId={scopeProjectId} />
+  );
 
   return (
     <div className={runsPage}>

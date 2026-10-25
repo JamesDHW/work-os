@@ -6,6 +6,7 @@ import { filterInboxItems } from "./filterInboxItems.ts";
 const inboxItemWith = (id: string, overrides: Partial<InboxItem>): InboxItem => ({
   id,
   runId: null,
+  projectId: null,
   kind: "question",
   title: id,
   isBlocking: true,

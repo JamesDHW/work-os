@@ -9,7 +9,7 @@ import { MEMORY_NAME_PATTERN, OBSERVATION_LIST_LIMIT } from "./home.constants.ts
 export const readProjectSummaryCapability = defineCapability({
   id: "workos.project.summary.read",
   connectionKind: "",
-  description: "Read a project's summary (kept up to date after every run) and the names of its notes. Target: the project's id or name.",
+  description: "Read a project's PROJECT.md — its configuration (machine, folder, environment, connections, routing, bound standards) and its summary, kept up to date after every run — and the names of its notes. Never the project's folder. Target: the project's id or name.",
   effect: "read",
   executionSite: "server",
   editableFields: [],
@@ -18,10 +18,12 @@ export const readProjectSummaryCapability = defineCapability({
     const projectId = await findProjectId(context.workos, context.target);
     if (projectId instanceof CapabilityError) return projectId;
 
-    const [summary, notes] = await Promise.all([
+    const [projectFile, legacySummary, notes] = await Promise.all([
+      context.workspaceFiles.readFile(`projects/${projectId}/PROJECT.md`),
       context.workspaceFiles.readFile(`projects/${projectId}/summary.md`),
       context.workspaceFiles.listFiles("projects"),
     ]);
+    const summary = projectFile instanceof CapabilityError ? legacySummary : projectFile;
     const summaryText = summary instanceof CapabilityError ? "There is no summary yet; one is written when a run in the project completes." : summary;
     const noteNames = notes instanceof CapabilityError ? [] : notes.filter((path) => path.startsWith(`projects/${projectId}/notes/`));
     return `${summaryText}\n\nNotes: ${noteNames.length === 0 ? "none" : noteNames.join(", ")}`;

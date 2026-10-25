@@ -1,5 +1,7 @@
 import { createSaveStandard } from "@work-os/core/catalogue/saveStandard";
 import { createReadStandardInsight } from "@work-os/core/insight/readStandardInsight";
+import { createAdoptProjectFiles } from "@work-os/core/projects/adoptProjectFiles";
+import { createUpdateProject } from "@work-os/core/projects/updateProject";
 import { createUpgradeWorkspaces } from "@work-os/core/workspaces/upgradeWorkspaces";
 import { serve } from "@hono/node-server";
 import type { ServerConfig } from "@work-os/config/ServerConfig";
@@ -55,7 +57,8 @@ export const composeServer = async (config: ServerConfig, logger: Logger): Promi
   if (opened instanceof WorkOsError) return opened;
 
   const { context } = opened;
-  const upgraded = await createUpgradeWorkspaces({ ...context.stores, workspacePackages: context.workspacePackages, logger })();
+  const adoptProjectFiles = createAdoptProjectFiles({ projectRows: context.projectRows, projectFiles: context.projectFileStore, connectionStore: context.stores.connectionStore });
+  const upgraded = await createUpgradeWorkspaces({ ...context.stores, workspacePackages: context.workspacePackages, adoptProjectFiles, logger })();
   if (upgraded instanceof WorkOsError) return upgraded;
 
   const shared = composeSharedOperations(context);
@@ -77,6 +80,7 @@ export const composeServer = async (config: ServerConfig, logger: Logger): Promi
     saveStandard: createSaveStandard({ workspacePackages, recordObservation: shared.recordObservation, eventBus: context.eventBus }),
     readStandardInsight: createReadStandardInsight({ ...stores, workspacePackages, clock: context.clock }),
     readStandard: workspacePackages.readStandard,
+    updateProject: createUpdateProject({ ...stores, workspacePackages, eventBus: context.eventBus }),
   });
   const setupCode = await announceSetupCode({ config, context });
   const origin = new URL(config.publicOrigin);

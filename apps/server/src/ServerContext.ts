@@ -13,7 +13,9 @@ import type { Logger } from "@work-os/core/system/Logger";
 import type { RandomSource } from "@work-os/core/system/RandomSource";
 import type { SystemClock } from "@work-os/core/system/SystemClock";
 import type { TextModel } from "@work-os/core/models/TextModel";
+import type { ProjectFileStore } from "@work-os/core/projects/ProjectFileStore";
 import type { ProjectKnowledgeStore } from "@work-os/core/projects/ProjectKnowledgeStore";
+import type { ProjectStore } from "@work-os/core/projects/ProjectStore";
 import type { RoutingRuleStore } from "@work-os/core/routing/RoutingRuleStore";
 import type { TriggerSourceRegistry } from "@work-os/core/triggers/TriggerSourceRegistry";
 import type { OpenedModelCatalogue } from "@work-os/harness/models/createModelCatalogue";
@@ -39,6 +41,9 @@ export type ServerContext = {
   readonly workosOperations: WorkOsOperationsSlot;
   readonly triggerSourceRegistry: TriggerSourceRegistry;
   readonly projectKnowledgeStore: ProjectKnowledgeStore;
+  readonly projectFileStore: ProjectFileStore;
+  /** The project rows alone, for the start-up migration that writes PROJECT.md from them (D74). */
+  readonly projectRows: ProjectStore;
   readonly textModel: TextModel;
   readonly routingRuleStore: RoutingRuleStore;
   readonly connectionKindRegistry: ConnectionKindRegistry;

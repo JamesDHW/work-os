@@ -1,4 +1,4 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import { createFileRoute, Outlet, redirect, retainSearchParams } from "@tanstack/react-router";
 
 import { apiClient } from "#web/api/client.ts";
 import { AppShell } from "#web/shell/AppShell/AppShell.tsx";
@@ -19,8 +19,17 @@ const WorkspaceLayout = () => {
   );
 };
 
+type WorkspaceSearch = {
+  /** The project scope (D75); absent for All projects. Every link inside the workspace keeps it. */
+  readonly project?: string | undefined;
+};
+
+const validateSearch = (search: Readonly<Record<string, unknown>>): WorkspaceSearch => (typeof search["project"] === "string" ? { project: search["project"] } : {});
+
 // The shell's own data. A failure here leaves the page usable: the lists are empty and the count is zero.
 export const Route = createFileRoute("/w/$workspaceId")({
+  validateSearch,
+  search: { middlewares: [retainSearchParams(["project"])] },
   loader: async ({ params }) => {
     const path = { path: { workspaceId: params.workspaceId } };
     const [session, inboxItems, projects, standards] = await Promise.all([

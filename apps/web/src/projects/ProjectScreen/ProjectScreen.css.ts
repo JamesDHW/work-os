@@ -15,4 +15,3 @@ export const projectColumns = style({
 
 export const projectColumn = style({ display: "flex", flexDirection: "column", gap: vars.space.lg, minWidth: 0 });
 
-export const standardList = style({ display: "flex", flexWrap: "wrap", gap: vars.space.xs });

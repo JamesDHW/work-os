@@ -11,10 +11,12 @@ export type HomeChatProps = {
   readonly workspaceId: string;
   readonly home: HomeConversation;
   readonly isWaitingForApproval: boolean;
+  /** The project the app is scoped to (D75): its PROJECT.md and notes go with each message. */
+  readonly scopeProjectId: string | null;
 };
 
-export const HomeChat: FC<HomeChatProps> = ({ workspaceId, home, isWaitingForApproval }) => {
-  const model = useHomeChat(workspaceId);
+export const HomeChat: FC<HomeChatProps> = ({ workspaceId, home, isWaitingForApproval, scopeProjectId }) => {
+  const model = useHomeChat(workspaceId, scopeProjectId);
   const lastEntry = home.transcript.at(-1);
   const isWorking = home.streamingText !== null || lastEntry?.role === "user";
 

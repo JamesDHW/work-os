@@ -1,5 +1,4 @@
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
-import type { Project } from "@work-os/domain/projects/Project";
 import { CreateProjectRequestSchema, ProjectParamsSchema, ProjectSchema, SaveProjectSettingsRequestSchema, UpdateProjectRequestSchema } from "@work-os/protocol/api/projects.schema";
 import { WorkspaceParamsSchema } from "@work-os/protocol/api/workspaces.schema";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
@@ -8,6 +7,7 @@ import type { ApiEnv } from "../ApiEnv.ts";
 import type { ApiServices } from "../ApiServices.ts";
 import { errorResponses, jsonBody, jsonResponse } from "../http/errorResponses.ts";
 import { respondWithError } from "../http/respondWithError.ts";
+import { toProjectBody } from "./toProjectBody.ts";
 
 export const registerProjectRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiServices): void => {
   const listRoute = createRoute({
@@ -50,7 +50,7 @@ export const registerProjectRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiSer
     method: "patch",
     path: "/api/w/{workspaceId}/projects/{projectId}",
     request: { params: WorkspaceParamsSchema.extend(ProjectParamsSchema.shape), ...jsonBody(UpdateProjectRequestSchema) },
-    responses: { 200: jsonResponse(ProjectSchema, "The project with its new connections or environment."), ...errorResponses },
+    responses: { 200: jsonResponse(ProjectSchema, "The project with its new connections, environment or standard bindings."), ...errorResponses },
   });
   app.openapi(updateRoute, async (context) => {
     const project = await services.projects.updateProject({ ...context.req.valid("json"), workspaceId: context.get("workspace").id, projectId: context.req.valid("param").projectId });
@@ -71,5 +71,3 @@ export const registerProjectRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiSer
     return context.json(toProjectBody(project), 200);
   });
 };
-
-const toProjectBody = (project: Project) => ({ ...project, connectionIds: [...project.connectionIds], settings: { ...project.settings } });

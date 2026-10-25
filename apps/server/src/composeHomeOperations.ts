@@ -21,6 +21,7 @@ export const composeHomeOperations = (context: ServerContext, agentRuntime: Agen
       eventBus,
       randomSource,
       clock,
+      projectKnowledgeStore: context.projectKnowledgeStore,
       listAgenda: createListAgenda({ agendaStore: context.agendaStore, triggerSourceRegistry: context.triggerSourceRegistry }),
     }),
     getHomeTranscript: createGetHomeTranscript({ ...stores, agentRuntime }),

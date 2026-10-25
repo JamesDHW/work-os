@@ -15,7 +15,7 @@ export type KnowledgeNote = {
 };
 
 export type ProjectKnowledge = {
-  /** `projects/<id>/summary.md`, kept up to date at the end of every run. */
+  /** The body of `projects/<id>/PROJECT.md` (D74), kept up to date at the end of every run. */
   readonly summary: KnowledgeNote | null;
   /** `projects/<id>/notes/*.md`, facts agents saved about the project. */
   readonly notes: readonly KnowledgeNote[];

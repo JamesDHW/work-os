@@ -1,7 +1,6 @@
 import type { FC } from "react";
 
 import type { AgendaEntry, HomeConversation, InboxItem, ModelSummary, Project, Runner, RunSummary, Signal, Trigger, UnroutedOrigin } from "#web/api/apiTypes.ts";
-import { isActiveRun } from "#web/runs/isActiveRun.ts";
 import { RunList } from "#web/runs/RunList/RunList.tsx";
 import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
 import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
@@ -12,6 +11,7 @@ import { SetupChecklist } from "../SetupChecklist/SetupChecklist.tsx";
 import { Today } from "../Today/Today.tsx";
 import { UnroutedOrigins } from "../UnroutedOrigins/UnroutedOrigins.tsx";
 import { homeBody, homePage, sideColumn, sideSection } from "./HomeScreen.css.ts";
+import { scopeHome } from "./scopeHome.ts";
 
 export type HomeScreenProps = {
   readonly workspaceId: string;
@@ -25,18 +25,22 @@ export type HomeScreenProps = {
   readonly unroutedOrigins: readonly UnroutedOrigin[];
   readonly agenda: readonly AgendaEntry[];
   readonly signals: readonly Signal[];
+  /** The project scope (D75): Needs you, Moving and Signals show only this project; null for All projects. */
+  readonly scopeProjectId: string | null;
 };
 
-export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins, agenda, signals }) => {
-  const openItems = inboxItems.filter((inboxItem) => inboxItem.status === "open");
-  const activeRuns = runs.filter(isActiveRun);
+export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins, agenda, signals, scopeProjectId }) => {
+  const scoped = scopeHome({ inboxItems, runs, signals }, scopeProjectId);
+  const openItems = scoped.inboxItems;
+  const activeRuns = scoped.runs;
+  const scopedSignals = scoped.signals;
   const isWaitingForApproval = openItems.some((inboxItem) => inboxItem.runId === null && inboxItem.payload.kind === "approval");
 
   return (
     <div className={homePage}>
       <PageHeader title="Home" description="Talk to the Home agent, answer what needs you, and see what is moving." />
       <div className={homeBody}>
-        <HomeChat workspaceId={workspaceId} home={home} isWaitingForApproval={isWaitingForApproval} />
+        <HomeChat workspaceId={workspaceId} home={home} isWaitingForApproval={isWaitingForApproval} scopeProjectId={scopeProjectId} />
         <div className={sideColumn}>
           <SetupChecklist workspaceId={workspaceId} models={models} runners={runners} projects={projects} runs={runs} />
           <section className={sideSection} aria-label="Needs you">
@@ -55,7 +59,7 @@ export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems,
           </section>
           <section className={sideSection} aria-label="Signals">
             <SectionLabel>Signals</SectionLabel>
-            <HomeSignals signals={signals} />
+            <HomeSignals signals={scopedSignals} />
           </section>
           <section className={sideSection} aria-label="Today">
             <SectionLabel>Today</SectionLabel>

@@ -13,7 +13,7 @@ export const EXTENSION_ENTRY = "src/extension.ts";
 export const SAFE_ENTRY_NAME_PATTERN = /^[a-z0-9][a-z0-9-]*$/u;
 /** Entry files, memory notes (D20) and project knowledge (D56); nothing else in a package is readable or writable through capabilities. */
 export const SAFE_RELATIVE_PATH_PATTERN =
-  /^(?:(?:standards|agents|skills|environments)\/[a-z0-9][a-z0-9-]*\/[A-Za-z0-9._-]+|memory\/(?:[a-z0-9][a-z0-9-]*\/)?[a-z0-9][a-z0-9-]*\.md|projects\/[A-Za-z0-9_-]+\/(?:summary\.md|notes\/[a-z0-9][a-z0-9-]*\.md))$/u;
+  /^(?:(?:standards|agents|skills|environments)\/[a-z0-9][a-z0-9-]*\/[A-Za-z0-9._-]+|memory\/(?:[a-z0-9][a-z0-9-]*\/)?[a-z0-9][a-z0-9-]*\.md|projects\/[A-Za-z0-9_-]+\/(?:PROJECT\.md|summary\.md|notes\/[a-z0-9][a-z0-9-]*\.md))$/u;
 export const MEMORY_FOLDER = "memory";
 /**
  * Every bundled package is built in (D71): it is in every workspace's chain, whatever `extends` says. These come first,

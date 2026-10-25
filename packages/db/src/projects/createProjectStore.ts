@@ -14,7 +14,8 @@ type ProjectRow = typeof projects.$inferSelect;
 
 export const createProjectStore = (database: WorkOsDatabase): ProjectStore => {
   const createProject = async (project: Project): Promise<Project | WorkOsError> => {
-    const row = { ...project, runnerId: project.location.runnerId, path: project.location.path };
+    const { standards: _standards, location, ...fields } = project;
+    const row = { ...fields, runnerId: location.runnerId, path: location.path };
     const inserted = await tryCatchAsync(() => database.insert(projects).values(row));
     if (inserted instanceof WorkOsError) return inserted;
 
@@ -50,7 +51,8 @@ export const createProjectStore = (database: WorkOsDatabase): ProjectStore => {
 
   const updateProject: ProjectStore["updateProject"] = async (workspaceId, projectId, change) => {
     const condition = and(eq(projects.workspaceId, workspaceId), eq(projects.id, projectId));
-    const values = Object.fromEntries(Object.entries(change).filter(([, value]) => value !== undefined));
+    const columns = { connectionIds: change.connectionIds, environmentId: change.environmentId };
+    const values = Object.fromEntries(Object.entries(columns).filter(([, value]) => value !== undefined));
     if (Object.keys(values).length === 0) return findProject(workspaceId, projectId);
 
     const updated = await tryCatchAsync(() => database.update(projects).set(values).where(condition));
@@ -69,5 +71,7 @@ const toProject = (row: ProjectRow): Project => ({
   environmentId: toEnvironmentId(row.environmentId),
   connectionIds: row.connectionIds.map(toConnectionId),
   settings: row.settings,
+  // Bindings live only in PROJECT.md (D74); the file-backed store fills them in.
+  standards: [],
   createdAt: row.createdAt,
 });

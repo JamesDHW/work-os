@@ -6,6 +6,7 @@ import { rankForHome } from "./rankForHome.ts";
 const inboxItem = (id: string, isBlocking: boolean, createdAt: string): InboxItem => ({
   id,
   runId: null,
+  projectId: null,
   kind: "question",
   title: id,
   isBlocking,

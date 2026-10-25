@@ -4,7 +4,9 @@ import type { EnvironmentDefinition } from "../environments/EnvironmentDefinitio
 import type { PackageVersion } from "../packages/PackageSummary.ts";
 import type { RunId } from "../identifiers/Identifiers.ts";
 import type { Project } from "../projects/Project.ts";
+import type { StandardBinding } from "../projects/StandardBinding.ts";
 import type { Standard } from "../standards/Standard.ts";
+import { resolveRunSettings } from "./resolveRunSettings.ts";
 import type { RunSpec } from "./RunSpec.ts";
 import type { RunTrigger } from "./RunTrigger.ts";
 
@@ -21,10 +23,13 @@ export type RunSpecIngredients = {
   /** Descriptions of the skills the workspace has; the run gets those of its own skills. */
   readonly skillDescriptions: Readonly<Record<string, string>>;
   readonly packages: readonly PackageVersion[];
+  /** The project's binding of the standard (D73), or null when the project does not bind it. */
+  readonly binding: StandardBinding | null;
 };
 
 export const composeRunSpec = (ingredients: RunSpecIngredients): RunSpec => {
   const { standard, agent, environment, project } = ingredients;
+  const settings = resolveRunSettings(standard, environment, ingredients.binding);
 
   return {
     runId: ingredients.runId,
@@ -33,9 +38,9 @@ export const composeRunSpec = (ingredients: RunSpecIngredients): RunSpec => {
     standard: {
       id: standard.id,
       packageRevision: ingredients.packageRevision,
-      criteria: standard.criteria,
+      criteria: settings.criteria,
       method: standard.method,
-      checks: standard.checks,
+      checks: settings.checks,
       review: standard.review,
       autonomy: standard.autonomy,
     },
@@ -46,12 +51,13 @@ export const composeRunSpec = (ingredients: RunSpecIngredients): RunSpec => {
     environment: {
       id: environment.id,
       devcontainer: environment.devcontainer,
-      egress: sortedUnique([...environment.egress, ...standard.egress]),
+      egress: settings.egress,
       secretFiles: environment.secretFiles,
       inspectTls: environment.inspectTls,
     },
     trigger: ingredients.trigger,
     packages: ingredients.packages,
+    resolution: settings.resolution,
   };
 };
 

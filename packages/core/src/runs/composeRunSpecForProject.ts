@@ -1,5 +1,6 @@
 import type { ProjectId, RunId, StandardId, WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import { chooseRunModel } from "@work-os/domain/models/chooseRunModel";
+import { findBinding } from "@work-os/domain/projects/findBinding";
 import { composeRunSpec } from "@work-os/domain/runs/composeRunSpec";
 import type { RunSpec } from "@work-os/domain/runs/RunSpec";
 import type { RunTrigger } from "@work-os/domain/runs/RunTrigger";
@@ -35,9 +36,11 @@ export const createComposeRunSpecForProject = (dependencies: ComposeRunSpecForPr
     const standard = await packages.readStandard(input.workspaceId, input.standardId);
     if (standard instanceof WorkOsError) return standard;
 
+    const binding = findBinding(project, standard.id);
+
     const [agent, environment, aliases, packageRevision, skills, packageVersions] = await Promise.all([
       packages.readAgent(input.workspaceId, standard.agentId),
-      packages.readEnvironment(input.workspaceId, project.environmentId),
+      packages.readEnvironment(input.workspaceId, binding?.environmentId ?? project.environmentId),
       packages.readModelAliases(input.workspaceId),
       packages.readRevision(input.workspaceId),
       packages.listSkills(input.workspaceId),
@@ -54,6 +57,6 @@ export const createComposeRunSpecForProject = (dependencies: ComposeRunSpecForPr
 
     const governedStandard = input.autonomy === undefined ? standard : { ...standard, autonomy: input.autonomy };
     const skillDescriptions = Object.fromEntries(skills instanceof WorkOsError ? [] : skills.map((skill) => [skill.name, skill.description]));
-    return composeRunSpec({ ...input, project, standard: governedStandard, agent, environment, model, packageRevision, skillDescriptions, packages: packageVersions });
+    return composeRunSpec({ ...input, project, standard: governedStandard, agent, environment, model, packageRevision, skillDescriptions, packages: packageVersions, binding });
   };
 };

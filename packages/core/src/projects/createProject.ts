@@ -47,6 +47,7 @@ export const createCreateProject = (dependencies: CreateProjectDependencies): Cr
       environmentId: environment.id,
       connectionIds: input.connectionIds,
       settings: {},
+      standards: [],
       createdAt: dependencies.clock.now(),
     });
     if (created instanceof WorkOsError) return created;

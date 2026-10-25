@@ -6,6 +6,7 @@ import { CapabilityError } from "@work-os/sdk/CapabilityError";
 import type { WorkOsCaller, WorkOsHost } from "@work-os/sdk/WorkOsHost";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
+import { bindStandardFor } from "./bindStandardFor.ts";
 import { createWorkOsListingHost } from "./createWorkOsListingHost.ts";
 import { createWorkOsTriggerHost } from "./createWorkOsTriggerHost.ts";
 import { resolveProject } from "./resolveProject.ts";
@@ -84,6 +85,11 @@ export const createWorkOsHost = (source: WorkOsOperationsSource, actor: Capabili
     const projectId = await projectOfRun(operations, actor);
     const signal = await operations.recordWorkOsSignal({ workspaceId: actor.workspaceId, projectId, kind: "note", title: note.title, text: note.text, url: note.url });
     return signal instanceof WorkOsError ? toCapabilityError(signal) : signal.id;
+  },
+  bindStandard: async (request) => {
+    const operations = source();
+    if (operations === null) return notReady();
+    return bindStandardFor(operations, actor, request);
   },
   listAgenda: async (range) => {
     const operations = source();

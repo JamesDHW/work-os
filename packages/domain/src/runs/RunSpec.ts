@@ -5,6 +5,7 @@ import type { JsonObject } from "../json/Json.ts";
 import type { PackageVersion } from "../packages/PackageSummary.ts";
 import type { Autonomy } from "../standards/Autonomy.ts";
 import type { Check, ReviewPolicy } from "../standards/Standard.ts";
+import type { RunResolution } from "./RunResolution.ts";
 import type { RunTrigger } from "./RunTrigger.ts";
 
 export type RunSpec = {
@@ -47,4 +48,6 @@ export type RunSpec = {
   readonly trigger?: RunTrigger;
   /** The package chain the run's definitions came from, lowest precedence first; absent before phase 2 §7. */
   readonly packages?: readonly PackageVersion[];
+  /** Where the checks, environment, criteria and egress came from (D73); absent before phase 3. */
+  readonly resolution?: RunResolution;
 };

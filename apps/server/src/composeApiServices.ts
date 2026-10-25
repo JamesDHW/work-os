@@ -14,7 +14,7 @@ import { createSignInWithPasskey } from "@work-os/core/identity/signInWithPasske
 import { createSignOut } from "@work-os/core/identity/signOut";
 import { createDismissInboxItem } from "@work-os/core/inbox/dismissInboxItem";
 import { createListInbox } from "@work-os/core/inbox/listInbox";
-import { createReadRunStates } from "@work-os/core/inbox/readRunStates";
+import { createReadItemRuns } from "@work-os/core/inbox/readItemRuns";
 import { createDeleteModelProvider } from "@work-os/core/models/deleteModelProvider";
 import { createListModelProviders } from "@work-os/core/models/listModelProviders";
 import { createReadDefaultModel } from "@work-os/core/models/readDefaultModel";
@@ -59,7 +59,7 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
   const issueSession = createIssueSession({ ...stores, randomSource, clock });
   const createPersonalWorkspace = createCreatePersonalWorkspace({ ...stores, workspacePackages: context.workspacePackages, randomSource, clock });
   const runnerGateway = context.runnerHub;
-  const readRunStates = createReadRunStates(stores.runStore);
+  const readItemRuns = createReadItemRuns(stores.runStore);
 
   return {
     settings: input.settings,
@@ -94,6 +94,7 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
       saveProjectSettings: createSaveProjectSettings({ ...stores, eventBus }),
       updateProject: createUpdateProject({ ...stores, workspacePackages: context.workspacePackages, eventBus }),
       projectKnowledgeStore: context.projectKnowledgeStore,
+      projectFileStore: context.projectFileStore,
     },
     observations: {
       observationStore: stores.observationStore,
@@ -123,9 +124,9 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
       triggerSourceRegistry: context.triggerSourceRegistry,
     },
     inbox: {
-      listInbox: createListInbox({ ...stores, readRunStates }),
+      listInbox: createListInbox({ ...stores, readItemRuns }),
       answerInboxItem: runs.answerInboxItem,
-      dismissInboxItem: createDismissInboxItem({ ...stores, inboxWaiters: context.inboxWaiters, eventBus: context.eventBus, clock: context.clock, readRunStates }),
+      dismissInboxItem: createDismissInboxItem({ ...stores, inboxWaiters: context.inboxWaiters, eventBus: context.eventBus, clock: context.clock, readItemRuns }),
     },
     grants: { grantStore: stores.grantStore },
     models: {

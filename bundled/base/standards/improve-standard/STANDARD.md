@@ -9,6 +9,7 @@ capabilities:
   - workos.standard.read
   - workos.standard.save
   - workos.observation.list
+  - workos.project.standard.bind
 review: required
 input: Name the standard and what went wrong or could be better.
 ---

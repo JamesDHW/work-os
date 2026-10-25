@@ -18,7 +18,7 @@ const StandardRoute: FC = () => {
       workspaceId={workspaceId}
       standard={loaded.value.standard}
       agents={loaded.value.agents}
-      capabilities={loaded.value.capabilities}
+      capabilities={loaded.value.capabilities.filter((capability) => isUsable(capability.connectionKind, loaded.value.connectionKinds))}
       criteriaLineBudget={loaded.value.settings.criteriaLineBudget}
       insight={loaded.value.insight}
       observations={loaded.value.observations}
@@ -30,11 +30,14 @@ const StandardRoute: FC = () => {
   );
 };
 
+// The capabilities offered are those the workspace can use: work-os's own, and those of kinds it has a connection for.
+const isUsable = (connectionKind: string, connectionKinds: readonly string[]): boolean => connectionKind.length === 0 || connectionKinds.includes(connectionKind);
+
 export const Route = createFileRoute("/w/$workspaceId/standards/$standardId/")({
   loader: async ({ params }) => {
     const { workspaceId, standardId } = params;
     const path = { path: { workspaceId } };
-    const [standard, agents, capabilities, settings, insight, observations, skills, triggers, projects, sources] = await Promise.all([
+    const [standard, agents, capabilities, settings, insight, observations, skills, triggers, projects, sources, connections] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/standards/{standardId}", { params: { path: { workspaceId, standardId } } }),
       apiClient.GET("/api/w/{workspaceId}/agents", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/capabilities", { params: path }),
@@ -45,6 +48,7 @@ export const Route = createFileRoute("/w/$workspaceId/standards/$standardId/")({
       apiClient.GET("/api/w/{workspaceId}/triggers", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/projects", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/trigger-sources", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/connections", { params: path }),
     ]);
     if (standard.data === undefined) return toFailure(standard);
     if (agents.data === undefined) return toFailure(agents);
@@ -56,9 +60,11 @@ export const Route = createFileRoute("/w/$workspaceId/standards/$standardId/")({
     if (triggers.data === undefined) return toFailure(triggers);
     if (projects.data === undefined) return toFailure(projects);
     if (sources.data === undefined) return toFailure(sources);
+    if (connections.data === undefined) return toFailure(connections);
     const loaded = { standard: standard.data, agents: agents.data, capabilities: capabilities.data, settings: settings.data };
     const schedules = { triggers: triggers.data, projects: projects.data, sources: sources.data };
-    return toReady({ ...loaded, ...schedules, insight: insight.data, observations: observations.data, skills: skills.data });
+    const connectionKinds = connections.data.map((connection) => connection.kind);
+    return toReady({ ...loaded, ...schedules, insight: insight.data, observations: observations.data, skills: skills.data, connectionKinds });
   },
   component: StandardRoute,
 });

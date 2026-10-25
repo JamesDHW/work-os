@@ -12,8 +12,9 @@ export type RunsScreenModel = {
   readonly handleFilterChange: (field: keyof RunFilters) => (event: ChangeEvent<FilterControl>) => void;
 };
 
-export const useRunsScreen = (runs: readonly RunSummary[]): RunsScreenModel => {
-  const [filters, setFilters] = useState<RunFilters>(NO_RUN_FILTERS);
+/** The project filter starts at the project scope (D75); the screen is remounted when the scope changes. */
+export const useRunsScreen = (runs: readonly RunSummary[], scopeProjectId: string | null): RunsScreenModel => {
+  const [filters, setFilters] = useState<RunFilters>(() => ({ ...NO_RUN_FILTERS, projectId: scopeProjectId ?? "" }));
 
   const handleFilterChange = (field: keyof RunFilters) => (event: ChangeEvent<FilterControl>): void => {
     const { value } = event.target;

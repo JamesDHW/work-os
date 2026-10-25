@@ -12,14 +12,14 @@ export type HomeChatModel = {
   readonly handleSend: () => void;
 };
 
-export const useHomeChat = (workspaceId: string): HomeChatModel => {
+export const useHomeChat = (workspaceId: string, scopeProjectId: string | null): HomeChatModel => {
   const router = useRouter();
   const [text, setText] = useState("");
   const [isBusy, setIsBusy] = useState(false);
 
   const send = async (): Promise<void> => {
     setIsBusy(true);
-    const result = await apiClient.POST("/api/w/{workspaceId}/home/messages", { params: { path: { workspaceId } }, body: { text } });
+    const result = await apiClient.POST("/api/w/{workspaceId}/home/messages", { params: { path: { workspaceId } }, body: { text, ...(scopeProjectId === null ? {} : { projectId: scopeProjectId }) } });
     setIsBusy(false);
     const failure = describeFailure(result);
     if (failure !== null) {

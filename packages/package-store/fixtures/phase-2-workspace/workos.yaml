@@ -1,0 +1,9 @@
+name: Ada's workspace
+extends:
+  - base
+  - github
+  - slack
+  - email
+  - calendar
+models:
+  default: scripted/scripted

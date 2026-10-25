@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { Standard, StandardSignals, StandardStats } from "#web/api/apiTypes.ts";
+import type { Project, Standard, StandardSignals, StandardStats } from "#web/api/apiTypes.ts";
 import { Card } from "#web/ui/Card/Card.tsx";
 import { Chip } from "#web/ui/Chip/Chip.tsx";
 import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
@@ -12,6 +12,8 @@ import { TableCell } from "#web/ui/Table/TableCell.tsx";
 import { TableRow } from "#web/ui/Table/TableRow.tsx";
 import { formatTokens } from "#web/ui/formatTokens.ts";
 import { describeAcceptance } from "../describeAcceptance.ts";
+import { countBindings } from "../countBindings.ts";
+import { orderByBinding } from "../orderByBinding.ts";
 import { STANDARD_TABLE_COLUMNS } from "../standards.constants.ts";
 import { standardCell, standardDescribes, standardLink, standardsPage } from "./StandardsScreen.css.ts";
 import { useStandardsScreen } from "./StandardsScreen.hook.ts";
@@ -21,10 +23,16 @@ export type StandardsScreenProps = {
   readonly standards: readonly Standard[];
   readonly stats: readonly StandardStats[];
   readonly signals: readonly StandardSignals[];
+  readonly projects: readonly Project[];
+  /** The project scope (D75): its bound standards come first with a "Bound here" chip. */
+  readonly scopeProjectId: string | null;
 };
 
-export const StandardsScreen: FC<StandardsScreenProps> = ({ standards, stats, signals, workspaceId }) => {
+export const StandardsScreen: FC<StandardsScreenProps> = ({ standards, stats, signals, workspaceId, projects, scopeProjectId }) => {
   const model = useStandardsScreen(workspaceId);
+  const ordered = orderByBinding(standards, projects.find((project) => project.id === scopeProjectId));
+  const boundIds = new Set(ordered.bound.map((standard) => standard.id));
+  const bindingCounts = countBindings(projects);
   const statsById = new Map(stats.map((entry) => [entry.standardId, entry]));
   const signalsById = new Map(signals.map((entry) => [entry.standardId, entry.observationCount]));
 
@@ -34,7 +42,7 @@ export const StandardsScreen: FC<StandardsScreenProps> = ({ standards, stats, si
       <Card padding="none">
         {standards.length === 0 ? <EmptyState>No standards are installed.</EmptyState> : null}
         <Table label="Standards" columns={STANDARD_TABLE_COLUMNS}>
-          {standards.map((standard) => {
+          {[...ordered.bound, ...ordered.others].map((standard) => {
             const standardStats = statsById.get(standard.id);
             return (
               <TableRow key={standard.id} onOpen={model.handleRowOpen(standard.id)}>
@@ -43,7 +51,9 @@ export const StandardsScreen: FC<StandardsScreenProps> = ({ standards, stats, si
                     <Link className={standardLink} to="/w/$workspaceId/standards/$standardId" params={{ workspaceId, standardId: standard.id }}>
                       {standard.id}
                     </Link>
-                    <span className={standardDescribes}>{standard.describes}</span>
+                    <span className={standardDescribes}>
+                      {boundIds.has(standard.id) ? <Chip tone="accent">Bound here</Chip> : null} {standard.describes} · {describeUse(bindingCounts.get(standard.id) ?? 0)}
+                    </span>
                   </span>
                 </TableCell>
                 <TableCell kind="mono">{standard.agentId}</TableCell>
@@ -66,4 +76,10 @@ export const StandardsScreen: FC<StandardsScreenProps> = ({ standards, stats, si
       </Card>
     </div>
   );
+};
+
+const describeUse = (count: number): string => {
+  if (count === 0) return "bound nowhere";
+
+  return `used by ${String(count)} ${count === 1 ? "project" : "projects"}`;
 };

@@ -7,8 +7,20 @@ import {
   EnvironmentIdSchema,
   ProjectIdSchema,
   RunnerIdSchema,
+  StandardIdSchema,
   WorkspaceIdSchema,
 } from "../common/identifiers.schema.ts";
+
+/** A standard the project binds, with its own parameters (D73); absent parameters fall back to the standard's. */
+export const StandardBindingSchema = z
+  .object({
+    standardId: StandardIdSchema,
+    checks: z.union([z.array(z.object({ name: z.string(), command: z.string() })), z.null()]),
+    egress: z.array(z.string()),
+    environmentId: z.union([EnvironmentIdSchema, z.null()]),
+    criteria: z.union([z.string(), z.null()]),
+  })
+  .meta({ id: "StandardBinding" });
 
 export const ProjectSchema = z
   .object({
@@ -19,6 +31,7 @@ export const ProjectSchema = z
     environmentId: EnvironmentIdSchema,
     connectionIds: z.array(ConnectionIdSchema),
     settings: z.record(z.string(), z.string()),
+    standards: z.array(StandardBindingSchema),
     createdAt: z.string(),
   })
   .meta({ id: "Project" }) satisfies z.ZodType<Project>;
@@ -30,8 +43,16 @@ export const SaveProjectSettingsRequestSchema = z
 
 /** Which connections (per kind, the one its runs use) and which environment the project's runs get. */
 export const UpdateProjectRequestSchema = z
-  .object({ connectionIds: z.array(ConnectionIdSchema).max(50).optional(), environmentId: EnvironmentIdSchema.optional() })
+  .object({
+    connectionIds: z.array(ConnectionIdSchema).max(50).optional(),
+    environmentId: EnvironmentIdSchema.optional(),
+    /** Replaces the project's bindings (D73); each standard at most once. */
+    standards: z.array(StandardBindingSchema).max(100).optional(),
+  })
   .meta({ id: "UpdateProjectRequest" });
+
+/** PROJECT.md as text, for the raw editor (D74). */
+export const ProjectFileTextSchema = z.object({ text: z.string().max(100_000) }).meta({ id: "ProjectFileText" });
 
 export const CreateProjectRequestSchema = z
   .object({

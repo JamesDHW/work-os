@@ -23,3 +23,6 @@ export const SIGNAL_LIST_DEFAULT = 20;
 export const SIGNAL_LIST_MAXIMUM = 100;
 
 export const DAY_MILLISECONDS = 86_400_000;
+
+/** A project note, `projects/<id>/notes/<topic>.md`; the topic is the first group. */
+export const NOTE_PATH_PATTERN = /^projects\/[^/]+\/notes\/([a-z0-9][a-z0-9-]*)\.md$/u;

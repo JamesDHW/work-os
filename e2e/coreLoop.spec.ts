@@ -12,6 +12,7 @@ import { captureScreenshots } from "./flows/screenshots.ts";
 import { addFolderPackage, editEnvironment, showNotificationState, showRunSpec } from "./flows/settingsLibrary.ts";
 import { improveStandard, raiseAutonomy } from "./flows/improveStandard.ts";
 import { closeItemsWithTheirRun } from "./flows/inboxKinds.ts";
+import { authorAStandardOnlyHere, bindAndRunWithTheBinding, scopeTheApp } from "./flows/projectScope.ts";
 import { replyToSlackMention } from "./flows/slackReply.ts";
 import { previewTriggerFilters } from "./flows/triggerFilters.ts";
 import { startGithubStub } from "./githubStub.ts";
@@ -177,6 +178,12 @@ test("a folder added as a package joins the chain with its problems listed", asy
 test("Settings → Notifications shows this browser's state", async () => withSignedInPage(showNotificationState));
 
 test("a run's Spec tab shows the package chain and the composed spec", async () => withSignedInPage(showRunSpec));
+
+test("a binding's local check is resolved into the next run's spec", async () => withSignedInPage(bindAndRunWithTheBinding));
+
+test("the project selector scopes Standards, Runs and Home and clears to All projects", async () => withSignedInPage(scopeTheApp));
+
+test("author-standard binds a standard only to its project", async () => withSignedInPage(authorAStandardOnlyHere));
 
 test("the CLI lists runs, triggers and the inbox, and the doctor tests connections and packages", useCli);
 

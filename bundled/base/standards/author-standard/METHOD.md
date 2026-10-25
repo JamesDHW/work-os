@@ -8,4 +8,5 @@
 3. Draft STANDARD.md and METHOD.md. Criteria stay observable and within the workspace's line budget; keep the method a short list of steps.
 4. Show the draft in your reply and ask with ask_user whether to save it or change something. Change it until the user is content.
 5. Only then save with workos.standard.save. The user sees the exact text in the approval and can edit it before approving.
-6. Call complete with a summary of the standard and the choices you made.
+6. Ask with ask_user whether it is "Only for this project" or "Everywhere" (D73). Standards always live in the workspace; for "Only for this project", bind it to this run's project with workos.project.standard.bind, passing the checks from question 4 when that project has them. For "Everywhere", bind nothing: every project can run it.
+7. Call complete with a summary of the standard, where it is bound, and the choices you made.

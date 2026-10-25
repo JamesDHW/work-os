@@ -16,6 +16,7 @@ const project: Project = {
   environmentId: toEnvironmentId("default"),
   connectionIds: [],
   settings: {},
+  standards: [],
   createdAt: startedRun.createdAt,
 };
 

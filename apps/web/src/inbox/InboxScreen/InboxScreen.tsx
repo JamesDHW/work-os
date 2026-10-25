@@ -8,6 +8,7 @@ import { Tabs } from "#web/ui/Tabs/Tabs.tsx";
 import { InboxItemPanel } from "../InboxItemPanel/InboxItemPanel.tsx";
 import { InboxList } from "../InboxList/InboxList.tsx";
 import type { InboxView } from "../loadInboxView.ts";
+import { scopeInboxItems } from "../scopeInboxItems.ts";
 import { inboxBody, inboxPage, listTabs } from "./InboxScreen.css.ts";
 import { useInboxScreen } from "./InboxScreen.hook.ts";
 
@@ -16,11 +17,13 @@ export type InboxScreenProps = {
   readonly view: InboxView;
   /** Whether the URL named the item (on narrow screens the list then gives way to it). */
   readonly isItemInUrl: boolean;
+  /** The project scope (D75); null for All projects. */
+  readonly scopeProjectId: string | null;
 };
 
-export const InboxScreen: FC<InboxScreenProps> = ({ workspaceId, view, isItemInUrl }) => {
+export const InboxScreen: FC<InboxScreenProps> = ({ workspaceId, view, isItemInUrl, scopeProjectId }) => {
   const { selectedItem } = view;
-  const model = useInboxScreen(workspaceId, view.inboxItems, selectedItem?.id ?? null);
+  const model = useInboxScreen(workspaceId, scopeInboxItems(view.inboxItems, scopeProjectId), selectedItem?.id ?? null);
   const list = (
     <>
       <div className={listTabs}>

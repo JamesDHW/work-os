@@ -19,7 +19,7 @@ export const registerInboxRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiServi
   app.openapi(listRoute, async (context) => {
     const inboxItems = await services.inbox.listInbox(context.get("workspace").id);
     if (inboxItems instanceof WorkOsError) return respondWithError(context, inboxItems);
-    return context.json(inboxItems.map((entry) => toInboxItemBody(entry.inboxItem, entry.canDismiss)), 200);
+    return context.json(inboxItems.map((entry) => toInboxItemBody(entry.inboxItem, entry)), 200);
   });
 
   const answerRoute = createRoute({

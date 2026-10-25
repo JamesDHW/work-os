@@ -38,6 +38,8 @@ export const InboxItemSchema = z
   .object({
     id: InboxItemIdSchema,
     runId: RunIdSchema.nullable(),
+    /** The project of the item's run (D75); null for items without a run, and in answers. */
+    projectId: z.string().nullable(),
     /** D72: an item needs information (question) or permission (approval); `payload.kind` says exactly what. */
     kind: z.enum(["question", "approval"]),
     title: z.string(),

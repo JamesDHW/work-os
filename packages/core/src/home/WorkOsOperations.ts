@@ -5,6 +5,7 @@ import type { ReadStandardInsight } from "../insight/readStandardInsight.ts";
 import type { InboxStore } from "../inbox/InboxStore.ts";
 import type { ObservationStore } from "../observations/ObservationStore.ts";
 import type { ProjectStore } from "../projects/ProjectStore.ts";
+import type { UpdateProject } from "../projects/updateProject.ts";
 import type { ListUnroutedOrigins } from "../routing/listUnroutedOrigins.ts";
 import type { RunStore } from "../runs/RunStore.ts";
 import type { StartRun } from "../runs/startRun.ts";
@@ -28,6 +29,7 @@ export type WorkOsOperations = {
   readonly signalStore: Pick<SignalStore, "listSignals">;
   readonly recordWorkOsSignal: RecordWorkOsSignal;
   readonly saveStandard: SaveStandard;
+  readonly updateProject: UpdateProject;
   readonly readStandardInsight: ReadStandardInsight;
   readonly readStandard: WorkspacePackages["readStandard"];
   readonly triggers: {

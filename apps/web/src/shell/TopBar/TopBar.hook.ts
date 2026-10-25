@@ -1,7 +1,9 @@
-import { useMatch, useNavigate, useParams } from "@tanstack/react-router";
+import { useNavigate } from "@tanstack/react-router";
 
 import type { Project, Workspace } from "#web/api/apiTypes.ts";
 import type { MenuItem } from "#web/ui/Menu/Menu.tsx";
+import { useProjectScope } from "../useProjectScope.ts";
+import { useStoredProjectScope } from "../useStoredProjectScope.ts";
 
 export type TopBarModel = {
   readonly projectLabel: string;
@@ -9,27 +11,26 @@ export type TopBarModel = {
   readonly projectEntries: readonly MenuItem[];
 };
 
-// The project selector names the project on project and run pages, and "All projects" everywhere else.
+// D75: the project selector is a scope. Choosing a project filters the app to it and never navigates.
 export const useTopBar = (workspaceId: string, workspaces: readonly Workspace[], projects: readonly Project[]): TopBarModel => {
   const navigate = useNavigate();
-  const params = useParams({ strict: false });
-  const runMatch = useMatch({ from: "/w/$workspaceId/runs/$runId/", shouldThrow: false });
-  const runProjectId = runMatch?.loaderData?.kind === "ready" ? runMatch.loaderData.value.detail.run.projectId : undefined;
-  const currentProjectId = params.projectId ?? runProjectId;
+  const scope = useProjectScope(workspaceId);
+  useStoredProjectScope(workspaceId, projects);
+  const currentProjectId = scope.projectId;
   const currentProject = projects.find((project) => project.id === currentProjectId);
 
   const workspaceEntries = workspaces.map((workspace) => ({
     id: workspace.id,
     label: workspace.name,
     icon: workspace.id === workspaceId ? ("check" as const) : ("home" as const),
-    onSelect: () => void navigate({ to: "/w/$workspaceId", params: { workspaceId: workspace.id } }),
+    onSelect: () => void navigate({ to: "/w/$workspaceId", params: { workspaceId: workspace.id }, search: {} }),
   }));
-  const allProjects = { id: "all", label: "All projects", icon: "folder" as const, onSelect: () => void navigate({ to: "/w/$workspaceId/projects", params: { workspaceId } }) };
+  const allProjects = { id: "all", label: "All projects", icon: currentProject === undefined ? ("check" as const) : ("folder" as const), onSelect: () => scope.setProjectId(null) };
   const projectEntries = projects.map((project) => ({
     id: project.id,
     label: project.name,
     icon: project.id === currentProjectId ? ("check" as const) : ("folder" as const),
-    onSelect: () => void navigate({ to: "/w/$workspaceId/p/$projectId", params: { workspaceId, projectId: project.id } }),
+    onSelect: () => scope.setProjectId(project.id),
   }));
 
   return { projectLabel: currentProject?.name ?? "All projects", workspaceEntries, projectEntries: [allProjects, ...projectEntries] };
