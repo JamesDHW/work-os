@@ -32,7 +32,17 @@ describe("createWorkspacePackages", () => {
     expect(revision).toMatch(/^[0-9a-f]{40}$/u);
     const standards = await packages.listStandards(workspace.id);
     if (standards instanceof WorkOsError) return expect.unreachable(standards.message);
-    expect(standards.map((standard) => standard.id)).toEqual(["author-standard", "improve-standard", "respond-to-pr-review", "task"]);
+    expect(standards.map((standard) => standard.id)).toEqual([
+      "author-standard",
+      "code-change",
+      "daily-brief",
+      "improve-standard",
+      "respond-to-pr-review",
+      "review-pull-request",
+      "task",
+      "technical-plan",
+      "write-post",
+    ]);
     expect(await packages.readAgent(workspace.id, toAgentId("default"))).toMatchObject({ model: "default", thinkingLevel: "medium" });
     expect(await packages.readEnvironment(workspace.id, toEnvironmentId("default"))).toMatchObject({ egress: [] });
     expect(await packages.readModelAliases(workspace.id)).toEqual({ default: "faux/scripted" });

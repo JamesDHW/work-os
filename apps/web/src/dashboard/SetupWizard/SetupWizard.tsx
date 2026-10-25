@@ -10,7 +10,7 @@ import { MutedText } from "../../ui/Heading/Heading.tsx";
 import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
 import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
 import { Stack } from "../../ui/Stack/Stack.tsx";
-import { PR_REVIEW_TRIGGER, STARTER_STANDARDS, WIZARD_STEPS, type WizardStepId } from "../dashboard.constants.ts";
+import { DAILY_BRIEF_TRIGGER, PR_REVIEW_TRIGGER, STARTER_STANDARDS, WIZARD_STEPS, type WizardStepId } from "../dashboard.constants.ts";
 import { findDoneSteps } from "../SetupChecklist/findDoneSteps.ts";
 import { ModelStep } from "./ModelStep.tsx";
 import { rail, railStepRecipe, starterList, starterRow, stepActions, stepBody, wizard } from "./SetupWizard.css.ts";
@@ -143,6 +143,16 @@ const RunStep: FC<WizardProps & { readonly model: SetupWizardModel }> = ({ model
             </Button>
           </li>
         ))}
+        {firstProject === undefined ? null : (
+          <li className={starterRow}>
+            <span>
+              <strong>{DAILY_BRIEF_TRIGGER.name}</strong> · at 08:00 on weekdays, what needs you today, from your calendar, inbox, runs and signals
+            </span>
+            <Button size="small" isBusy={model.isCreatingTrigger} onClick={model.handleBriefTriggerClick(firstProject)}>
+              Turn on
+            </Button>
+          </li>
+        )}
         {reviewProject === undefined ? null : (
           <li className={starterRow}>
             <span>

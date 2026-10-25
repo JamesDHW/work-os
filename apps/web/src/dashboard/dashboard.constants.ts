@@ -32,8 +32,18 @@ export const WIZARD_STEPS: readonly { readonly id: WizardStepId; readonly label:
 
 export const STARTER_STANDARDS: readonly { readonly id: string; readonly label: string }[] = [
   { id: "task", label: "Do a task in the project folder" },
+  { id: "code-change", label: "Make a change on a branch and open a pull request" },
+  { id: "technical-plan", label: "Write a technical plan before building" },
   { id: "author-standard", label: "Write a standard of your own, through an interview" },
 ];
+
+/** Offered at the last setup step; the schedule is in the server's time zone. */
+export const DAILY_BRIEF_TRIGGER = {
+  name: "Daily brief",
+  standardId: "daily-brief",
+  promptTemplate: "Write today's brief ({{trigger.name}}).",
+  cron: "0 8 * * 1-5",
+} as const;
 
 export const PR_REVIEW_TRIGGER = {
   name: "Reply to PR review requests",
