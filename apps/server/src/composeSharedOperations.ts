@@ -26,7 +26,7 @@ export const composeSharedOperations = (context: ServerContext): SharedOperation
   const transitionRun = createTransitionRun({ runStore: stores.runStore, eventBus, clock });
 
   return {
-    recordObservation: createRecordObservation({ observationStore: stores.observationStore, randomSource, clock, logger }),
+    recordObservation: createRecordObservation({ observationStore: stores.observationStore, runStore: stores.runStore, randomSource, clock, logger }),
     openInboxItem,
     withdrawRunItems: createWithdrawRunItems({ inboxStore: stores.inboxStore, inboxWaiters, eventBus }),
     transitionRun,

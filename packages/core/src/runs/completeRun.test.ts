@@ -85,6 +85,7 @@ const createHarness = (review: ReviewPolicy, checkExitCode: number) => {
   };
   const stopRunEnvironment = async (run: Run) => (stoppedRuns.push(run.id), undefined);
   const completeRun = createCompleteRun({
+    updateProjectSummary: async () => undefined,
     runStore,
     transitionRun,
     runChecks: createRunChecks({ runnerGateway }),

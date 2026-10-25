@@ -1,5 +1,6 @@
 import type { WorkspacePackages } from "../catalogue/WorkspacePackages.ts";
 import type { InboxStore } from "../inbox/InboxStore.ts";
+import type { ObservationStore } from "../observations/ObservationStore.ts";
 import type { ProjectStore } from "../projects/ProjectStore.ts";
 import type { RunStore } from "../runs/RunStore.ts";
 import type { StartRun } from "../runs/startRun.ts";
@@ -17,6 +18,7 @@ export type WorkOsOperations = {
   readonly projectStore: Pick<ProjectStore, "listProjects">;
   readonly workspacePackages: Pick<WorkspacePackages, "listStandards">;
   readonly usageStore: Pick<UsageStore, "totalsByProvider" | "totalsByStandard">;
+  readonly observationStore: Pick<ObservationStore, "listObservations">;
   readonly triggers: {
     readonly listTriggerViews: ListTriggerViews;
     readonly createTrigger: CreateTrigger;

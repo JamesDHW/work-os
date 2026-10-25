@@ -19,6 +19,7 @@ const ProjectRoute: FC = () => {
       runners={loaded.value.runners}
       runs={loaded.value.runs}
       standards={loaded.value.standards}
+      knowledge={loaded.value.knowledge}
     />
   );
 };
@@ -27,17 +28,19 @@ export const Route = createFileRoute("/w/$workspaceId/p/$projectId/")({
   loader: async ({ params }) => {
     const { workspaceId, projectId } = params;
     const path = { path: { workspaceId } };
-    const [project, runners, runs, standards] = await Promise.all([
+    const [project, runners, runs, standards, knowledge] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/projects/{projectId}", { params: { path: { workspaceId, projectId } } }),
       apiClient.GET("/api/w/{workspaceId}/runners", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/runs", { params: { ...path, query: { projectId } } }),
       apiClient.GET("/api/w/{workspaceId}/standards", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/projects/{projectId}/knowledge", { params: { path: { workspaceId, projectId } } }),
     ]);
     if (project.data === undefined) return toFailure(project);
     if (runners.data === undefined) return toFailure(runners);
     if (runs.data === undefined) return toFailure(runs);
     if (standards.data === undefined) return toFailure(standards);
-    return toReady({ project: project.data, runners: runners.data, runs: runs.data, standards: standards.data });
+    if (knowledge.data === undefined) return toFailure(knowledge);
+    return toReady({ project: project.data, runners: runners.data, runs: runs.data, standards: standards.data, knowledge: knowledge.data });
   },
   component: ProjectRoute,
 });

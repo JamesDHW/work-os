@@ -42,7 +42,7 @@ export const InboxItemPanel: FC<InboxItemPanelProps> = ({ workspaceId, inboxItem
         </div>
         {isOpen ? <InboxItemActions model={model} payload={inboxItem.payload} /> : <Chip>{inboxItem.status}</Chip>}
       </header>
-      {isOpen ? <InboxPayload model={model} payload={inboxItem.payload} reviewedRun={runForReview} /> : null}
+      {isOpen ? <InboxPayload workspaceId={workspaceId} model={model} payload={inboxItem.payload} reviewedRun={runForReview} /> : null}
     </section>
   );
 };

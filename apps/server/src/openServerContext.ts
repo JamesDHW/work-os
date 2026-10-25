@@ -6,11 +6,14 @@ import { createEnsurePushKeys } from "@work-os/core/notifications/ensurePushKeys
 import { createPairingCodes } from "@work-os/core/runners/pairingCodes.state";
 import { createRunnerHub } from "@work-os/core/runners/createRunnerHub";
 import type { Logger } from "@work-os/core/system/Logger";
+import { toWorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import { chooseDefaultModel } from "@work-os/domain/models/chooseDefaultModel";
 import { openDatabase } from "@work-os/db/openDatabase";
 import { createWorkspacePackages } from "@work-os/package-store/createWorkspacePackages";
 import { createCapabilityRegistry } from "@work-os/package-store/extensions/createCapabilityRegistry";
 import { createTriggerSourceRegistry } from "@work-os/package-store/extensions/createTriggerSourceRegistry";
+import { createProjectKnowledge } from "@work-os/package-store/projects/createProjectKnowledge";
+import { createTextModel } from "@work-os/harness/models/createTextModel";
 import { createPushSender } from "@work-os/push/createPushSender";
 import { generatePushKeys } from "@work-os/push/generatePushKeys";
 import { createRandomSource } from "@work-os/secrets/createRandomSource";
@@ -84,6 +87,8 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
     ...modelLayer,
     workosOperations,
     triggerSourceRegistry: createTriggerSourceRegistry({ workspacesDirectory, bundledDirectory, httpRewrites: config.httpRewrites }),
+    projectKnowledgeStore: createProjectKnowledge({ workspacesDirectory, onPackageChanged: (workspaceId) => eventBus.publish({ kind: "projectsUpdated", workspaceId: toWorkspaceId(workspaceId) }) }),
+    textModel: createTextModel(modelLayer.modelCatalogue.models),
   };
   return { context, close: opened.close };
 };

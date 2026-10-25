@@ -1,9 +1,9 @@
 import type { ObservationStore } from "@work-os/core/observations/ObservationStore";
-import type { RunId } from "@work-os/domain/identifiers/Identifiers";
+import { toObservationId, toRunId, toStandardId, toWorkspaceId, type RunId } from "@work-os/domain/identifiers/Identifiers";
 import type { Observation, ObservationKind } from "@work-os/domain/observations/Observation";
 import { tryCatchAsync } from "@work-os/shared/tryCatch";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
-import { and, count, eq } from "drizzle-orm";
+import { and, count, desc, eq, gte } from "drizzle-orm";
 
 import { observations } from "../tables/observations.ts";
 import type { WorkOsDatabase } from "../WorkOsDatabase.ts";
@@ -24,5 +24,25 @@ export const createObservationStore = (database: WorkOsDatabase): ObservationSto
     return rows[0]?.total ?? 0;
   };
 
-  return { recordObservation, countObservations };
+  const listObservations: ObservationStore["listObservations"] = async (workspaceId, filter) => {
+    const conditions = [
+      eq(observations.workspaceId, workspaceId),
+      ...(filter.standardId === undefined ? [] : [eq(observations.standardId, filter.standardId)]),
+      ...(filter.since === undefined ? [] : [gte(observations.createdAt, filter.since)]),
+    ];
+    const rows = await tryCatchAsync(() => database.select().from(observations).where(and(...conditions)).orderBy(desc(observations.createdAt)).limit(filter.limit));
+    if (rows instanceof WorkOsError) return rows;
+
+    return rows.map(toObservation);
+  };
+
+  return { recordObservation, countObservations, listObservations };
 };
+
+const toObservation = (row: typeof observations.$inferSelect): Observation => ({
+  ...row,
+  id: toObservationId(row.id),
+  workspaceId: toWorkspaceId(row.workspaceId),
+  runId: row.runId === null ? null : toRunId(row.runId),
+  standardId: row.standardId === null ? null : toStandardId(row.standardId),
+});

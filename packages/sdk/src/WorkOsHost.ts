@@ -75,6 +75,17 @@ export type WorkOsUsage = {
   readonly byStandard: readonly (WorkOsUsageTotals & { readonly standardId: string; readonly runCount: number })[];
 };
 
+export type WorkOsObservationListing = {
+  readonly id: string;
+  readonly kind: string;
+  readonly standardId: string | null;
+  readonly runId: string | null;
+  readonly detail: Readonly<Record<string, unknown>>;
+  readonly source: Readonly<Record<string, unknown>>;
+  readonly quote: string | null;
+  readonly createdAt: string;
+};
+
 /** Who is calling, for provenance (D57). */
 export type WorkOsCaller =
   | { readonly kind: "run"; readonly id: string }
@@ -97,4 +108,6 @@ export type WorkOsHost = {
   readonly deleteTrigger: (triggerId: string) => Promise<string | CapabilityError>;
   /** Model usage of the last `days` days, per provider and per standard (D60). */
   readonly readUsage: (days: number) => Promise<WorkOsUsage | CapabilityError>;
+  /** What went wrong or was corrected, newest first, optionally for one standard (D57). */
+  readonly listObservations: (filter: { readonly standardId?: string | undefined; readonly limit: number }) => Promise<readonly WorkOsObservationListing[] | CapabilityError>;
 };

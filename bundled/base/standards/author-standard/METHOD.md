@@ -1,6 +1,11 @@
-1. Load the writing-standards skill.
-2. Ask the user, with ask_user, the questions you need: what the output is, who receives it, what makes it good or bad, and which tools or services the work touches. Ask one focused question at a time. Options are short labels; never add an "other" or "something else" option, because the user can always type a free answer.
-3. Read one or two existing standards with workos.standard.read to match the workspace's style.
-4. Draft STANDARD.md and METHOD.md. Keep criteria observable and short.
-5. Save with workos.standard.save. The user sees the exact text in the approval and can edit it before approving.
+1. Load the writing-standards skill. Read one or two existing standards with workos.standard.read to match the workspace's style.
+2. Interview the user with ask_user, one question per call, short option labels, never an "other" option:
+   1. What is the output, and who consumes it?
+   2. One example of a good one, and one of a bad one (a link, a file in the project, or a sentence each).
+   3. What would James reject on sight?
+   4. Which checks already exist in the projects that will use it (test, lint, build commands), if any?
+   5. What may the work touch outside the folder (GitHub, Slack, email, nothing)?
+3. Draft STANDARD.md and METHOD.md. Criteria stay observable and within the workspace's line budget; keep the method a short list of steps.
+4. Show the draft in your reply and ask with ask_user whether to save it or change something. Change it until the user is content.
+5. Only then save with workos.standard.save. The user sees the exact text in the approval and can edit it before approving.
 6. Call complete with a summary of the standard and the choices you made.

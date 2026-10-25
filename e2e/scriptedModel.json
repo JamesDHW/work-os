@@ -2,6 +2,15 @@
   "tokensPerSecond": 120,
   "scripts": [
     {
+      "match": "Update the project summary",
+      "responses": [
+        {
+          "text": "Demo is the end-to-end test project: a README and files the runs write, such as hello.txt.",
+          "toolCalls": []
+        }
+      ]
+    },
+    {
       "match": "Write hello.txt",
       "responses": [
         {

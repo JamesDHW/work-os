@@ -11,6 +11,7 @@ import { createHandleTurnSettled } from "@work-os/core/runs/handleTurnSettled";
 import { createLoadSkill } from "@work-os/core/runs/loadSkill";
 import { createReportRunActivity } from "@work-os/core/runs/reportRunActivity";
 import { createRunChecks } from "@work-os/core/runs/runChecks";
+import { createUpdateProjectSummary } from "@work-os/core/projects/updateProjectSummary";
 import type { RunToolHandlers } from "@work-os/core/runs/RunToolHandlers";
 import { createRecordModelUsage } from "@work-os/core/usage/recordModelUsage";
 
@@ -23,6 +24,7 @@ export const composeRunToolHandlers = (context: ServerContext, shared: SharedOpe
   const executeCapability = createExecuteCapability({ ...stores, ...shared, runnerGateway, clock });
   const recordGrant = createRecordGrant({ grantStore: stores.grantStore, randomSource, clock });
   const seekCapabilityApproval = createSeekCapabilityApproval({ ...shared, recordGrant });
+  const recordModelUsage = createRecordModelUsage({ ...stores, logger });
 
   return {
     askUser: createAskUser({ runStore: stores.runStore, ...shared }),
@@ -33,11 +35,20 @@ export const composeRunToolHandlers = (context: ServerContext, shared: SharedOpe
       runChecks: createRunChecks({ runnerGateway }),
       handleCheckFailures: createHandleCheckFailures({ ...stores, ...shared }),
       finishCheckedRun: createFinishCheckedRun({ ...shared, runnerGateway, logger }),
+      updateProjectSummary: createUpdateProjectSummary({
+        ...stores,
+        projectKnowledgeStore: context.projectKnowledgeStore,
+        workspacePackages: context.workspacePackages,
+        textModel: context.textModel,
+        recordModelUsage,
+        clock,
+        logger,
+      }),
     }),
     execInRun: createExecInRun({ runStore: stores.runStore, runnerGateway }),
     loadSkill: createLoadSkill({ runStore: stores.runStore, workspacePackages: context.workspacePackages }),
     handleTurnSettled: createHandleTurnSettled({ runStore: stores.runStore, ...shared }),
     reportRunActivity: createReportRunActivity({ runStore: stores.runStore, eventBus }),
-    recordModelUsage: createRecordModelUsage({ ...stores, logger }),
+    recordModelUsage,
   };
 };

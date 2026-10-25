@@ -52,6 +52,9 @@ test("a run goes from start to accepted review through the web app", async ({ br
   await acceptReview(page);
 
   expect(await readFile(path.join(projectPath, "hello.txt"), "utf8")).toBe("hello\n");
+  await openSection(page, "Projects");
+  await page.getByRole("link", { name: "Demo" }).click();
+  await expect(page.getByText("Demo is the end-to-end test project")).toBeVisible({ timeout: RUN_TIMEOUT_MS });
 });
 
 test("the transcript keeps its scroll position while a run streams", async () =>

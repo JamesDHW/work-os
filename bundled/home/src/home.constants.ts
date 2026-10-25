@@ -6,3 +6,5 @@ export const MEMORY_NAME_PATTERN = /^(?:[a-z0-9][a-z0-9-]*\/)?[a-z0-9][a-z0-9-]*
 export const SEARCH_RESULT_LIMIT = 30;
 
 export const RUN_LIST_LIMIT = 20;
+
+export const OBSERVATION_LIST_LIMIT = 50;

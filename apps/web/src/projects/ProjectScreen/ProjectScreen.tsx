@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { Project, Runner, RunSummary, Standard } from "../../api/apiTypes.ts";
+import type { Project, ProjectKnowledge, Runner, RunSummary, Standard } from "../../api/apiTypes.ts";
 import { RunTable } from "../../runs/RunTable/RunTable.tsx";
 import { StartRunDialog } from "../../runs/StartRunDialog/StartRunDialog.tsx";
 import { Card } from "../../ui/Card/Card.tsx";
@@ -11,6 +11,7 @@ import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
 import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
 import { StatusBadge } from "../../ui/StatusBadge/StatusBadge.tsx";
 import { RECENT_RUNS_SHOWN } from "../projects.constants.ts";
+import { ProjectKnowledgeCard } from "../ProjectKnowledgeCard/ProjectKnowledgeCard.tsx";
 import { ProjectSettings } from "../ProjectSettings/ProjectSettings.tsx";
 import { projectColumn, projectColumns, projectPage, standardList } from "./ProjectScreen.css.ts";
 
@@ -20,9 +21,10 @@ export type ProjectScreenProps = {
   readonly runners: readonly Runner[];
   readonly runs: readonly RunSummary[];
   readonly standards: readonly Standard[];
+  readonly knowledge: ProjectKnowledge;
 };
 
-export const ProjectScreen: FC<ProjectScreenProps> = ({ runners, project, workspaceId, standards, runs }) => {
+export const ProjectScreen: FC<ProjectScreenProps> = ({ runners, project, workspaceId, standards, runs, knowledge }) => {
   const runner = runners.find((candidate) => candidate.id === project.location.runnerId);
   const actions = <StartRunDialog workspaceId={workspaceId} projects={[project]} standards={standards} projectId={project.id} />;
   const facts = [
@@ -37,6 +39,7 @@ export const ProjectScreen: FC<ProjectScreenProps> = ({ runners, project, worksp
       <PageHeader title={project.name} description={project.location.path} actions={actions} />
       <div className={projectColumns}>
         <div className={projectColumn}>
+          <ProjectKnowledgeCard workspaceId={workspaceId} knowledge={knowledge} />
           <SectionLabel count={runs.length}>Recent runs</SectionLabel>
           <Card padding="none">
             <RunTable workspaceId={workspaceId} runs={runs.slice(0, RECENT_RUNS_SHOWN)} projects={[project]} emptyText="No runs on this project yet." />

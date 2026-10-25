@@ -90,6 +90,14 @@ export const createWorkOsHost = (source: WorkOsOperationsSource, actor: Capabili
       byStandard: byStandard.map((entry) => ({ ...toUsageListing(entry), standardId: entry.standardId, runCount: entry.runCount })),
     };
   },
+  listObservations: async (filter) => {
+    const operations = source();
+    if (operations === null) return notReady();
+
+    const standardId = filter.standardId === undefined ? undefined : toStandardId(filter.standardId);
+    const observations = await operations.observationStore.listObservations(actor.workspaceId, { standardId, limit: filter.limit });
+    return observations instanceof WorkOsError ? toCapabilityError(observations) : observations.map((observation) => ({ ...observation }));
+  },
 });
 
 const toUsageListing = (entry: UsageTotals) => ({

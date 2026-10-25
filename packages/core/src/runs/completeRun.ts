@@ -1,6 +1,7 @@
 import { ConflictError } from "@work-os/shared/ConflictError";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
+import type { UpdateProjectSummary } from "../projects/updateProjectSummary.ts";
 import type { FinishCheckedRun } from "./finishCheckedRun.ts";
 import type { HandleCheckFailures } from "./handleCheckFailures.ts";
 import type { RunChecks } from "./runChecks.ts";
@@ -14,6 +15,7 @@ type CompleteRunDependencies = {
   readonly runChecks: RunChecks;
   readonly handleCheckFailures: HandleCheckFailures;
   readonly finishCheckedRun: FinishCheckedRun;
+  readonly updateProjectSummary: UpdateProjectSummary;
 };
 
 export type CompleteRun = (input: CompleteRunInput) => Promise<CompletionResult | WorkOsError>;
@@ -26,6 +28,7 @@ export const createCompleteRun = (dependencies: CompleteRunDependencies): Comple
 
     const checking = await dependencies.transitionRun({ run, event: { kind: "completionRequested" }, change: { summary: input.summary } });
     if (checking instanceof WorkOsError) return checking;
+    void dependencies.updateProjectSummary(checking);
 
     const failures = await dependencies.runChecks(checking);
     if (failures.length > 0) return dependencies.handleCheckFailures(checking, failures);

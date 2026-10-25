@@ -39,3 +39,11 @@ export const CreateProjectRequestSchema = z
   .meta({ id: "CreateProjectRequest" });
 
 export const ProjectParamsSchema = z.object({ projectId: ProjectIdSchema });
+
+export const KnowledgeSourceSchema = z.object({ kind: z.string(), id: z.string(), quote: z.string() }).meta({ id: "KnowledgeSource" });
+
+export const KnowledgeNoteSchema = z
+  .object({ path: z.string(), name: z.string(), markdown: z.string(), sources: z.array(KnowledgeSourceSchema), savedAt: z.string().nullable() })
+  .meta({ id: "KnowledgeNote" });
+
+export const ProjectKnowledgeSchema = z.object({ summary: z.union([KnowledgeNoteSchema, z.null()]), notes: z.array(KnowledgeNoteSchema) }).meta({ id: "ProjectKnowledge" });

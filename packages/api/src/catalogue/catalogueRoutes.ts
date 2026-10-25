@@ -55,7 +55,7 @@ export const registerCatalogueRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiS
     const standard = context.req.valid("json");
     if (standard.id !== context.req.valid("param").standardId) return respondWithError(context, new InvalidRequestError("The id in the body must match the path."));
 
-    const saved = await services.catalogue.saveStandard({ workspaceId: context.get("workspace").id, standard });
+    const saved = await services.catalogue.saveStandard({ workspaceId: context.get("workspace").id, userId: context.get("user").id, standard });
     if (saved instanceof WorkOsError) return respondWithError(context, saved);
     return context.json(toStandardBody(saved), 200);
   });

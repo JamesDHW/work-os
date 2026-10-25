@@ -9,18 +9,21 @@ import { MutedText } from "../../ui/Heading/Heading.tsx";
 import { Markdown } from "../../ui/Markdown/Markdown.tsx";
 import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
 import { Stack } from "../../ui/Stack/Stack.tsx";
-import { REPLY_FIELD_ID } from "../inbox.constants.ts";
+import { REPLY_FIELD_ID, STANDARD_SAVE_CAPABILITY } from "../inbox.constants.ts";
 import { argumentList } from "./InboxItemPanel.css.ts";
 import type { InboxItemPanelModel } from "./InboxItemPanel.hook.ts";
+import { readText, readTextList } from "../readArgument.ts";
+import { StandardProposal } from "../StandardProposal/StandardProposal.tsx";
 import { QuestionAnswer } from "./QuestionAnswer.tsx";
 
 export type InboxPayloadProps = {
+  readonly workspaceId: string;
   readonly model: InboxItemPanelModel;
   readonly payload: InboxItem["payload"];
   readonly reviewedRun: RunDetail | null;
 };
 
-export const InboxPayload: FC<InboxPayloadProps> = ({ model, payload, reviewedRun }) => {
+export const InboxPayload: FC<InboxPayloadProps> = ({ workspaceId, model, payload, reviewedRun }) => {
   switch (payload.kind) {
     case "question":
       return <QuestionAnswer model={model} question={payload.question} options={payload.options} allowFreeText={payload.allowFreeText} />;
@@ -38,6 +41,15 @@ export const InboxPayload: FC<InboxPayloadProps> = ({ model, payload, reviewedRu
               <TextArea value={model.editedFields[field] ?? ""} onChange={model.handleFieldChange(field)} />
             </Field>
           ))}
+          {payload.capabilityId === STANDARD_SAVE_CAPABILITY ? (
+            <StandardProposal
+              workspaceId={workspaceId}
+              standardId={payload.target}
+              proposedMarkdown={model.editedFields["standardMarkdown"] ?? readText(payload.arguments, "standardMarkdown")}
+              hypothesis={readText(payload.arguments, "hypothesis")}
+              citedObservationIds={readTextList(payload.arguments, "citedObservations")}
+            />
+          ) : null}
           <SectionLabel>Arguments</SectionLabel>
           <pre className={argumentList}>{JSON.stringify(payload.arguments, null, 2)}</pre>
           <CommentField model={model} placeholder="Why you reject it (optional)" />

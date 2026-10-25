@@ -28,6 +28,8 @@ import type { PushSubscriptionStore } from "@work-os/core/notifications/PushSubs
 import type { SubscribeToPush } from "@work-os/core/notifications/subscribeToPush";
 import type { CreateProject } from "@work-os/core/projects/createProject";
 import type { SaveProjectSettings } from "@work-os/core/projects/saveProjectSettings";
+import type { ProjectKnowledgeStore } from "@work-os/core/projects/ProjectKnowledgeStore";
+import type { ObservationStore } from "@work-os/core/observations/ObservationStore";
 import type { ProjectStore } from "@work-os/core/projects/ProjectStore";
 import type { AuthenticateRunner } from "@work-os/core/runners/authenticateRunner";
 import type { ConnectRunner } from "@work-os/core/runners/connectRunner";
@@ -100,6 +102,10 @@ export type ApiServices = {
     readonly projectStore: Pick<ProjectStore, "listProjects" | "findProject">;
     readonly createProject: CreateProject;
     readonly saveProjectSettings: SaveProjectSettings;
+    readonly projectKnowledgeStore: Pick<ProjectKnowledgeStore, "readProjectKnowledge">;
+  };
+  readonly observations: {
+    readonly observationStore: Pick<ObservationStore, "listObservations">;
   };
   readonly catalogue: {
     readonly workspacePackages: Pick<WorkspacePackages, "listStandards" | "readStandard" | "listAgents" | "listEnvironments" | "readStandardSettings">;

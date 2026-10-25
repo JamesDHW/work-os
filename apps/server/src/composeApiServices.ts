@@ -83,11 +83,15 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
       projectStore: stores.projectStore,
       createProject: createCreateProject({ ...stores, workspacePackages: context.workspacePackages, eventBus, randomSource, clock }),
       saveProjectSettings: createSaveProjectSettings({ ...stores, eventBus }),
+      projectKnowledgeStore: context.projectKnowledgeStore,
+    },
+    observations: {
+      observationStore: stores.observationStore,
     },
     catalogue: {
       workspacePackages: context.workspacePackages,
       capabilityRegistry: context.capabilityRegistry,
-      saveStandard: createSaveStandard({ workspacePackages: context.workspacePackages, eventBus }),
+      saveStandard: createSaveStandard({ workspacePackages: context.workspacePackages, recordObservation: shared.recordObservation, eventBus }),
     },
     connections: {
       connectionStore: stores.connectionStore,

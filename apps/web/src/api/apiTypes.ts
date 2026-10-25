@@ -37,3 +37,6 @@ export type Signal = Schemas["Signal"];
 export type RunUsage = Schemas["RunUsage"];
 export type ProviderUsage = Schemas["ProviderUsage"];
 export type ModelTierSetting = Schemas["ModelTierSetting"];
+export type ProjectKnowledge = Schemas["ProjectKnowledge"];
+export type KnowledgeNote = Schemas["KnowledgeNote"];
+export type Observation = Schemas["Observation"];

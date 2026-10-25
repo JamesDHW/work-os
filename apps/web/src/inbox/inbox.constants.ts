@@ -35,3 +35,5 @@ export type InboxFilter = (typeof INBOX_FILTERS)[number]["id"];
 export const HANDLED_ITEMS_SHOWN = 20;
 
 export const REPLY_FIELD_ID = "inbox-reply";
+export const FRONTMATTER_PATTERN = /^---\r?\n[\s\S]*?\r?\n---\r?\n?([\s\S]*)$/u;
+export const STANDARD_SAVE_CAPABILITY = "workos.standard.save";
