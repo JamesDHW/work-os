@@ -1,3 +1,4 @@
+import { readStandardHistory } from "./standards/readStandardHistory.ts";
 import type { WorkspacePackages } from "@work-os/core/catalogue/WorkspacePackages";
 import type { WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
@@ -60,6 +61,7 @@ export const createWorkspacePackages = (options: WorkspacePackagesOptions): Work
     },
     saveDefaultModel: async (workspaceId, model) => saveModelAlias(workspaceId, "default", model),
     saveModelTier: async (workspaceId, tier, model) => saveModelAlias(workspaceId, tier, model),
+    readStandardHistory: async (workspaceId, standardId, limit) => readStandardHistory(workspaceDirectory(workspaceId), standardId, limit),
     readStandardSettings: async (workspaceId) => {
       const chain = await chainFor(workspaceId);
       if (chain instanceof WorkOsError) return chain;

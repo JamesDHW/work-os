@@ -90,6 +90,8 @@ describe("createCapabilityRegistry", () => {
       "workos.routing.save",
       "workos.agenda.read",
       "workos.inbox.note",
+      "workos.standard.record",
+      "workos.standard.autonomy.set",
       "workos.standard.read",
       "workos.standard.save",
       "github.repository.read",

@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import type { FC } from "react";
 
-import type { Standard, StandardStats } from "../../api/apiTypes.ts";
+import type { Standard, StandardSignals, StandardStats } from "../../api/apiTypes.ts";
 import { Card } from "../../ui/Card/Card.tsx";
 import { Chip } from "../../ui/Chip/Chip.tsx";
 import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
@@ -20,11 +20,13 @@ export type StandardsScreenProps = {
   readonly workspaceId: string;
   readonly standards: readonly Standard[];
   readonly stats: readonly StandardStats[];
+  readonly signals: readonly StandardSignals[];
 };
 
-export const StandardsScreen: FC<StandardsScreenProps> = ({ standards, stats, workspaceId }) => {
+export const StandardsScreen: FC<StandardsScreenProps> = ({ standards, stats, signals, workspaceId }) => {
   const model = useStandardsScreen(workspaceId);
   const statsById = new Map(stats.map((entry) => [entry.standardId, entry]));
+  const signalsById = new Map(signals.map((entry) => [entry.standardId, entry.observationCount]));
 
   return (
     <div className={standardsPage}>
@@ -54,6 +56,9 @@ export const StandardsScreen: FC<StandardsScreenProps> = ({ standards, stats, wo
                 <TableCell kind="muted">{standardStats === undefined ? "Never" : <RelativeTime time={standardStats.lastRunAt} />}</TableCell>
                 <TableCell kind="numeric">{describeAcceptance(standardStats)}</TableCell>
                 <TableCell kind="numeric">{formatTokens(standardStats?.averageTokens ?? 0)}</TableCell>
+                <TableCell kind="numeric" title="Observations in the last 30 days; open the standard for What went wrong.">
+                  {signalsById.get(standard.id) ?? 0}
+                </TableCell>
               </TableRow>
             );
           })}

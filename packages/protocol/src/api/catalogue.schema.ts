@@ -68,4 +68,21 @@ export const StandardStatsSchema = z
   .object({ standardId: StandardIdSchema, runCount: z.number().int(), acceptedCount: z.number().int(), lastRunAt: z.string(), averageTokens: z.number().int() })
   .meta({ id: "StandardStats" });
 
+const CorrectionWindowSchema = z.object({ runCount: z.number().int(), correctionCount: z.number().int(), byKind: z.record(z.string(), z.number().int()) });
+
+export const StandardChangeSchema = z
+  .object({ revision: z.string(), savedAt: z.string(), summary: z.string(), hypothesis: z.string(), citedObservationIds: z.array(z.string()) })
+  .meta({ id: "StandardChange" });
+
+export const StandardInsightSchema = z
+  .object({
+    lastChange: z.union([StandardChangeSchema, z.null()]),
+    before: z.union([CorrectionWindowSchema, z.null()]),
+    after: z.union([CorrectionWindowSchema, z.null()]),
+    recent: CorrectionWindowSchema.extend({ acceptedCount: z.number().int(), reviewedCount: z.number().int() }),
+  })
+  .meta({ id: "StandardInsight" });
+
+export const StandardSignalsSchema = z.object({ standardId: z.string(), observationCount: z.number().int() }).meta({ id: "StandardSignals" });
+
 export const StandardSettingsSchema = z.object({ criteriaLineBudget: z.number().int() }).meta({ id: "StandardSettings" });

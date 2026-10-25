@@ -80,11 +80,11 @@ export const setUpThroughWizard = async (page: Page, dataDirectory: string, proj
   await expect(page.getByRole("heading", { name: "Home" })).toBeVisible();
 };
 
-export const startRun = async (page: Page, prompt: string): Promise<void> => {
+export const startRun = async (page: Page, prompt: string, standard = "task"): Promise<void> => {
   await openSection(page, "Runs");
   await page.getByRole("button", { name: "Start a run" }).click();
   const dialog = page.getByRole("dialog");
-  await dialog.getByLabel("Standard").selectOption("task");
+  await dialog.getByLabel("Standard").selectOption(standard);
   await dialog.getByLabel("What should it do?").fill(prompt);
   await dialog.getByRole("button", { name: "Start", exact: true }).click();
   await expect(page).toHaveURL(/\/runs\/[^/]+$/u);

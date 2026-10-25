@@ -51,6 +51,8 @@ import type { CreateTrigger } from "@work-os/core/triggers/createTrigger";
 import type { DeleteTrigger } from "@work-os/core/triggers/deleteTrigger";
 import type { FireTriggerNow } from "@work-os/core/triggers/fireTriggerNow";
 import type { ListTriggerViews } from "@work-os/core/triggers/listTriggerViews";
+import type { ListStandardSignals } from "@work-os/core/insight/listStandardSignals";
+import type { ReadStandardInsight } from "@work-os/core/insight/readStandardInsight";
 import type { ListAgenda } from "@work-os/core/agenda/listAgenda";
 import type { ConnectionKindRegistry } from "@work-os/core/connections/ConnectionKindRegistry";
 import type { TestConnection } from "@work-os/core/connections/testConnection";
@@ -152,6 +154,10 @@ export type ApiServices = {
   };
   readonly usage: {
     readonly usageStore: UsageStore;
+  };
+  readonly insight: {
+    readonly readStandardInsight: ReadStandardInsight;
+    readonly listStandardSignals: ListStandardSignals;
   };
   readonly home: {
     readonly sendHomeMessage: SendHomeMessage;

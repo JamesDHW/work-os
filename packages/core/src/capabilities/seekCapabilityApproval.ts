@@ -1,6 +1,10 @@
 import type { CapabilityCall } from "@work-os/domain/capabilities/CapabilityCall";
 import type { GrantDuration } from "@work-os/domain/capabilities/Grant";
+import type { UserId } from "@work-os/domain/identifiers/Identifiers";
 import type { InboxItemState } from "@work-os/domain/inbox/InboxItem";
+import type { JsonObject } from "@work-os/domain/json/Json";
+import { describeCorrections } from "@work-os/domain/observations/describeCorrections";
+import { QUOTE_LIMIT } from "@work-os/domain/observations/observations.constants";
 import type { Run } from "@work-os/domain/runs/Run";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -62,10 +66,26 @@ const interpretDecision = async (
   if (!isApproved) return refuse(dependencies, request, state);
 
   const approvedCall = { ...request.call, arguments: { ...request.call.arguments, ...state.answer.editedArguments } };
+  await recordCorrections(dependencies, request, state.answer.editedArguments ?? {}, state.answeredBy);
   const grant = await dependencies.recordGrant({ run: request.run, call: approvedCall, duration: state.answer.duration, approvedBy: state.answeredBy });
   if (grant instanceof WorkOsError) return grant;
 
   return { kind: "approved", call: approvedCall };
+};
+
+// D57 and phase 2 §6: an edit before approving is the clearest signal of what the standard should have produced.
+const recordCorrections = async (dependencies: SeekCapabilityApprovalDependencies, request: CapabilityApprovalRequest, edited: JsonObject, userId: UserId): Promise<undefined> => {
+  const corrections = describeCorrections(request.call.arguments, edited);
+  if (corrections.length === 0) return undefined;
+
+  return dependencies.recordObservation({
+    workspaceId: request.run.workspaceId,
+    runId: request.run.id,
+    kind: "humanCorrection",
+    detail: { capabilityId: request.call.capabilityId, target: request.call.target, corrections: corrections.map((correction) => ({ ...correction })) },
+    source: { kind: "user", userId },
+    quote: corrections.map((correction) => `${correction.field}: ${JSON.stringify(correction.after)}`).join("\n").slice(0, QUOTE_LIMIT),
+  });
 };
 
 const refuse = async (

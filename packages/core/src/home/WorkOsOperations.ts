@@ -1,5 +1,7 @@
 import type { ListAgenda } from "../agenda/listAgenda.ts";
+import type { SaveStandard } from "../catalogue/saveStandard.ts";
 import type { WorkspacePackages } from "../catalogue/WorkspacePackages.ts";
+import type { ReadStandardInsight } from "../insight/readStandardInsight.ts";
 import type { InboxStore } from "../inbox/InboxStore.ts";
 import type { OpenInboxItem } from "../inbox/openInboxItem.ts";
 import type { ObservationStore } from "../observations/ObservationStore.ts";
@@ -25,6 +27,9 @@ export type WorkOsOperations = {
   readonly observationStore: Pick<ObservationStore, "listObservations">;
   readonly signalStore: Pick<SignalStore, "listSignals">;
   readonly openInboxItem: OpenInboxItem;
+  readonly saveStandard: SaveStandard;
+  readonly readStandardInsight: ReadStandardInsight;
+  readonly readStandard: WorkspacePackages["readStandard"];
   readonly triggers: {
     readonly listTriggerViews: ListTriggerViews;
     readonly createTrigger: CreateTrigger;

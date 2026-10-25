@@ -26,6 +26,8 @@ const hostServices: HostServices = {
     listUnroutedOrigins: async () => [],
     listAgenda: async () => [],
     leaveNote: async () => "note-1",
+    readStandardRecord: async () => new CapabilityError("no standards in tests"),
+    setStandardAutonomy: async () => new CapabilityError("no standards in tests"),
   },
 };
 

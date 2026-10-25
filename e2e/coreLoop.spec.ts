@@ -6,6 +6,7 @@ import path from "path";
 import { GITHUB_STUB_PORT, RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS, SETTINGS_SCREENSHOT_SECTIONS } from "./e2e.constants.ts";
 import { showCalendarToday } from "./flows/calendarToday.ts";
 import { replyToEmail } from "./flows/emailReply.ts";
+import { improveStandard, raiseAutonomy } from "./flows/improveStandard.ts";
 import { replyToSlackMention } from "./flows/slackReply.ts";
 import { previewTriggerFilters } from "./flows/triggerFilters.ts";
 import { startGithubStub } from "./githubStub.ts";
@@ -152,6 +153,10 @@ test("a Slack mention starts a draft reply, and the Home agent routes the channe
 test("a calendar fills Today and an event about to start raises an FYI item", async () => withSignedInPage(async (page) => showCalendarToday(page, startedStubs)));
 
 test("a new email starts a draft reply that is sent once approved", async () => withSignedInPage(async (page) => replyToEmail(page, startedStubs)));
+
+test("raising a standard's autonomy is confirmed against its record", async () => withSignedInPage(raiseAutonomy));
+
+test("improve-standard cites an observation, and the change shows on the standard", async () => withSignedInPage(improveStandard));
 
 // Screenshots of every screen for the build report, only when WORK_OS_SCREENSHOTS names a folder.
 test("screenshots of every screen", async () =>

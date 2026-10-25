@@ -1,3 +1,5 @@
+import { createSaveStandard } from "@work-os/core/catalogue/saveStandard";
+import { createReadStandardInsight } from "@work-os/core/insight/readStandardInsight";
 import { serve } from "@hono/node-server";
 import type { ServerConfig } from "@work-os/config/ServerConfig";
 import type { Logger } from "@work-os/core/system/Logger";
@@ -61,7 +63,17 @@ export const composeServer = async (config: ServerConfig, logger: Logger): Promi
   const home = composeHomeOperations(context, agent.agentRuntime);
   const triggers = composeTriggerOperations(config, context, shared, runs.startRun);
   const { stores } = context;
-  context.workosOperations.provide({ startRun: runs.startRun, ...stores, openInboxItem: shared.openInboxItem, workspacePackages: context.workspacePackages, triggers });
+  const workspacePackages = context.workspacePackages;
+  context.workosOperations.provide({
+    startRun: runs.startRun,
+    ...stores,
+    openInboxItem: shared.openInboxItem,
+    workspacePackages,
+    triggers,
+    saveStandard: createSaveStandard({ workspacePackages, recordObservation: shared.recordObservation, eventBus: context.eventBus }),
+    readStandardInsight: createReadStandardInsight({ ...stores, workspacePackages, clock: context.clock }),
+    readStandard: workspacePackages.readStandard,
+  });
   const setupCode = await announceSetupCode({ config, context });
   const origin = new URL(config.publicOrigin);
   const settings = {

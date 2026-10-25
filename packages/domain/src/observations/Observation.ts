@@ -11,6 +11,7 @@ export type ObservationKind =
   | "revisionRequested"
   | "egressBlocked"
   | "egressMasked"
+  | "methodDeviation"
   | "autonomyChanged";
 
 /** Where an observation comes from (D57); observations recorded before 2026-10-25 are `unknown`. */

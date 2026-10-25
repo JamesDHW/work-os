@@ -6,7 +6,7 @@ import { apiClient } from "../../api/client.ts";
 import { describeFailure } from "../../api/describeFailure.ts";
 import { showToast } from "../../ui/Toast/toasts.state.ts";
 import { toAutonomyLevel, toReviewMode, toSaveStandardRequest, toStandardForm, type StandardForm, type StandardTextField } from "../standardForm.ts";
-import { EDITOR_TABS, type EditorTab } from "../standards.constants.ts";
+import { AUTONOMY_SEGMENTS, EDITOR_TABS, type EditorTab } from "../standards.constants.ts";
 
 type TextControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
@@ -23,7 +23,13 @@ export type StandardEditorModel = {
   readonly handleCapabilityRemove: (capabilityId: string) => () => void;
   readonly handleTabSelect: (tabId: string) => () => void;
   readonly handleSaveClick: () => void;
+  /** A rung above the saved one, waiting for the person to confirm it (D55). */
+  readonly pendingAutonomy: StandardForm["autonomy"] | null;
+  readonly handleRaiseConfirm: () => void;
+  readonly handleRaiseCancel: () => void;
 };
+
+const rungOf = (autonomy: string): number => AUTONOMY_SEGMENTS.findIndex((segment) => segment.value === autonomy);
 
 export const useStandardEditor = (workspaceId: string, standard: Standard): StandardEditorModel => {
   const router = useRouter();
@@ -31,6 +37,7 @@ export const useStandardEditor = (workspaceId: string, standard: Standard): Stan
   const [isBusy, setIsBusy] = useState(false);
   const [activeTab, setActiveTab] = useState<EditorTab>("criteria");
   const [capabilityToAdd, setCapabilityToAdd] = useState("");
+  const [pendingAutonomy, setPendingAutonomy] = useState<StandardForm["autonomy"] | null>(null);
   const change = (update: Partial<StandardForm>): void => setForm((previousForm) => ({ ...previousForm, ...update }));
 
   const save = async (): Promise<void> => {
@@ -59,7 +66,22 @@ export const useStandardEditor = (workspaceId: string, standard: Standard): Stan
       setForm((previousForm) => ({ ...previousForm, [field]: value }));
     },
     handleReviewChange: (event) => change({ review: toReviewMode(event.target.value) ?? form.review }),
-    handleAutonomySelect: (value) => () => change({ autonomy: toAutonomyLevel(value) ?? form.autonomy }),
+    handleAutonomySelect: (value) => () => {
+      const autonomy = toAutonomyLevel(value) ?? form.autonomy;
+      if (rungOf(autonomy) > rungOf(standard.autonomy)) {
+        setPendingAutonomy(autonomy);
+        return;
+      }
+      change({ autonomy });
+    },
+    pendingAutonomy,
+    handleRaiseConfirm: () => {
+      if (pendingAutonomy !== null) {
+        change({ autonomy: pendingAutonomy });
+      }
+      setPendingAutonomy(null);
+    },
+    handleRaiseCancel: () => setPendingAutonomy(null),
     handleCapabilityToAddChange: (event) => setCapabilityToAdd(event.target.value),
     handleCapabilityAddClick: addCapability,
     handleCapabilityRemove: (capabilityId) => () => change({ capabilities: form.capabilities.filter((existing) => existing !== capabilityId) }),

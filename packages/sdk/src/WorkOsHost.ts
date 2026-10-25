@@ -121,6 +121,17 @@ export type WorkOsAgendaEntry = {
   readonly location: string | null;
 };
 
+export type WorkOsStandardRecord = {
+  readonly standardId: string;
+  readonly autonomy: string;
+  /** Its last ten runs: how many were reviewed and accepted, and how often a person stepped in. */
+  readonly recentRuns: number;
+  readonly reviewed: number;
+  readonly accepted: number;
+  readonly corrections: number;
+  readonly correctionsByKind: Readonly<Record<string, number>>;
+};
+
 /** Who is calling, for provenance (D57). */
 export type WorkOsCaller =
   | { readonly kind: "run"; readonly id: string }
@@ -147,6 +158,9 @@ export type WorkOsHost = {
   /** Recent signals, newest first, optionally of one source (D65). */
   readonly listSignals: (filter: { readonly source?: string | undefined; readonly limit: number }) => Promise<readonly WorkOsSignalListing[] | CapabilityError>;
   /** Origins of recent signals no project claims, for routing rules (D66). */
+  readonly readStandardRecord: (standardId: string) => Promise<WorkOsStandardRecord | CapabilityError>;
+  /** Changes a standard's autonomy for the person the caller acts for; the change is an observation (D55). */
+  readonly setStandardAutonomy: (standardId: string, autonomy: string) => Promise<string | CapabilityError>;
   /** Leaves an FYI item in the inbox (for a run, on that run); nothing waits on it. Returns its id. */
   readonly leaveNote: (note: { readonly title: string; readonly text: string; readonly url: string | null }) => Promise<string | CapabilityError>;
   /** What the sources know is coming up (calendar events) between two instants. */

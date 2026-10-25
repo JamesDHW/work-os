@@ -31,6 +31,7 @@ export const composeRunToolHandlers = (context: ServerContext, shared: SharedOpe
     callCapability: createCallCapability({ ...stores, ...shared, capabilityRegistry: context.capabilityRegistry, seekCapabilityApproval, executeCapability }),
     completeRun: createCompleteRun({
       runStore: stores.runStore,
+      recordObservation: shared.recordObservation,
       transitionRun: shared.transitionRun,
       runChecks: createRunChecks({ runnerGateway }),
       handleCheckFailures: createHandleCheckFailures({ ...stores, ...shared }),

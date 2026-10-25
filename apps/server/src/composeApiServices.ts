@@ -1,3 +1,5 @@
+import { createListStandardSignals } from "@work-os/core/insight/listStandardSignals";
+import { createReadStandardInsight } from "@work-os/core/insight/readStandardInsight";
 import type { ApiServices, ApiSettings } from "@work-os/api/ApiServices";
 import { createSaveStandard } from "@work-os/core/catalogue/saveStandard";
 import { createTestConnection } from "@work-os/core/connections/testConnection";
@@ -106,6 +108,10 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
     runs: { runStore: stores.runStore, ...runs },
     home: input.home,
     usage: { usageStore: stores.usageStore },
+    insight: {
+      readStandardInsight: createReadStandardInsight({ ...stores, workspacePackages: context.workspacePackages, clock }),
+      listStandardSignals: createListStandardSignals({ ...stores, clock }),
+    },
     triggers: {
       ...input.triggers,
       triggerStore: stores.triggerStore,

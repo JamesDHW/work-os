@@ -8,6 +8,9 @@ import { errorResult, finalResult, textResult } from "./toolResults.ts";
 
 const CompleteParameters = Type.Object({
   summary: Type.String({ description: "What you changed and why, and anything the reviewer should check." }),
+  deviations: Type.Optional(
+    Type.Array(Type.String(), { description: "Steps of the standard's method you did differently or skipped, one sentence each with why. Each helps improve the standard." }),
+  ),
 });
 
 export const createCompleteTool = (completeRun: RunToolHandlers["completeRun"]): ToolRegistration<typeof CompleteParameters> =>
@@ -19,7 +22,7 @@ export const createCompleteTool = (completeRun: RunToolHandlers["completeRun"]):
       const runId = await readRunId(api, api.conversationId, context);
       if (runId === null) return errorResult("This conversation is not attached to a run.");
 
-      const completion = await completeRun({ runId, summary: args.summary });
+      const completion = await completeRun({ runId, summary: args.summary, deviations: args.deviations });
       if (completion instanceof WorkOsError) return errorResult(completion.message);
       if (completion.isFinished) return finalResult(completion.message);
       return textResult(completion.message);

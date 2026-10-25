@@ -45,3 +45,5 @@ export type UnroutedOrigin = Schemas["UnroutedOrigin"];
 export type ConnectionKind = Schemas["ConnectionKind"];
 export type SourceStatus = Schemas["SourceStatus"];
 export type AgendaEntry = Schemas["AgendaEntry"];
+export type StandardInsight = Schemas["StandardInsight"];
+export type StandardSignals = Schemas["StandardSignals"];

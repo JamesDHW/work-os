@@ -25,6 +25,8 @@ export type CallCapabilityInput = {
 export type CompleteRunInput = {
   readonly runId: RunId;
   readonly summary: string;
+  /** Steps of the standard's method the agent did differently or skipped, each with why; each is an observation. */
+  readonly deviations?: readonly string[] | undefined;
 };
 
 export type CompletionResult = {

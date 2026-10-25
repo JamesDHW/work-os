@@ -13,3 +13,8 @@ export const SCRIPTED_MODEL_ID = "scripted";
 export const SCRIPT_MISSING_TEXT = "The scripted model has no script for this message.";
 export const SCRIPT_FINISHED_TEXT = "The scripted model has nothing more to say.";
 export const HOME_EXTENSION_NAME = "work-os-home";
+/**
+ * In a scripted tool call's string arguments, `{{lastToolResult:<regex>}}` becomes the regex's first group in the
+ * conversation's last tool result, so a script can pass on an id the app generated (e2e only).
+ */
+export const SCRIPT_PLACEHOLDER_PATTERN = /\{\{lastToolResult:(.+?)\}\}/gu;

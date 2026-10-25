@@ -66,6 +66,32 @@ export const leaveNoteCapability = defineCapability({
   },
 });
 
+export const readStandardRecordCapability = defineCapability({
+  id: "workos.standard.record",
+  connectionKind: "",
+  description: "A standard's autonomy and how its last ten runs went: reviewed, accepted, and how often a person stepped in, by kind. Target: the standard id.",
+  effect: "read",
+  executionSite: "server",
+  editableFields: [],
+  argumentsSchema: z.object({}),
+  execute: async (context) => {
+    const record = await context.workos.readStandardRecord(context.target);
+    return record instanceof CapabilityError ? record : JSON.stringify(record, null, 2);
+  },
+});
+
+export const proposeAutonomyCapability = defineCapability({
+  id: "workos.standard.autonomy.set",
+  connectionKind: "",
+  description:
+    "Propose changing a standard's autonomy (observe, draft, supervised, trusted) — one rung at a time, and only when its record supports it. Target: the standard id. Arguments: autonomy, reason (cite the record from workos.standard.record). The person sees it and decides; you never change it yourself.",
+  effect: "irreversible",
+  executionSite: "server",
+  editableFields: ["autonomy"],
+  argumentsSchema: z.object({ autonomy: z.enum(["observe", "draft", "supervised", "trusted"]), reason: z.string().min(1) }),
+  execute: async (context) => context.workos.setStandardAutonomy(context.target, context.arguments.autonomy),
+});
+
 export const saveRoutingRuleCapability = defineCapability({
   id: "workos.routing.save",
   connectionKind: "",

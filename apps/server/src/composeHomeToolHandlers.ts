@@ -13,7 +13,7 @@ export const composeHomeToolHandlers = (context: ServerContext, shared: SharedOp
     callHomeCapability: createCallHomeCapability({
       ...stores,
       capabilityRegistry: context.capabilityRegistry,
-      seekHomeApproval: createSeekHomeApproval({ ...stores, inboxWaiters, openInboxItem: shared.openInboxItem, randomSource, clock }),
+      seekHomeApproval: createSeekHomeApproval({ ...stores, inboxWaiters, openInboxItem: shared.openInboxItem, recordObservation: shared.recordObservation, randomSource, clock }),
       executeHomeCapability: createExecuteHomeCapability({ ...stores, clock }),
     }),
     reportHomeActivity: createReportHomeActivity(eventBus),

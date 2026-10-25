@@ -20,6 +20,8 @@ const StandardRoute: FC = () => {
       agents={loaded.value.agents}
       capabilities={loaded.value.capabilities}
       criteriaLineBudget={loaded.value.settings.criteriaLineBudget}
+      insight={loaded.value.insight}
+      observations={loaded.value.observations}
     />
   );
 };
@@ -28,17 +30,22 @@ export const Route = createFileRoute("/w/$workspaceId/standards/$standardId/")({
   loader: async ({ params }) => {
     const { workspaceId, standardId } = params;
     const path = { path: { workspaceId } };
-    const [standard, agents, capabilities, settings] = await Promise.all([
+    const [standard, agents, capabilities, settings, insight, observations] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/standards/{standardId}", { params: { path: { workspaceId, standardId } } }),
       apiClient.GET("/api/w/{workspaceId}/agents", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/capabilities", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/standard-settings", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/standards/{standardId}/insight", { params: { path: { workspaceId, standardId } } }),
+      apiClient.GET("/api/w/{workspaceId}/observations", { params: { ...path, query: { standardId, limit: 200 } } }),
     ]);
     if (standard.data === undefined) return toFailure(standard);
     if (agents.data === undefined) return toFailure(agents);
     if (capabilities.data === undefined) return toFailure(capabilities);
     if (settings.data === undefined) return toFailure(settings);
-    return toReady({ standard: standard.data, agents: agents.data, capabilities: capabilities.data, settings: settings.data });
+    if (insight.data === undefined) return toFailure(insight);
+    if (observations.data === undefined) return toFailure(observations);
+    const loaded = { standard: standard.data, agents: agents.data, capabilities: capabilities.data, settings: settings.data };
+    return toReady({ ...loaded, insight: insight.data, observations: observations.data });
   },
   component: StandardRoute,
 });

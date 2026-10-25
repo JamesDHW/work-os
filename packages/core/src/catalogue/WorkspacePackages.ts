@@ -1,3 +1,4 @@
+import type { StandardChange } from "@work-os/domain/standards/StandardChange";
 import type { AgentPreset } from "@work-os/domain/agents/AgentPreset";
 import type { EnvironmentDefinition } from "@work-os/domain/environments/EnvironmentDefinition";
 import type { AgentId, EnvironmentId, StandardId, WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
@@ -32,4 +33,6 @@ export type WorkspacePackages = {
   readonly saveDefaultModel: (workspaceId: WorkspaceId, model: string) => Promise<WorkOsError | undefined>;
   readonly saveModelTier: (workspaceId: WorkspaceId, tier: ModelTier, model: string) => Promise<WorkOsError | undefined>;
   readonly readStandardSettings: (workspaceId: WorkspaceId) => Promise<StandardSettings | WorkOsError>;
+  /** Saved versions of a standard in the workspace package, newest first. */
+  readonly readStandardHistory: (workspaceId: WorkspaceId, standardId: StandardId, limit: number) => Promise<readonly StandardChange[] | WorkOsError>;
 };

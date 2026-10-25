@@ -1,6 +1,7 @@
 import type { CapabilityActor } from "@work-os/core/capabilities/CapabilityActor";
 import type { WorkOsOperations } from "@work-os/core/home/WorkOsOperations";
 import { toStandardId } from "@work-os/domain/identifiers/Identifiers";
+import { AUTONOMY_LEVELS } from "@work-os/domain/standards/Autonomy.constants";
 import type { InboxItem } from "@work-os/domain/inbox/InboxItem";
 import type { UsageTotals } from "@work-os/domain/models/ModelCall";
 import type { Run } from "@work-os/domain/runs/Run";
@@ -97,6 +98,39 @@ export const createWorkOsHost = (source: WorkOsOperationsSource, actor: Capabili
 
     const signals = await operations.signalStore.listSignals(actor.workspaceId, filter);
     return signals instanceof WorkOsError ? toCapabilityError(signals) : signals.map(toSignalListing);
+  },
+  readStandardRecord: async (standardId) => {
+    const operations = source();
+    if (operations === null) return notReady();
+
+    const [standard, insight] = await Promise.all([
+      operations.readStandard(actor.workspaceId, toStandardId(standardId)),
+      operations.readStandardInsight(actor.workspaceId, toStandardId(standardId)),
+    ]);
+    if (standard instanceof WorkOsError) return toCapabilityError(standard);
+    if (insight instanceof WorkOsError) return toCapabilityError(insight);
+    const { recent } = insight;
+    return {
+      standardId,
+      autonomy: standard.autonomy,
+      recentRuns: recent.runCount,
+      reviewed: recent.reviewedCount,
+      accepted: recent.acceptedCount,
+      corrections: recent.correctionCount,
+      correctionsByKind: recent.byKind,
+    };
+  },
+  setStandardAutonomy: async (standardId, autonomy) => {
+    const operations = source();
+    if (operations === null) return notReady();
+    if (actor.userId === null) return new CapabilityError("Only a person can change a standard's autonomy.");
+    const level = AUTONOMY_LEVELS.find((candidate) => candidate === autonomy);
+    if (level === undefined) return new CapabilityError(`Autonomy must be one of ${AUTONOMY_LEVELS.join(", ")}.`);
+
+    const standard = await operations.readStandard(actor.workspaceId, toStandardId(standardId));
+    if (standard instanceof WorkOsError) return toCapabilityError(standard);
+    const saved = await operations.saveStandard({ workspaceId: actor.workspaceId, userId: actor.userId, standard: { ...standard, autonomy: level } });
+    return saved instanceof WorkOsError ? toCapabilityError(saved) : `${standardId} is now ${level}.`;
   },
   leaveNote: async (note) => {
     const operations = source();

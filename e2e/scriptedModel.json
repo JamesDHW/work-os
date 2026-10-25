@@ -405,6 +405,56 @@
           ]
         }
       ]
+    },
+    {
+      "match": "Improve the task standard",
+      "responses": [
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "call_capability",
+              "arguments": {
+                "capability": "workos.observation.list",
+                "target": "task",
+                "arguments": {}
+              }
+            }
+          ]
+        },
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "call_capability",
+              "arguments": {
+                "capability": "workos.standard.save",
+                "target": "task",
+                "arguments": {
+                  "standardMarkdown": "---\nid: task\ndescribes: A task done in the project folder as the prompt asks\nconsumer: The person who started the run\nagent: default\nreview: required\ninput: Say what you want done and where.\n---\n- The change does what the prompt asks, and nothing the prompt did not ask for.\n- Every changed file is one the task needed to change.\n- When the prompt leaves a choice open, the run picks the obvious one and says so instead of asking.\n- The summary says what changed, why, and anything the person should check.\n",
+                  "methodMarkdown": "",
+                  "summary": "Pick obvious choices instead of asking",
+                  "hypothesis": "Runs stop to ask which file to write when the prompt makes it obvious; telling them to pick and say so should remove those questions.",
+                  "citedObservations": [
+                    "{{lastToolResult:\"id\": \"([^\"]+)\"}}"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "complete",
+              "arguments": {
+                "summary": "Proposed a change to task: pick obvious choices instead of asking."
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
