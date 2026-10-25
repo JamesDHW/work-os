@@ -9,5 +9,6 @@ export const ServerEventSchema = z
     z.object({ kind: z.literal("runnersUpdated") }),
     z.object({ kind: z.literal("projectsUpdated") }),
     z.object({ kind: z.literal("catalogueUpdated") }),
+    z.object({ kind: z.literal("homeUpdated") }),
   ])
   .meta({ id: "ServerEvent" });

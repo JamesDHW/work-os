@@ -183,6 +183,31 @@
           ]
         }
       ]
+    },
+    {
+      "match": "Home: start a hello run",
+      "responses": [
+        {
+          "text": "I'll propose a task run in Demo.",
+          "toolCalls": [
+            {
+              "name": "use_capability",
+              "arguments": {
+                "capability": "workos.run.start",
+                "target": "task",
+                "arguments": {
+                  "project": "Demo",
+                  "prompt": "Write hello.txt from Home"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "text": "Started the run in Demo. Its review will come to your inbox.",
+          "toolCalls": []
+        }
+      ]
     }
   ]
 }

@@ -45,6 +45,6 @@ export const createCapabilityCallStore = (database: WorkOsDatabase): CapabilityC
 const toCapabilityCall = (row: CapabilityCallRow): CapabilityCallRecord => ({
   ...row,
   workspaceId: toWorkspaceId(row.workspaceId),
-  runId: toRunId(row.runId),
+  runId: row.runId === null ? null : toRunId(row.runId),
   capabilityId: toCapabilityId(row.capabilityId),
 });

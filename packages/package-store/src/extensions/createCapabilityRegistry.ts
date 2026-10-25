@@ -9,6 +9,7 @@ import { join } from "path";
 import { resolvePackageChain } from "../manifest/resolvePackageChain.ts";
 import { adaptCapability } from "./adaptCapability.ts";
 import { createHttpClient } from "./createHttpClient.ts";
+import type { WorkOsOperationsSource } from "./createWorkOsHost.ts";
 import { createWorkspaceFiles } from "./createWorkspaceFiles.ts";
 import { loadExtension } from "./loadExtension.ts";
 
@@ -16,6 +17,7 @@ export type CapabilityRegistryOptions = {
   readonly workspacesDirectory: string;
   readonly bundledDirectory: string;
   readonly onPackageChanged: (workspaceId: WorkspaceId) => void;
+  readonly workosOperations: WorkOsOperationsSource;
 };
 
 export const createCapabilityRegistry = (options: CapabilityRegistryOptions): CapabilityRegistry => {
@@ -35,7 +37,7 @@ export const createCapabilityRegistry = (options: CapabilityRegistryOptions): Ca
 
   const implementationFor = (workspaceId: WorkspaceId, capability: ExtensionCapability): CapabilityImplementation => {
     const workspaceFiles = createWorkspaceFiles(join(options.workspacesDirectory, workspaceId), () => options.onPackageChanged(workspaceId));
-    return adaptCapability(capability, { http, workspaceFiles });
+    return adaptCapability(capability, { http, workspaceFiles }, options.workosOperations);
   };
 
   return {

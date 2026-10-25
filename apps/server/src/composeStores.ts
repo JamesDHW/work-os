@@ -1,5 +1,6 @@
 import type { CapabilityCallStore } from "@work-os/core/capabilities/CapabilityCallStore";
 import type { GrantStore } from "@work-os/core/capabilities/GrantStore";
+import type { HomeStore } from "@work-os/core/home/HomeStore";
 import type { ConnectionStore } from "@work-os/core/connections/ConnectionStore";
 import type { PasskeyStore } from "@work-os/core/identity/PasskeyStore";
 import type { SessionStore } from "@work-os/core/identity/SessionStore";
@@ -16,6 +17,7 @@ import type { WorkspaceStore } from "@work-os/core/workspaces/WorkspaceStore";
 import type { WorkOsDatabase } from "@work-os/db/WorkOsDatabase";
 import { createCapabilityCallStore } from "@work-os/db/capabilities/createCapabilityCallStore";
 import { createGrantStore } from "@work-os/db/capabilities/createGrantStore";
+import { createHomeStore } from "@work-os/db/home/createHomeStore";
 import { createConnectionStore } from "@work-os/db/connections/createConnectionStore";
 import { createPasskeyStore } from "@work-os/db/identity/createPasskeyStore";
 import { createSessionStore } from "@work-os/db/identity/createSessionStore";
@@ -46,6 +48,7 @@ export type Stores = {
   readonly observationStore: ObservationStore;
   readonly settingsStore: SettingsStore;
   readonly modelProviderStore: ModelProviderStore;
+  readonly homeStore: HomeStore;
 };
 
 export const composeStores = (database: WorkOsDatabase): Stores => ({
@@ -64,4 +67,5 @@ export const composeStores = (database: WorkOsDatabase): Stores => ({
   observationStore: createObservationStore(database),
   settingsStore: createSettingsStore(database),
   modelProviderStore: createModelProviderStore(database),
+  homeStore: createHomeStore(database),
 });

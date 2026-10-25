@@ -12,12 +12,14 @@ export type TranscriptProps = {
   readonly entries: readonly TranscriptEntry[];
   readonly streamingText: string | null;
   readonly isWorking: boolean;
+  /** Shown before anything has been said. */
+  readonly emptyText?: string;
 };
 
-export const Transcript: FC<TranscriptProps> = ({ entries, streamingText, isWorking }) => {
+export const Transcript: FC<TranscriptProps> = ({ entries, streamingText, isWorking, emptyText }) => {
   const model = useTranscript(entries.length + (streamingText?.length ?? 0));
   const isEmpty = entries.length === 0 && streamingText === null;
-  if (isEmpty) return <EmptyState>{isWorking ? "The agent is starting…" : "The agent has not said anything yet."}</EmptyState>;
+  if (isEmpty) return <EmptyState>{isWorking ? "The agent is starting…" : (emptyText ?? "The agent has not said anything yet.")}</EmptyState>;
 
   return (
     <div ref={model.scrollRef} className={scrollContainer} onScroll={model.handleScroll} data-testid="transcript">

@@ -4,6 +4,8 @@ import type { JsonObject } from "@work-os/domain/json/Json";
 import type { HostCredential } from "@work-os/domain/runners/RunnerRequest";
 import type { CommandOutcome } from "@work-os/domain/runners/RunnerResult";
 import type { NotFoundError } from "@work-os/shared/NotFoundError";
+
+import type { CapabilityActor } from "./CapabilityActor.ts";
 import type { WorkOsError } from "@work-os/shared/WorkOsError";
 
 export type HostCommand = {
@@ -17,6 +19,7 @@ export type CapabilityExecution = {
   readonly target: string;
   readonly secret: string | null;
   readonly runHostCommand: (command: HostCommand) => Promise<CommandOutcome | WorkOsError>;
+  readonly actor: CapabilityActor;
 };
 
 export type CapabilityImplementation = {

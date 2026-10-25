@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import type { CallHomeCapabilityInput, HomeToolHandlers } from "@work-os/core/home/HomeToolHandlers";
 import type { RunToolHandlers, TurnSettledInput } from "@work-os/core/runs/RunToolHandlers";
-import { toAgentId, toEnvironmentId, toProjectId, toRunId, toRunnerId, toStandardId } from "@work-os/domain/identifiers/Identifiers";
+import { toAgentId, toEnvironmentId, toProjectId, toRunId, toRunnerId, toStandardId, toWorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import type { RunSpec } from "@work-os/domain/runs/RunSpec";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -22,6 +23,7 @@ const spec: RunSpec = {
   environment: { id: toEnvironmentId("default"), devcontainer: {}, egress: [] },
 };
 const silentLogger = { info: () => undefined, warn: () => undefined, error: () => undefined };
+const idleHomeHandlers: HomeToolHandlers = { callHomeCapability: async () => "ok", reportHomeActivity: async () => undefined };
 
 const startScriptedRun = async (responses: readonly ScriptedResponse[], overrides: Partial<RunToolHandlers>) => {
   const settled = Promise.withResolvers<TurnSettledInput>();
@@ -41,7 +43,7 @@ const startScriptedRun = async (responses: readonly ScriptedResponse[], override
     ...overrides,
   };
   const { models } = createModelCatalogue({ extraProviders: [createScriptedProvider({ kind: "queue", responses })], environment: {} });
-  const harness = await openAgentHarness({ storage: { kind: "memory" }, models, handlers, logger: silentLogger });
+  const harness = await openAgentHarness({ storage: { kind: "memory" }, models, handlers, homeHandlers: idleHomeHandlers, logger: silentLogger });
   if (harness instanceof WorkOsError) return expect.unreachable(harness.message);
 
   const conversationId = await harness.agentRuntime.startConversation({ runId, spec, instructions: "Be brief.", workspacePath: "/workspace" });
@@ -84,5 +86,42 @@ describe("openAgentHarness", () => {
     if (transcript instanceof WorkOsError) return expect.unreachable(transcript.message);
     expect(transcript.entries.at(-1)).toMatchObject({ role: "tool", toolName: "complete", text: "Checks passed." });
     await run.harness.close();
+  });
+
+  it("gives the Home conversation its capability tool and nothing that touches a folder", async () => {
+    const calls: CallHomeCapabilityInput[] = [];
+    const commands: string[] = [];
+    const responses = [
+      { text: "", toolCalls: [{ name: "bash", arguments: { command: "ls" } }] },
+      { text: "", toolCalls: [{ name: "use_capability", arguments: { capability: "workos.run.list", target: "", arguments: {} } }] },
+      { text: "Nothing is running.", toolCalls: [] },
+    ];
+    const handlers: RunToolHandlers = {
+      askUser: async () => "",
+      callCapability: async () => "ok",
+      completeRun: async () => ({ message: "", isFinished: true }),
+      execInRun: async (input) => (commands.push(input.command), { exitCode: 0, output: "", isTimedOut: false }),
+      loadSkill: async () => "",
+      handleTurnSettled: async () => undefined,
+      reportRunActivity: async () => undefined,
+    };
+    const homeHandlers: HomeToolHandlers = { ...idleHomeHandlers, callHomeCapability: async (input) => (calls.push(input), "[]") };
+    const { models } = createModelCatalogue({ extraProviders: [createScriptedProvider({ kind: "queue", responses })], environment: {} });
+    const harness = await openAgentHarness({ storage: { kind: "memory" }, models, handlers, homeHandlers, logger: silentLogger });
+    if (harness instanceof WorkOsError) return expect.unreachable(harness.message);
+
+    const workspaceId = toWorkspaceId("workspace-1");
+    const model = { provider: "scripted", modelId: "scripted" };
+    const conversationId = await harness.agentRuntime.startHomeConversation({ workspaceId, model, thinkingLevel: "off", instructions: "Help." });
+    if (conversationId instanceof WorkOsError) return expect.unreachable(conversationId.message);
+    await harness.agentRuntime.submitMessage({ conversationId, text: "What is running?", mode: "followUp", requestId: "request-1" });
+    await expect.poll(async () => {
+      const transcript = await harness.agentRuntime.readTranscript(conversationId);
+      return transcript instanceof WorkOsError ? "" : (transcript.entries.at(-1)?.text ?? "");
+    }).toBe("Nothing is running.");
+
+    expect(commands).toEqual([]);
+    expect(calls).toMatchObject([{ workspaceId, capabilityId: "workos.run.list", target: "" }]);
+    await harness.close();
   });
 });

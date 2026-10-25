@@ -1,35 +1,34 @@
 import { BACKGROUND_CONTEXT } from "@earendil-works/chord/context";
 import type { Conversation } from "@earendil-works/pi-durable";
-import type { RunToolHandlers } from "@work-os/core/runs/RunToolHandlers";
-import type { RunId } from "@work-os/domain/identifiers/Identifiers";
 
 import { ACTIVITY_REPORT_INTERVAL_MILLISECONDS } from "../harness.constants.ts";
 
 export type ConversationWatchers = {
-  readonly watch: (runId: RunId, conversation: Conversation) => Promise<undefined>;
+  /** Calls `report` at most once per interval while the conversation changes. One watch per key. */
+  readonly watch: (key: string, conversation: Conversation, report: () => void) => Promise<undefined>;
   readonly stopAll: () => undefined;
 };
 
-export const createConversationWatchers = (reportRunActivity: RunToolHandlers["reportRunActivity"]): ConversationWatchers => {
-  const unsubscribers = new Map<RunId, () => void>();
-  const pendingReports = new Set<RunId>();
+export const createConversationWatchers = (): ConversationWatchers => {
+  const unsubscribers = new Map<string, () => void>();
+  const pendingReports = new Set<string>();
 
-  const scheduleReport = (runId: RunId): void => {
-    if (pendingReports.has(runId)) return;
+  const scheduleReport = (key: string, report: () => void): void => {
+    if (pendingReports.has(key)) return;
 
-    pendingReports.add(runId);
+    pendingReports.add(key);
     setTimeout(() => {
-      pendingReports.delete(runId);
-      void reportRunActivity(runId);
+      pendingReports.delete(key);
+      report();
     }, ACTIVITY_REPORT_INTERVAL_MILLISECONDS);
   };
 
-  const watch = async (runId: RunId, conversation: Conversation): Promise<undefined> => {
-    if (unsubscribers.has(runId)) return undefined;
+  const watch = async (key: string, conversation: Conversation, report: () => void): Promise<undefined> => {
+    if (unsubscribers.has(key)) return undefined;
 
     const view = await conversation.viewState(BACKGROUND_CONTEXT);
-    const unsubscribe = view.subscribe(() => scheduleReport(runId));
-    unsubscribers.set(runId, unsubscribe);
+    const unsubscribe = view.subscribe(() => scheduleReport(key, report));
+    unsubscribers.set(key, unsubscribe);
     return undefined;
   };
 

@@ -5,6 +5,7 @@ export type WorkspaceEvent =
   | { readonly kind: "inboxUpdated"; readonly workspaceId: WorkspaceId }
   | { readonly kind: "runnersUpdated"; readonly workspaceId: WorkspaceId }
   | { readonly kind: "projectsUpdated"; readonly workspaceId: WorkspaceId }
-  | { readonly kind: "catalogueUpdated"; readonly workspaceId: WorkspaceId };
+  | { readonly kind: "catalogueUpdated"; readonly workspaceId: WorkspaceId }
+  | { readonly kind: "homeUpdated"; readonly workspaceId: WorkspaceId };
 
 export type WorkspaceEventKind = WorkspaceEvent["kind"];

@@ -7,7 +7,8 @@ export type CapabilityCallStatus = "pending" | "succeeded" | "failed" | "refused
 export type CapabilityCallRecord = {
   readonly id: string;
   readonly workspaceId: WorkspaceId;
-  readonly runId: RunId;
+  /** null for calls the Home agent made. */
+  readonly runId: RunId | null;
   readonly capabilityId: CapabilityId;
   readonly target: string;
   readonly arguments: JsonObject;

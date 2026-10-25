@@ -7,7 +7,7 @@ export const capabilityCalls = sqliteTable(
   {
     id: text("id").primaryKey(),
     workspaceId: text("workspace_id").notNull(),
-    runId: text("run_id").notNull(),
+    runId: text("run_id"),
     capabilityId: text("capability_id").notNull(),
     target: text("target").notNull(),
     arguments: text("arguments", { mode: "json" }).$type<JsonObject>().notNull(),

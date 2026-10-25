@@ -8,6 +8,7 @@ import { registerStandardInsightRoutes } from "./catalogue/standardInsightRoutes
 import { registerConnectionRoutes } from "./connections/connectionRoutes.ts";
 import { registerEventRoutes } from "./events/eventRoutes.ts";
 import { registerGrantRoutes } from "./grants/grantRoutes.ts";
+import { registerHomeRoutes } from "./home/homeRoutes.ts";
 import { rejectInvalidRequest } from "./http/rejectInvalidRequest.ts";
 import { registerIdentityRoutes } from "./identity/identityRoutes.ts";
 import { registerPasskeyRoutes } from "./identity/passkeyRoutes.ts";
@@ -40,6 +41,7 @@ export const createApiApp = (services: ApiServices, upgradeWebSocket: UpgradeWeb
   registerStandardInsightRoutes(app, services);
   registerConnectionRoutes(app, services);
   registerRunRoutes(app, services);
+  registerHomeRoutes(app, services);
   registerInboxRoutes(app, services);
   registerGrantRoutes(app, services);
   registerModelRoutes(app, services);

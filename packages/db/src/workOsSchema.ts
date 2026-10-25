@@ -1,6 +1,7 @@
 import { capabilityCalls } from "./tables/capabilityCalls.ts";
 import { connections } from "./tables/connections.ts";
 import { grants } from "./tables/grants.ts";
+import { homeConversations } from "./tables/homeConversations.ts";
 import { inboxItems } from "./tables/inboxItems.ts";
 import { memberships } from "./tables/memberships.ts";
 import { modelProviders } from "./tables/modelProviders.ts";
@@ -32,4 +33,5 @@ export const workOsSchema = {
   observations,
   settings,
   modelProviders,
+  homeConversations,
 };

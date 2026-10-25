@@ -1,4 +1,4 @@
-import { mkdtemp, rm } from "fs/promises";
+import { mkdtemp, readFile, rm } from "fs/promises";
 import { tmpdir } from "os";
 import { join } from "path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -54,12 +54,20 @@ describe("createWorkspacePackages", () => {
 describe("createCapabilityRegistry", () => {
   it("lists capabilities from the bundled extensions the workspace extends", async () => {
     await createPackages().ensurePackage(workspace);
-    const registry = createCapabilityRegistry({ workspacesDirectory: folder.path, bundledDirectory, onPackageChanged: () => undefined });
+    const registry = createCapabilityRegistry({ workspacesDirectory: folder.path, bundledDirectory, onPackageChanged: () => undefined, workosOperations: () => null });
 
     const capabilities = await registry.listCapabilities(workspace.id);
     if (capabilities instanceof WorkOsError) return expect.unreachable(capabilities.message);
 
     expect(capabilities.map((capability) => capability.id)).toEqual([
+      "workos.memory.read",
+      "workos.memory.search",
+      "workos.memory.save",
+      "workos.run.start",
+      "workos.run.list",
+      "workos.inbox.list",
+      "workos.project.list",
+      "workos.standard.list",
       "workos.standard.read",
       "workos.standard.save",
       "github.repository.read",
@@ -70,7 +78,7 @@ describe("createCapabilityRegistry", () => {
 
   it("refuses to save a standard whose frontmatter does not parse", async () => {
     await createPackages().ensurePackage(workspace);
-    const registry = createCapabilityRegistry({ workspacesDirectory: folder.path, bundledDirectory, onPackageChanged: () => undefined });
+    const registry = createCapabilityRegistry({ workspacesDirectory: folder.path, bundledDirectory, onPackageChanged: () => undefined, workosOperations: () => null });
     const saveStandard = await registry.findCapability(workspace.id, toCapabilityId("workos.standard.save"));
     if (saveStandard instanceof WorkOsError) return expect.unreachable(saveStandard.message);
 
@@ -79,8 +87,31 @@ describe("createCapabilityRegistry", () => {
       target: "weekly-report",
       secret: null,
       runHostCommand: async () => ({ exitCode: 0, output: "", isTimedOut: false }),
+      actor: { workspaceId: workspace.id, userId: null, trigger: { kind: "manual" }, runId: null },
     });
 
     expect(result).toBeInstanceOf(WorkOsError);
+  });
+
+  it("saves memory notes with the caller as their first source", async () => {
+    await createPackages().ensurePackage(workspace);
+    const registry = createCapabilityRegistry({ workspacesDirectory: folder.path, bundledDirectory, onPackageChanged: () => undefined, workosOperations: () => null });
+    const saveMemory = await registry.findCapability(workspace.id, toCapabilityId("workos.memory.save"));
+    const searchMemory = await registry.findCapability(workspace.id, toCapabilityId("workos.memory.search"));
+    if (saveMemory instanceof WorkOsError) return expect.unreachable(saveMemory.message);
+    if (searchMemory instanceof WorkOsError) return expect.unreachable(searchMemory.message);
+    const execution = {
+      secret: null,
+      runHostCommand: async () => ({ exitCode: 0, output: "", isTimedOut: false }),
+      actor: { workspaceId: workspace.id, userId: null, trigger: { kind: "homeAgent", conversationId: "conversation-1" }, runId: null },
+    } as const;
+
+    const saved = await saveMemory.execute({ ...execution, target: "people/ada", arguments: { markdown: "Ada prefers short PR descriptions.", quote: "keep it short" } });
+    const found = await searchMemory.execute({ ...execution, target: "", arguments: { query: "short pr" } });
+    const note = await readFile(join(folder.path, workspace.id, "memory/people/ada.md"), "utf8");
+
+    expect(saved).toMatch(/^Saved memory note people\/ada/u);
+    expect(found).toBe("memory/people/ada.md: Ada prefers short PR descriptions.");
+    expect(note).toContain('sources:\n  - kind: "home"\n    id: "conversation-1"\n    quote: "keep it short"');
   });
 });

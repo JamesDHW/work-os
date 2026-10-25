@@ -23,6 +23,7 @@ import { composeStores } from "./composeStores.ts";
 import { openModelCatalogue } from "./openModelCatalogue.ts";
 import { parsePushKeys } from "./parsePushKeys.ts";
 import type { ServerContext } from "./ServerContext.ts";
+import { createWorkOsOperationsSlot } from "./workOsOperationsSlot.state.ts";
 import { DEFAULT_EXTENDS, PUSH_SUBJECT_FALLBACK } from "./server.constants.ts";
 
 export type OpenedServerContext = {
@@ -59,6 +60,7 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
   };
   const eventBus = createEventBus();
   const bundledDirectory = config.bundledPackagesDirectory;
+  const workosOperations = createWorkOsOperationsSlot();
   const context: ServerContext = {
     stores,
     clock,
@@ -73,10 +75,12 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
       workspacesDirectory,
       bundledDirectory,
       onPackageChanged: (workspaceId) => eventBus.publish({ kind: "catalogueUpdated", workspaceId }),
+      workosOperations: workosOperations.read,
     }),
     secretVault,
     pushSender: createPushSender({ keys: pushKeys, subject: pushSubject(config.publicOrigin) }),
     ...modelLayer,
+    workosOperations,
   };
   return { context, close: opened.close };
 };

@@ -1,35 +1,52 @@
 import type { FC } from "react";
 
-import type { InboxItem, Project, RunSummary } from "../../api/apiTypes.ts";
-import { InboxItemPanel } from "../../inbox/InboxItemPanel/InboxItemPanel.tsx";
+import type { HomeConversation, InboxItem, ModelSummary, Project, Runner, RunSummary } from "../../api/apiTypes.ts";
 import { isActiveRun } from "../../runs/isActiveRun.ts";
 import { RunList } from "../../runs/RunList/RunList.tsx";
 import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
-import { Heading } from "../../ui/Heading/Heading.tsx";
 import { PageHeader } from "../../ui/PageHeader/PageHeader.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
+import { SectionLabel } from "../../ui/SectionLabel/SectionLabel.tsx";
+import { HomeChat } from "../HomeChat/HomeChat.tsx";
+import { NeedsYou } from "../NeedsYou/NeedsYou.tsx";
+import { SetupChecklist } from "../SetupChecklist/SetupChecklist.tsx";
+import { homeBody, homePage, sideColumn, sideSection } from "./HomeScreen.css.ts";
 
 export type HomeScreenProps = {
   readonly workspaceId: string;
+  readonly home: HomeConversation;
   readonly inboxItems: readonly InboxItem[];
   readonly runs: readonly RunSummary[];
   readonly projects: readonly Project[];
+  readonly runners: readonly Runner[];
+  readonly models: readonly ModelSummary[];
 };
 
-export const HomeScreen: FC<HomeScreenProps> = ({ inboxItems, runs, projects, workspaceId }) => {
-  const blockingItems = inboxItems.filter((inboxItem) => inboxItem.status === "open" && inboxItem.isBlocking);
+export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems, runs, projects, runners, models }) => {
+  const openItems = inboxItems.filter((inboxItem) => inboxItem.status === "open");
   const activeRuns = runs.filter(isActiveRun);
+  const isWaitingForApproval = openItems.some((inboxItem) => inboxItem.runId === null && inboxItem.payload.kind === "approval");
 
   return (
-    <Stack gap="lg">
-      <PageHeader title="Home" description="What needs you, and what is moving." />
-      <Heading level="section">Needs you</Heading>
-      {blockingItems.length === 0 ? <EmptyState>Nothing is waiting on you.</EmptyState> : null}
-      {blockingItems.map((inboxItem) => (
-        <InboxItemPanel key={inboxItem.id} workspaceId={workspaceId} inboxItem={inboxItem} reviewedRun={null} variant="card" />
-      ))}
-      <Heading level="section">Active runs</Heading>
-      <RunList workspaceId={workspaceId} runs={activeRuns} projects={projects} emptyText="No runs are active." />
-    </Stack>
+    <div className={homePage}>
+      <PageHeader title="Home" description="Talk to the Home agent, answer what needs you, and see what is moving." />
+      <div className={homeBody}>
+        <HomeChat workspaceId={workspaceId} home={home} isWaitingForApproval={isWaitingForApproval} />
+        <div className={sideColumn}>
+          <SetupChecklist workspaceId={workspaceId} models={models} runners={runners} projects={projects} runs={runs} />
+          <section className={sideSection} aria-label="Needs you">
+            <SectionLabel count={openItems.length}>Needs you</SectionLabel>
+            <NeedsYou workspaceId={workspaceId} inboxItems={openItems} />
+          </section>
+          <section className={sideSection} aria-label="Moving">
+            <SectionLabel count={activeRuns.length}>Moving</SectionLabel>
+            <RunList workspaceId={workspaceId} runs={activeRuns} projects={projects} emptyText="Nothing is running." />
+          </section>
+          <section className={sideSection} aria-label="Today">
+            <SectionLabel>Today</SectionLabel>
+            <EmptyState>No scheduled triggers today.</EmptyState>
+          </section>
+        </div>
+      </div>
+    </div>
   );
 };

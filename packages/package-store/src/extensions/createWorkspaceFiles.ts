@@ -5,7 +5,8 @@ import { WorkOsError } from "@work-os/shared/WorkOsError";
 import { mkdir, writeFile } from "fs/promises";
 import { dirname, join } from "path";
 
-import { SAFE_RELATIVE_PATH_PATTERN } from "../files/files.constants.ts";
+import { SAFE_ENTRY_NAME_PATTERN, SAFE_RELATIVE_PATH_PATTERN } from "../files/files.constants.ts";
+import { listFilePaths } from "../files/listFilePaths.ts";
 import { readTextFile } from "../files/readTextFile.ts";
 import { commitAll } from "../git/commitAll.ts";
 import { validatePackageFile } from "./validatePackageFile.ts";
@@ -30,6 +31,12 @@ export const createWorkspaceFiles = (directory: string, onChanged: () => void): 
 
     onChanged();
     return revision;
+  },
+  listFiles: async (folder) => {
+    if (!SAFE_ENTRY_NAME_PATTERN.test(folder)) return new CapabilityError(`"${folder}" is not a top-level package folder.`);
+
+    const paths = await listFilePaths(directory, folder);
+    return paths.filter((path) => SAFE_RELATIVE_PATH_PATTERN.test(path));
   },
 });
 

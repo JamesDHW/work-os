@@ -7,8 +7,16 @@ import type { HostServices } from "./HostServices.ts";
 
 const hostServices: HostServices = {
   http: { send: async () => new CapabilityError("no network in tests") },
-  workspaceFiles: { readFile: async () => "", writeFiles: async () => "abc123" },
+  workspaceFiles: { readFile: async () => "", writeFiles: async () => "abc123", listFiles: async () => [] },
   runGit: async () => ({ exitCode: 0, output: "", isTimedOut: false }),
+  workos: {
+    caller: { kind: "unknown" },
+    startRun: async () => new CapabilityError("no runs in tests"),
+    listRuns: async () => [],
+    listInbox: async () => [],
+    listProjects: async () => [],
+    listStandards: async () => [],
+  },
 };
 
 const greet = defineCapability({

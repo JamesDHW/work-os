@@ -4,6 +4,8 @@ import type { Logger } from "@work-os/core/system/Logger";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
 import { composeApiServices } from "./composeApiServices.ts";
+import { composeHomeOperations } from "./composeHomeOperations.ts";
+import { composeHomeToolHandlers } from "./composeHomeToolHandlers.ts";
 import { composeRunOperations } from "./composeRunOperations.ts";
 import { composeRunToolHandlers } from "./composeRunToolHandlers.ts";
 import { composeSharedOperations } from "./composeSharedOperations.ts";
@@ -46,10 +48,14 @@ export const composeServer = async (config: ServerConfig, logger: Logger): Promi
 
   const { context } = opened;
   const shared = composeSharedOperations(context);
-  const agent = await openAgentLayer(config, context, composeRunToolHandlers(context, shared), logger);
+  const toolHandlers = { handlers: composeRunToolHandlers(context, shared), homeHandlers: composeHomeToolHandlers(context, shared) };
+  const agent = await openAgentLayer(config, context, toolHandlers, logger);
   if (agent instanceof WorkOsError) return agent;
 
   const runs = composeRunOperations(context, shared, agent.agentRuntime);
+  const home = composeHomeOperations(context, agent.agentRuntime);
+  const { stores } = context;
+  context.workosOperations.provide({ startRun: runs.startRun, ...stores, workspacePackages: context.workspacePackages });
   const setupCode = await announceSetupCode({ config, context });
   const origin = new URL(config.publicOrigin);
   const settings = {
@@ -60,7 +66,7 @@ export const composeServer = async (config: ServerConfig, logger: Logger): Promi
     serverVersion: SERVER_VERSION,
     isDevAutoSignIn: config.isDevAutoSignIn && isLoopbackHost(config.host),
   };
-  const services = composeApiServices({ context, shared, runs, settings, readSetupCode: () => setupCode, signInCodes: createSignInCodes(config.signInCodeFile) });
+  const services = composeApiServices({ context, shared, runs, home, settings, readSetupCode: () => setupCode, signInCodes: createSignInCodes(config.signInCodeFile) });
   const close = async (): Promise<undefined> => {
     await agent.close();
     opened.close();

@@ -1,95 +1,27 @@
-import { expect, test, type Page } from "@playwright/test";
-import { spawn, type ChildProcess } from "child_process";
+import { expect, test } from "@playwright/test";
 import { mkdir, mkdtemp, readFile, writeFile } from "fs/promises";
 import { tmpdir } from "os";
 import path from "path";
 
-import { E2E_SERVER_URL, E2E_SETUP_CODE, RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS, SETTINGS_SCREENSHOT_SECTIONS } from "./e2e.constants.ts";
+import { RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS, SETTINGS_SCREENSHOT_SECTIONS } from "./e2e.constants.ts";
+import {
+  acceptReview,
+  addProject,
+  createAccount,
+  openSection,
+  pairMachine,
+  readTranscript,
+  sharedPages,
+  startedProcesses,
+  startRun,
+  withSignedInPage,
+} from "./workOsPage.ts";
 
 // The core loop through the browser: first-run setup, pairing a machine, adding a project, a run that changes a file,
 // and accepting its review from the inbox. The server runs a scripted model; the runner uses the host driver.
 // Later tests in this file reuse the signed-in page, the paired machine and the project.
 
 test.describe.configure({ mode: "serial" });
-
-const startedProcesses = new Set<ChildProcess>();
-const sharedPages = new Map<"signedIn", Page>();
-
-const startRunner = (runnerArguments: readonly string[], dataDirectory: string): ChildProcess => {
-  const environment = { ...process.env, WORK_OS_RUNNER_DATA_DIR: dataDirectory, WORK_OS_RUNNER_DRIVER: "unsafeHost", WORK_OS_RUNNER_NAME: "e2e-machine" };
-  const child = spawn("node", ["apps/runner/src/main.ts", ...runnerArguments], { env: environment, stdio: "inherit" });
-  startedProcesses.add(child);
-  return child;
-};
-
-const waitForExit = async (child: ChildProcess): Promise<number | null> =>
-  new Promise((resolve) => {
-    child.once("exit", resolve);
-  });
-
-const withSignedInPage = async (body: (page: Page) => Promise<void>): Promise<void> => {
-  const page = sharedPages.get("signedIn");
-  expect(page, "the first test signs in and keeps its page").toBeDefined();
-  if (page === undefined) return;
-  await body(page);
-};
-
-// The e2e program has no DOM types, so page code is passed as text and evaluated in the browser.
-const readTranscript = async (page: Page, expression: string): Promise<number> =>
-  Number(await page.evaluate(`(() => { const transcript = document.querySelector('[data-testid="transcript"]'); return transcript === null ? Number.NaN : ${expression}; })()`));
-
-const openSection = async (page: Page, name: string): Promise<void> => {
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name, exact: true }).click();
-};
-
-const createAccount = async (page: Page): Promise<void> => {
-  await page.goto("/");
-  await expect(page).toHaveURL(/\/signIn/u);
-  await page.getByLabel("Setup code").fill(E2E_SETUP_CODE);
-  await page.getByLabel("Your name").fill("Ada");
-  await page.getByRole("button", { name: "Create account" }).click();
-  await page.getByRole("button", { name: "Later" }).click();
-  await expect(page.getByRole("heading", { name: "Home" })).toBeVisible();
-};
-
-const pairMachine = async (page: Page, dataDirectory: string): Promise<void> => {
-  await openSection(page, "Settings");
-  await page.getByRole("navigation", { name: "Settings" }).getByRole("link", { name: "Machines" }).click();
-  await page.getByRole("button", { name: "Pair a machine" }).click();
-  const command = await page.getByText("work-os pair").textContent();
-  const code = /pair \S+ (\S+)/u.exec(command ?? "")?.[1] ?? "";
-  expect(code).not.toBe("");
-  expect(await waitForExit(startRunner(["pair", E2E_SERVER_URL, code], dataDirectory))).toBe(0);
-  startRunner([], dataDirectory);
-  await expect(page.getByText("Online", { exact: true })).toBeVisible({ timeout: 20_000 });
-};
-
-const addProject = async (page: Page, projectPath: string): Promise<void> => {
-  await openSection(page, "Projects");
-  await page.getByRole("button", { name: "Add a project" }).click();
-  await page.getByLabel("Folder").fill(projectPath);
-  await page.getByLabel("Name", { exact: true }).fill("Demo");
-  await page.getByRole("button", { name: "Add project" }).click();
-  await expect(page.getByRole("link", { name: "Demo" })).toBeVisible();
-};
-
-const startRun = async (page: Page, prompt: string): Promise<void> => {
-  await openSection(page, "Runs");
-  await page.getByRole("button", { name: "Start a run" }).click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByLabel("Standard").selectOption("task");
-  await dialog.getByLabel("What should it do?").fill(prompt);
-  await dialog.getByRole("button", { name: "Start", exact: true }).click();
-  await expect(page).toHaveURL(/\/runs\/[^/]+$/u);
-};
-
-const acceptReview = async (page: Page): Promise<void> => {
-  await openSection(page, "Inbox");
-  await page.getByRole("button", { name: "Accept" }).click();
-  await page.getByRole("list", { name: "Handled" }).getByRole("link", { name: /Write hello\.txt/u }).click();
-  await page.getByRole("link", { name: "Open the run" }).click();
-  await expect(page.getByText("Done", { exact: true })).toBeVisible();
-};
 
 test.afterAll(() => {
   for (const child of startedProcesses) {
@@ -154,6 +86,20 @@ test("choosing an option fills the reply and only Send answers", async () =>
     await expect(question.getByLabel("Reply")).toHaveCount(0);
     await question.getByRole("link", { name: "Open the run" }).click();
     await expect(page.getByText("todo.md please").first()).toBeVisible();
+  }));
+
+test("the Home agent proposes a run, and approving it starts the run", async () =>
+  withSignedInPage(async (page) => {
+    await openSection(page, "Home");
+    await page.getByLabel("Message the Home agent").fill("Home: start a hello run");
+    await page.getByLabel("Message the Home agent").press("Enter");
+    const proposal = page.getByRole("region", { name: /Home agent: workos\.run\.start on task\?/u });
+    await expect(proposal.getByLabel("Edit prompt")).toHaveValue("Write hello.txt from Home", { timeout: RUN_TIMEOUT_MS });
+
+    await proposal.getByRole("button", { name: "Approve" }).click();
+    await expect(page.getByText("Started the run in Demo.")).toBeVisible({ timeout: RUN_TIMEOUT_MS });
+    await openSection(page, "Runs");
+    await expect(page.getByRole("row", { name: /Home agent/u })).toContainText("Demo", { timeout: RUN_TIMEOUT_MS });
   }));
 
 // Screenshots of every screen for the build report, only when WORK_OS_SCREENSHOTS names a folder.

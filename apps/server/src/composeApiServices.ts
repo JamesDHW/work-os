@@ -27,6 +27,7 @@ import { createRequireMembership } from "@work-os/core/workspaces/requireMembers
 
 import type { SignInCodes } from "@work-os/core/identity/SignInCodes";
 
+import type { HomeOperations } from "./composeHomeOperations.ts";
 import type { RunOperations } from "./composeRunOperations.ts";
 import type { SharedOperations } from "./composeSharedOperations.ts";
 import type { ServerContext } from "./ServerContext.ts";
@@ -35,6 +36,7 @@ export type ApiServicesInput = {
   readonly context: ServerContext;
   readonly shared: SharedOperations;
   readonly runs: RunOperations;
+  readonly home: HomeOperations;
   readonly settings: ApiSettings;
   readonly readSetupCode: () => string;
   readonly signInCodes: SignInCodes;
@@ -87,6 +89,7 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
       createConnection: createCreateConnection({ ...stores, secretVault: context.secretVault, randomSource, clock }),
     },
     runs: { runStore: stores.runStore, ...runs },
+    home: input.home,
     inbox: { listInbox: createListInbox({ ...stores }), answerInboxItem: runs.answerInboxItem },
     grants: { grantStore: stores.grantStore },
     models: {

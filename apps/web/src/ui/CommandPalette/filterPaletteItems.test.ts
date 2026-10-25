@@ -11,10 +11,10 @@ const items: readonly PaletteItem[] = [
 
 describe("filterPaletteItems", () => {
   it("matches every word against the label, keywords and group", () => {
-    expect(filterPaletteItems(items, "run folder").map((command) => command.id)).toEqual(["ask", "task"]);
+    expect(filterPaletteItems(items, "run folder").map((command) => command.id)).toEqual(["task", "ask"]);
   });
 
-  it("lists everything for an empty query, pinned items first", () => {
-    expect(filterPaletteItems(items, " ").map((command) => command.id)).toEqual(["ask", "inbox", "task"]);
+  it("lists everything for an empty query, pinned items last so Enter picks a match", () => {
+    expect(filterPaletteItems(items, " ").map((command) => command.id)).toEqual(["inbox", "task", "ask"]);
   });
 });

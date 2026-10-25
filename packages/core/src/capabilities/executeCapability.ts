@@ -1,5 +1,6 @@
 import type { CapabilityCall } from "@work-os/domain/capabilities/CapabilityCall";
 import type { Run } from "@work-os/domain/runs/Run";
+import { MANUAL_TRIGGER } from "@work-os/domain/runs/RunTrigger.constants";
 import { NotFoundError } from "@work-os/shared/NotFoundError";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -7,6 +8,7 @@ import type { FindConnectionSecret } from "../connections/findConnectionSecret.t
 import type { ProjectStore } from "../projects/ProjectStore.ts";
 import type { RunnerGateway } from "../runners/RunnerGateway.ts";
 import type { SystemClock } from "../system/SystemClock.ts";
+import type { CapabilityActor } from "./CapabilityActor.ts";
 import type { CapabilityCallStatus, CapabilityCallStore } from "./CapabilityCallStore.ts";
 import type { CapabilityImplementation, HostCommand } from "./CapabilityRegistry.ts";
 
@@ -40,6 +42,7 @@ export const createExecuteCapability = (dependencies: ExecuteCapabilityDependenc
       target: request.call.target,
       secret,
       runHostCommand: (command) => runHostCommand(dependencies, request.run, command),
+      actor: actorOf(request.run),
     });
     const status = result instanceof WorkOsError ? "failed" : "succeeded";
     const resultText = result instanceof WorkOsError ? `Failed: ${result.message}` : result;
@@ -49,6 +52,13 @@ export const createExecuteCapability = (dependencies: ExecuteCapabilityDependenc
     return resultText;
   };
 };
+
+const actorOf = (run: Run): CapabilityActor => ({
+  workspaceId: run.workspaceId,
+  userId: run.principal.kind === "user" ? run.principal.userId : null,
+  trigger: MANUAL_TRIGGER,
+  runId: run.id,
+});
 
 const readSecret = async (dependencies: ExecuteCapabilityDependencies, request: CapabilityExecutionRequest): Promise<string | null | WorkOsError> => {
   const project = await dependencies.projectStore.findProject(request.run.workspaceId, request.run.projectId);

@@ -11,4 +11,9 @@ export const SKILL_FILE = "SKILL.md";
 export const DEVCONTAINER_FILE = "devcontainer.json";
 export const EXTENSION_ENTRY = "src/extension.ts";
 export const SAFE_ENTRY_NAME_PATTERN = /^[a-z0-9][a-z0-9-]*$/u;
-export const SAFE_RELATIVE_PATH_PATTERN = /^(?:standards|agents|skills|environments)\/[a-z0-9][a-z0-9-]*\/[A-Za-z0-9._-]+$/u;
+/** Entry files, memory notes (D20) and project knowledge (D56); nothing else in a package is readable or writable through capabilities. */
+export const SAFE_RELATIVE_PATH_PATTERN =
+  /^(?:(?:standards|agents|skills|environments)\/[a-z0-9][a-z0-9-]*\/[A-Za-z0-9._-]+|memory\/(?:[a-z0-9][a-z0-9-]*\/)?[a-z0-9][a-z0-9-]*\.md|projects\/[A-Za-z0-9_-]+\/(?:summary\.md|notes\/[a-z0-9][a-z0-9-]*\.md))$/u;
+export const MEMORY_FOLDER = "memory";
+/** Bundled packages every workspace extends, whatever its workos.yaml says. */
+export const IMPLICIT_PACKAGES: readonly string[] = ["home"];

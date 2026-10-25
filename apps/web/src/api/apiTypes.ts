@@ -28,3 +28,4 @@ export type ModelProviderKind = Schemas["ModelProviderKind"];
 export type ModelSummary = Schemas["ModelSummary"];
 export type StandardStats = Schemas["StandardStats"];
 export type StandardSettings = Schemas["StandardSettings"];
+export type HomeConversation = Schemas["HomeConversation"];

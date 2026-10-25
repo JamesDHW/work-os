@@ -5,9 +5,12 @@ import type { ExtensionCapability } from "@work-os/sdk/defineCapability";
 import type { HostServices } from "@work-os/sdk/HostServices";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
+import { createWorkOsHost, type WorkOsOperationsSource } from "./createWorkOsHost.ts";
+
 export const adaptCapability = (
   capability: ExtensionCapability,
-  services: Omit<HostServices, "runGit">,
+  services: Omit<HostServices, "runGit" | "workos">,
+  workosOperations: WorkOsOperationsSource,
 ): CapabilityImplementation => ({
   definition: {
     id: toCapabilityId(capability.id),
@@ -23,6 +26,7 @@ export const adaptCapability = (
       arguments: execution.arguments,
       target: execution.target,
       secret: execution.secret,
+      workos: createWorkOsHost(workosOperations, execution.actor),
       runGit: async (command) => {
         const outcome = await execution.runHostCommand({ program: "git", ...command });
         if (outcome instanceof WorkOsError) return new CapabilityError(outcome.message, { cause: outcome });

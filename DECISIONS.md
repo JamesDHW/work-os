@@ -705,3 +705,19 @@ The ladder is raised only by a human, in the UI, and each change is recorded as 
 **Consequences.** Adds a `triggers/` feature folder in core, `defineTriggerSource` in the SDK, a Triggers screen, and an approval for every trigger the Home agent creates or changes (D54).
 
 **Status:** Accepted, 2026-10-25.
+
+### D62 — The Home package is always installed
+
+**Context.** D54 puts the Home agent and its `workos.*` capabilities in `bundled/home/`. A workspace only sees the bundled packages its `workos.yaml` names in `extends`, and existing workspaces were created with `[base, github]`.
+
+| Option | Summary |
+| --- | --- |
+| A | Add `home` to the default `extends` and edit every existing manifest. |
+| **B** | Treat `home` as implicit: every chain starts with it, whatever `extends` says. |
+| C | Move the Home agent into `base`. |
+
+**Decision: B.** Home is part of work-os, not an optional package; listing it in `extends` is allowed and changes nothing. C would mix the Home agent's capabilities with the standards everyone extends and edits. A would rewrite James's workspace package without being asked.
+
+**Consequences.** `IMPLICIT_PACKAGES = ["home"]` in the package store. The `home` agent preset appears in agent lists. A workspace can still override the preset with its own `agents/home/AGENT.md`.
+
+**Status:** Accepted, 2026-10-25.

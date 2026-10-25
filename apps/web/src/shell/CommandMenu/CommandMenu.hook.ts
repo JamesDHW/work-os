@@ -2,7 +2,10 @@ import { useNavigate } from "@tanstack/react-router";
 import { useState, type ChangeEvent } from "react";
 
 import type { Project, Standard } from "../../api/apiTypes.ts";
+import { apiClient } from "../../api/client.ts";
+import { describeFailure } from "../../api/describeFailure.ts";
 import type { PaletteItem } from "../../ui/CommandPalette/PaletteItem.ts";
+import { showToast } from "../../ui/Toast/toasts.state.ts";
 import { NAVIGATION_GROUPS } from "../shell.constants.ts";
 
 export type CommandMenuModel = {
@@ -43,7 +46,20 @@ export const useCommandMenu = (input: CommandMenuInput): CommandMenuModel => {
     command: { id: `project:${project.id}`, group: "Projects", label: project.name, hint: project.location.path, icon: "folder" as const },
     action: async () => navigate({ to: "/w/$workspaceId/p/$projectId", params: { workspaceId, projectId: project.id } }),
   }));
-  const entries = [...goToCommands, ...runCommands, ...standardCommands, ...projectCommands];
+  const askText = query.trim();
+  const askCommands = askText.length === 0 ? [] : [{
+    command: { id: "ask", group: "Ask", label: `Ask the Home agent: "${askText}"`, icon: "agent" as const, isPinned: true },
+    action: async () => {
+      const sent = await apiClient.POST("/api/w/{workspaceId}/home/messages", { params: { path: { workspaceId } }, body: { text: askText } });
+      const failure = describeFailure(sent);
+      if (failure !== null) {
+        showToast({ tone: "danger", message: failure });
+        return;
+      }
+      await navigate({ to: "/w/$workspaceId", params: { workspaceId } });
+    },
+  }];
+  const entries = [...goToCommands, ...runCommands, ...standardCommands, ...projectCommands, ...askCommands];
   const actions = new Map<string, Action>(entries.map((entry) => [entry.command.id, entry.action]));
 
   const handleOpenChange = (isOpen: boolean): void => {

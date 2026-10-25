@@ -6,7 +6,8 @@ export const saveStandardCapability = defineCapability({
   connectionKind: "",
   description:
     "Save a standard to the workspace package as a Git commit. Target: the standard id. The user approves, and may edit, the exact text.",
-  effect: "reversible",
+  // D54: changing a standard is always a one-off approval, never a standing grant.
+  effect: "irreversible",
   executionSite: "server",
   editableFields: ["standardMarkdown", "methodMarkdown"],
   argumentsSchema: z.object({

@@ -1,6 +1,6 @@
 import type { IconName } from "../ui/Icon/Icon.tsx";
 
-export const SERVER_EVENT_KINDS = ["runUpdated", "inboxUpdated", "runnersUpdated", "projectsUpdated", "catalogueUpdated"] as const;
+export const SERVER_EVENT_KINDS = ["runUpdated", "inboxUpdated", "runnersUpdated", "projectsUpdated", "catalogueUpdated", "homeUpdated"] as const;
 
 /** At most one round of route invalidation per this many milliseconds, however many events arrive. */
 export const SERVER_EVENT_COALESCE_MILLISECONDS = 150;
@@ -18,6 +18,7 @@ export const ROUTES_BY_EVENT = {
   runnersUpdated: ["/w/$workspaceId/", "/w/$workspaceId/projects/", "/w/$workspaceId/p/$projectId/", "/w/$workspaceId/settings/machines/"],
   projectsUpdated: [WORKSPACE_ROUTE_ID, "/w/$workspaceId/", "/w/$workspaceId/projects/", "/w/$workspaceId/p/$projectId/", "/w/$workspaceId/runs/"],
   catalogueUpdated: [WORKSPACE_ROUTE_ID, "/w/$workspaceId/standards/", "/w/$workspaceId/standards/$standardId/", "/w/$workspaceId/runs/", "/w/$workspaceId/settings/models/", "/w/$workspaceId/settings/connections/", "/w/$workspaceId/settings/approvals/", RUN_ROUTE_ID],
+  homeUpdated: ["/w/$workspaceId/"],
 } as const satisfies Readonly<Record<(typeof SERVER_EVENT_KINDS)[number], readonly string[]>>;
 
 export type NavigationTarget =

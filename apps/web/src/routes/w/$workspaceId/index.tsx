@@ -12,21 +12,28 @@ const HomeRoute: FC = () => {
   const { workspaceId } = Route.useParams();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
-  return <HomeScreen workspaceId={workspaceId} inboxItems={loaded.value.inboxItems} runs={loaded.value.runs} projects={loaded.value.projects} />;
+  const { home, inboxItems, runs, projects, runners, models } = loaded.value;
+  return <HomeScreen workspaceId={workspaceId} home={home} inboxItems={inboxItems} runs={runs} projects={projects} runners={runners} models={models} />;
 };
 
 export const Route = createFileRoute("/w/$workspaceId/")({
   loader: async ({ params }) => {
     const path = { path: { workspaceId: params.workspaceId } };
-    const [inboxItems, runs, projects] = await Promise.all([
+    const [home, inboxItems, runs, projects, runners, models] = await Promise.all([
+      apiClient.GET("/api/w/{workspaceId}/home", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/inbox", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/runs", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/projects", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/runners", { params: path }),
+      apiClient.GET("/api/models"),
     ]);
+    if (home.data === undefined) return toFailure(home);
     if (inboxItems.data === undefined) return toFailure(inboxItems);
     if (runs.data === undefined) return toFailure(runs);
     if (projects.data === undefined) return toFailure(projects);
-    return toReady({ inboxItems: inboxItems.data, runs: runs.data, projects: projects.data });
+    if (runners.data === undefined) return toFailure(runners);
+    if (models.data === undefined) return toFailure(models);
+    return toReady({ home: home.data, inboxItems: inboxItems.data, runs: runs.data, projects: projects.data, runners: runners.data, models: models.data.models });
   },
   component: HomeRoute,
 });

@@ -13,6 +13,7 @@ import type { SystemClock } from "@work-os/core/system/SystemClock";
 import type { OpenedModelCatalogue } from "@work-os/harness/models/createModelCatalogue";
 
 import type { Stores } from "./composeStores.ts";
+import type { WorkOsOperationsSlot } from "./workOsOperationsSlot.state.ts";
 
 export type ServerContext = {
   readonly stores: Stores;
@@ -29,4 +30,5 @@ export type ServerContext = {
   readonly pushSender: PushSender;
   readonly modelCatalogue: OpenedModelCatalogue;
   readonly refreshModelCatalogue: RefreshModelCatalogue;
+  readonly workosOperations: WorkOsOperationsSlot;
 };

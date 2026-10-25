@@ -1,4 +1,6 @@
-import type { RunId } from "@work-os/domain/identifiers/Identifiers";
+import type { ThinkingLevel } from "@work-os/domain/agents/AgentPreset";
+import type { ModelReference } from "@work-os/domain/agents/ModelReference";
+import type { RunId, WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import type { RunSpec } from "@work-os/domain/runs/RunSpec";
 import type { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -9,6 +11,13 @@ export type StartConversationInput = {
   readonly spec: RunSpec;
   readonly instructions: string;
   readonly workspacePath: string;
+};
+
+export type StartHomeConversationInput = {
+  readonly workspaceId: WorkspaceId;
+  readonly model: ModelReference;
+  readonly thinkingLevel: ThinkingLevel;
+  readonly instructions: string;
 };
 
 export type SubmitMessageInput = {
@@ -24,4 +33,7 @@ export type AgentRuntime = {
   readonly readTranscript: (conversationId: string) => Promise<RunTranscript | WorkOsError>;
   readonly stopConversation: (conversationId: string) => Promise<WorkOsError | undefined>;
   readonly watchConversation: (runId: RunId, conversationId: string) => Promise<WorkOsError | undefined>;
+  /** The Home conversation runs the Home tools only: no project folder, no shell. */
+  readonly startHomeConversation: (input: StartHomeConversationInput) => Promise<string | WorkOsError>;
+  readonly watchHomeConversation: (workspaceId: WorkspaceId, conversationId: string) => Promise<WorkOsError | undefined>;
 };

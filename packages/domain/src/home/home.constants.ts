@@ -1,0 +1,10 @@
+import { toAgentId, toStandardId } from "../identifiers/Identifiers.ts";
+
+/** The agent preset of the Home conversation, from the bundled home package. */
+export const HOME_AGENT_ID = toAgentId("home");
+
+/** Grants given to the Home agent "for this standard" are scoped to this id; there is no STANDARD.md behind it. */
+export const HOME_STANDARD_ID = toStandardId("home");
+
+/** The Home agent may call only work-os's own capabilities; it never opens a project folder. */
+export const HOME_CAPABILITY_PREFIX = "workos.";
