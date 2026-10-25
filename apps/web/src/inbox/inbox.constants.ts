@@ -1,7 +1,9 @@
+import type { Tone } from "../ui/Dot/Dot.tsx";
+
 export const DURATION_LABELS = {
-  once: "Allow once",
-  run: "Allow for this run",
-  standard: "Always allow for this standard",
+  once: "Approve once",
+  run: "Approve for this run",
+  standard: "Always for this standard",
 } as const;
 
 export const KIND_LABELS = {
@@ -10,3 +12,24 @@ export const KIND_LABELS = {
   review: "Review",
   escalation: "Escalation",
 } as const;
+
+export const KIND_TONES = {
+  question: "info",
+  approval: "warning",
+  review: "success",
+  escalation: "danger",
+} as const satisfies Readonly<Record<keyof typeof KIND_LABELS, Tone>>;
+
+export const INBOX_FILTERS = [
+  { id: "all", label: "All" },
+  { id: "blocking", label: "Blocking" },
+  { id: "approvals", label: "Approvals" },
+  { id: "reviews", label: "Reviews" },
+  { id: "fyi", label: "FYI" },
+] as const;
+
+export type InboxFilter = (typeof INBOX_FILTERS)[number]["id"];
+
+export const HANDLED_ITEMS_SHOWN = 20;
+
+export const REPLY_FIELD_ID = "inbox-reply";

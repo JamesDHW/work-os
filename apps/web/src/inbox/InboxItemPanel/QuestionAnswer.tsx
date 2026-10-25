@@ -6,10 +6,11 @@ import { TextArea } from "../../ui/Field/TextArea.tsx";
 import { MutedText } from "../../ui/Heading/Heading.tsx";
 import { Markdown } from "../../ui/Markdown/Markdown.tsx";
 import { Stack } from "../../ui/Stack/Stack.tsx";
-import type { AnswerFormModel } from "./AnswerForm.hook.ts";
+import { REPLY_FIELD_ID } from "../inbox.constants.ts";
+import type { InboxItemPanelModel } from "./InboxItemPanel.hook.ts";
 
 export type QuestionAnswerProps = {
-  readonly model: AnswerFormModel;
+  readonly model: InboxItemPanelModel;
   readonly question: string;
   readonly options: readonly string[];
   readonly allowFreeText: boolean;
@@ -19,7 +20,7 @@ export const QuestionAnswer: FC<QuestionAnswerProps> = ({ model, question, optio
   const placeholder = options.length > 0 ? "Pick an option or write your own answer" : "Your reply";
 
   return (
-    <Stack>
+    <Stack gap="sm">
       <Markdown text={question} />
       {options.length > 0 ? (
         <Stack direction="row" gap="sm">
@@ -31,7 +32,7 @@ export const QuestionAnswer: FC<QuestionAnswerProps> = ({ model, question, optio
         </Stack>
       ) : null}
       {allowFreeText ? (
-        <TextArea value={model.replyText} onChange={model.handleReplyChange} onKeyDown={model.handleReplyKeyDown} placeholder={placeholder} aria-label="Reply" />
+        <TextArea id={REPLY_FIELD_ID} value={model.replyText} onChange={model.handleReplyChange} onKeyDown={model.handleReplyKeyDown} placeholder={placeholder} aria-label="Reply" />
       ) : (
         <MutedText>Choose one of the options.</MutedText>
       )}

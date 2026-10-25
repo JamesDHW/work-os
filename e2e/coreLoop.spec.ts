@@ -85,7 +85,8 @@ const startRun = async (page: Page, prompt: string): Promise<void> => {
 const acceptReview = async (page: Page): Promise<void> => {
   await openSection(page, "Inbox");
   await page.getByRole("button", { name: "Accept" }).click();
-  await page.getByRole("link", { name: "Open the run" }).first().click();
+  await page.getByRole("list", { name: "Handled" }).getByRole("link", { name: /Write hello\.txt/u }).click();
+  await page.getByRole("link", { name: "Open the run" }).click();
   await expect(page.getByText("Done", { exact: true })).toBeVisible();
 };
 
@@ -136,8 +137,9 @@ test("choosing an option fills the reply and only Send answers", async () =>
   withSignedInPage(async (page) => {
     await startRun(page, "Ask me which file to write");
     await openSection(page, "Inbox");
-    const question = page.locator("section", { hasText: "Which file should I write?" });
-    await expect(question.getByRole("button", { name: "todo.md" })).toBeVisible({ timeout: RUN_TIMEOUT_MS });
+    await page.getByRole("link", { name: /Which file should I write\?/u }).click({ timeout: RUN_TIMEOUT_MS });
+    const question = page.getByRole("region", { name: "Which file should I write?" });
+    await expect(question.getByRole("button", { name: "todo.md" })).toBeVisible();
     await expect(question.getByRole("button", { name: /Something else/u })).toHaveCount(0);
 
     await question.getByRole("button", { name: "todo.md" }).click();
@@ -148,7 +150,7 @@ test("choosing an option fills the reply and only Send answers", async () =>
     await reply.press("End");
     await reply.pressSequentially(" please");
     await reply.press("Enter");
-    await expect(page.locator("section", { hasText: "Which file should I write?" }).getByLabel("Reply")).toHaveCount(0);
+    await expect(question.getByLabel("Reply")).toHaveCount(0);
     await question.getByRole("link", { name: "Open the run" }).click();
     await expect(page.getByText("todo.md please").first()).toBeVisible();
   }));

@@ -1,7 +1,7 @@
 import type { FC } from "react";
 
 import type { InboxItem, Project, RunSummary } from "../../api/apiTypes.ts";
-import { InboxItemCard } from "../../inbox/InboxItemCard/InboxItemCard.tsx";
+import { InboxItemPanel } from "../../inbox/InboxItemPanel/InboxItemPanel.tsx";
 import { isActiveRun } from "../../runs/isActiveRun.ts";
 import { RunList } from "../../runs/RunList/RunList.tsx";
 import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
@@ -26,7 +26,7 @@ export const HomeScreen: FC<HomeScreenProps> = ({ inboxItems, runs, projects, wo
       <Heading level="section">Needs you</Heading>
       {blockingItems.length === 0 ? <EmptyState>Nothing is waiting on you.</EmptyState> : null}
       {blockingItems.map((inboxItem) => (
-        <InboxItemCard key={inboxItem.id} workspaceId={workspaceId} inboxItem={inboxItem} />
+        <InboxItemPanel key={inboxItem.id} workspaceId={workspaceId} inboxItem={inboxItem} reviewedRun={null} variant="card" />
       ))}
       <Heading level="section">Active runs</Heading>
       <RunList workspaceId={workspaceId} runs={activeRuns} projects={projects} emptyText="No runs are active." />

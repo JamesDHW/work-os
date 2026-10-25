@@ -18,6 +18,7 @@ import { Route as WWorkspaceIdProjectsIndexRouteImport } from './routes/w/$works
 import { Route as WWorkspaceIdRunsIndexRouteImport } from './routes/w/$workspaceId/runs/index'
 import { Route as WWorkspaceIdSettingsIndexRouteImport } from './routes/w/$workspaceId/settings/index'
 import { Route as WWorkspaceIdStandardsIndexRouteImport } from './routes/w/$workspaceId/standards/index'
+import { Route as WWorkspaceIdInboxItemIdIndexRouteImport } from './routes/w/$workspaceId/inbox/$itemId/index'
 import { Route as WWorkspaceIdPProjectIdIndexRouteImport } from './routes/w/$workspaceId/p/$projectId/index'
 import { Route as WWorkspaceIdRunsRunIdIndexRouteImport } from './routes/w/$workspaceId/runs/$runId/index'
 import { Route as WWorkspaceIdStandardsStandardIdIndexRouteImport } from './routes/w/$workspaceId/standards/$standardId/index'
@@ -70,6 +71,12 @@ const WWorkspaceIdStandardsIndexRoute =
     path: '/standards/',
     getParentRoute: () => WWorkspaceIdRouteRoute,
   } as any)
+const WWorkspaceIdInboxItemIdIndexRoute =
+  WWorkspaceIdInboxItemIdIndexRouteImport.update({
+    id: '/inbox/$itemId/',
+    path: '/inbox/$itemId/',
+    getParentRoute: () => WWorkspaceIdRouteRoute,
+  } as any)
 const WWorkspaceIdPProjectIdIndexRoute =
   WWorkspaceIdPProjectIdIndexRouteImport.update({
     id: '/p/$projectId/',
@@ -99,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/w/$workspaceId/runs/': typeof WWorkspaceIdRunsIndexRoute
   '/w/$workspaceId/settings/': typeof WWorkspaceIdSettingsIndexRoute
   '/w/$workspaceId/standards/': typeof WWorkspaceIdStandardsIndexRoute
+  '/w/$workspaceId/inbox/$itemId/': typeof WWorkspaceIdInboxItemIdIndexRoute
   '/w/$workspaceId/p/$projectId/': typeof WWorkspaceIdPProjectIdIndexRoute
   '/w/$workspaceId/runs/$runId/': typeof WWorkspaceIdRunsRunIdIndexRoute
   '/w/$workspaceId/standards/$standardId/': typeof WWorkspaceIdStandardsStandardIdIndexRoute
@@ -112,6 +120,7 @@ export interface FileRoutesByTo {
   '/w/$workspaceId/runs': typeof WWorkspaceIdRunsIndexRoute
   '/w/$workspaceId/settings': typeof WWorkspaceIdSettingsIndexRoute
   '/w/$workspaceId/standards': typeof WWorkspaceIdStandardsIndexRoute
+  '/w/$workspaceId/inbox/$itemId': typeof WWorkspaceIdInboxItemIdIndexRoute
   '/w/$workspaceId/p/$projectId': typeof WWorkspaceIdPProjectIdIndexRoute
   '/w/$workspaceId/runs/$runId': typeof WWorkspaceIdRunsRunIdIndexRoute
   '/w/$workspaceId/standards/$standardId': typeof WWorkspaceIdStandardsStandardIdIndexRoute
@@ -127,6 +136,7 @@ export interface FileRoutesById {
   '/w/$workspaceId/runs/': typeof WWorkspaceIdRunsIndexRoute
   '/w/$workspaceId/settings/': typeof WWorkspaceIdSettingsIndexRoute
   '/w/$workspaceId/standards/': typeof WWorkspaceIdStandardsIndexRoute
+  '/w/$workspaceId/inbox/$itemId/': typeof WWorkspaceIdInboxItemIdIndexRoute
   '/w/$workspaceId/p/$projectId/': typeof WWorkspaceIdPProjectIdIndexRoute
   '/w/$workspaceId/runs/$runId/': typeof WWorkspaceIdRunsRunIdIndexRoute
   '/w/$workspaceId/standards/$standardId/': typeof WWorkspaceIdStandardsStandardIdIndexRoute
@@ -143,6 +153,7 @@ export interface FileRouteTypes {
     | '/w/$workspaceId/runs/'
     | '/w/$workspaceId/settings/'
     | '/w/$workspaceId/standards/'
+    | '/w/$workspaceId/inbox/$itemId/'
     | '/w/$workspaceId/p/$projectId/'
     | '/w/$workspaceId/runs/$runId/'
     | '/w/$workspaceId/standards/$standardId/'
@@ -156,6 +167,7 @@ export interface FileRouteTypes {
     | '/w/$workspaceId/runs'
     | '/w/$workspaceId/settings'
     | '/w/$workspaceId/standards'
+    | '/w/$workspaceId/inbox/$itemId'
     | '/w/$workspaceId/p/$projectId'
     | '/w/$workspaceId/runs/$runId'
     | '/w/$workspaceId/standards/$standardId'
@@ -170,6 +182,7 @@ export interface FileRouteTypes {
     | '/w/$workspaceId/runs/'
     | '/w/$workspaceId/settings/'
     | '/w/$workspaceId/standards/'
+    | '/w/$workspaceId/inbox/$itemId/'
     | '/w/$workspaceId/p/$projectId/'
     | '/w/$workspaceId/runs/$runId/'
     | '/w/$workspaceId/standards/$standardId/'
@@ -246,6 +259,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WWorkspaceIdStandardsIndexRouteImport
       parentRoute: typeof WWorkspaceIdRouteRoute
     }
+    '/w/$workspaceId/inbox/$itemId/': {
+      id: '/w/$workspaceId/inbox/$itemId/'
+      path: '/inbox/$itemId'
+      fullPath: '/w/$workspaceId/inbox/$itemId/'
+      preLoaderRoute: typeof WWorkspaceIdInboxItemIdIndexRouteImport
+      parentRoute: typeof WWorkspaceIdRouteRoute
+    }
     '/w/$workspaceId/p/$projectId/': {
       id: '/w/$workspaceId/p/$projectId/'
       path: '/p/$projectId'
@@ -277,6 +297,7 @@ interface WWorkspaceIdRouteRouteChildren {
   WWorkspaceIdRunsIndexRoute: typeof WWorkspaceIdRunsIndexRoute
   WWorkspaceIdSettingsIndexRoute: typeof WWorkspaceIdSettingsIndexRoute
   WWorkspaceIdStandardsIndexRoute: typeof WWorkspaceIdStandardsIndexRoute
+  WWorkspaceIdInboxItemIdIndexRoute: typeof WWorkspaceIdInboxItemIdIndexRoute
   WWorkspaceIdPProjectIdIndexRoute: typeof WWorkspaceIdPProjectIdIndexRoute
   WWorkspaceIdRunsRunIdIndexRoute: typeof WWorkspaceIdRunsRunIdIndexRoute
   WWorkspaceIdStandardsStandardIdIndexRoute: typeof WWorkspaceIdStandardsStandardIdIndexRoute
@@ -289,6 +310,7 @@ const WWorkspaceIdRouteRouteChildren: WWorkspaceIdRouteRouteChildren = {
   WWorkspaceIdRunsIndexRoute: WWorkspaceIdRunsIndexRoute,
   WWorkspaceIdSettingsIndexRoute: WWorkspaceIdSettingsIndexRoute,
   WWorkspaceIdStandardsIndexRoute: WWorkspaceIdStandardsIndexRoute,
+  WWorkspaceIdInboxItemIdIndexRoute: WWorkspaceIdInboxItemIdIndexRoute,
   WWorkspaceIdPProjectIdIndexRoute: WWorkspaceIdPProjectIdIndexRoute,
   WWorkspaceIdRunsRunIdIndexRoute: WWorkspaceIdRunsRunIdIndexRoute,
   WWorkspaceIdStandardsStandardIdIndexRoute:
