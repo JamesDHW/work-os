@@ -21,12 +21,12 @@ export const AddPackageDialog: FC<AddPackageDialogProps> = ({ workspaceId }) => 
   const trigger = (
     <Button>
       <Icon name="plus" />
-      Add package
+      Add plugin
     </Button>
   );
 
   return (
-    <Dialog title="Add a package" description="Standards, agents, skills and environments from a Git repository or folder." trigger={trigger} isOpen={model.isOpen} onOpenChange={model.handleOpenChange}>
+    <Dialog title="Add a plugin" description="A package of code or content from a Git repository or folder (D71). Built-in connectors need no plugin." trigger={trigger} isOpen={model.isOpen} onOpenChange={model.handleOpenChange}>
       <Stack>
         <SegmentedControl label="Source" segments={PACKAGE_SOURCE_SEGMENTS} value={model.kind} onSelect={model.handleKindSelect} />
         <Field label={model.kind === "path" ? "Folder" : "Git URL"} hint={PACKAGE_SOURCE_HINTS[model.kind]}>
@@ -36,7 +36,7 @@ export const AddPackageDialog: FC<AddPackageDialogProps> = ({ workspaceId }) => 
         <ErrorNotice message={model.failure} />
         <Stack direction="row" justify="end">
           <Button tone="primary" isBusy={model.isBusy} disabled={model.location.trim().length === 0} onClick={model.handleAdd}>
-            Add package
+            Add plugin
           </Button>
         </Stack>
       </Stack>

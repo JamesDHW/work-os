@@ -8,6 +8,7 @@ export const previewTriggerFilters = async (page: Page): Promise<void> => {
   await page.getByRole("button", { name: "New trigger" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("radio", { name: "Event" }).click();
+  await dialog.getByLabel("Source").selectOption("github");
   await dialog.getByRole("button", { name: "github.reviewRequested" }).click();
   await dialog.getByRole("button", { name: "Add filter" }).click();
   const filter = dialog.getByLabel("Filter 1");

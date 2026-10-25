@@ -1,6 +1,6 @@
 import { createRoute, z, type OpenAPIHono } from "@hono/zod-openapi";
 import type { PackageSummary } from "@work-os/domain/packages/PackageSummary";
-import { AddPackageRequestSchema, PackageSummarySchema } from "@work-os/protocol/api/packages.schema";
+import { AddPackageRequestSchema, PackageNameParamsSchema, PackageSummarySchema } from "@work-os/protocol/api/packages.schema";
 import { WorkspaceParamsSchema } from "@work-os/protocol/api/workspaces.schema";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
 
@@ -11,7 +11,7 @@ import { respondWithError } from "../http/respondWithError.ts";
 
 const toPackageBody = (summary: PackageSummary) => ({ ...summary, problems: [...summary.problems] });
 
-// Settings → Packages (§5.14): the chain a workspace loads, and adding a package by folder or Git URL.
+// Settings → Packages (§5.14, D71): the chain a workspace loads; plugins are added by folder or Git URL, updated and removed.
 export const registerPackageRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiServices): void => {
   const packages = services.catalogue.workspacePackages;
 
@@ -37,5 +37,30 @@ export const registerPackageRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiSer
     const added = await packages.addPackage(context.get("workspace").id, context.req.valid("json"));
     if (added instanceof WorkOsError) return respondWithError(context, added);
     return context.json(toPackageBody(added), 201);
+  });
+
+  const packageParams = WorkspaceParamsSchema.extend(PackageNameParamsSchema.shape);
+  const updatePackageRoute = createRoute({
+    method: "post",
+    path: "/api/w/{workspaceId}/packages/{packageName}/update",
+    request: { params: packageParams },
+    responses: { 200: jsonResponse(PackageSummarySchema, "The plugin after a fast-forward pull; every workspace that extends it sees the change."), ...errorResponses },
+  });
+  app.openapi(updatePackageRoute, async (context) => {
+    const updated = await packages.updatePackage(context.req.valid("param").packageName);
+    if (updated instanceof WorkOsError) return respondWithError(context, updated);
+    return context.json(toPackageBody(updated), 200);
+  });
+
+  const removePackageRoute = createRoute({
+    method: "delete",
+    path: "/api/w/{workspaceId}/packages/{packageName}",
+    request: { params: packageParams },
+    responses: { 204: { description: "The plugin is no longer in this workspace's extends; its folder stays for other workspaces." }, ...errorResponses },
+  });
+  app.openapi(removePackageRoute, async (context) => {
+    const removed = await packages.removePackage(context.get("workspace").id, context.req.valid("param").packageName);
+    if (removed instanceof WorkOsError) return respondWithError(context, removed);
+    return context.body(null, 204);
   });
 };

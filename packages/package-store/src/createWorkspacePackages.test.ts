@@ -1,4 +1,4 @@
-import { mkdtemp, readFile, rm } from "fs/promises";
+import { mkdtemp, readFile, rm, writeFile } from "fs/promises";
 import { tmpdir } from "os";
 import { join } from "path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -14,7 +14,7 @@ const workspace = { id: toWorkspaceId("workspace-1"), name: "Ada's workspace", k
 const folder = { path: "" };
 
 const createPackages = () =>
-  createWorkspacePackages({ workspacesDirectory: folder.path, bundledDirectory, installedDirectory: join(folder.path, "packages"), chooseDefaultModel: async () => "faux/scripted", defaultExtends: ["base", "github"] });
+  createWorkspacePackages({ workspacesDirectory: folder.path, bundledDirectory, installedDirectory: join(folder.path, "packages"), chooseDefaultModel: async () => "faux/scripted" });
 
 beforeEach(async () => {
   folder.path = await mkdtemp(join(tmpdir(), "work-os-packages-"));
@@ -37,10 +37,13 @@ describe("createWorkspacePackages", () => {
       "code-change",
       "daily-brief",
       "improve-standard",
+      "reply-to-email",
+      "reply-to-slack",
       "respond-to-pr-review",
       "review-pull-request",
       "task",
       "technical-plan",
+      "triage-email",
       "write-post",
     ]);
     expect(await packages.readAgent(workspace.id, toAgentId("default"))).toMatchObject({ model: "default", thinkingLevel: "medium" });
@@ -62,45 +65,34 @@ describe("createWorkspacePackages", () => {
 });
 
 describe("createCapabilityRegistry", () => {
-  it("lists capabilities from the bundled extensions the workspace extends", async () => {
+  it("lists the capabilities of every built-in package, with no extends (D71)", async () => {
     await createPackages().ensurePackage(workspace);
     const registry = createCapabilityRegistry({ workspacesDirectory: folder.path, bundledDirectory, installedDirectory: join(folder.path, "packages"), onPackageChanged: () => undefined, workosOperations: () => null, httpRewrites: [] });
 
     const capabilities = await registry.listCapabilities(workspace.id);
     if (capabilities instanceof WorkOsError) return expect.unreachable(capabilities.message);
 
-    expect(capabilities.map((capability) => capability.id)).toEqual([
-      "workos.memory.read",
-      "workos.memory.search",
-      "workos.memory.save",
-      "workos.run.start",
-      "workos.run.list",
-      "workos.inbox.list",
-      "workos.project.list",
-      "workos.standard.list",
-      "workos.trigger.list",
-      "workos.trigger.create",
-      "workos.trigger.update",
-      "workos.trigger.delete",
-      "workos.usage.read",
-      "workos.project.summary.read",
-      "workos.project.note.save",
-      "workos.observation.list",
-      "workos.signal.list",
-      "workos.routing.save",
-      "workos.agenda.read",
-      "workos.inbox.note",
-      "workos.standard.record",
-      "workos.standard.autonomy.set",
-      "workos.standard.read",
-      "workos.standard.save",
-      "github.repository.read",
-      "github.pr.read",
-      "github.pr.create",
-      "github.pr.comment.create",
-      "github.pr.review.create",
-      "git.push",
-    ]);
+    const ids = capabilities.map((capability) => capability.id);
+    expect(ids.slice(0, 3)).toEqual(["workos.memory.read", "workos.memory.search", "workos.memory.save"]);
+    expect(ids).toEqual(expect.arrayContaining(["calendar.events.read", "email.message.send", "github.pr.create", "git.push", "slack.message.send", "workos.inbox.note"]));
+    expect(await readFile(join(folder.path, workspace.id, "workos.yaml"), "utf8")).toContain("extends: []");
+  });
+
+  it("drops built-in names from an older workspace's extends and keeps the plugins", async () => {
+    const packages = createPackages();
+    await packages.ensurePackage(workspace);
+    const manifestPath = join(folder.path, workspace.id, "workos.yaml");
+    await writeFile(manifestPath, "# Ada's\nname: Ada's workspace\nextends:\n  - base\n  - github\n  - writing\nmodels:\n  default: faux/scripted\n");
+
+    const changes = await packages.upgradePackage(workspace.id);
+    const again = await packages.upgradePackage(workspace.id);
+
+    expect(changes).toEqual(["Dropped built-in packages from extends (D71)."]);
+    expect(again).toEqual([]);
+    const manifest = await readFile(manifestPath, "utf8");
+    expect(manifest).toContain("# Ada's");
+    expect(manifest).toContain("- writing");
+    expect(manifest).not.toContain("- github");
   });
 
   it("refuses to save a standard whose frontmatter does not parse", async () => {

@@ -42,8 +42,14 @@ export type WorkspacePackages = {
   readonly listPackages: (workspaceId: WorkspaceId) => Promise<readonly PackageSummary[] | WorkOsError>;
   /** Each package in the chain with its version, for the run spec. */
   readonly readPackageVersions: (workspaceId: WorkspaceId) => Promise<readonly PackageVersion[] | WorkOsError>;
-  /** Installs a package for the server and adds it to the workspace's extends. */
+  /** Installs a plugin for the server and adds it to the workspace's extends (D71). */
   readonly addPackage: (workspaceId: WorkspaceId, source: PackageInstallSource) => Promise<PackageSummary | WorkOsError>;
+  /** Pulls an installed plugin's clone; shared by every workspace that extends it. */
+  readonly updatePackage: (name: string) => Promise<PackageSummary | WorkOsError>;
+  /** Drops a plugin from the workspace's extends; the installed folder stays for other workspaces. */
+  readonly removePackage: (workspaceId: WorkspaceId, name: string) => Promise<WorkOsError | undefined>;
+  /** Brings a workspace package written by an earlier version up to date, once per start; says what it changed. */
+  readonly upgradePackage: (workspaceId: WorkspaceId) => Promise<readonly string[] | WorkOsError>;
   /** Saved versions of a standard in the workspace package, newest first. */
   readonly readStandardHistory: (workspaceId: WorkspaceId, standardId: StandardId, limit: number) => Promise<readonly StandardChange[] | WorkOsError>;
 };

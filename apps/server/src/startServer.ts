@@ -1,5 +1,6 @@
 import { createSaveStandard } from "@work-os/core/catalogue/saveStandard";
 import { createReadStandardInsight } from "@work-os/core/insight/readStandardInsight";
+import { createUpgradeWorkspaces } from "@work-os/core/workspaces/upgradeWorkspaces";
 import { serve } from "@hono/node-server";
 import type { ServerConfig } from "@work-os/config/ServerConfig";
 import type { Logger } from "@work-os/core/system/Logger";
@@ -54,6 +55,9 @@ export const composeServer = async (config: ServerConfig, logger: Logger): Promi
   if (opened instanceof WorkOsError) return opened;
 
   const { context } = opened;
+  const upgraded = await createUpgradeWorkspaces({ ...context.stores, workspacePackages: context.workspacePackages, logger })();
+  if (upgraded instanceof WorkOsError) return upgraded;
+
   const shared = composeSharedOperations(context);
   const toolHandlers = { handlers: composeRunToolHandlers(context, shared), homeHandlers: composeHomeToolHandlers(context, shared) };
   const agent = await openAgentLayer(config, context, toolHandlers, logger);

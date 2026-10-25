@@ -19,3 +19,5 @@ export const manifestText = style({
   fontSize: vars.fontSize.sm,
   whiteSpace: "pre-wrap",
 });
+
+export const packageActions = style({ display: "flex", gap: vars.space.xs, marginLeft: "auto" });

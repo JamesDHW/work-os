@@ -31,7 +31,7 @@ import { openModelCatalogue } from "./openModelCatalogue.ts";
 import { parsePushKeys } from "./parsePushKeys.ts";
 import type { ServerContext } from "./ServerContext.ts";
 import { createWorkOsOperationsSlot } from "./workOsOperationsSlot.state.ts";
-import { DEFAULT_EXTENDS, PUSH_SUBJECT_FALLBACK } from "./server.constants.ts";
+import { PUSH_SUBJECT_FALLBACK } from "./server.constants.ts";
 
 export type OpenedServerContext = {
   readonly context: ServerContext;
@@ -79,7 +79,7 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
     inboxWaiters: createInboxWaiters(),
     runnerHub: createRunnerHub({ randomSource }),
     pairingCodes: createPairingCodes({ randomSource, clock }),
-    workspacePackages: createWorkspacePackages({ workspacesDirectory, bundledDirectory, installedDirectory, chooseDefaultModel: chooseWorkspaceDefaultModel, defaultExtends: DEFAULT_EXTENDS }),
+    workspacePackages: createWorkspacePackages({ workspacesDirectory, bundledDirectory, installedDirectory, chooseDefaultModel: chooseWorkspaceDefaultModel }),
     capabilityRegistry: createCapabilityRegistry({
       workspacesDirectory,
       bundledDirectory,

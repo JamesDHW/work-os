@@ -141,7 +141,7 @@ test("a GitHub review request starts a draft run whose reply waits for approval"
     await page.getByRole("link", { name: "Demo" }).click();
     await page.getByLabel("GitHub repository").fill("ada/app");
     await page.getByRole("button", { name: "Save", exact: true }).click();
-    await createTrigger(page, { name: "Review requests", standard: "respond-to-pr-review", autonomy: "Draft", prompt: "Respond to the review request: {{signal.title}} {{signal.url}}", signalKind: "github.reviewRequested" });
+    await createTrigger(page, { name: "Review requests", standard: "respond-to-pr-review", autonomy: "Draft", prompt: "Respond to the review request: {{signal.title}} {{signal.url}}", signalKind: "github.reviewRequested", source: "github" });
     await addGithubConnection(page);
 
     await openSection(page, "Inbox");

@@ -21,7 +21,7 @@ export const SCREENSHOT_SECTIONS = [
 export const SETTINGS_SCREENSHOT_SECTIONS = [
   { link: "Models", file: "settings-models" },
   { link: "Machines", file: "settings-machines" },
-  { link: "Connections", file: "settings-connections" },
+  { link: "Connectors", file: "settings-connections" },
   { link: "Environments", file: "settings-environments" },
   { link: "Packages", file: "settings-packages" },
   { link: "Approvals", file: "settings-approvals" },

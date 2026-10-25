@@ -15,5 +15,8 @@ export const SAFE_ENTRY_NAME_PATTERN = /^[a-z0-9][a-z0-9-]*$/u;
 export const SAFE_RELATIVE_PATH_PATTERN =
   /^(?:(?:standards|agents|skills|environments)\/[a-z0-9][a-z0-9-]*\/[A-Za-z0-9._-]+|memory\/(?:[a-z0-9][a-z0-9-]*\/)?[a-z0-9][a-z0-9-]*\.md|projects\/[A-Za-z0-9_-]+\/(?:summary\.md|notes\/[a-z0-9][a-z0-9-]*\.md))$/u;
 export const MEMORY_FOLDER = "memory";
-/** Bundled packages every workspace extends, whatever its workos.yaml says. */
-export const IMPLICIT_PACKAGES: readonly string[] = ["home"];
+/**
+ * Every bundled package is built in (D71): it is in every workspace's chain, whatever `extends` says. These come first,
+ * in this order; the other bundled packages follow by name.
+ */
+export const BUILT_IN_ORDER: readonly string[] = ["home", "base"];

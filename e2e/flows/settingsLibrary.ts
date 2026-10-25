@@ -27,7 +27,7 @@ export const editEnvironment = async (page: Page): Promise<void> => {
   await expect(page.getByRole("tab", { name: "node-24", selected: true })).toBeVisible();
 };
 
-/** Settings → Packages: a folder added as a package joins the chain, with its broken files listed. */
+/** Settings → Packages: built-ins are listed with no extends (D71), and a folder added as a plugin joins the chain with its broken files listed. */
 export const addFolderPackage = async (page: Page): Promise<void> => {
   const folder = await mkdtemp(path.join(tmpdir(), "work-os-e2e-package-"));
   await mkdir(path.join(folder, "skills", "tone"), { recursive: true });
@@ -37,15 +37,20 @@ export const addFolderPackage = async (page: Page): Promise<void> => {
   await writeFile(path.join(folder, "standards", "broken", "STANDARD.md"), "no frontmatter\n");
 
   await openSettings(page, "Packages");
-  await expect(page.getByRole("region", { name: "Package base" })).toContainText("Bundled");
-  await page.getByRole("button", { name: "Add package" }).click();
-  const dialog = page.getByRole("dialog", { name: "Add a package" });
+  const builtIns = page.getByRole("table", { name: "Built-in packages" });
+  for (const name of ["home", "base", "calendar", "email", "github", "slack"]) {
+    await expect(builtIns.getByRole("region", { name: `Package ${name}` })).toBeVisible();
+  }
+  await expect(page.getByRole("region", { name: /^Package Ada/u })).toContainText("extends: []");
+  await page.getByRole("button", { name: "Add plugin" }).click();
+  const dialog = page.getByRole("dialog", { name: "Add a plugin" });
   await dialog.getByLabel("Folder").fill(folder);
-  await dialog.getByRole("button", { name: "Add package" }).click();
+  await dialog.getByRole("button", { name: "Add plugin" }).click();
   await expect(page.getByText("Added e2e-extras; this workspace now extends it.")).toBeVisible();
 
   const card = page.getByRole("region", { name: "Package e2e-extras" });
-  await expect(card).toContainText("Installed");
+  await expect(card).toContainText("Plugin");
+  await expect(card).toContainText("Linked");
   await expect(card).toContainText("1 skill ·");
   await expect(card.getByRole("list", { name: "Problems in e2e-extras" })).toContainText("standards/broken/STANDARD.md");
 };

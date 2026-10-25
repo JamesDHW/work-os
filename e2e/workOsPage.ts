@@ -132,10 +132,10 @@ export const createTrigger = async (page: Page, fields: TriggerFields): Promise<
   await expect(page.getByRole("row", { name: new RegExp(fields.name, "u") })).toBeVisible();
 };
 
-/** Settings → Connections: the kind's card, Add, then its fields by label. */
+/** Settings → Connectors: the kind's card, Add, then its fields by label. */
 export const addConnection = async (page: Page, kindLabel: string, label: string, fields: Readonly<Record<string, string>>): Promise<void> => {
   await openSection(page, "Settings");
-  await page.getByRole("navigation", { name: "Settings" }).getByRole("link", { name: "Connections" }).click();
+  await page.getByRole("navigation", { name: "Settings" }).getByRole("link", { name: "Connectors" }).click();
   await page.getByRole("region", { name: kindLabel, exact: true }).getByRole("button", { name: "Add" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Label", { exact: true }).fill(label);

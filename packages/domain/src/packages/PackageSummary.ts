@@ -16,6 +16,10 @@ export type PackageSummary = {
   /** workos.yaml as written. */
   readonly manifest: string;
   readonly hasCode: boolean;
+  /** The release version, or the Git revision of its folder (see PackageVersion). */
+  readonly version: string;
+  /** A plugin added as a folder on the server's machine: it is current already and has nothing to pull. */
+  readonly isLinked: boolean;
   readonly entryCounts: PackageEntryCounts;
   readonly problems: readonly string[];
 };

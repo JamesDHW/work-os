@@ -344,7 +344,7 @@ A **package** is a Git repository of work-os definitions: standards, agents, ski
 
 | Authored by users (no code) | Format |
 | --- | --- |
-| Package manifest (name, `extends`, optional code entry point) | `workos.yaml` |
+| Package manifest (name, `extends` for plugins only (D71), optional code entry point) | `workos.yaml` |
 | Standard: settings + criteria / method | `standards/<id>/STANDARD.md` (YAML header) / `METHOD.md` |
 | Agent preset | `agents/<id>/AGENT.md` (YAML header) |
 | Skill | `skills/<id>/SKILL.md` |
@@ -357,7 +357,7 @@ Connections, credentials, schedules and grants are workspace state held by the s
 | --- | --- |
 | Adapters and their capabilities, Pi Durable extensions (tools, hooks, durable tasks), modules and their UI views, environment runtimes, memory stores, trigger sources | TypeScript, behind the code entry point named in `workos.yaml` |
 
-- Packages may **extend** other packages.
+- Packages may **extend** other packages. **Since D71 (phase 3)** every bundled package is built in and in every chain; `extends` names only plugins (third-party packages added in Settings → Packages), and content (standards, agents, skills, memory, project files) is Markdown edited in the app. `packages/sdk/README.md` shows the three kinds.
 - A **workspace's own configuration is itself a package**: a Git-backed folder of standards, methods, agents and environment definitions, editable in the app or in any editor. Improvement runs produce diffs against it. **Accepted (D16).**
 - Packages contain executable code (adapters, extensions) and are trusted as code. There is no registry in v1; packages are Git URLs or local paths.
 

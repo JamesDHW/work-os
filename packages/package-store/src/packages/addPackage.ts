@@ -4,15 +4,13 @@ import { ConflictError } from "@work-os/shared/ConflictError";
 import { InvalidRequestError } from "@work-os/shared/InvalidRequestError";
 import { tryCatchAsync } from "@work-os/shared/tryCatch";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
-import { access, mkdir, mkdtemp, rename, rm, symlink, writeFile } from "fs/promises";
+import { access, mkdir, mkdtemp, rename, rm, symlink } from "fs/promises";
 import { isAbsolute, join, resolve } from "path";
-import { stringify } from "yaml";
 
-import { MANIFEST_FILE } from "../files/files.constants.ts";
 import { isSafeEntryName } from "../files/isSafeEntryName.ts";
-import { commitAll } from "../git/commitAll.ts";
 import { runGit } from "../git/runGit.ts";
 import { readPackageManifest } from "../manifest/readPackageManifest.ts";
+import { rewriteExtends } from "../manifest/rewriteExtends.ts";
 import { describePackage } from "./describePackage.ts";
 import { CLONE_FOLDER_PREFIX, GIT_URL_PATTERN } from "./packages.constants.ts";
 
@@ -84,15 +82,12 @@ export const createAddPackage = (options: AddPackageOptions) => {
   };
 
   const extendWorkspace = async (workspaceId: WorkspaceId, name: string): Promise<WorkOsError | undefined> => {
-    const directory = options.workspaceDirectory(workspaceId);
-    const manifest = await readPackageManifest(directory);
-    if (manifest instanceof WorkOsError) return manifest;
-    if (manifest.extends.includes(name)) return undefined;
-
-    const written = await tryCatchAsync(() => writeFile(join(directory, MANIFEST_FILE), stringify({ ...manifest, extends: [...manifest.extends, name] })));
-    if (written instanceof WorkOsError) return written;
-    const committed = await commitAll(directory, `Extend the ${name} package`);
-    return committed instanceof WorkOsError ? committed : undefined;
+    const changed = await rewriteExtends({
+      workspaceDirectory: options.workspaceDirectory(workspaceId),
+      change: (names) => (names.includes(name) ? names : [...names, name]),
+      message: `Extend the ${name} package`,
+    });
+    return changed instanceof WorkOsError ? changed : undefined;
   };
 
   return async (workspaceId: WorkspaceId, source: PackageInstallSource): Promise<PackageSummary | WorkOsError> => {

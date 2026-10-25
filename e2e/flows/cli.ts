@@ -42,4 +42,6 @@ export const useCli = async (): Promise<void> => {
   const doctor = await runCli(["doctor"]);
   expect(doctor.output).toMatch(/Connection .+ \(github\)/u);
   expect(doctor.output).toContain("Package e2e-extras");
+  expect(doctor.output).toMatch(/Built in: home .+, base .+, calendar .+, email .+, github .+, slack /u);
+  expect(doctor.output).toMatch(/Plugins: e2e-extras /u);
 };

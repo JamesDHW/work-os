@@ -21,7 +21,7 @@ export const SETTINGS_SECTIONS: readonly SettingsSection[] = [
   { label: "General", to: "/w/$workspaceId/settings/general", icon: "adjustments" },
   { label: "Models", to: "/w/$workspaceId/settings/models", icon: "model" },
   { label: "Machines", to: "/w/$workspaceId/settings/machines", icon: "machine" },
-  { label: "Connections", to: "/w/$workspaceId/settings/connections", icon: "plug" },
+  { label: "Connectors", to: "/w/$workspaceId/settings/connections", icon: "plug" },
   { label: "Environments", to: "/w/$workspaceId/settings/environments", icon: "environment" },
   { label: "Packages", to: "/w/$workspaceId/settings/packages", icon: "package" },
   { label: "Approvals", to: "/w/$workspaceId/settings/approvals", icon: "approvals" },

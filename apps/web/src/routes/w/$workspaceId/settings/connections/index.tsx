@@ -14,7 +14,7 @@ const ConnectionsRoute: FC = () => {
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
   return (
-    <SettingsSection title="Connections" description="Credentials for outside services, one card per kind. They stay encrypted on the server and never enter a container. Test signs in without changing anything; Poll now reads the service straight away.">
+    <SettingsSection title="Connectors" description="Every connector work-os has, built in or from a plugin, each with its connections: the credentials for one account. They stay encrypted on the server and never enter a container. Test signs in without changing anything; Poll now reads the service straight away.">
       <ConnectionsSection workspaceId={workspaceId} connections={loaded.value.connections} kinds={loaded.value.kinds} />
     </SettingsSection>
   );

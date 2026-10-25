@@ -19,7 +19,6 @@ const createPackages = () =>
     bundledDirectory,
     installedDirectory: join(folder.path, "packages"),
     chooseDefaultModel: async () => "faux/scripted",
-    defaultExtends: ["base"],
   });
 
 const writePackage = async (directory: string, name: string): Promise<void> => {
@@ -56,6 +55,10 @@ describe("addPackage", () => {
     expect(chain instanceof WorkOsError ? [] : chain.map((summary) => [summary.name, summary.origin])).toEqual([
       ["home", "bundled"],
       ["base", "bundled"],
+      ["calendar", "bundled"],
+      ["email", "bundled"],
+      ["github", "bundled"],
+      ["slack", "bundled"],
       ["writing", "installed"],
       ["Ada's workspace", "workspace"],
     ]);
@@ -75,6 +78,31 @@ describe("addPackage", () => {
 
     expect(added).toMatchObject({ name: "voice", origin: "installed", directory: join(folder.path, "packages", "voice") });
     expect(again).toBeInstanceOf(WorkOsError);
+  });
+
+  it("pulls a cloned plugin, refuses to pull a linked one, and removes a plugin from extends", async () => {
+    const packages = createPackages();
+    await packages.ensurePackage(workspace);
+    const repository = join(folder.path, "repository");
+    await writePackage(repository, "voice");
+    await runGit(repository, ["init", "--quiet", "--initial-branch=main"]);
+    await runGit(repository, ["add", "--all"]);
+    await runGit(repository, ["commit", "--quiet", "--message", "Add voice"]);
+    await packages.addPackage(workspace.id, { kind: "git", url: `file://${repository}` });
+    await writePackage(join(folder.path, "writing"), "writing");
+    await packages.addPackage(workspace.id, { kind: "path", path: join(folder.path, "writing") });
+    await mkdir(join(repository, "skills", "pace"), { recursive: true });
+    await writeFile(join(repository, "skills", "pace", "SKILL.md"), "---\nname: pace\ndescription: How fast\n---\nSteady.\n");
+    await runGit(repository, ["add", "--all"]);
+    await runGit(repository, ["commit", "--quiet", "--message", "Add pace"]);
+
+    expect(await packages.updatePackage("voice")).toMatchObject({ name: "voice", isLinked: false, entryCounts: { skills: 2 } });
+    expect(await packages.updatePackage("writing")).toBeInstanceOf(WorkOsError);
+    expect(await packages.removePackage(workspace.id, "voice")).toBeUndefined();
+    expect(await packages.removePackage(workspace.id, "voice")).toBeInstanceOf(WorkOsError);
+    const manifest = await readFile(join(folder.path, "workspaces", workspace.id, "workos.yaml"), "utf8");
+    expect(manifest).not.toContain("- voice");
+    expect(manifest).toContain("- writing");
   });
 
   it("refuses a URL git would read as an option, and a relative folder", async () => {

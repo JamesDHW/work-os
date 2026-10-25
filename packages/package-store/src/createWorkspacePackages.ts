@@ -19,6 +19,9 @@ import { createSaveAgentFile } from "./workspace/saveAgentFile.ts";
 import { createSaveEnvironmentFile } from "./workspace/saveEnvironmentFile.ts";
 import { createSaveStandardFiles } from "./workspace/saveStandardFiles.ts";
 import { createAddPackage } from "./packages/addPackage.ts";
+import { createRemovePackage } from "./packages/removePackage.ts";
+import { createUpdatePackage } from "./packages/updatePackage.ts";
+import { upgradeWorkspacePackage } from "./workspace/upgradeWorkspacePackage.ts";
 import { describePackage } from "./packages/describePackage.ts";
 import { readPackageVersion } from "./packages/readPackageVersion.ts";
 
@@ -28,7 +31,6 @@ export type WorkspacePackagesOptions = {
   readonly installedDirectory: string;
   /** The model a new workspace starts with, decided when the workspace is created from what is configured then. */
   readonly chooseDefaultModel: () => Promise<string>;
-  readonly defaultExtends: readonly string[];
 };
 
 export const createWorkspacePackages = (options: WorkspacePackagesOptions): WorkspacePackages => {
@@ -81,6 +83,9 @@ export const createWorkspacePackages = (options: WorkspacePackagesOptions): Work
       return Promise.all(chain.sources.map(readPackageVersion));
     },
     addPackage: createAddPackage({ workspaceDirectory, ...options }),
+    updatePackage: createUpdatePackage(options),
+    removePackage: createRemovePackage({ workspaceDirectory }),
+    upgradePackage: async (workspaceId) => upgradeWorkspacePackage({ workspaceDirectory: workspaceDirectory(workspaceId), bundledDirectory: options.bundledDirectory }),
     readStandardHistory: async (workspaceId, standardId, limit) => readStandardHistory(workspaceDirectory(workspaceId), standardId, limit),
     readStandardSettings: async (workspaceId) => {
       const chain = await chainFor(workspaceId);
