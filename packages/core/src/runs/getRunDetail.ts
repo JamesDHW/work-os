@@ -1,3 +1,4 @@
+import { NO_CHOSEN_SETTINGS } from "@work-os/domain/conversations/conversationSettings.constants";
 import type { CapabilityId, RunId, WorkspaceId } from "@work-os/domain/identifiers/Identifiers";
 import type { Run } from "@work-os/domain/runs/Run";
 import { WorkOsError } from "@work-os/shared/WorkOsError";
@@ -41,7 +42,7 @@ export const createGetRunDetail = (dependencies: GetRunDetailDependencies): GetR
 };
 
 const readTranscript = async (dependencies: GetRunDetailDependencies, run: Run): Promise<RunTranscript | WorkOsError> => {
-  if (run.conversationId === null) return { entries: [], streamingText: null };
+  if (run.conversationId === null) return { entries: [], streamingText: null, settings: NO_CHOSEN_SETTINGS };
 
   return dependencies.agentRuntime.readTranscript(run.conversationId);
 };

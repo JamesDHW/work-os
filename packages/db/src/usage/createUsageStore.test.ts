@@ -20,6 +20,7 @@ const call = (id: string, overrides: Partial<ModelCall>): ModelCall => ({
   conversationId: "conversation-1",
   provider: "anthropic",
   model: "claude",
+  thinkingLevel: "medium",
   inputTokens: 100,
   outputTokens: 20,
   cacheReadTokens: 0,

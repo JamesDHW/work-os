@@ -3,6 +3,7 @@ import type { FC } from "react";
 import type { TranscriptEntry } from "#web/api/apiTypes.ts";
 import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
 import { Icon } from "#web/ui/Icon/Icon.tsx";
+import { SettingChips } from "./SettingChips.tsx";
 import { Markdown } from "#web/ui/Markdown/Markdown.tsx";
 import { entryRecipe, scrollContainer, streamingCursor, toolName, toolOutput, toolPreview, toolSummary, transcript } from "./Transcript.css.ts";
 import { useTranscript } from "./Transcript.hook.ts";
@@ -45,6 +46,7 @@ type TranscriptTextProps = {
 };
 
 const TranscriptText: FC<TranscriptTextProps> = ({ entry }) => {
+  if (entry.role === "setting") return <SettingChips text={entry.text} />;
   if (entry.role !== "tool") return <Markdown text={entry.text} />;
 
   return (

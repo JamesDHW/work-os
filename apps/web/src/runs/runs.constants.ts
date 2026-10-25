@@ -67,6 +67,7 @@ export const RUN_PANEL_TABS = [
 
 export const USAGE_TABLE_COLUMNS = [
   { id: "model", label: "Model" },
+  { id: "effort", label: "Effort" },
   { id: "input", label: "In" },
   { id: "output", label: "Out" },
   { id: "cache", label: "Cache read" },

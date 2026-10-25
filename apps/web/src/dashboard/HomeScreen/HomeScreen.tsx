@@ -40,7 +40,7 @@ export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems,
     <div className={homePage}>
       <PageHeader title="Home" description="Talk to the Home agent, answer what needs you, and see what is moving." />
       <div className={homeBody}>
-        <HomeChat workspaceId={workspaceId} home={home} isWaitingForApproval={isWaitingForApproval} scopeProjectId={scopeProjectId} />
+        <HomeChat workspaceId={workspaceId} home={home} isWaitingForApproval={isWaitingForApproval} scopeProjectId={scopeProjectId} models={models} />
         <div className={sideColumn}>
           <SetupChecklist workspaceId={workspaceId} models={models} runners={runners} projects={projects} runs={runs} />
           <section className={sideSection} aria-label="Needs you">

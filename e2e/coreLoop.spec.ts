@@ -6,6 +6,7 @@ import path from "path";
 import { GITHUB_STUB_PORT, RUN_TIMEOUT_MS } from "./e2e.constants.ts";
 import { showCalendarToday } from "./flows/calendarToday.ts";
 import { useCli } from "./flows/cli.ts";
+import { chooseModelAndEffort } from "./flows/composerSettings.ts";
 import { addStandardSkillAndSchedule, editAgentAndSkills } from "./flows/definitions.ts";
 import { replyToEmail } from "./flows/emailReply.ts";
 import { captureScreenshots } from "./flows/screenshots.ts";
@@ -123,6 +124,8 @@ test("the Home agent proposes a run, and approving it starts the run", async () 
     await openSection(page, "Runs");
     await expect(page.getByRole("row", { name: /Home agent/u })).toContainText("Demo", { timeout: RUN_TIMEOUT_MS });
   }));
+
+test("the Home composer's model and effort apply to the conversation", async () => withSignedInPage(chooseModelAndEffort));
 
 test("a schedule trigger starts a run on its own", async () =>
   withSignedInPage(async (page) => {

@@ -9,11 +9,17 @@ import type { ApiEnv } from "../ApiEnv.ts";
 import type { ApiServices } from "../ApiServices.ts";
 import { errorResponses, jsonBody, jsonResponse } from "../http/errorResponses.ts";
 import { respondWithError } from "../http/respondWithError.ts";
+import { formatModelReference } from "@work-os/domain/agents/formatModelReference";
 
 const toHomeBody = (transcript: HomeTranscript) => ({
   conversationId: transcript.conversationId,
   transcript: [...transcript.entries],
   streamingText: transcript.streamingText,
+  settings: {
+    ...transcript.settings,
+    defaultModel: transcript.defaults === null ? null : formatModelReference(transcript.defaults.model),
+    defaultThinkingLevel: transcript.defaults?.thinkingLevel ?? null,
+  },
 });
 
 export const registerHomeRoutes = (app: OpenAPIHono<ApiEnv>, services: ApiServices): void => {

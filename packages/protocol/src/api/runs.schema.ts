@@ -1,10 +1,11 @@
 import { z } from "zod";
-
 import type { RunState } from "@work-os/domain/runs/RunState";
 import type { RunTrigger } from "@work-os/domain/runs/RunTrigger";
 
 import { CapabilityIdSchema, ProjectIdSchema, RunIdSchema, SignalIdSchema, StandardIdSchema, TriggerIdSchema } from "../common/identifiers.schema.ts";
 import { OpaqueJsonObjectSchema } from "../common/json.schema.ts";
+import { ThinkingLevelSchema } from "../package/agentFrontmatter.schema.ts";
+import { ConversationSettingsSchema } from "./conversations.schema.ts";
 
 export const RunStateSchema = z
   .discriminatedUnion("status", [
@@ -60,6 +61,7 @@ export const ModelCallSchema = z
     id: z.string(),
     provider: z.string(),
     model: z.string(),
+    thinkingLevel: ThinkingLevelSchema.nullable().describe("The thinking level the call ran with (D78); null for calls before 2026-10-25."),
     inputTokens: z.number().int(),
     outputTokens: z.number().int(),
     cacheReadTokens: z.number().int(),
@@ -78,7 +80,7 @@ export const UsageQuerySchema = z.object({ days: z.coerce.number().int().min(1).
 export const TranscriptEntrySchema = z
   .object({
     id: z.string(),
-    role: z.enum(["user", "assistant", "tool"]),
+    role: z.enum(["user", "assistant", "tool", "setting"]).describe("setting: a change of model or effort in the composer (D78)."),
     text: z.string(),
     toolName: z.string().nullable(),
     isError: z.boolean(),
@@ -111,6 +113,7 @@ export const RunDetailSchema = z
     diff: z.string().nullable(),
     capabilityCalls: z.array(CapabilityCallRecordSchema),
     capabilities: z.array(CapabilityIdSchema),
+    settings: ConversationSettingsSchema,
   })
   .meta({ id: "RunDetail" });
 

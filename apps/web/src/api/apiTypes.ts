@@ -51,4 +51,6 @@ export type Skill = Schemas["Skill"];
 export type PackageSummary = Schemas["PackageSummary"];
 export type PushDevice = Schemas["PushDevice"];
 export type HostGroups = Schemas["HostGroups"];
+export type ConversationSettings = Schemas["ConversationSettings"];
+export type ChangeConversationSettingsRequest = Schemas["ChangeConversationSettingsRequest"];
 export type EnvironmentRequest = Schemas["EnvironmentRequest"];

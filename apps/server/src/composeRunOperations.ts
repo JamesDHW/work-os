@@ -1,8 +1,10 @@
 import { createProtectRunSecrets } from "@work-os/core/egress/protectRunSecrets";
 import { createAnswerInboxItem, type AnswerInboxItem } from "@work-os/core/inbox/answerInboxItem";
+import type { ChangeConversationSettings } from "@work-os/core/conversations/changeConversationSettings";
 import { createAddRunCapability, type AddRunCapability } from "@work-os/core/runs/addRunCapability";
 import type { AgentRuntime } from "@work-os/core/runs/AgentRuntime";
 import { createApplyReviewAnswer } from "@work-os/core/runs/applyReviewAnswer";
+import { createChangeRunSettings, type ChangeRunSettings } from "@work-os/core/runs/changeRunSettings";
 import { createComposeRunSpecForProject } from "@work-os/core/runs/composeRunSpecForProject";
 import { createDeleteRun, type DeleteRun } from "@work-os/core/runs/deleteRun";
 import { createGetRunDetail, type GetRunDetail } from "@work-os/core/runs/getRunDetail";
@@ -27,9 +29,10 @@ export type RunOperations = {
   readonly addRunCapability: AddRunCapability;
   readonly answerInboxItem: AnswerInboxItem;
   readonly resumeActiveRuns: ResumeActiveRuns;
+  readonly changeRunSettings: ChangeRunSettings;
 };
 
-export const composeRunOperations = (context: ServerContext, shared: SharedOperations, agentRuntime: AgentRuntime): RunOperations => {
+export const composeRunOperations = (context: ServerContext, shared: SharedOperations, agentRuntime: AgentRuntime, changeConversationSettings: ChangeConversationSettings): RunOperations => {
   const { stores, clock, randomSource, logger, eventBus, inboxWaiters } = context;
   const runnerGateway = context.runnerHub;
   const protectRunSecrets = createProtectRunSecrets({ ...stores, capabilityRegistry: context.capabilityRegistry, secretVault: context.secretVault, randomSource });
@@ -50,5 +53,6 @@ export const composeRunOperations = (context: ServerContext, shared: SharedOpera
     addRunCapability: createAddRunCapability({ ...stores, capabilityRegistry: context.capabilityRegistry, agentRuntime, eventBus, randomSource, clock }),
     answerInboxItem: createAnswerInboxItem({ inboxStore: stores.inboxStore, inboxWaiters, eventBus, clock, routeInboxAnswer }),
     resumeActiveRuns: createResumeActiveRuns({ runStore: stores.runStore, agentRuntime, prepareRun, logger }),
+    changeRunSettings: createChangeRunSettings({ runStore: stores.runStore, changeConversationSettings, eventBus }),
   };
 };

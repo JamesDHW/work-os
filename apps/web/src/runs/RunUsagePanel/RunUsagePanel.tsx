@@ -37,6 +37,7 @@ export const RunUsagePanel: FC<RunUsagePanelProps> = ({ usage }) => {
             <TableCell kind="mono">
               {call.provider}/{call.model}
             </TableCell>
+            <TableCell kind="muted">{call.thinkingLevel ?? "not recorded"}</TableCell>
             <TableCell kind="numeric">{formatTokens(call.inputTokens)}</TableCell>
             <TableCell kind="numeric">{formatTokens(call.outputTokens)}</TableCell>
             <TableCell kind="numeric">{formatTokens(call.cacheReadTokens)}</TableCell>

@@ -22,6 +22,8 @@ export const createTextModel = (models: Models): TextModel => ({
       id: `text:${message.timestamp}:${input.model.provider}/${input.model.modelId}`,
       provider: message.provider,
       model: message.model,
+      // completeSimple asks for no reasoning.
+      thinkingLevel: "off" as const,
       inputTokens: usage.input,
       outputTokens: usage.output,
       cacheReadTokens: usage.cacheRead,

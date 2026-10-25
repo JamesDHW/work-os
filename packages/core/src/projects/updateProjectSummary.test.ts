@@ -20,7 +20,7 @@ const project: Project = {
   createdAt: startedRun.createdAt,
 };
 
-const call = { id: "c1", provider: "lmstudio", model: "small", inputTokens: 1, outputTokens: 1, cacheReadTokens: 0, cacheWriteTokens: 0, cost: 0, calledAt: "" };
+const call = { id: "c1", provider: "lmstudio", model: "small", thinkingLevel: "off" as const, inputTokens: 1, outputTokens: 1, cacheReadTokens: 0, cacheWriteTokens: 0, cost: 0, calledAt: "" };
 
 const setUp = (complete: () => Promise<{ readonly text: string; readonly call: typeof call } | WorkOsError>) => {
   const saved: SaveProjectSummaryInput[] = [];

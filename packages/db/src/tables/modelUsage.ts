@@ -1,3 +1,4 @@
+import type { ThinkingLevel } from "@work-os/domain/agents/AgentPreset";
 import { index, integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const modelUsage = sqliteTable(
@@ -9,6 +10,8 @@ export const modelUsage = sqliteTable(
     conversationId: text("conversation_id").notNull(),
     provider: text("provider").notNull(),
     model: text("model").notNull(),
+    // D78: null for calls recorded before 2026-10-25.
+    thinkingLevel: text("thinking_level").$type<ThinkingLevel>(),
     inputTokens: integer("input_tokens").notNull(),
     outputTokens: integer("output_tokens").notNull(),
     cacheReadTokens: integer("cache_read_tokens").notNull(),

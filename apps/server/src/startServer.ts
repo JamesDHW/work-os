@@ -1,3 +1,4 @@
+import { createChangeConversationSettings } from "@work-os/core/conversations/changeConversationSettings";
 import { createSaveStandard } from "@work-os/core/catalogue/saveStandard";
 import { createReadStandardInsight } from "@work-os/core/insight/readStandardInsight";
 import { createAdoptProjectFiles } from "@work-os/core/projects/adoptProjectFiles";
@@ -66,8 +67,9 @@ export const composeServer = async (config: ServerConfig, logger: Logger): Promi
   const agent = await openAgentLayer(config, context, toolHandlers, logger);
   if (agent instanceof WorkOsError) return agent;
 
-  const runs = composeRunOperations(context, shared, agent.agentRuntime);
-  const home = composeHomeOperations(context, agent.agentRuntime);
+  const changeConversationSettings = createChangeConversationSettings({ agentRuntime: agent.agentRuntime, modelCatalogue: context.modelCatalogue.catalogue });
+  const runs = composeRunOperations(context, shared, agent.agentRuntime, changeConversationSettings);
+  const home = composeHomeOperations(context, agent.agentRuntime, changeConversationSettings);
   const triggers = composeTriggerOperations(config, context, shared, runs.startRun);
   const { stores } = context;
   const workspacePackages = context.workspacePackages;

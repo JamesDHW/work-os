@@ -24,6 +24,7 @@ export const entryRecipe = recipe({
       user: { alignSelf: "flex-end", maxWidth: "85%", padding: `${vars.space.sm} ${vars.space.md}`, borderRadius: vars.radius.card, background: vars.color.raised, border: `1px solid ${vars.color.border}` },
       assistant: { color: vars.color.text },
       tool: { fontSize: vars.fontSize.xs },
+      setting: { alignSelf: "center", fontSize: vars.fontSize.xs },
     },
     isError: { true: { color: vars.status.danger.text }, false: {} },
   },
@@ -72,3 +73,5 @@ export const streamingCursor = style({
   background: vars.color.text,
   animation: `${blink} 1s steps(1) infinite`,
 });
+
+export const settingChips = style({ display: "inline-flex", flexWrap: "wrap", gap: vars.space.xs, justifyContent: "center" });

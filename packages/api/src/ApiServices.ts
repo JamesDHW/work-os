@@ -13,6 +13,7 @@ import type { SignInWithCode } from "@work-os/core/identity/signInWithCode";
 import type { SignInWithPasskey } from "@work-os/core/identity/signInWithPasskey";
 import type { SignOut } from "@work-os/core/identity/signOut";
 import type { UserStore } from "@work-os/core/identity/UserStore";
+import type { ChangeHomeSettings } from "@work-os/core/home/changeHomeSettings";
 import type { GetHomeTranscript } from "@work-os/core/home/getHomeTranscript";
 import type { SendHomeMessage } from "@work-os/core/home/sendHomeMessage";
 import type { DeleteModelProvider } from "@work-os/core/models/deleteModelProvider";
@@ -126,6 +127,7 @@ export type ApiServices = {
   readonly home: {
     readonly sendHomeMessage: SendHomeMessage;
     readonly getHomeTranscript: GetHomeTranscript;
+    readonly changeHomeSettings: ChangeHomeSettings;
   };
   readonly inbox: InboxServices;
   readonly grants: {

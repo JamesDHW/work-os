@@ -1,5 +1,6 @@
 import { z } from "zod";
 
+import { ConversationSettingsSchema } from "./conversations.schema.ts";
 import { TranscriptEntrySchema } from "./runs.schema.ts";
 
 export const HomeConversationSchema = z
@@ -7,6 +8,7 @@ export const HomeConversationSchema = z
     conversationId: z.string().nullable(),
     transcript: z.array(TranscriptEntrySchema),
     streamingText: z.string().nullable(),
+    settings: ConversationSettingsSchema,
   })
   .meta({ id: "HomeConversation" });
 

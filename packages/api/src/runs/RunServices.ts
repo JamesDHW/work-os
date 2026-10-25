@@ -1,4 +1,5 @@
 import type { AddRunCapability } from "@work-os/core/runs/addRunCapability";
+import type { ChangeRunSettings } from "@work-os/core/runs/changeRunSettings";
 import type { DeleteRun } from "@work-os/core/runs/deleteRun";
 import type { GetRunDetail } from "@work-os/core/runs/getRunDetail";
 import type { RunStore } from "@work-os/core/runs/RunStore";
@@ -14,4 +15,5 @@ export type RunServices = {
   readonly stopRun: StopRun;
   readonly deleteRun: DeleteRun;
   readonly addRunCapability: AddRunCapability;
+  readonly changeRunSettings: ChangeRunSettings;
 };

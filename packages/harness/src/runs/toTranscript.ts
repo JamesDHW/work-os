@@ -1,12 +1,20 @@
 import type { AssistantMessage, Message } from "@earendil-works/pi-ai";
 import type { EntryRecord } from "@earendil-works/pi-durable";
 import type { TranscriptEntry } from "@work-os/core/runs/RunTranscript";
+import { describeSettingsChange } from "@work-os/domain/conversations/describeSettingsChange";
 import { stripMessageContext } from "@work-os/domain/home/messageContext";
 
 import { messageText } from "./messageText.ts";
+import { readSettingsEntry } from "./readSettingsEntries.ts";
 
 export const toTranscript = (entries: readonly EntryRecord[]): readonly TranscriptEntry[] => {
-  return entries.flatMap((entry) => (entry.model ?? []).flatMap((message, index) => describeMessage(`${entry.id}:${index}`, message)));
+  return entries.flatMap((entry) => [...describeSettings(entry), ...(entry.model ?? []).flatMap((message, index) => describeMessage(`${entry.id}:${index}`, message))]);
+};
+
+const describeSettings = (entry: EntryRecord): readonly TranscriptEntry[] => {
+  const settings = readSettingsEntry(entry);
+  if (settings === null) return [];
+  return [{ id: String(entry.id), role: "setting", text: describeSettingsChange(settings.chosen), toolName: null, isError: false }];
 };
 
 const describeMessage = (id: string, message: Message): readonly TranscriptEntry[] => {

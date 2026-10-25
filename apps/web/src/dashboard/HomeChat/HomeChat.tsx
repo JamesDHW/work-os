@@ -1,6 +1,7 @@
 import type { FC } from "react";
 
-import type { HomeConversation } from "#web/api/apiTypes.ts";
+import type { HomeConversation, ModelSummary } from "#web/api/apiTypes.ts";
+import { SettingsPicker } from "#web/models/SettingsPicker/SettingsPicker.tsx";
 import { Transcript } from "#web/runs/Transcript/Transcript.tsx";
 import { Composer } from "#web/ui/Composer/Composer.tsx";
 import { HOME_CHAT_EMPTY_TEXT, HOME_CHAT_PLACEHOLDER } from "../dashboard.constants.ts";
@@ -13,9 +14,11 @@ export type HomeChatProps = {
   readonly isWaitingForApproval: boolean;
   /** The project the app is scoped to (D75): its PROJECT.md and notes go with each message. */
   readonly scopeProjectId: string | null;
+  /** The catalogue the composer's Model picker offers (D78). */
+  readonly models: readonly ModelSummary[];
 };
 
-export const HomeChat: FC<HomeChatProps> = ({ workspaceId, home, isWaitingForApproval, scopeProjectId }) => {
+export const HomeChat: FC<HomeChatProps> = ({ workspaceId, home, isWaitingForApproval, scopeProjectId, models }) => {
   const model = useHomeChat(workspaceId, scopeProjectId);
   const lastEntry = home.transcript.at(-1);
   const isWorking = home.streamingText !== null || lastEntry?.role === "user";
@@ -32,6 +35,7 @@ export const HomeChat: FC<HomeChatProps> = ({ workspaceId, home, isWaitingForApp
         onSubmit={model.handleSend}
         isBusy={model.isBusy}
         submitLabel="Send"
+        rightSlot={<SettingsPicker target={{ kind: "home", workspaceId }} settings={home.settings} models={models} />}
       />
     </section>
   );

@@ -5827,6 +5827,211 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/w/{workspaceId}/home/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    workspaceId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChangeConversationSettingsRequest"];
+                };
+            };
+            responses: {
+                /** @description The next model calls use the choice; the transcript shows the change. */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description The request is invalid. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Sign in first. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not allowed. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description The request conflicts with the current state. */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Unexpected server error. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description A machine or service is unavailable. */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/w/{workspaceId}/runs/{runId}/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    workspaceId: string;
+                    runId: string;
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ChangeConversationSettingsRequest"];
+                };
+            };
+            responses: {
+                /** @description The next model calls use the choice; the transcript shows the change. */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description The request is invalid. */
+                400: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Sign in first. */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not allowed. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Not found. */
+                404: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description The request conflicts with the current state. */
+                409: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description Unexpected server error. */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+                /** @description A machine or service is unavailable. */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ErrorBody"];
+                    };
+                };
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/w/{workspaceId}/triggers": {
         parameters: {
             query?: never;
@@ -9372,11 +9577,15 @@ export interface components {
             diff: string | null;
             capabilityCalls: components["schemas"]["CapabilityCallRecord"][];
             capabilities: string[];
+            settings: components["schemas"]["ConversationSettings"];
         };
         TranscriptEntry: {
             id: string;
-            /** @enum {string} */
-            role: "user" | "assistant" | "tool";
+            /**
+             * @description setting: a change of model or effort in the composer (D78).
+             * @enum {string}
+             */
+            role: "user" | "assistant" | "tool" | "setting";
             text: string;
             toolName: string | null;
             isError: boolean;
@@ -9396,6 +9605,15 @@ export interface components {
             result: string | null;
             createdAt: string;
         };
+        ConversationSettings: {
+            /** @description `<provider>/<model>`; null keeps the agent's own. */
+            model: string | null;
+            /** @enum {string|null} */
+            effort: "low" | "medium" | "high" | null;
+            defaultModel: string | null;
+            /** @enum {string|null} */
+            defaultThinkingLevel: "off" | "minimal" | "low" | "medium" | "high" | null;
+        };
         SendRunMessageRequest: {
             text: string;
             /**
@@ -9411,10 +9629,16 @@ export interface components {
             conversationId: string | null;
             transcript: components["schemas"]["TranscriptEntry"][];
             streamingText: string | null;
+            settings: components["schemas"]["ConversationSettings"];
         };
         SendHomeMessageRequest: {
             text: string;
             projectId?: string;
+        };
+        ChangeConversationSettingsRequest: {
+            model: string | null;
+            /** @enum {string|null} */
+            effort: "low" | "medium" | "high" | null;
         };
         Trigger: {
             id: string;
@@ -9549,6 +9773,11 @@ export interface components {
             id: string;
             provider: string;
             model: string;
+            /**
+             * @description The thinking level the call ran with (D78); null for calls before 2026-10-25.
+             * @enum {string|null}
+             */
+            thinkingLevel: "off" | "minimal" | "low" | "medium" | "high" | null;
             inputTokens: number;
             outputTokens: number;
             cacheReadTokens: number;

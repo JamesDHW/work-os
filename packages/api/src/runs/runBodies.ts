@@ -5,6 +5,7 @@ import type { Run } from "@work-os/domain/runs/Run";
 import { MANUAL_TRIGGER } from "@work-os/domain/runs/RunTrigger.constants";
 
 import { toOpaqueJson } from "../http/toOpaqueJson.ts";
+import { formatModelReference } from "@work-os/domain/agents/formatModelReference";
 
 export type RunSummaryBody = z.output<typeof RunSummarySchema>;
 export type RunDetailBody = z.output<typeof RunDetailSchema>;
@@ -31,4 +32,5 @@ export const toRunDetailBody = (detail: RunDetail): RunDetailBody => ({
   diff: detail.run.outputs?.diff ?? null,
   capabilityCalls: detail.capabilityCalls.map((call) => ({ ...call, arguments: toOpaqueJson(call.arguments) })),
   capabilities: [...detail.capabilities],
+  settings: { ...detail.transcript.settings, defaultModel: formatModelReference(detail.run.spec.agent.model), defaultThinkingLevel: detail.run.spec.agent.thinkingLevel },
 });
