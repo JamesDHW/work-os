@@ -229,7 +229,7 @@ export default defineArchitecture({
       files: ["bundled/*/src/**/*.ts"],
       exclude: TESTS,
       // Each library sits behind the adapter of the one package that needs it (phase 2 §9).
-      dependencies: { internal: ["extension", "sdk"], external: ["zod", "ical.js", "imapflow", "nodemailer"] },
+      dependencies: { internal: ["extension", "sdk"], external: ["zod", "ical.js", "imapflow", "nodemailer", "nodemailer/lib/mail-composer"] },
     },
 
     // ── Verification and tooling ──────────────────────────────────────────────────
@@ -259,7 +259,7 @@ export default defineArchitecture({
       },
       dependencies: {
         internal: ["e2e", "apiTypes"],
-        external: ["@playwright/test", "openapi-fetch", "node:child_process", "node:fs/promises", "node:os", "node:path", "node:http"],
+        external: ["@playwright/test", "openapi-fetch", "node:child_process", "node:fs/promises", "node:os", "node:path", "node:http", "node:net"],
       },
     },
     tooling: {

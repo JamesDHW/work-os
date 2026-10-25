@@ -28,6 +28,7 @@ const routeByOrigin = async (
     case "agentQuestion":
     case "capabilityApproval":
     case "triggerObserved":
+    case "agentNote":
       return undefined;
     case "runInput":
       return dependencies.replyToWaitingRun(inboxItem, answer);

@@ -32,3 +32,20 @@ export const CALENDAR_STUB_PORT = 4503;
 export const CALENDAR_EVENT_STARTS_IN_MILLISECONDS = 10 * 60_000;
 
 export const CALENDAR_EVENT_LASTS_MILLISECONDS = 30 * 60_000;
+
+export const MAIL_STUB_IMAP_PORT = 4504;
+
+export const MAIL_STUB_SMTP_PORT = 4505;
+
+/** The one message the mail stub's INBOX receives. */
+export const MAIL_STUB_INCOMING = [
+  "From: Bob Smith <bob@acme.test>",
+  "To: Ada <ada@example.test>",
+  "Subject: Can we move Thursday's review?",
+  "Message-ID: <review-1@acme.test>",
+  "Date: Sun, 25 Oct 2026 08:00:00 +0000",
+  "Content-Type: text/plain; charset=utf-8",
+  "",
+  "Hi Ada, could we do Friday at ten instead?",
+  "",
+].join("\r\n");

@@ -356,6 +356,55 @@
           "toolCalls": []
         }
       ]
+    },
+    {
+      "match": "Reply to the email",
+      "responses": [
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "call_capability",
+              "arguments": {
+                "capability": "email.message.read",
+                "target": "1",
+                "arguments": {}
+              }
+            }
+          ]
+        },
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "call_capability",
+              "arguments": {
+                "capability": "email.message.send",
+                "target": "",
+                "arguments": {
+                  "to": [
+                    "Bob Smith <bob@acme.test>"
+                  ],
+                  "subject": "Re: Can we move Thursday's review?",
+                  "body": "Friday at ten works for me.",
+                  "inReplyTo": "<review-1@acme.test>"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "complete",
+              "arguments": {
+                "summary": "Replied to Bob: Friday at ten works."
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

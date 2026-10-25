@@ -79,6 +79,7 @@ const taskIdOf = (origin: InboxOrigin): string | null => {
     case "runInput":
     case "runReview":
     case "triggerObserved":
+    case "agentNote":
       return null;
     default:
       return origin satisfies never;

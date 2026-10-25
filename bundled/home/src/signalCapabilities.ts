@@ -51,6 +51,21 @@ export const readAgendaCapability = defineCapability({
   },
 });
 
+export const leaveNoteCapability = defineCapability({
+  id: "workos.inbox.note",
+  connectionKind: "",
+  description: "Leave an FYI item in the inbox for the person to read when they look; nothing waits on it and nothing outside work-os changes. Target: empty. Arguments: title (one line), text (markdown), url (optional).",
+  effect: "read",
+  executionSite: "server",
+  editableFields: [],
+  argumentsSchema: z.object({ title: z.string().min(1).max(200), text: z.string().min(1).max(20_000), url: z.string().url().optional() }),
+  execute: async (context) => {
+    const { title, text, url } = context.arguments;
+    const inboxItemId = await context.workos.leaveNote({ title, text, url: url ?? null });
+    return inboxItemId instanceof CapabilityError ? inboxItemId : `Left "${title}" in the inbox.`;
+  },
+});
+
 export const saveRoutingRuleCapability = defineCapability({
   id: "workos.routing.save",
   connectionKind: "",

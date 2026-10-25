@@ -25,6 +25,7 @@ const hostServices: HostServices = {
     listSignals: async () => [],
     listUnroutedOrigins: async () => [],
     listAgenda: async () => [],
+    leaveNote: async () => "note-1",
   },
 };
 

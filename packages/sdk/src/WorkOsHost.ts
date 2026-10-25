@@ -147,6 +147,8 @@ export type WorkOsHost = {
   /** Recent signals, newest first, optionally of one source (D65). */
   readonly listSignals: (filter: { readonly source?: string | undefined; readonly limit: number }) => Promise<readonly WorkOsSignalListing[] | CapabilityError>;
   /** Origins of recent signals no project claims, for routing rules (D66). */
+  /** Leaves an FYI item in the inbox (for a run, on that run); nothing waits on it. Returns its id. */
+  readonly leaveNote: (note: { readonly title: string; readonly text: string; readonly url: string | null }) => Promise<string | CapabilityError>;
   /** What the sources know is coming up (calendar events) between two instants. */
   readonly listAgenda: (range: { readonly from: string; readonly to: string }) => Promise<readonly WorkOsAgendaEntry[] | CapabilityError>;
   readonly listUnroutedOrigins: () => Promise<readonly WorkOsUnroutedOrigin[] | CapabilityError>;

@@ -22,7 +22,7 @@ export type InboxPayload =
     }
   | { readonly kind: "review"; readonly summary: string; readonly changedFileCount: number }
   | { readonly kind: "escalation"; readonly reason: string }
-  /** Something a trigger saw under `observe` autonomy (D55): no run, nothing waits on it. */
+  /** Something a trigger saw under `observe` autonomy (D55), or a note a run or the Home agent left: nothing waits on it. */
   | { readonly kind: "fyi"; readonly text: string; readonly url: string | null };
 
 export type InboxItemKind = InboxPayload["kind"];
@@ -32,7 +32,9 @@ export type InboxOrigin =
   | { readonly kind: "runInput" }
   | { readonly kind: "capabilityApproval"; readonly taskId: string }
   | { readonly kind: "runReview" }
-  | { readonly kind: "triggerObserved"; readonly triggerId: string };
+  | { readonly kind: "triggerObserved"; readonly triggerId: string }
+  /** An FYI a run or the Home agent raised with workos.inbox.note: nothing waits on it. */
+  | { readonly kind: "agentNote" };
 
 export type InboxItemState =
   | { readonly status: "open" }

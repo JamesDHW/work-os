@@ -61,7 +61,7 @@ export const composeServer = async (config: ServerConfig, logger: Logger): Promi
   const home = composeHomeOperations(context, agent.agentRuntime);
   const triggers = composeTriggerOperations(config, context, shared, runs.startRun);
   const { stores } = context;
-  context.workosOperations.provide({ startRun: runs.startRun, ...stores, workspacePackages: context.workspacePackages, triggers });
+  context.workosOperations.provide({ startRun: runs.startRun, ...stores, openInboxItem: shared.openInboxItem, workspacePackages: context.workspacePackages, triggers });
   const setupCode = await announceSetupCode({ config, context });
   const origin = new URL(config.publicOrigin);
   const settings = {

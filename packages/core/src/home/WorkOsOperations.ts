@@ -1,6 +1,7 @@
 import type { ListAgenda } from "../agenda/listAgenda.ts";
 import type { WorkspacePackages } from "../catalogue/WorkspacePackages.ts";
 import type { InboxStore } from "../inbox/InboxStore.ts";
+import type { OpenInboxItem } from "../inbox/openInboxItem.ts";
 import type { ObservationStore } from "../observations/ObservationStore.ts";
 import type { ProjectStore } from "../projects/ProjectStore.ts";
 import type { ListUnroutedOrigins } from "../routing/listUnroutedOrigins.ts";
@@ -23,6 +24,7 @@ export type WorkOsOperations = {
   readonly usageStore: Pick<UsageStore, "totalsByProvider" | "totalsByStandard">;
   readonly observationStore: Pick<ObservationStore, "listObservations">;
   readonly signalStore: Pick<SignalStore, "listSignals">;
+  readonly openInboxItem: OpenInboxItem;
   readonly triggers: {
     readonly listTriggerViews: ListTriggerViews;
     readonly createTrigger: CreateTrigger;

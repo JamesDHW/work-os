@@ -139,7 +139,7 @@ export const addConnection = async (page: Page, kindLabel: string, label: string
   const dialog = page.getByRole("dialog");
   await dialog.getByLabel("Label", { exact: true }).fill(label);
   for (const [fieldLabel, value] of Object.entries(fields)) {
-    await dialog.getByRole("textbox", { name: new RegExp(`^${fieldLabel}`, "u") }).fill(value);
+    await dialog.getByLabel(new RegExp(`^${fieldLabel}`, "u")).fill(value);
   }
   await dialog.getByRole("button", { name: "Add connection" }).click();
   await expect(page.getByRole("listitem", { name: label })).toBeVisible();

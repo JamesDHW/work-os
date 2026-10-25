@@ -98,6 +98,20 @@ export const createWorkOsHost = (source: WorkOsOperationsSource, actor: Capabili
     const signals = await operations.signalStore.listSignals(actor.workspaceId, filter);
     return signals instanceof WorkOsError ? toCapabilityError(signals) : signals.map(toSignalListing);
   },
+  leaveNote: async (note) => {
+    const operations = source();
+    if (operations === null) return notReady();
+
+    const inboxItem = await operations.openInboxItem({
+      workspaceId: actor.workspaceId,
+      runId: actor.runId,
+      origin: { kind: "agentNote" },
+      title: note.title,
+      isBlocking: false,
+      payload: { kind: "fyi", text: note.text, url: note.url },
+    });
+    return inboxItem instanceof WorkOsError ? toCapabilityError(inboxItem) : inboxItem.id;
+  },
   listAgenda: async (range) => {
     const operations = source();
     if (operations === null) return notReady();
