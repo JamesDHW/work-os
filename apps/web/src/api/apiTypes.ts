@@ -54,3 +54,4 @@ export type HostGroups = Schemas["HostGroups"];
 export type ConversationSettings = Schemas["ConversationSettings"];
 export type ChangeConversationSettingsRequest = Schemas["ChangeConversationSettingsRequest"];
 export type EnvironmentRequest = Schemas["EnvironmentRequest"];
+export type SpeechStatus = Schemas["SpeechStatus"];

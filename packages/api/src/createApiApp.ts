@@ -27,6 +27,7 @@ import { registerRunnerLinkRoute } from "./runners/runnerLinkRoute.ts";
 import { registerRunnerRoutes } from "./runners/runnerRoutes.ts";
 import { registerModelRoutes } from "./models/modelRoutes.ts";
 import { registerRunRoutes } from "./runs/runRoutes.ts";
+import { registerSpeechRoutes } from "./speech/speechRoutes.ts";
 import { registerTriggerRoutes } from "./triggers/triggerRoutes.ts";
 import { registerUsageRoutes } from "./usage/usageRoutes.ts";
 import { registerWorkspaceRoutes } from "./workspaces/workspaceRoutes.ts";
@@ -64,6 +65,7 @@ export const createApiApp = (services: ApiServices, upgradeWebSocket: UpgradeWeb
   registerGrantRoutes(app, services);
   registerModelRoutes(app, services);
   registerPushRoutes(app, services);
+  registerSpeechRoutes(app, services);
   registerEventRoutes(app, services);
   app.doc31("/api/openapi.json", { openapi: "3.1.0", info: { title: "work-os", version: services.settings.serverVersion } });
   return app;

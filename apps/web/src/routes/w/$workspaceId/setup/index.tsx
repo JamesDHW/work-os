@@ -12,14 +12,14 @@ const SetupRoute: FC = () => {
   const { workspaceId } = Route.useParams();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
-  const { models, tiers, runners, projects, runs, environments, connections } = loaded.value;
-  return <SetupWizard workspaceId={workspaceId} models={models} tiers={tiers} runners={runners} projects={projects} runs={runs} environments={environments} connections={connections} />;
+  const { models, tiers, runners, projects, runs, environments, connections, speech } = loaded.value;
+  return <SetupWizard workspaceId={workspaceId} models={models} tiers={tiers} runners={runners} projects={projects} runs={runs} environments={environments} connections={connections} speech={speech} />;
 };
 
 export const Route = createFileRoute("/w/$workspaceId/setup/")({
   loader: async ({ params }) => {
     const path = { path: { workspaceId: params.workspaceId } };
-    const [models, tiers, runners, projects, runs, environments, connections] = await Promise.all([
+    const [models, tiers, runners, projects, runs, environments, connections, speech] = await Promise.all([
       apiClient.GET("/api/models"),
       apiClient.GET("/api/w/{workspaceId}/models/tiers", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/runners", { params: path }),
@@ -27,6 +27,7 @@ export const Route = createFileRoute("/w/$workspaceId/setup/")({
       apiClient.GET("/api/w/{workspaceId}/runs", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/environments", { params: path }),
       apiClient.GET("/api/w/{workspaceId}/connections", { params: path }),
+      apiClient.GET("/api/speech"),
     ]);
     if (models.data === undefined) return toFailure(models);
     if (tiers.data === undefined) return toFailure(tiers);
@@ -35,8 +36,9 @@ export const Route = createFileRoute("/w/$workspaceId/setup/")({
     if (runs.data === undefined) return toFailure(runs);
     if (environments.data === undefined) return toFailure(environments);
     if (connections.data === undefined) return toFailure(connections);
+    if (speech.data === undefined) return toFailure(speech);
     const setup = { models: models.data.models, tiers: tiers.data, runners: runners.data, projects: projects.data };
-    return toReady({ ...setup, runs: runs.data, environments: environments.data, connections: connections.data });
+    return toReady({ ...setup, runs: runs.data, environments: environments.data, connections: connections.data, speech: speech.data });
   },
   component: SetupRoute,
 });

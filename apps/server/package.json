@@ -19,6 +19,7 @@
     "@work-os/push": "workspace:*",
     "@work-os/secrets": "workspace:*",
     "@work-os/shared": "workspace:*",
+    "@work-os/speech": "workspace:*",
     "hono": "4.13.8"
   }
 }

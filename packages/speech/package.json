@@ -1,0 +1,14 @@
+{
+  "name": "@work-os/speech",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.1",
+    "@work-os/core": "workspace:*",
+    "@work-os/domain": "workspace:*",
+    "@work-os/shared": "workspace:*"
+  }
+}

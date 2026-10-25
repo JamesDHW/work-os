@@ -12,20 +12,21 @@ const RunRoute: FC = () => {
   const { workspaceId } = Route.useParams();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
-  const { detail, capabilities, projects, usage, observations, models } = loaded.value;
-  return <RunScreen workspaceId={workspaceId} detail={detail} capabilities={capabilities} projects={projects} usage={usage} observations={observations} models={models} />;
+  const { detail, capabilities, projects, usage, observations, models, speech } = loaded.value;
+  return <RunScreen workspaceId={workspaceId} detail={detail} capabilities={capabilities} projects={projects} usage={usage} observations={observations} models={models} speech={speech} />;
 };
 
 export const Route = createFileRoute("/w/$workspaceId/runs/$runId/")({
   loader: async ({ params }) => {
     const { workspaceId, runId } = params;
-    const [detail, capabilities, projects, usage, observations, models] = await Promise.all([
+    const [detail, capabilities, projects, usage, observations, models, speech] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/runs/{runId}", { params: { path: { workspaceId, runId } } }),
       apiClient.GET("/api/w/{workspaceId}/capabilities", { params: { path: { workspaceId } } }),
       apiClient.GET("/api/w/{workspaceId}/projects", { params: { path: { workspaceId } } }),
       apiClient.GET("/api/w/{workspaceId}/runs/{runId}/usage", { params: { path: { workspaceId, runId } } }),
       apiClient.GET("/api/w/{workspaceId}/observations", { params: { path: { workspaceId }, query: { runId, limit: 200 } } }),
       apiClient.GET("/api/models"),
+      apiClient.GET("/api/speech"),
     ]);
     if (detail.data === undefined) return toFailure(detail);
     if (capabilities.data === undefined) return toFailure(capabilities);
@@ -33,7 +34,9 @@ export const Route = createFileRoute("/w/$workspaceId/runs/$runId/")({
     if (usage.data === undefined) return toFailure(usage);
     if (observations.data === undefined) return toFailure(observations);
     if (models.data === undefined) return toFailure(models);
-    return toReady({ detail: detail.data, capabilities: capabilities.data, projects: projects.data, usage: usage.data, observations: observations.data, models: models.data.models });
+    if (speech.data === undefined) return toFailure(speech);
+    const loaded = { detail: detail.data, capabilities: capabilities.data, projects: projects.data, usage: usage.data, observations: observations.data };
+    return toReady({ ...loaded, models: models.data.models, speech: speech.data });
   },
   component: RunRoute,
 });

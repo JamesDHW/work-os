@@ -10,6 +10,7 @@ import { USAGE } from "./cli.constants.ts";
 import { runDev } from "./commands/dev/runDev.ts";
 import { runDoctorCommand } from "./commands/doctor.ts";
 import { runLogs } from "./commands/logs.ts";
+import { runModelsCommand } from "./commands/models.ts";
 import { runPair } from "./commands/pair.ts";
 import { runReset, runUninstall } from "./commands/reset.ts";
 import { runServiceAction } from "./commands/serviceCommands.ts";
@@ -78,6 +79,8 @@ const dispatch = async (context: CliContext): Promise<WorkOsError | undefined> =
       return runInboxCommand(context);
     case "triggers":
       return runTriggersCommand(context);
+    case "models":
+      return runModelsCommand(context);
     case "reset":
       return runReset(context);
     case "uninstall":

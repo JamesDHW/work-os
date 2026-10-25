@@ -27,6 +27,8 @@ describe("parseServerConfig", () => {
       schedulerTickSeconds: 15,
       triggerPollSeconds: null,
       httpRewrites: [],
+      speechDirectory: "/Users/ada/.work-os/default/server/models/speech",
+      scriptedSpeech: null,
     });
   });
 

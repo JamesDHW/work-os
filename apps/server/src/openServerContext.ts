@@ -18,6 +18,7 @@ import { createProjectKnowledge } from "@work-os/package-store/projects/createPr
 import { createProjectFiles } from "@work-os/package-store/projects/createProjectFiles";
 import { createFileBackedProjectStore } from "@work-os/core/projects/createFileBackedProjectStore";
 import { createRoutingRules } from "@work-os/package-store/routing/createRoutingRules";
+import { openSpeechModel } from "./openSpeechModel.ts";
 import { createTextModel } from "@work-os/harness/models/createTextModel";
 import { createPushSender } from "@work-os/push/createPushSender";
 import { generatePushKeys } from "@work-os/push/generatePushKeys";
@@ -101,6 +102,7 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
     triggerSourceRegistry: createTriggerSourceRegistry({ workspacesDirectory, bundledDirectory, installedDirectory, httpRewrites: config.httpRewrites }),
     projectKnowledgeStore: createProjectKnowledge({ workspacesDirectory, onPackageChanged: (workspaceId) => eventBus.publish({ kind: "projectsUpdated", workspaceId: toWorkspaceId(workspaceId) }) }),
     textModel: createTextModel(modelLayer.modelCatalogue.models),
+    speechModel: openSpeechModel(config),
     projectFileStore,
     projectRows: rowStores.projectStore,
     routingRuleStore: createRoutingRules({ workspacesDirectory }),

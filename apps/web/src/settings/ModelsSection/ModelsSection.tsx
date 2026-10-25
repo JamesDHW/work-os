@@ -1,6 +1,7 @@
 import type { FC } from "react";
 
-import type { ModelProvider, ModelSummary, ModelTierSetting, ProviderUsage } from "#web/api/apiTypes.ts";
+import type { ModelProvider, ModelSummary, ModelTierSetting, ProviderUsage, SpeechStatus } from "#web/api/apiTypes.ts";
+import { SpeechCard } from "#web/models/SpeechCard/SpeechCard.tsx";
 import { Button } from "#web/ui/Button/Button.tsx";
 import { Dialog } from "#web/ui/Dialog/Dialog.tsx";
 import { EmptyState } from "#web/ui/EmptyState/EmptyState.tsx";
@@ -25,9 +26,10 @@ export type ModelsSectionProps = {
   readonly models: readonly ModelSummary[];
   readonly tiers: readonly ModelTierSetting[];
   readonly providerUsage: readonly ProviderUsage[];
+  readonly speech: SpeechStatus;
 };
 
-export const ModelsSection: FC<ModelsSectionProps> = ({ workspaceId, providers, models, tiers, providerUsage }) => {
+export const ModelsSection: FC<ModelsSectionProps> = ({ workspaceId, providers, models, tiers, providerUsage, speech }) => {
   const model = useProviderForm();
   const addButton = (
     <Button tone="primary">
@@ -52,6 +54,7 @@ export const ModelsSection: FC<ModelsSectionProps> = ({ workspaceId, providers, 
       {providers.length === 0 ? <EmptyState>{describeNoProviders(models)}</EmptyState> : <ProviderTable model={model} providers={providers} />}
       <ErrorNotice message={model.isProviderDialogOpen ? null : model.errorMessage} />
       <ProviderUsageTable usage={providerUsage} />
+      <SpeechCard speech={speech} />
     </SettingsSection>
   );
 };

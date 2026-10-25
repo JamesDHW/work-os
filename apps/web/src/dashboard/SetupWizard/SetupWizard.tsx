@@ -1,6 +1,6 @@
 import type { FC } from "react";
 
-import type { Connection, Environment, ModelSummary, ModelTierSetting, Project, Runner, RunSummary } from "#web/api/apiTypes.ts";
+import type { Connection, Environment, ModelSummary, ModelTierSetting, Project, Runner, RunSummary, SpeechStatus } from "#web/api/apiTypes.ts";
 import { CreateProjectDialog } from "#web/projects/CreateProjectDialog/CreateProjectDialog.tsx";
 import { MachinesSection } from "#web/settings/MachinesSection/MachinesSection.tsx";
 import { Button } from "#web/ui/Button/Button.tsx";
@@ -25,11 +25,12 @@ export type SetupWizardProps = {
   readonly runs: readonly RunSummary[];
   readonly environments: readonly Environment[];
   readonly connections: readonly Connection[];
+  readonly speech: SpeechStatus;
 };
 
 /** Five steps from a new account to a first run; each can be skipped, and Home keeps a checklist until all are done. */
-export const SetupWizard: FC<SetupWizardProps> = ({ workspaceId, models, tiers, runners, projects, runs, environments, connections }) => {
-  const props = { workspaceId, models, tiers, runners, projects, runs, environments, connections };
+export const SetupWizard: FC<SetupWizardProps> = ({ workspaceId, models, tiers, runners, projects, runs, environments, connections, speech }) => {
+  const props = { workspaceId, models, tiers, runners, projects, runs, environments, connections, speech };
   const doneSteps = findDoneSteps(props);
   const firstOpenStep = WIZARD_STEPS.find((step) => step.id !== "account" && !doneSteps.has(step.id))?.id ?? "run";
   const model = useSetupWizard(props.workspaceId, firstOpenStep);
@@ -101,7 +102,7 @@ const StepContent: FC<StepContentProps> = ({ stepId, model, wizard: props }) => 
     case "account":
       return null;
     case "model":
-      return <ModelStep workspaceId={props.workspaceId} models={props.models} tiers={props.tiers} />;
+      return <ModelStep workspaceId={props.workspaceId} models={props.models} tiers={props.tiers} speech={props.speech} />;
     case "machine":
       return <MachinesSection workspaceId={props.workspaceId} runners={props.runners} projects={props.projects} />;
     case "project":

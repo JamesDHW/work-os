@@ -7,6 +7,7 @@ import { checkConnections, checkPackages } from "./checkWorkspace.ts";
 import { checkDocker, checkEgressImage, checkSecretMasking } from "./checkDocker.ts";
 import { checkNetworkRules } from "./checkNetworkRules.ts";
 import { checkNodeVersion } from "./checkNodeVersion.ts";
+import { checkSpeech } from "./checkSpeech.ts";
 import { checkRunnerPairing } from "./checkRunnerPairing.ts";
 import { checkServer } from "./checkServer.ts";
 import type { DoctorCheck } from "./DoctorCheck.ts";
@@ -27,8 +28,8 @@ const checkWorkspace = async (input: DoctorInput, server: DoctorCheck): Promise<
   const session = await input.openSession();
   if (session instanceof WorkOsError) return [{ name: "Workspace", status: "warn", detail: `not checked: ${session.message}` }];
 
-  const [connections, packages, network] = await Promise.all([checkConnections(session), checkPackages(session), checkNetworkRules(session)]);
-  return [...connections, ...packages, ...network];
+  const [connections, packages, network, speech] = await Promise.all([checkConnections(session), checkPackages(session), checkNetworkRules(session), checkSpeech(session)]);
+  return [...connections, ...packages, ...network, speech];
 };
 
 // Prints one line per check and reports whether every check passed or only warned.

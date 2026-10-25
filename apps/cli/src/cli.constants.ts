@@ -71,7 +71,7 @@ Everyday
   status                                           What is installed, running and reachable
   logs [server|runner] [-f]                        Show a service's log
   doctor [--server <url>]                          Check Node, Docker, the gateway image, pairing, the server,
-                                                   each connection and the packages' files
+                                                   each connection, the packages' files and the speech model
 
 Work (signs in on its own when run on the server's machine; --workspace <id> picks one)
   runs list                                        Recent runs with their status
@@ -82,6 +82,7 @@ Work (signs in on its own when run on the server's machine; --workspace <id> pic
                          | accept | revise <comment…> | acknowledge
   triggers list                                    Triggers, whether they are on, and when they fire next
   triggers fire <trigger id>                       Fire a trigger now
+  models fetch-speech                              Have the server fetch the speech model (about 80 MB, resumable)
 
 Occasionally
   pair <server URL> <code>                         Pair this machine as a runner (code from Settings > Machines)
@@ -91,3 +92,7 @@ Occasionally
   uninstall [-y]                                   Remove the profile's services (data is kept)
 
 Profiles live in ~/.work-os/<name>/. "default" is used unless --profile or WORK_OS_PROFILE says otherwise; dev uses "dev".`;
+
+export const SPEECH_POLL_MILLISECONDS = 1_000;
+
+export const BYTES_PER_MEGABYTE = 1_048_576;

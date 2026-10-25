@@ -13,7 +13,7 @@
         │  HTTPS over Tailscale: REST + SSE (/api), web app (/)
         ▼
 ┌──────────────────────────────── apps/server (always-on Mac mini) ────────────────────────────────┐
-│ api ──▶ core ◀── db · harness · secrets · push · package-store                                   │
+│ api ──▶ core ◀── db · harness · secrets · push · speech · package-store                                   │
 │                  (seams: each implements ports that core declares)                               │
 └───────────────────────────────────────▲───────────────────────────────────────────────────────────┘
                                         │ WebSocket (/link), opened by the runner
@@ -38,7 +38,7 @@
                                   ▲          ▲
               ┌──────────────── core ◀───────┼──────── api ◀──┐
               │  (features + ports)          │                │
-  seams:  db · harness · secrets · push · package-store       ├── apps/server (composition)
+  seams:  db · harness · secrets · push · speech · package-store       ├── apps/server (composition)
               └──────── implement core's ports ───────────────┘
   sandbox ◀── apps/runner          protocol ◀── apps/egress-gateway
   sdk ◀── bundled packages          api-types ◀── apps/web, apps/cli          design-tokens ◀── apps/web
@@ -46,7 +46,7 @@
 
 1. `domain` imports only `shared`. No I/O, time, randomness or third-party code.
 2. `core` holds the application logic and **declares** the ports it needs (store, agent runtime, runner gateway, vault, push, package reader). It imports no infrastructure library.
-3. **Seam packages** (`db`, `harness`, `secrets`, `push`, `package-store`, `sandbox`) each wrap one external system and implement ports declared in `core` (or, for `sandbox`, the runner's own operations). Only seam packages import infrastructure libraries.
+3. **Seam packages** (`db`, `harness`, `secrets`, `push`, `speech`, `package-store`, `sandbox`) each wrap one external system and implement ports declared in `core` (or, for `sandbox`, the runner's own operations). Only seam packages import infrastructure libraries.
 4. `api` is the HTTP entry point: it validates with `protocol`, calls `core`, and emits the OpenAPI document.
 5. `apps/*` are thin: read `config`, construct seams, inject them into `core`, start listening. Nothing else constructs a seam.
 6. The web app and CLI never import server packages. Their types come from `api-types`, generated from the OpenAPI document (Atelier's pipeline).
@@ -83,6 +83,7 @@ work-os/
 │   ├── sandbox/                       seam: environments, tool execution, file manifests, host commands, egress control (Atelier sandbox, Work gondolin)
 │   ├── secrets/                       seam: credential vault — OS keychain + AES-GCM
 │   ├── push/                          seam: web push
+│   ├── speech/                        seam: on-device transcription — Whisper on onnxruntime-node (D78)
 │   ├── package-store/                 seam: work-os packages on disk — workos.yaml, frontmatter, Git, extension loading (Work package)
 │   ├── sdk/                           public extension API for package developers   (Work sdk)
 │   └── design-tokens/                 pure token data and types, zero dependencies  (Atelier design-tokens)
@@ -142,6 +143,7 @@ One folder per feature with its route definitions (`api/src/runs/runRoutes.ts`),
 | `harness` | `@earendil-works/pi-durable`, `@earendil-works/pi-ai`, `@earendil-works/chord` | — |
 | `secrets` | `@napi-rs/keyring` | `crypto` |
 | `push` | `web-push` | — |
+| `speech` | `@huggingface/transformers` (on `onnxruntime-node`; local model files only, D78) | `fs`, `fs/promises`, `path`, `crypto` |
 | `package-store` | `yaml` | `fs/promises`, `path`, `child_process` (Git) |
 | `sdk` | `zod` | — |
 | `apps/server` | `@hono/node-server`, `@hono/node-ws` | `process` |

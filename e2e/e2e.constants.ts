@@ -57,3 +57,6 @@ export const MAIL_STUB_INCOMING = [
   "Hi Ada, could we do Friday at ten instead?",
   "",
 ].join("\r\n");
+
+/** D78: Chromium's fake microphone (a tone) and no permission prompt, so the composer's voice input runs for real. */
+export const FAKE_MICROPHONE = ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"];

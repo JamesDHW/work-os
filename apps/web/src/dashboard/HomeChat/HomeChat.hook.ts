@@ -3,12 +3,15 @@ import { useState, type ChangeEvent } from "react";
 
 import { apiClient } from "#web/api/client.ts";
 import { describeFailure } from "#web/api/describeFailure.ts";
+import { appendTranscript } from "#web/models/VoiceInput/appendTranscript.ts";
 import { showToast } from "#web/ui/Toast/toasts.state.ts";
 
 export type HomeChatModel = {
   readonly text: string;
   readonly isBusy: boolean;
   readonly handleTextChange: (event: ChangeEvent<HTMLTextAreaElement>) => void;
+  /** Dictated text from the microphone (D78), added after what is typed. */
+  readonly handleTranscript: (heard: string) => void;
   readonly handleSend: () => void;
 };
 
@@ -30,5 +33,6 @@ export const useHomeChat = (workspaceId: string, scopeProjectId: string | null):
     await router.invalidate({ filter: (match) => match.routeId === "/w/$workspaceId/" });
   };
 
-  return { text, isBusy, handleTextChange: (event) => setText(event.target.value), handleSend: () => void send() };
+  return { text, isBusy, handleTextChange: (event) => setText(event.target.value),
+    handleTranscript: (heard) => setText((typed) => appendTranscript(typed, heard)), handleSend: () => void send() };
 };

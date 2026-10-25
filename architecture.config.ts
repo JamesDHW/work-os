@@ -104,12 +104,21 @@ export default defineArchitecture({
         external: ["yaml", "node:fs/promises", "node:path", "node:child_process"],
       },
     },
+    speech: {
+      description: "Seam: on-device transcription with Whisper (D78), and fetching its model files.",
+      files: ["packages/speech/src/**/*.ts"],
+      exclude: TESTS,
+      dependencies: {
+        internal: ["speech", "core", "domain", "shared"],
+        external: ["@huggingface/transformers", "node:fs", "node:fs/promises", "node:path", "node:crypto", "node:stream/promises"],
+      },
+    },
     serverApp: {
       description: "Server process: build seams, inject them into core, mount api and the runner link.",
       files: ["apps/server/src/**/*.ts"],
       exclude: TESTS,
       dependencies: {
-        internal: ["serverApp", "config", "core", "api", "db", "harness", "secrets", "push", "packageStore", "protocol", "domain", "shared"],
+        internal: ["serverApp", "config", "core", "api", "db", "harness", "secrets", "push", "speech", "packageStore", "protocol", "domain", "shared"],
         external: ["hono", "@hono/node-server", "@hono/node-server/**", "@hono/node-ws", "node:process", "node:fs", "node:fs/promises"],
       },
     },
@@ -243,7 +252,7 @@ export default defineArchitecture({
       },
       dependencies: {
         internal: [
-          "shared", "domain", "protocol", "config", "core", "api", "db", "harness", "secrets", "push", "packageStore",
+          "shared", "domain", "protocol", "config", "core", "api", "db", "harness", "secrets", "push", "speech", "packageStore",
           "sandbox", "egressGateway", "cli", "sdk", "extension", "webApi", "webShell", "webScreen", "webUi", "test",
         ],
         external: ["vitest", "@testing-library/react", "zod", "node:fs/promises", "node:path", "node:os", "node:http", "node:https", "node:tls"],

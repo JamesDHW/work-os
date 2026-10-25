@@ -1,6 +1,7 @@
 import type { FC } from "react";
 
-import type { ModelSummary, ModelTierSetting } from "#web/api/apiTypes.ts";
+import type { ModelSummary, ModelTierSetting, SpeechStatus } from "#web/api/apiTypes.ts";
+import { SpeechCard } from "#web/models/SpeechCard/SpeechCard.tsx";
 import { useProviderForm } from "#web/models/ProviderForm/ProviderForm.hook.ts";
 import { ProviderForm } from "#web/models/ProviderForm/ProviderForm.tsx";
 import { TierTable } from "#web/models/TierTable/TierTable.tsx";
@@ -12,10 +13,11 @@ export type ModelStepProps = {
   readonly workspaceId: string;
   readonly models: readonly ModelSummary[];
   readonly tiers: readonly ModelTierSetting[];
+  readonly speech: SpeechStatus;
 };
 
 /** Saving a provider is its test: the models it serves appear in the tier table straight after. */
-export const ModelStep: FC<ModelStepProps> = ({ workspaceId, models, tiers }) => {
+export const ModelStep: FC<ModelStepProps> = ({ workspaceId, models, tiers, speech }) => {
   const model = useProviderForm();
   return (
     <>
@@ -27,6 +29,7 @@ export const ModelStep: FC<ModelStepProps> = ({ workspaceId, models, tiers }) =>
         <SectionLabel>Add a provider</SectionLabel>
         <ProviderForm model={model} />
       </Card>
+      <SpeechCard speech={speech} />
     </>
   );
 };

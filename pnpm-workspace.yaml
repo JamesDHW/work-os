@@ -3,11 +3,15 @@ packages:
   - packages/*
   - bundled/*
 
-# Install scripts: only esbuild (used by drizzle-kit) needs one.
+# Install scripts: only esbuild (used by drizzle-kit) needs one. onnxruntime-node ships its CPU binaries in the
+# package; its install script only fetches CUDA ones (D78). sharp is a dependency of @huggingface/transformers that
+# speech never calls.
 allowBuilds:
   '@google/genai': false
   esbuild: true
+  onnxruntime-node: false
   protobufjs: false
+  sharp: false
 
 # STYLE.md §10: 14-day minimum release age (minutes). D52 exempts the experimental Pi Durable packages.
 minimumReleaseAge: 20160

@@ -1,3 +1,4 @@
+import { createTranscribeSpeech } from "@work-os/core/speech/transcribeSpeech";
 import { createListStandardSignals } from "@work-os/core/insight/listStandardSignals";
 import { createReadStandardInsight } from "@work-os/core/insight/readStandardInsight";
 import type { ApiServices, ApiSettings } from "@work-os/api/ApiServices";
@@ -154,6 +155,7 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
       pushSubscriptionStore: stores.pushSubscriptionStore,
       sendTestPush: createSendTestPush({ ...stores, pushSender: context.pushSender }),
     },
+    speech: { speechModel: context.speechModel, transcribeSpeech: createTranscribeSpeech(context.speechModel) },
     events: eventBus,
   };
 };

@@ -14,6 +14,8 @@ import type { SignInWithPasskey } from "@work-os/core/identity/signInWithPasskey
 import type { SignOut } from "@work-os/core/identity/signOut";
 import type { UserStore } from "@work-os/core/identity/UserStore";
 import type { ChangeHomeSettings } from "@work-os/core/home/changeHomeSettings";
+import type { SpeechModel } from "@work-os/core/speech/SpeechModel";
+import type { TranscribeSpeech } from "@work-os/core/speech/transcribeSpeech";
 import type { GetHomeTranscript } from "@work-os/core/home/getHomeTranscript";
 import type { SendHomeMessage } from "@work-os/core/home/sendHomeMessage";
 import type { DeleteModelProvider } from "@work-os/core/models/deleteModelProvider";
@@ -148,6 +150,10 @@ export type ApiServices = {
     readonly subscribeToPush: SubscribeToPush;
     readonly pushSubscriptionStore: Pick<PushSubscriptionStore, "deletePushSubscription" | "listPushSubscriptions">;
     readonly sendTestPush: SendTestPush;
+  };
+  readonly speech: {
+    readonly speechModel: Pick<SpeechModel, "readStatus" | "startFetch">;
+    readonly transcribeSpeech: TranscribeSpeech;
   };
   readonly events: Pick<EventBus, "subscribe">;
 };

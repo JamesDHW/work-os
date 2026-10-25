@@ -1,6 +1,6 @@
 import type { FC } from "react";
 
-import type { AgendaEntry, HomeConversation, InboxItem, ModelSummary, Project, Runner, RunSummary, Signal, Trigger, UnroutedOrigin } from "#web/api/apiTypes.ts";
+import type { AgendaEntry, HomeConversation, InboxItem, ModelSummary, SpeechStatus, Project, Runner, RunSummary, Signal, Trigger, UnroutedOrigin } from "#web/api/apiTypes.ts";
 import { RunList } from "#web/runs/RunList/RunList.tsx";
 import { PageHeader } from "#web/ui/PageHeader/PageHeader.tsx";
 import { SectionLabel } from "#web/ui/SectionLabel/SectionLabel.tsx";
@@ -21,6 +21,7 @@ export type HomeScreenProps = {
   readonly projects: readonly Project[];
   readonly runners: readonly Runner[];
   readonly models: readonly ModelSummary[];
+  readonly speech: SpeechStatus;
   readonly triggers: readonly Trigger[];
   readonly unroutedOrigins: readonly UnroutedOrigin[];
   readonly agenda: readonly AgendaEntry[];
@@ -29,7 +30,7 @@ export type HomeScreenProps = {
   readonly scopeProjectId: string | null;
 };
 
-export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems, runs, projects, runners, models, triggers, unroutedOrigins, agenda, signals, scopeProjectId }) => {
+export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems, runs, projects, runners, models, speech, triggers, unroutedOrigins, agenda, signals, scopeProjectId }) => {
   const scoped = scopeHome({ inboxItems, runs, signals }, scopeProjectId);
   const openItems = scoped.inboxItems;
   const activeRuns = scoped.runs;
@@ -40,7 +41,7 @@ export const HomeScreen: FC<HomeScreenProps> = ({ workspaceId, home, inboxItems,
     <div className={homePage}>
       <PageHeader title="Home" description="Talk to the Home agent, answer what needs you, and see what is moving." />
       <div className={homeBody}>
-        <HomeChat workspaceId={workspaceId} home={home} isWaitingForApproval={isWaitingForApproval} scopeProjectId={scopeProjectId} models={models} />
+        <HomeChat workspaceId={workspaceId} home={home} isWaitingForApproval={isWaitingForApproval} scopeProjectId={scopeProjectId} models={models} speech={speech} />
         <div className={sideColumn}>
           <SetupChecklist workspaceId={workspaceId} models={models} runners={runners} projects={projects} runs={runs} />
           <section className={sideSection} aria-label="Needs you">

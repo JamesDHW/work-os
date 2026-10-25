@@ -1,9 +1,9 @@
 import { defineConfig } from "@playwright/test";
 
-import { E2E_SERVER_URL } from "./e2e/e2e.constants.ts";
+import { E2E_SERVER_URL, FAKE_MICROPHONE } from "./e2e/e2e.constants.ts";
 
 const chromiumPath = process.env["WORK_OS_CHROMIUM"];
-const launchOptions = chromiumPath === undefined ? {} : { launchOptions: { executablePath: chromiumPath } };
+const launchOptions = { launchOptions: { args: FAKE_MICROPHONE, ...(chromiumPath === undefined ? {} : { executablePath: chromiumPath }) } };
 
 export default defineConfig({
   testDir: "e2e",

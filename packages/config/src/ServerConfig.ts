@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import type { ConfigError } from "./ConfigError.ts";
 import type { ConfigSource } from "./ConfigSource.ts";
-import { DEFAULT_PROFILE, DEFAULT_SCHEDULER_TICK_SECONDS, DEFAULT_SERVER_HOST, DEFAULT_SERVER_PORT, PROFILE_NAME_PATTERN, SIGN_IN_CODE_FILE } from "./config.constants.ts";
+import { DEFAULT_PROFILE, DEFAULT_SCHEDULER_TICK_SECONDS, DEFAULT_SERVER_HOST, DEFAULT_SERVER_PORT, PROFILE_NAME_PATTERN, SIGN_IN_CODE_FILE, SPEECH_DIRECTORY } from "./config.constants.ts";
 import { parseConfigValues } from "./parseConfigValues.ts";
 import { profilePaths } from "./ProfilePaths.ts";
 
@@ -27,6 +27,10 @@ const ServerConfigSchema = z.object({
   triggerPollSeconds: z.coerce.number().int().min(1).max(86_400).nullable(),
   /** Outbound requests whose URL starts with `from` go to `to` instead: tests point GitHub at a stub. */
   httpRewrites: z.array(z.object({ from: z.url(), to: z.url() })),
+  /** D78: where the speech model's files are, `<data>/models/speech` unless set. */
+  speechDirectory: z.string().min(1),
+  /** Tests only: a fake transcriber that hears this text whatever the audio. */
+  scriptedSpeech: z.string().min(1).nullable(),
 });
 
 export type ServerConfig = z.infer<typeof ServerConfigSchema>;
@@ -62,6 +66,8 @@ export const parseServerConfig = (source: ServerConfigSource): ServerConfig | Co
     schedulerTickSeconds: environment["WORK_OS_SCHEDULER_TICK_SECONDS"] ?? String(DEFAULT_SCHEDULER_TICK_SECONDS),
     triggerPollSeconds: environment["WORK_OS_TRIGGER_POLL_SECONDS"] ?? null,
     httpRewrites: parseHttpRewrites(environment["WORK_OS_HTTP_REWRITES"] ?? ""),
+    speechDirectory: environment["WORK_OS_SPEECH_DIR"] ?? `${dataDirectory}/${SPEECH_DIRECTORY}`,
+    scriptedSpeech: environment["WORK_OS_SCRIPTED_SPEECH"] ?? null,
   });
 };
 

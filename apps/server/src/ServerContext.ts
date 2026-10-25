@@ -12,6 +12,7 @@ import type { RunnerHub } from "@work-os/core/runners/RunnerHub";
 import type { Logger } from "@work-os/core/system/Logger";
 import type { RandomSource } from "@work-os/core/system/RandomSource";
 import type { SystemClock } from "@work-os/core/system/SystemClock";
+import type { SpeechModel } from "@work-os/core/speech/SpeechModel";
 import type { TextModel } from "@work-os/core/models/TextModel";
 import type { ProjectFileStore } from "@work-os/core/projects/ProjectFileStore";
 import type { ProjectKnowledgeStore } from "@work-os/core/projects/ProjectKnowledgeStore";
@@ -45,6 +46,7 @@ export type ServerContext = {
   /** The project rows alone, for the start-up migration that writes PROJECT.md from them (D74). */
   readonly projectRows: ProjectStore;
   readonly textModel: TextModel;
+  readonly speechModel: SpeechModel;
   readonly routingRuleStore: RoutingRuleStore;
   readonly connectionKindRegistry: ConnectionKindRegistry;
   readonly agendaStore: AgendaStore;

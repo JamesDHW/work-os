@@ -1,6 +1,8 @@
 import type { FC } from "react";
 
-import type { HomeConversation, ModelSummary } from "#web/api/apiTypes.ts";
+import type { HomeConversation, ModelSummary, SpeechStatus } from "#web/api/apiTypes.ts";
+import { VoiceButton } from "#web/models/VoiceInput/VoiceButton.tsx";
+import { useVoiceInput } from "#web/models/VoiceInput/VoiceInput.hook.ts";
 import { SettingsPicker } from "#web/models/SettingsPicker/SettingsPicker.tsx";
 import { Transcript } from "#web/runs/Transcript/Transcript.tsx";
 import { Composer } from "#web/ui/Composer/Composer.tsx";
@@ -16,10 +18,12 @@ export type HomeChatProps = {
   readonly scopeProjectId: string | null;
   /** The catalogue the composer's Model picker offers (D78). */
   readonly models: readonly ModelSummary[];
+  readonly speech: SpeechStatus;
 };
 
-export const HomeChat: FC<HomeChatProps> = ({ workspaceId, home, isWaitingForApproval, scopeProjectId, models }) => {
+export const HomeChat: FC<HomeChatProps> = ({ workspaceId, home, isWaitingForApproval, scopeProjectId, models, speech }) => {
   const model = useHomeChat(workspaceId, scopeProjectId);
+  const voice = useVoiceInput(speech, model.handleTranscript);
   const lastEntry = home.transcript.at(-1);
   const isWorking = home.streamingText !== null || lastEntry?.role === "user";
 
@@ -35,6 +39,8 @@ export const HomeChat: FC<HomeChatProps> = ({ workspaceId, home, isWaitingForApp
         onSubmit={model.handleSend}
         isBusy={model.isBusy}
         submitLabel="Send"
+        interimText={voice.interimText}
+        leftSlot={<VoiceButton voice={voice} />}
         rightSlot={<SettingsPicker target={{ kind: "home", workspaceId }} settings={home.settings} models={models} />}
       />
     </section>
