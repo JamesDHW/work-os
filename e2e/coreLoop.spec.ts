@@ -3,10 +3,12 @@ import { mkdir, mkdtemp, readFile, writeFile } from "fs/promises";
 import { tmpdir } from "os";
 import path from "path";
 
-import { GITHUB_STUB_PORT, RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS, SETTINGS_SCREENSHOT_SECTIONS } from "./e2e.constants.ts";
+import { GITHUB_STUB_PORT, RUN_TIMEOUT_MS } from "./e2e.constants.ts";
 import { showCalendarToday } from "./flows/calendarToday.ts";
+import { useCli } from "./flows/cli.ts";
 import { addStandardSkillAndSchedule, editAgentAndSkills } from "./flows/definitions.ts";
 import { replyToEmail } from "./flows/emailReply.ts";
+import { captureScreenshots } from "./flows/screenshots.ts";
 import { addFolderPackage, editEnvironment, showNotificationState, showRunSpec } from "./flows/settingsLibrary.ts";
 import { improveStandard, raiseAutonomy } from "./flows/improveStandard.ts";
 import { replyToSlackMention } from "./flows/slackReply.ts";
@@ -173,56 +175,12 @@ test("Settings → Notifications shows this browser's state", async () => withSi
 
 test("a run's Spec tab shows the package chain and the composed spec", async () => withSignedInPage(showRunSpec));
 
+test("the CLI lists runs, triggers and the inbox, and the doctor tests connections and packages", useCli);
+
 test("screenshots of every screen", async () =>
   withSignedInPage(async (page) => {
     const folder = process.env["WORK_OS_SCREENSHOTS"];
     test.skip(folder === undefined, "Set WORK_OS_SCREENSHOTS to a folder to capture screenshots.");
     if (folder === undefined) return;
-
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await page.evaluate("localStorage.setItem('work-os.theme', 'dark'); document.documentElement.dataset.theme = 'dark'");
-    for (const section of SCREENSHOT_SECTIONS) {
-      await openSection(page, section.link);
-      await page.waitForTimeout(600);
-      await page.screenshot({ path: path.join(folder, `${section.file}.png`) });
-    }
-    for (const settingsSection of SETTINGS_SCREENSHOT_SECTIONS) {
-      await page.getByRole("navigation", { name: "Settings" }).getByRole("link", { name: settingsSection.link }).click();
-      await page.waitForTimeout(400);
-      await page.screenshot({ path: path.join(folder, `${settingsSection.file}.png`) });
-    }
-    await openSection(page, "Runs");
-    await page.getByRole("link", { name: "Stream a long answer" }).click();
-    await page.waitForTimeout(800);
-    await page.screenshot({ path: path.join(folder, "run.png") });
-    await openSection(page, "Runs");
-    await page.getByRole("link", { name: /Replied on ada/u }).click();
-    await page.getByRole("tab", { name: /Usage/u }).click();
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: path.join(folder, "run-usage.png") });
-
-    await openSection(page, "Projects");
-    await page.getByRole("link", { name: "Demo" }).click();
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: path.join(folder, "project.png") });
-
-    await openSection(page, "Standards");
-    await page.getByRole("link", { name: "task" }).first().click();
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: path.join(folder, "standard.png") });
-
-    await openSection(page, "Triggers");
-    await page.getByRole("button", { name: "New trigger" }).click();
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(folder, "trigger-dialog.png") });
-    await page.keyboard.press("Escape");
-
-    await openSection(page, "Inbox");
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: path.join(folder, "inbox.png") });
-
-    const workspaceId = /\/w\/([^/]+)/u.exec(page.url())?.[1] ?? "";
-    await page.goto(`/w/${workspaceId}/setup`);
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(folder, "setup.png") });
+    await captureScreenshots(page, folder);
   }));

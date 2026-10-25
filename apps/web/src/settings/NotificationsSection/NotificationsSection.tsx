@@ -14,16 +14,20 @@ import { Table } from "../../ui/Table/Table.tsx";
 import { TableCell } from "../../ui/Table/TableCell.tsx";
 import { TableRow } from "../../ui/Table/TableRow.tsx";
 import { DEVICE_TABLE_COLUMNS } from "../settings.constants.ts";
-import { useNotificationsSection } from "./NotificationsSection.hook.ts";
+import { useNotificationsSection, type NotificationsSectionModel } from "./NotificationsSection.hook.ts";
+import type { ThisDevice } from "./readThisDevice.ts";
 
 export type NotificationsSectionProps = {
   readonly workspaceId: string;
   readonly devices: readonly PushDevice[];
 };
 
+/** A browser that can push and has not been blocked from showing notifications. */
+const isEnableable = (thisDevice: ThisDevice | null): boolean => thisDevice?.permission === "default" || thisDevice?.permission === "granted";
+
 export const NotificationsSection: FC<NotificationsSectionProps> = ({ workspaceId, devices }) => {
   const model = useNotificationsSection(workspaceId, devices);
-  const canEnable = model.thisDevice !== null && model.thisDevice.permission !== "unsupported" && !model.isSubscribedHere;
+  const canEnable = isEnableable(model.thisDevice) && !model.isSubscribedHere;
 
   return (
     <Stack gap="md">
@@ -42,26 +46,34 @@ export const NotificationsSection: FC<NotificationsSectionProps> = ({ workspaceI
           </Button>
         </Stack>
       </Card>
-      <Card padding="none">
-        {devices.length === 0 ? <EmptyState>No device gets notifications yet.</EmptyState> : null}
-        <Table label="Devices" columns={DEVICE_TABLE_COLUMNS}>
-          {devices.map((device) => (
-            <TableRow key={device.endpoint}>
-              <TableCell kind="primary">
-                {device.host} {device.endpoint === model.thisDevice?.endpoint ? <Chip tone="accent">This device</Chip> : null}
-              </TableCell>
-              <TableCell kind="muted">
-                <RelativeTime time={device.createdAt} />
-              </TableCell>
-              <TableCell kind="shrink">
-                <Button tone="ghost" onClick={model.handleRemove(device.endpoint)}>
-                  Turn off
-                </Button>
-              </TableCell>
-            </TableRow>
-          ))}
-        </Table>
-      </Card>
+      {devices.length === 0 ? <EmptyState>No device gets notifications yet.</EmptyState> : <DeviceTable devices={devices} model={model} />}
     </Stack>
   );
 };
+
+type DeviceTableProps = {
+  readonly devices: readonly PushDevice[];
+  readonly model: NotificationsSectionModel;
+};
+
+const DeviceTable: FC<DeviceTableProps> = ({ devices, model }) => (
+  <Card padding="none">
+    <Table label="Devices" columns={DEVICE_TABLE_COLUMNS}>
+      {devices.map((device) => (
+        <TableRow key={device.endpoint}>
+          <TableCell kind="primary">
+            {device.host} {device.endpoint === model.thisDevice?.endpoint ? <Chip tone="accent">This device</Chip> : null}
+          </TableCell>
+          <TableCell kind="muted">
+            <RelativeTime time={device.createdAt} />
+          </TableCell>
+          <TableCell kind="shrink">
+            <Button tone="ghost" onClick={model.handleRemove(device.endpoint)}>
+              Turn off
+            </Button>
+          </TableCell>
+        </TableRow>
+      ))}
+    </Table>
+  </Card>
+);

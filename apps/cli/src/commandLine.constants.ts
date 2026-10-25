@@ -16,6 +16,7 @@ export const COMMAND_LINE_OPTIONS = {
   repo: { type: "string" },
   "app-dir": { type: "string" },
   code: { type: "string" },
+  workspace: { type: "string" },
   "no-runner": { type: "boolean" },
   "no-start": { type: "boolean" },
   "skip-build": { type: "boolean" },

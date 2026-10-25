@@ -46,7 +46,7 @@ export const addFolderPackage = async (page: Page): Promise<void> => {
 
   const card = page.getByRole("region", { name: "Package e2e-extras" });
   await expect(card).toContainText("Installed");
-  await expect(card).toContainText("1 skills");
+  await expect(card).toContainText("1 skill ·");
   await expect(card.getByRole("list", { name: "Problems in e2e-extras" })).toContainText("standards/broken/STANDARD.md");
 };
 

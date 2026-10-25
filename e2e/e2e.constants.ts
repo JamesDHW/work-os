@@ -13,12 +13,20 @@ export const SCREENSHOT_SECTIONS = [
   { link: "Standards", file: "standards" },
   { link: "Projects", file: "projects" },
   { link: "Triggers", file: "triggers" },
+  { link: "Agents", file: "agents" },
+  { link: "Skills", file: "skills" },
   { link: "Settings", file: "settings" },
 ] as const;
 
 export const SETTINGS_SCREENSHOT_SECTIONS = [
   { link: "Models", file: "settings-models" },
   { link: "Machines", file: "settings-machines" },
+  { link: "Connections", file: "settings-connections" },
+  { link: "Environments", file: "settings-environments" },
+  { link: "Packages", file: "settings-packages" },
+  { link: "Approvals", file: "settings-approvals" },
+  { link: "Notifications", file: "settings-notifications" },
+  { link: "Passkeys", file: "settings-passkeys" },
 ] as const;
 
 export const GITHUB_STUB_PORT = 4501;

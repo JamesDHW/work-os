@@ -1,4 +1,4 @@
-import { APP_FOLDER, DEFAULT_PROFILE, PROFILE_NAME_PATTERN, RUNNER_FOLDER, SERVER_FOLDER, SIGN_IN_CODE_FILE, WORK_OS_FOLDER } from "./config.constants.ts";
+import { APP_FOLDER, CLI_SESSION_FILE, DEFAULT_PROFILE, PROFILE_NAME_PATTERN, RUNNER_FOLDER, SERVER_FOLDER, SIGN_IN_CODE_FILE, WORK_OS_FOLDER } from "./config.constants.ts";
 
 /**
  * Everything one installation keeps on disk lives under ~/.work-os/<profile>/. A profile is a named
@@ -14,6 +14,7 @@ export type ProfilePaths = {
   readonly serverLogFile: string;
   readonly runnerLogFile: string;
   readonly signInCodeFile: string;
+  readonly cliSessionFile: string;
 };
 
 export const isProfileName = (value: string): boolean => PROFILE_NAME_PATTERN.test(value);
@@ -31,6 +32,7 @@ export const profilePaths = (homeDirectory: string, profile: string = DEFAULT_PR
     serverLogFile: `${root}/server.log`,
     runnerLogFile: `${root}/runner.log`,
     signInCodeFile: `${serverDataDirectory}/${SIGN_IN_CODE_FILE}`,
+    cliSessionFile: `${root}/${CLI_SESSION_FILE}`,
   };
 };
 

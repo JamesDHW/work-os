@@ -42,6 +42,17 @@ export const LM_STUDIO_DEFAULT_URL = "http://localhost:1234/v1";
 
 export const DOCTOR_MARKS = { ok: "✓", warn: "!", fail: "✗" } as const;
 
+/** The server's session cookie (packages/api), read from the sign-in response. */
+export const SESSION_COOKIE_PREFIX = "work_os_session=";
+
+export const RUN_LIST_LIMIT = 20;
+
+export const PROMPT_PREVIEW_LENGTH = 60;
+
+export const APPROVAL_DURATIONS = ["once", "run", "standard"] as const;
+
+export const INBOX_ANSWER_HELP = "Answer with: reply <text…>, approve [once|run|standard], reject [reason…], accept, revise <comment…> or acknowledge.";
+
 export const SERVER_ENVIRONMENT_HEADER = `# work-os server settings for one profile. The server loads this file when it starts.
 # It can hold API keys, so it is created readable only by you (mode 600).
 # Model providers and the default model are set in the app (Settings > Models), not here.
@@ -59,7 +70,18 @@ Everyday
   start | stop | restart [server|runner]           Control the profile's services
   status                                           What is installed, running and reachable
   logs [server|runner] [-f]                        Show a service's log
-  doctor [--server <url>]                          Check Node, Docker, the gateway image, pairing and the server
+  doctor [--server <url>]                          Check Node, Docker, the gateway image, pairing, the server,
+                                                   each connection and the packages' files
+
+Work (signs in on its own when run on the server's machine; --workspace <id> picks one)
+  runs list                                        Recent runs with their status
+  runs start <standard> <project> <prompt…>        Start a run; the project is its name or id
+  runs stop <run id>                               Stop a run
+  inbox list                                       Open inbox items
+  inbox answer <item id> reply <text…> | approve [once|run|standard] | reject [reason…]
+                         | accept | revise <comment…> | acknowledge
+  triggers list                                    Triggers, whether they are on, and when they fire next
+  triggers fire <trigger id>                       Fire a trigger now
 
 Occasionally
   pair <server URL> <code>                         Pair this machine as a runner (code from Settings > Machines)

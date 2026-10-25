@@ -71,7 +71,7 @@ const AgentForm: FC<AgentFormProps> = ({ workspaceId, agent, skills, onClose }) 
             ))}
           </SelectInput>
         </Field>
-        <Field label="Thinking">
+        <Field label="Thinking" hint="How much it reasons before acting.">
           <SelectInput value={form.thinkingLevel} onChange={model.handleThinkingChange}>
             {THINKING_LEVELS.map((level) => (
               <option key={level} value={level}>

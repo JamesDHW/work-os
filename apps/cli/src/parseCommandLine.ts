@@ -23,6 +23,7 @@ export type CommandLine = {
   readonly repository: string | undefined;
   readonly appDirectory: string | undefined;
   readonly code: string | undefined;
+  readonly workspaceId: string | undefined;
   readonly isRunnerSkipped: boolean;
   readonly isStartSkipped: boolean;
   readonly isBuildSkipped: boolean;
@@ -61,6 +62,7 @@ export const parseCommandLine = (commandLineArguments: readonly string[]): Comma
     repository: values.repo,
     appDirectory: values["app-dir"],
     code: values.code,
+    workspaceId: values.workspace,
     isRunnerSkipped: values["no-runner"] === true,
     isStartSkipped: values["no-start"] === true,
     isBuildSkipped: values["skip-build"] === true,

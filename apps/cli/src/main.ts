@@ -17,6 +17,7 @@ import { runSetup } from "./commands/setup.ts";
 import { runSignInCode } from "./commands/signInCode.ts";
 import { runStatus } from "./commands/status.ts";
 import { runUpdate } from "./commands/update.ts";
+import { runInboxCommand, runRunsCommand, runTriggersCommand } from "./commands/work.ts";
 import { parseCommandLine, type CommandLine } from "./parseCommandLine.ts";
 import { resolveProfile } from "./profile/resolveProfile.ts";
 import { resolveNodePath } from "./resolveNodePath.ts";
@@ -71,6 +72,12 @@ const dispatch = async (context: CliContext): Promise<WorkOsError | undefined> =
       return runSignInCode(context);
     case "update":
       return runUpdate(context);
+    case "runs":
+      return runRunsCommand(context);
+    case "inbox":
+      return runInboxCommand(context);
+    case "triggers":
+      return runTriggersCommand(context);
     case "reset":
       return runReset(context);
     case "uninstall":

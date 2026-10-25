@@ -15,8 +15,10 @@ export type PackagesSectionProps = {
   readonly packages: readonly PackageSummary[];
 };
 
+const countOf = (count: number, noun: string): string => `${String(count)} ${noun}${count === 1 ? "" : "s"}`;
+
 const describeCounts = (counts: PackageSummary["entryCounts"]): string =>
-  `${String(counts.standards)} standards · ${String(counts.agents)} agents · ${String(counts.skills)} skills · ${String(counts.environments)} environments`;
+  [countOf(counts.standards, "standard"), countOf(counts.agents, "agent"), countOf(counts.skills, "skill"), countOf(counts.environments, "environment")].join(" · ");
 
 /** The package chain (§5.14): later packages win when two define the same id; the workspace's own package is last. */
 export const PackagesSection: FC<PackagesSectionProps> = ({ workspaceId, packages }) => (

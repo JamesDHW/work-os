@@ -98,6 +98,7 @@
 | D67 | A second secret boundary | The egress gateway masks known secret values in outgoing requests and records each block or mask |
 | D68 | The Home package is always installed | `home` is an implicit bundled package in every workspace's chain |
 | D69 | HTTPS inspection is opt-in per environment | The gateway always masks plain HTTP; it decrypts HTTPS only for environments with `inspectTls`, until verified with Docker |
+| D70 | The CLI signs itself in with a sign-in code | On the server's machine the CLI writes a one-time code, exchanges it for a session and keeps that in the profile (mode 600) |
 
 ---
 
@@ -803,6 +804,18 @@ Taken with `docs/plans/2026-10-25-phase-2.md`. The implicit Home package, record
 **Decision: B.** The gateway makes its authority with `openssl` at start (the image now installs it), mints a certificate per host on first use (one leaf key for all hosts), and for runs whose environment allows it decrypts each request, masks its path, headers and body, and sends it on over a new TLS connection that verifies the real server. Run containers of such environments get the authority certificate mounted, `NODE_EXTRA_CA_CERTS` set, and the certificate appended to the system bundle as root. Without `openssl`, or without `inspectTls`, HTTPS passes through as before and the Boundary tab says so.
 
 **Consequences.** Tools that pin certificates break in an inspecting environment, which is why it is opt-in. Bodies over 10 MB from a protected run are refused rather than sent unchecked. When it has run on the Mac with real tools (git, npm, curl, pip), the default may change.
+
+**Status:** Accepted, 2026-10-25.
+
+### D70 — The CLI signs itself in with a sign-in code
+
+**Context.** CLI parity (`work-os runs`, `inbox`, `triggers`, and `doctor` testing connections) needs an authenticated API session. The server only knows passkey sessions and the one-time sign-in code that `work-os sign-in-code` writes into the server's data folder (D2's recovery path).
+
+**Options.** A: an API token people create in Settings and paste into the CLI. **B: the CLI writes itself a sign-in code, exchanges it for a session and keeps the session in the profile folder (mode 600).** C: a separate local socket with no authentication.
+
+**Decision: B.** It needs no new server mechanism and no step for the person: whoever can run commands as this user on the server's machine can already write the sign-in code and read the database, so the CLI gets no more access than that. The saved session is reused while the server accepts it; when it expires the CLI signs in again. `--workspace <id>` picks a workspace, otherwise the first.
+
+**Consequences.** The work commands only run on the server's machine (a runner-only machine has no server data folder to write the code into); `--server` can still point at the local address of another port. Each CLI sign-in is a session like a browser's. If remote use is wanted later, option A can be added beside it.
 
 **Status:** Accepted, 2026-10-25.
 

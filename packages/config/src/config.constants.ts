@@ -11,4 +11,6 @@ export const SERVER_FOLDER = "server";
 export const RUNNER_FOLDER = "runner";
 export const APP_FOLDER = "app";
 export const SIGN_IN_CODE_FILE = "sign-in-code.json";
+/** The CLI's own session with the server, beside the profile's other files (mode 600). */
+export const CLI_SESSION_FILE = "cli-session";
 export const DEFAULT_SCHEDULER_TICK_SECONDS = 15;
