@@ -6,9 +6,10 @@ import { createEvaluateSchedules, type EvaluateSchedules } from "@work-os/core/t
 import { createFireTrigger } from "@work-os/core/triggers/fireTrigger";
 import { createFireTriggerNow, type FireTriggerNow } from "@work-os/core/triggers/fireTriggerNow";
 import { createListTriggerViews, type ListTriggerViews } from "@work-os/core/triggers/listTriggerViews";
-import { createPollTriggerSources, type PollTriggerSources } from "@work-os/core/triggers/pollTriggerSources";
+import { createListSourceStatuses, type ListSourceStatuses } from "@work-os/core/triggers/listSourceStatuses";
+import { createPollSourceNow, createPollTriggerSources, type PollSourceNow, type PollTriggerSources } from "@work-os/core/triggers/pollTriggerSources";
 import { createPreviewTrigger, type PreviewTrigger } from "@work-os/core/triggers/previewTrigger";
-import { createReceiveSignals } from "@work-os/core/triggers/receiveSignals";
+import { createReceiveSignals, type ReceiveSignals } from "@work-os/core/triggers/receiveSignals";
 import { createUpdateTrigger, type UpdateTrigger } from "@work-os/core/triggers/updateTrigger";
 import { createValidateTrigger } from "@work-os/core/triggers/validateTrigger";
 import type { ServerConfig } from "@work-os/config/ServerConfig";
@@ -26,6 +27,8 @@ export type TriggerOperations = {
   readonly evaluateSchedules: EvaluateSchedules;
   readonly pollTriggerSources: PollTriggerSources;
   readonly listUnroutedOrigins: ListUnroutedOrigins;
+  readonly pollSourceNow: PollSourceNow;
+  readonly listSourceStatuses: ListSourceStatuses;
 };
 
 export const composeTriggerOperations = (config: ServerConfig, context: ServerContext, shared: SharedOperations, startRun: StartRun): TriggerOperations => {
@@ -33,6 +36,14 @@ export const composeTriggerOperations = (config: ServerConfig, context: ServerCo
   const triggerSourceRegistry = context.triggerSourceRegistry;
   const validateTrigger = createValidateTrigger({ ...stores, workspacePackages: context.workspacePackages, triggerSourceRegistry });
   const fireTrigger = createFireTrigger({ ...stores, startRun, openInboxItem: shared.openInboxItem, eventBus, randomSource });
+  const pollDependencies = (receiveSignals: ReceiveSignals) => ({
+    ...stores,
+    triggerSourceRegistry,
+    secretVault: context.secretVault,
+    receiveSignals,
+    logger,
+    intervalSeconds: config.triggerPollSeconds,
+  });
   const receiveSignals = createReceiveSignals({ ...stores, routingRuleStore: context.routingRuleStore, fireTrigger, eventBus, randomSource, logger });
 
   return {
@@ -44,13 +55,8 @@ export const composeTriggerOperations = (config: ServerConfig, context: ServerCo
     previewTrigger: createPreviewTrigger({ ...stores, clock }),
     listUnroutedOrigins: createListUnroutedOrigins({ ...stores, routingRuleStore: context.routingRuleStore }),
     evaluateSchedules: createEvaluateSchedules({ ...stores, fireTrigger, logger }),
-    pollTriggerSources: createPollTriggerSources({
-      ...stores,
-      triggerSourceRegistry,
-      secretVault: context.secretVault,
-      receiveSignals,
-      logger,
-      intervalSeconds: config.triggerPollSeconds,
-    }),
+    pollTriggerSources: createPollTriggerSources(pollDependencies(receiveSignals)),
+    pollSourceNow: createPollSourceNow(pollDependencies(receiveSignals)),
+    listSourceStatuses: createListSourceStatuses({ ...stores, triggerSourceRegistry }),
   };
 };

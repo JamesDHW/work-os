@@ -1,5 +1,6 @@
 import type { ApiServices, ApiSettings } from "@work-os/api/ApiServices";
 import { createSaveStandard } from "@work-os/core/catalogue/saveStandard";
+import { createTestConnection } from "@work-os/core/connections/testConnection";
 import { createCreateConnection } from "@work-os/core/connections/createConnection";
 import { createAuthenticateSession } from "@work-os/core/identity/authenticateSession";
 import { createCompleteSetup } from "@work-os/core/identity/completeSetup";
@@ -95,7 +96,9 @@ export const composeApiServices = (input: ApiServicesInput): ApiServices => {
     },
     connections: {
       connectionStore: stores.connectionStore,
-      createConnection: createCreateConnection({ ...stores, secretVault: context.secretVault, randomSource, clock }),
+      createConnection: createCreateConnection({ ...stores, secretVault: context.secretVault, connectionKindRegistry: context.connectionKindRegistry, randomSource, clock }),
+      testConnection: createTestConnection({ ...stores, secretVault: context.secretVault, connectionKindRegistry: context.connectionKindRegistry }),
+      connectionKindRegistry: context.connectionKindRegistry,
     },
     runs: { runStore: stores.runStore, ...runs },
     home: input.home,

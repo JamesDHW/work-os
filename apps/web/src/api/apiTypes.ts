@@ -42,3 +42,5 @@ export type KnowledgeNote = Schemas["KnowledgeNote"];
 export type Observation = Schemas["Observation"];
 export type SignalFilter = Schemas["SignalFilter"];
 export type UnroutedOrigin = Schemas["UnroutedOrigin"];
+export type ConnectionKind = Schemas["ConnectionKind"];
+export type SourceStatus = Schemas["SourceStatus"];

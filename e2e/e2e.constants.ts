@@ -24,3 +24,5 @@ export const SETTINGS_SCREENSHOT_SECTIONS = [
 export const GITHUB_STUB_PORT = 4501;
 
 export const GITHUB_STUB_COMMENT_ROUTE = "POST /repos/ada/app/issues/7/comments";
+
+export const SLACK_STUB_PORT = 4502;

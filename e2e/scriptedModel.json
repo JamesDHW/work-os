@@ -280,6 +280,82 @@
           ]
         }
       ]
+    },
+    {
+      "match": "Reply in Slack",
+      "responses": [
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "call_capability",
+              "arguments": {
+                "capability": "slack.message.read",
+                "target": "C1",
+                "arguments": {
+                  "threadTs": "1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "call_capability",
+              "arguments": {
+                "capability": "slack.message.send",
+                "target": "C1",
+                "arguments": {
+                  "text": "Looking at the deploy now.",
+                  "threadTs": "1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "text": "",
+          "toolCalls": [
+            {
+              "name": "complete",
+              "arguments": {
+                "summary": "Replied to Bob in #general."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "match": "are not in any project",
+      "responses": [
+        {
+          "text": "Which project? I'll propose Demo, since it is the only one.",
+          "toolCalls": [
+            {
+              "name": "use_capability",
+              "arguments": {
+                "capability": "workos.routing.save",
+                "target": "slack-general",
+                "arguments": {
+                  "source": "slack",
+                  "field": "channel",
+                  "value": "C1",
+                  "project": "Demo",
+                  "markdown": "#general is where the Demo work is discussed.",
+                  "quote": "signals from slack channel C1"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "text": "Saved: Slack #general now goes to Demo.",
+          "toolCalls": []
+        }
+      ]
     }
   ]
 }

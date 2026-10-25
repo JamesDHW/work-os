@@ -1,5 +1,6 @@
 import type { CapabilityRegistry } from "@work-os/core/capabilities/CapabilityRegistry";
 import type { WorkspacePackages } from "@work-os/core/catalogue/WorkspacePackages";
+import type { ConnectionKindRegistry } from "@work-os/core/connections/ConnectionKindRegistry";
 import type { SecretVault } from "@work-os/core/connections/SecretVault";
 import type { EventBus } from "@work-os/core/events/EventBus";
 import type { InboxWaiters } from "@work-os/core/inbox/InboxWaiters";
@@ -39,4 +40,5 @@ export type ServerContext = {
   readonly projectKnowledgeStore: ProjectKnowledgeStore;
   readonly textModel: TextModel;
   readonly routingRuleStore: RoutingRuleStore;
+  readonly connectionKindRegistry: ConnectionKindRegistry;
 };

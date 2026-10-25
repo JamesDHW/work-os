@@ -4,8 +4,9 @@ import { tmpdir } from "os";
 import path from "path";
 
 import { GITHUB_STUB_PORT, RUN_TIMEOUT_MS, SCREENSHOT_SECTIONS, SETTINGS_SCREENSHOT_SECTIONS } from "./e2e.constants.ts";
+import { replyToSlackMention } from "./flows/slackReply.ts";
 import { previewTriggerFilters } from "./flows/triggerFilters.ts";
-import { startGithubStub, type GithubStub } from "./githubStub.ts";
+import { startGithubStub } from "./githubStub.ts";
 import {
   acceptReview,
   addGithubConnection,
@@ -26,7 +27,7 @@ import {
 
 test.describe.configure({ mode: "serial" });
 
-const startedStubs = new Set<GithubStub>();
+const startedStubs = new Set<{ readonly close: () => Promise<void> }>();
 
 test.afterAll(async () => {
   for (const child of startedProcesses) {
@@ -143,6 +144,8 @@ test("a GitHub review request starts a draft run whose reply waits for approval"
   }));
 
 test("a trigger's filters preview against recent signals", async () => withSignedInPage(previewTriggerFilters));
+
+test("a Slack mention starts a draft reply, and the Home agent routes the channel", async () => withSignedInPage(async (page) => replyToSlackMention(page, startedStubs)));
 
 // Screenshots of every screen for the build report, only when WORK_OS_SCREENSHOTS names a folder.
 test("screenshots of every screen", async () =>

@@ -105,6 +105,7 @@ export type TriggerFields = {
   readonly prompt: string;
   readonly cron?: string;
   readonly signalKind?: string;
+  readonly source?: string;
 };
 
 export const createTrigger = async (page: Page, fields: TriggerFields): Promise<void> => {
@@ -117,6 +118,9 @@ export const createTrigger = async (page: Page, fields: TriggerFields): Promise<
   }
   if (fields.signalKind !== undefined) {
     await dialog.getByRole("radio", { name: "Event" }).click();
+    if (fields.source !== undefined) {
+      await dialog.getByLabel("Source").selectOption(fields.source);
+    }
     await dialog.getByRole("button", { name: fields.signalKind }).click();
   }
   await dialog.getByLabel("Standard").selectOption(fields.standard);
@@ -127,12 +131,18 @@ export const createTrigger = async (page: Page, fields: TriggerFields): Promise<
   await expect(page.getByRole("row", { name: new RegExp(fields.name, "u") })).toBeVisible();
 };
 
-export const addGithubConnection = async (page: Page): Promise<void> => {
+/** Settings → Connections: the kind's card, Add, then its fields by label. */
+export const addConnection = async (page: Page, kindLabel: string, label: string, fields: Readonly<Record<string, string>>): Promise<void> => {
   await openSection(page, "Settings");
   await page.getByRole("navigation", { name: "Settings" }).getByRole("link", { name: "Connections" }).click();
-  await page.getByLabel("Kind").selectOption("github");
-  await page.getByLabel("Label").fill("Ada's GitHub");
-  await page.getByLabel("Token").fill("ghp_e2e_token");
-  await page.getByRole("button", { name: "Add connection" }).click();
-  await expect(page.getByText("Ada's GitHub")).toBeVisible();
+  await page.getByRole("region", { name: kindLabel, exact: true }).getByRole("button", { name: "Add" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Label").fill(label);
+  for (const [fieldLabel, value] of Object.entries(fields)) {
+    await dialog.getByLabel(fieldLabel, { exact: true }).fill(value);
+  }
+  await dialog.getByRole("button", { name: "Add connection" }).click();
+  await expect(page.getByRole("listitem", { name: label })).toBeVisible();
 };
+
+export const addGithubConnection = async (page: Page): Promise<void> => addConnection(page, "GitHub", "Ada's GitHub", { Token: "ghp_e2e_token" });

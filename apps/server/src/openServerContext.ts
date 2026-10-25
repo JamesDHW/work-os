@@ -11,6 +11,7 @@ import { chooseDefaultModel } from "@work-os/domain/models/chooseDefaultModel";
 import { openDatabase } from "@work-os/db/openDatabase";
 import { createWorkspacePackages } from "@work-os/package-store/createWorkspacePackages";
 import { createCapabilityRegistry } from "@work-os/package-store/extensions/createCapabilityRegistry";
+import { createConnectionKindRegistry } from "@work-os/package-store/extensions/createConnectionKindRegistry";
 import { createTriggerSourceRegistry } from "@work-os/package-store/extensions/createTriggerSourceRegistry";
 import { createProjectKnowledge } from "@work-os/package-store/projects/createProjectKnowledge";
 import { createRoutingRules } from "@work-os/package-store/routing/createRoutingRules";
@@ -91,6 +92,7 @@ export const openServerContext = async (config: ServerConfig, logger: Logger): P
     projectKnowledgeStore: createProjectKnowledge({ workspacesDirectory, onPackageChanged: (workspaceId) => eventBus.publish({ kind: "projectsUpdated", workspaceId: toWorkspaceId(workspaceId) }) }),
     textModel: createTextModel(modelLayer.modelCatalogue.models),
     routingRuleStore: createRoutingRules({ workspacesDirectory }),
+    connectionKindRegistry: createConnectionKindRegistry({ workspacesDirectory, bundledDirectory, httpRewrites: config.httpRewrites }),
   };
   return { context, close: opened.close };
 };

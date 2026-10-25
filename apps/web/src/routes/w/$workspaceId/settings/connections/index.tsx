@@ -14,8 +14,8 @@ const ConnectionsRoute: FC = () => {
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
   return (
-    <SettingsSection title="Connections" description="Credentials for outside services. They stay encrypted on the server and never enter a container.">
-      <ConnectionsSection workspaceId={workspaceId} connections={loaded.value.connections} capabilities={loaded.value.capabilities} />
+    <SettingsSection title="Connections" description="Credentials for outside services, one card per kind. They stay encrypted on the server and never enter a container. Test signs in without changing anything; Poll now reads the service straight away.">
+      <ConnectionsSection workspaceId={workspaceId} connections={loaded.value.connections} kinds={loaded.value.kinds} />
     </SettingsSection>
   );
 };
@@ -23,13 +23,13 @@ const ConnectionsRoute: FC = () => {
 export const Route = createFileRoute("/w/$workspaceId/settings/connections/")({
   loader: async ({ params }) => {
     const path = { path: { workspaceId: params.workspaceId } };
-    const [connections, capabilities] = await Promise.all([
+    const [connections, kinds] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/connections", { params: path }),
-      apiClient.GET("/api/w/{workspaceId}/capabilities", { params: path }),
+      apiClient.GET("/api/w/{workspaceId}/connection-kinds", { params: path }),
     ]);
     if (connections.data === undefined) return toFailure(connections);
-    if (capabilities.data === undefined) return toFailure(capabilities);
-    return toReady({ connections: connections.data, capabilities: capabilities.data });
+    if (kinds.data === undefined) return toFailure(kinds);
+    return toReady({ connections: connections.data, kinds: kinds.data });
   },
   component: ConnectionsRoute,
 });

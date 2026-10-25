@@ -3,6 +3,7 @@ import { defineExtension } from "@work-os/sdk/defineExtension";
 import { createPullRequestCapability } from "./createPullRequestCapability.ts";
 import { createPullRequestCommentCapability } from "./createPullRequestCommentCapability.ts";
 import { createPullRequestReviewCapability } from "./createPullRequestReviewCapability.ts";
+import { githubConnectionKind } from "./githubConnectionKind.ts";
 import { githubTriggerSource } from "./githubTriggerSource.ts";
 import { pushBranchCapability } from "./pushBranchCapability.ts";
 import { readPullRequestCapability } from "./readPullRequestCapability.ts";
@@ -19,4 +20,5 @@ export const extension = defineExtension({
     pushBranchCapability,
   ],
   triggerSources: [githubTriggerSource],
+  connectionKinds: [githubConnectionKind],
 });

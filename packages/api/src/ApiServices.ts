@@ -50,6 +50,10 @@ import type { CreateTrigger } from "@work-os/core/triggers/createTrigger";
 import type { DeleteTrigger } from "@work-os/core/triggers/deleteTrigger";
 import type { FireTriggerNow } from "@work-os/core/triggers/fireTriggerNow";
 import type { ListTriggerViews } from "@work-os/core/triggers/listTriggerViews";
+import type { ConnectionKindRegistry } from "@work-os/core/connections/ConnectionKindRegistry";
+import type { TestConnection } from "@work-os/core/connections/testConnection";
+import type { ListSourceStatuses } from "@work-os/core/triggers/listSourceStatuses";
+import type { PollSourceNow } from "@work-os/core/triggers/pollTriggerSources";
 import type { ListUnroutedOrigins } from "@work-os/core/routing/listUnroutedOrigins";
 import type { PreviewTrigger } from "@work-os/core/triggers/previewTrigger";
 import type { SignalStore } from "@work-os/core/triggers/SignalStore";
@@ -116,6 +120,8 @@ export type ApiServices = {
   readonly connections: {
     readonly connectionStore: Pick<ConnectionStore, "listConnections" | "deleteConnection">;
     readonly createConnection: CreateConnection;
+    readonly testConnection: TestConnection;
+    readonly connectionKindRegistry: ConnectionKindRegistry;
   };
   readonly runs: {
     readonly runStore: Pick<RunStore, "listRuns" | "listStandardStats">;
@@ -133,6 +139,8 @@ export type ApiServices = {
     readonly fireTriggerNow: FireTriggerNow;
     readonly previewTrigger: PreviewTrigger;
     readonly listUnroutedOrigins: ListUnroutedOrigins;
+    readonly pollSourceNow: PollSourceNow;
+    readonly listSourceStatuses: ListSourceStatuses;
     readonly triggerStore: Pick<TriggerStore, "findTrigger" | "listFirings">;
     readonly signalStore: Pick<SignalStore, "listSignals">;
     readonly triggerSourceRegistry: TriggerSourceRegistry;
