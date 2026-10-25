@@ -3,25 +3,27 @@ import { useState } from "react";
 
 import { apiClient } from "../../api/client.ts";
 import { describeFailure } from "../../api/describeFailure.ts";
+import { showToast } from "../../ui/Toast/toasts.state.ts";
 
 export type RunScreenModel = {
-  readonly errorMessage: string | null;
   readonly isStopping: boolean;
-  readonly handleStopClick: () => Promise<void>;
+  readonly handleStop: () => void;
 };
 
 export const useRunScreen = (workspaceId: string, runId: string): RunScreenModel => {
   const router = useRouter();
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isStopping, setIsStopping] = useState(false);
 
   const stopRun = async (): Promise<void> => {
     setIsStopping(true);
     const result = await apiClient.POST("/api/w/{workspaceId}/runs/{runId}/stop", { params: { path: { workspaceId, runId } } });
     setIsStopping(false);
-    setErrorMessage(describeFailure(result));
+    const failure = describeFailure(result);
+    if (failure !== null) {
+      showToast({ tone: "danger", message: failure });
+    }
     await router.invalidate();
   };
 
-  return { errorMessage, isStopping, handleStopClick: stopRun };
+  return { isStopping, handleStop: () => void stopRun() };
 };

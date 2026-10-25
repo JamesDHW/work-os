@@ -2,20 +2,22 @@ import type { FC } from "react";
 
 import type { TranscriptEntry } from "../../api/apiTypes.ts";
 import { EmptyState } from "../../ui/EmptyState/EmptyState.tsx";
+import { Icon } from "../../ui/Icon/Icon.tsx";
 import { Markdown } from "../../ui/Markdown/Markdown.tsx";
-import { entryRecipe, scrollContainer, toolOutput, toolPreview, toolSummary, transcript } from "./Transcript.css.ts";
+import { entryRecipe, scrollContainer, streamingCursor, toolName, toolOutput, toolPreview, toolSummary, transcript } from "./Transcript.css.ts";
 import { useTranscript } from "./Transcript.hook.ts";
 import { toToolPreview } from "./toToolPreview.ts";
 
 export type TranscriptProps = {
   readonly entries: readonly TranscriptEntry[];
   readonly streamingText: string | null;
+  readonly isWorking: boolean;
 };
 
-export const Transcript: FC<TranscriptProps> = ({ entries, streamingText }) => {
+export const Transcript: FC<TranscriptProps> = ({ entries, streamingText, isWorking }) => {
   const model = useTranscript(entries.length + (streamingText?.length ?? 0));
   const isEmpty = entries.length === 0 && streamingText === null;
-  if (isEmpty) return <EmptyState>The agent has not said anything yet.</EmptyState>;
+  if (isEmpty) return <EmptyState>{isWorking ? "The agent is starting…" : "The agent has not said anything yet."}</EmptyState>;
 
   return (
     <div ref={model.scrollRef} className={scrollContainer} onScroll={model.handleScroll} data-testid="transcript">
@@ -28,6 +30,7 @@ export const Transcript: FC<TranscriptProps> = ({ entries, streamingText }) => {
         {streamingText === null ? null : (
           <li className={entryRecipe({ role: "assistant", isError: false })}>
             <Markdown text={streamingText} />
+            <span className={streamingCursor} aria-hidden />
           </li>
         )}
       </ol>
@@ -45,7 +48,9 @@ const TranscriptText: FC<TranscriptTextProps> = ({ entry }) => {
   return (
     <details>
       <summary className={toolSummary}>
-        {entry.toolName ?? "tool"} <span className={toolPreview}>{toToolPreview(entry.text)}</span>
+        <Icon name={entry.isError ? "alert" : "terminal"} size="small" />
+        <span className={toolName}>{entry.toolName ?? "tool"}</span>
+        <span className={toolPreview}>{toToolPreview(entry.text)}</span>
       </summary>
       <pre className={toolOutput}>{entry.text}</pre>
     </details>

@@ -9,6 +9,6 @@ export const keyLabel = style({ color: vars.color.faint });
 
 export const valueRecipe = recipe({
   base: { margin: 0, color: vars.color.text, minWidth: 0, overflowWrap: "anywhere" },
-  variants: { isMono: { true: { fontFamily: vars.font.mono, fontSize: vars.fontSize.xs }, false: {} } },
+  variants: { isMono: { true: { fontFamily: vars.font.mono, fontSize: vars.fontSize.xs, whiteSpace: "pre-wrap" }, false: {} } },
 });
 export const keyValueEntry = style({ display: "contents" });

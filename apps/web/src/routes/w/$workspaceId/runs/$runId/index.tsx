@@ -12,19 +12,21 @@ const RunRoute: FC = () => {
   const { workspaceId } = Route.useParams();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
-  return <RunScreen workspaceId={workspaceId} detail={loaded.value.detail} capabilities={loaded.value.capabilities} />;
+  return <RunScreen workspaceId={workspaceId} detail={loaded.value.detail} capabilities={loaded.value.capabilities} projects={loaded.value.projects} />;
 };
 
 export const Route = createFileRoute("/w/$workspaceId/runs/$runId/")({
   loader: async ({ params }) => {
     const { workspaceId, runId } = params;
-    const [detail, capabilities] = await Promise.all([
+    const [detail, capabilities, projects] = await Promise.all([
       apiClient.GET("/api/w/{workspaceId}/runs/{runId}", { params: { path: { workspaceId, runId } } }),
       apiClient.GET("/api/w/{workspaceId}/capabilities", { params: { path: { workspaceId } } }),
+      apiClient.GET("/api/w/{workspaceId}/projects", { params: { path: { workspaceId } } }),
     ]);
     if (detail.data === undefined) return toFailure(detail);
     if (capabilities.data === undefined) return toFailure(capabilities);
-    return toReady({ detail: detail.data, capabilities: capabilities.data });
+    if (projects.data === undefined) return toFailure(projects);
+    return toReady({ detail: detail.data, capabilities: capabilities.data, projects: projects.data });
   },
   component: RunRoute,
 });

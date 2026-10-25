@@ -5,7 +5,7 @@ import { content, dialogDescription, dialogTitle, overlay } from "./Dialog.css.t
 
 export type DialogProps = {
   readonly title: string;
-  readonly description?: string;
+  readonly description?: string | undefined;
   /** Omit for a dialog opened from somewhere else (the command palette, a row action). */
   readonly trigger?: ReactNode;
   readonly isOpen: boolean;

@@ -1,10 +1,8 @@
 import type { FC } from "react";
 
-import { Button } from "../../ui/Button/Button.tsx";
-import { ErrorNotice } from "../../ui/ErrorNotice/ErrorNotice.tsx";
-import { TextArea } from "../../ui/Field/TextArea.tsx";
-import { Stack } from "../../ui/Stack/Stack.tsx";
-import { MESSAGE_MODE_LABELS } from "../runs.constants.ts";
+import { Composer } from "../../ui/Composer/Composer.tsx";
+import { SegmentedControl } from "../../ui/SegmentedControl/SegmentedControl.tsx";
+import { MESSAGE_MODE_SEGMENTS } from "../runs.constants.ts";
 import { useMessageBox } from "./MessageBox.hook.ts";
 
 export type MessageBoxProps = {
@@ -16,23 +14,18 @@ export type MessageBoxProps = {
 
 export const MessageBox: FC<MessageBoxProps> = ({ workspaceId, runId, isFinished, isAgentWorking }) => {
   const model = useMessageBox(workspaceId, runId);
-  const canSend = !model.isBusy && model.text.trim().length > 0;
-  const sendLabel = isFinished ? "Reopen with this message" : "Send";
+  const modePicker = isAgentWorking ? <SegmentedControl label="When to deliver" segments={MESSAGE_MODE_SEGMENTS} value={model.mode} onSelect={model.handleModeSelect} /> : null;
 
   return (
-    <Stack gap="sm">
-      <TextArea value={model.text} onChange={model.handleTextChange} placeholder="Message the agent" aria-label="Message" />
-      <ErrorNotice message={model.errorMessage} />
-      <Stack direction="row" gap="sm" justify="end">
-        {isAgentWorking ? (
-          <Button disabled={!canSend} onClick={model.handleSteerClick}>
-            {MESSAGE_MODE_LABELS.steer}
-          </Button>
-        ) : null}
-        <Button tone="primary" disabled={!canSend} onClick={model.handleFollowUpClick}>
-          {isAgentWorking ? MESSAGE_MODE_LABELS.followUp : sendLabel}
-        </Button>
-      </Stack>
-    </Stack>
+    <Composer
+      label="Message"
+      value={model.text}
+      placeholder={isFinished ? "Reopen the run with a message" : "Message the agent"}
+      onChange={model.handleTextChange}
+      onSubmit={model.handleSend}
+      isBusy={model.isBusy}
+      submitLabel={isFinished ? "Reopen" : "Send"}
+      rightSlot={modePicker}
+    />
   );
 };

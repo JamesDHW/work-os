@@ -39,7 +39,7 @@ const readTranscript = async (page: Page, expression: string): Promise<number> =
   Number(await page.evaluate(`(() => { const transcript = document.querySelector('[data-testid="transcript"]'); return transcript === null ? Number.NaN : ${expression}; })()`));
 
 const openSection = async (page: Page, name: string): Promise<void> => {
-  await page.getByRole("navigation").getByRole("link", { name, exact: true }).click();
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name, exact: true }).click();
 };
 
 const createAccount = async (page: Page): Promise<void> => {
@@ -75,9 +75,10 @@ const addProject = async (page: Page, projectPath: string): Promise<void> => {
 const startRun = async (page: Page, prompt: string): Promise<void> => {
   await openSection(page, "Runs");
   await page.getByRole("button", { name: "Start a run" }).click();
-  await page.getByLabel("Standard").selectOption("task");
-  await page.getByLabel("What should it do?").fill(prompt);
-  await page.getByRole("button", { name: "Start", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Standard").selectOption("task");
+  await dialog.getByLabel("What should it do?").fill(prompt);
+  await dialog.getByRole("button", { name: "Start", exact: true }).click();
   await expect(page).toHaveURL(/\/runs\/[^/]+$/u);
 };
 
@@ -166,4 +167,8 @@ test("screenshots of every screen", async () =>
       await page.waitForTimeout(600);
       await page.screenshot({ path: path.join(folder, `${section.file}.png`) });
     }
+    await openSection(page, "Runs");
+    await page.getByRole("link", { name: "Stream a long answer" }).click();
+    await page.waitForTimeout(800);
+    await page.screenshot({ path: path.join(folder, "run.png") });
   }));

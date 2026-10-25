@@ -1,4 +1,4 @@
-import { style } from "@vanilla-extract/css";
+import { globalStyle, style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
 
 import { vars } from "../theme.css.ts";
@@ -22,23 +22,27 @@ export const headerCell = style({
 });
 
 export const rowRecipe = recipe({
-  base: { selectors: { "&:not(:last-child) > td": { borderBottom: `1px solid ${vars.color.border}` } } },
+  base: {},
   variants: {
-    isInteractive: { true: { cursor: "pointer", selectors: { "&:hover > td": { background: vars.color.hover } } }, false: {} },
-    isSelected: { true: { selectors: { "& > td": { background: vars.color.hover } } }, false: {} },
+    isInteractive: { true: { cursor: "pointer" }, false: {} },
+    isSelected: { true: {}, false: {} },
   },
 });
 
+globalStyle(`${rowRecipe.classNames.base}:not(:last-child) > td`, { borderBottom: `1px solid ${vars.color.border}` });
+
+globalStyle(`${rowRecipe.classNames.variants.isInteractive.true}:hover > td, ${rowRecipe.classNames.variants.isSelected.true} > td`, { background: vars.color.hover });
+
 export const cellRecipe = recipe({
-  base: { padding: `${vars.space.sm} ${vars.space.md}`, height: "44px", verticalAlign: "middle", color: vars.color.text, maxWidth: "0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" },
+  base: { padding: `${vars.space.sm} ${vars.space.md}`, height: "44px", verticalAlign: "middle", color: vars.color.text, whiteSpace: "nowrap" },
   variants: {
     kind: {
       text: {},
-      primary: { fontWeight: vars.fontWeight.medium, width: "100%" },
+      primary: { fontWeight: vars.fontWeight.medium, width: "100%", maxWidth: 0, overflow: "hidden", textOverflow: "ellipsis" },
       mono: { fontFamily: vars.font.mono, fontSize: vars.fontSize.xs, color: vars.color.muted },
       muted: { color: vars.color.muted },
       numeric: { fontVariantNumeric: "tabular-nums", textAlign: "right", color: vars.color.muted },
-      shrink: { width: "1%", maxWidth: "none" },
+      shrink: { width: "1%" },
     },
   },
   defaultVariants: { kind: "text" },

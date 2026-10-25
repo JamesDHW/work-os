@@ -5,7 +5,7 @@ import { tabCount, tabList, tabRecipe } from "./Tabs.css.ts";
 export type TabItem = {
   readonly id: string;
   readonly label: string;
-  readonly count?: number;
+  readonly count?: number | undefined;
 };
 
 export type TabsProps = {

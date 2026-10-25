@@ -10,9 +10,10 @@ import { ErrorNotice } from "#web/ui/ErrorNotice/ErrorNotice.tsx";
 const RunsRoute: FC = () => {
   const loaded = Route.useLoaderData();
   const { workspaceId } = Route.useParams();
+  const { start } = Route.useSearch();
   if (loaded.kind === "failed") return <ErrorNotice message={loaded.message} />;
 
-  return <RunsScreen workspaceId={workspaceId} runs={loaded.value.runs} projects={loaded.value.projects} standards={loaded.value.standards} />;
+  return <RunsScreen workspaceId={workspaceId} runs={loaded.value.runs} projects={loaded.value.projects} standards={loaded.value.standards} startStandardId={start} />;
 };
 
 export type RunsSearch = {
